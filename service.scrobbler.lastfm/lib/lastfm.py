@@ -1,8 +1,6 @@
 from lib.helpers import *
 from lib.utils import *
 
-SESSION = 'scrobbler'
-
 
 class Main():
     def __init__(self):
@@ -11,27 +9,26 @@ class Main():
         # initialize variables
         self._init_vars()
         # read scrobble cache from file
-        log('read from file from disk', SESSION)
+        log('read from file from disk')
         data = read_file(self.file)
         if data:
             self.queue = data
         # start daemon
         self.monitor.waitForAbort()
-        # clear skin properties
-        clear_prop('LastFM.CanLove')
 
     def _get_settings(self, puser=False, ppwd=False):
-        log('get settings', SESSION)
+        log('get settings')
         # if available, pass the old user and pwd to readsettings
-        settings = read_settings(SESSION, puser, ppwd)
+        settings = read_settings(puser, ppwd)
         user = settings['user']
         pwd = settings['pwd']
         songs = settings['songs']
         videos = settings['videos']
         radio = settings['radio']
+        singleartist = settings['singleartist']
         self.sesskey = settings['sesskey']
         # init the player class (re-init when settings have changed)
-        self.player = MyPlayer(action=self._lastfm_submit, user=user, pwd=pwd, songs=songs, videos=videos, radio=radio, sesskey=self.sesskey)
+        self.player = MyPlayer(action=self._lastfm_submit, user=user, pwd=pwd, songs=songs, videos=videos, radio=radio, singleartist=singleartist, sesskey=self.sesskey)
         # init the monitor class (re-init when settings have changed)
         self.monitor = MyMonitor(action=self._get_settings, user=user, pwd=pwd)
 
@@ -43,7 +40,7 @@ class Main():
     def _lastfm_submit(self, tags):
         tstamp = int(time.time())
         # check if there's something in our queue for submission
-        log('submission queue %s' % str(self.queue), SESSION)
+        log('submission queue %s' % str(self.queue))
         if self.queue:
             self._lastfm_scrobble(tstamp)
         # check if there's something to announce (playback ended/stopped will call us with None)
@@ -53,12 +50,12 @@ class Main():
             # add track to the submission queue
             self.queue.extend([tags])
             # save queue to disk
-            log('save file to disk', SESSION)
+            log('save file to disk')
             write_file(self.file, self.queue)
 
     def _lastfm_nowplaying(self, tags):
         # update now playing status on last.fm
-        log('nowplaying', SESSION)
+        log('nowplaying')
         # collect post data
         data = {}
         data['method'] = 'track.updateNowPlaying'
@@ -71,7 +68,7 @@ class Main():
         data['trackNumber'] = tags.get('track','')
         data['sk'] = self.sesskey
         # connect to last.fm
-        result = lastfm.post(data, SESSION)
+        result = lastfm.post(data)
         if not result:
             return
         # parse response
@@ -81,25 +78,26 @@ class Main():
             code = result['error']
             msg = result['message'] 
             xbmc.executebuiltin('Notification(%s,%s,%i)' % (LANGUAGE(32011), msg, 7000))
-            log('Last.fm nowplaying returned failed response: %s' % msg, SESSION)
+            log('Last.fm nowplaying returned failed response: %s' % str(result))
             # evaluate error response
             if code == 9:
                 # inavlid session key response, drop the key
-                log('drop session key', SESSION)
+                log('drop session key')
                 drop_sesskey()
             return
         else:
-            log('Last.fm returned an unknown nowplaying response', SESSION)
+            xbmc.executebuiltin('Notification(%s,%s,%i)' % (LANGUAGE(32011), LANGUAGE(32026), 7000))
+            log('Last.fm returned an unknown nowplaying response')
             return
 
     def _lastfm_scrobble(self, tstamp):
         # scrobble track
-        log('scrobbling', SESSION)
+        log('scrobbling')
         # check the backlog
         if len(self.queue) > 250:
             # something is wrong, reset the queue
             self.queue = []
-            log('error: queue exceeded 250 items', SESSION)
+            log('error: queue exceeded 250 items')
             return
         # we are allowed to submit max 50 tracks in one go
         submitlist = self.queue[:50]
@@ -129,17 +127,17 @@ class Main():
         # check if we have any valid tracks to submit
         if not data:
             # sync queue to disk
-            log('save file to disk', SESSION)
+            log('save file to disk')
             write_file(self.file, self.queue)
             return
         data['method'] = 'track.scrobble'
         data['sk'] = self.sesskey
         # connect to last.fm
-        result = lastfm.post(data, SESSION)
+        result = lastfm.post(data)
         # in case we don't get a response
         if not result:
             # sync queue to disk
-            log('save file to disk', SESSION)
+            log('save file to disk')
             write_file(self.file, self.queue)
             return
         # parse response
@@ -150,25 +148,26 @@ class Main():
             code = result['error']
             msg = result['message'] 
             xbmc.executebuiltin('Notification(%s,%s,%i)' % (LANGUAGE(32011), msg, 7000))
-            log('Last.fm scrobble returned failed response: %s' % msg, SESSION)
+            log('Last.fm scrobble returned failed response: %s' % str(result))
             # evaluate error response
             if code == 9:
                 # inavlid session key response, drop the key
-                log('drop session key', SESSION)               
+                log('drop session key')               
                 drop_sesskey()
             # flush the queue unless it's a temp error on last.fm side
             elif not (code == 11 or code == 16):
                 self.queue = []
         else:
-            log('Last.fm returned an unknown scrobble response', SESSION)
+            xbmc.executebuiltin('Notification(%s,%s,%i)' % (LANGUAGE(32011), LANGUAGE(32026), 7000))
+            log('Last.fm returned an unknown scrobble response')
             # unknown error. flush the queue
             self.queue = []
         # sync queue to disk
-        log('save file to disk', SESSION)
+        log('save file to disk')
         write_file(self.file, self.queue)
 
     def _remove_invalid(self, unqualified):
-        log('removing unqualified items from the list', SESSION)
+        log('removing unqualified items from the list')
         # iterate over the invalid items and remove them from the queue
         for item in unqualified:
             self.queue.remove(item)
@@ -176,7 +175,7 @@ class Main():
 class MyPlayer(xbmc.Player):
     def __init__(self, *args, **kwargs):
         xbmc.Player.__init__(self)
-        log('init player class', SESSION)
+        log('init player class')
         self.action = kwargs['action']
         self.user = kwargs['user']
         self.pwd = kwargs['pwd']
@@ -184,6 +183,7 @@ class MyPlayer(xbmc.Player):
         self.songs = kwargs['songs']
         self.videos = kwargs['videos']
         self.radio = kwargs['radio']
+        self.singleartist = kwargs['singleartist']
         self.Audio = False
 
     def onAVStarted(self):
@@ -192,7 +192,7 @@ class MyPlayer(xbmc.Player):
             if (self.isPlayingAudio() and (self.radio or self.songs)) or (self.isPlayingMusicVideo() and self.videos):
                 # we need to keep track of this bool for stopped/ended notifications
                 self.Audio = True
-                log('onPlayBackStarted', SESSION)
+                log('onPlayBackStarted')
                 # tags are not available instantly and we don't what to announce right away as the user might be skipping through the songs
                 xbmc.sleep(500)
                 # don't announce if the user already skipped to the next track or stopped playing audio
@@ -209,7 +209,7 @@ class MyPlayer(xbmc.Player):
         if self.Audio:
             # music playback ended
             self.Audio = False
-            log('onPlayBackEnded', SESSION)
+            log('onPlayBackEnded')
             # submit any remaining tracks
             self.action(None)
 
@@ -218,7 +218,7 @@ class MyPlayer(xbmc.Player):
         if self.Audio:
             # we stopped playing audio
             self.Audio = False
-            log('onPlayBackStopped', SESSION)
+            log('onPlayBackStopped')
             # submit any remaining tracks
             self.action(None)
 
@@ -227,6 +227,8 @@ class MyPlayer(xbmc.Player):
         if self.isPlayingAudio():
             tags = self.getMusicInfoTag()
             artist = tags.getArtist()
+            if not artist:
+                artist = tags.getAlbumArtist()
             albumartist = tags.getAlbumArtist()
         elif self.isPlayingVideo():
             tags = self.getVideoInfoTag()
@@ -248,13 +250,13 @@ class MyPlayer(xbmc.Player):
             userselected = '1'
         else:
             userselected = '0'
-        log('song scrobbling enabled: ' + str(self.songs), SESSION)
-        log('video scrobbling enabled: ' + str(self.videos), SESSION)
-        log('radio scrobbling enabled: ' + str(self.radio), SESSION)
-        log('artist: ' + artist, SESSION)
-        log('title: ' + title, SESSION)
-        log('path: ' + path, SESSION)
-        log('user selected flag: ' + userselected, SESSION)
+        log('song scrobbling enabled: ' + str(self.songs))
+        log('video scrobbling enabled: ' + str(self.videos))
+        log('radio scrobbling enabled: ' + str(self.radio))
+        log('artist: ' + artist)
+        log('title: ' + title)
+        log('path: ' + path)
+        log('user selected flag: ' + userselected)
         # streaming radio may provide both artistname and songtitle as one label, or we have a file with no tags
         # NOTE - this is against the last.fm scrobbling rules:
         # "Do not attempt to determine a track's meta data from its filename. Please only use meta data from well-structured sources such as ID3 tags."
@@ -266,33 +268,35 @@ class MyPlayer(xbmc.Player):
                    # assume file without tags %N. %A - %T.ext
                    artist = artist[3:].strip()
                    title = title[:-4].strip()
-                log('extracted artist: ' + artist, SESSION)
-                log('extracted title: ' + title, SESSION)
+                log('extracted artist: ' + artist)
+                log('extracted title: ' + title)
             except:
-                log('failed to extract artist from title', SESSION)
+                log('failed to extract artist from title')
                 pass
         # make sure we have artist and trackname
         if artist and title:
             # check settings to determine if we should submit this track
             if userselected == '1' and not self.songs:
                 # listening to local source, but songs setting is disabled
-                log('settings prohibit us from scrobbling local tracks', SESSION)
+                log('settings prohibit us from scrobbling local tracks')
                 return None
             elif userselected == '0' and not self.radio:
                 # listening to remote source, but the radio setting is disabled
-                log('settings prohibit us from scrobbling online streaming radio', SESSION)
+                log('settings prohibit us from scrobbling online streaming radio')
                 return None
             elif self.isPlayingMusicVideo() and not self.videos:
                 # watching a music video, but the music video setting is disabled
-                log('settings prohibit us from scrobbling music videos', SESSION)
+                log('settings prohibit us from scrobbling music videos')
                 return None
             # previous clauses did not return, so we have either a local play with the songs setting enabled, or a remote play with the radio setting enabled,
             # and therefore can scrobble
+            if self.singleartist:
+                artist = artist.split(' / ')[0]
             tracktags = dict(artist=artist, album=album, albumartist=albumartist, title=title, duration=duration, track=track, mbid=mbid, path=path, timestamp=timestamp, streamid=streamid, user=userselected)
-            log('tracktags: %s' % tracktags, SESSION)
+            log('tracktags: %s' % tracktags)
             return tracktags
         else:
-            log('cannot scrobble track with no artist and track information', SESSION)
+            log('cannot scrobble track with no artist and track information')
             return None
 
     def isPlayingMusicVideo(self):
@@ -301,13 +305,13 @@ class MyPlayer(xbmc.Player):
 class MyMonitor(xbmc.Monitor):
     def __init__(self, *args, **kwargs):
         xbmc.Monitor.__init__(self)
-        log('init monitor class', SESSION)
+        log('init monitor class')
         self.user = kwargs['user']
         self.pwd = kwargs['pwd']
         self.action = kwargs['action']
 
     def onSettingsChanged(self):
-        log('onSettingsChanged', SESSION)
+        log('onSettingsChanged')
         # sleep before retrieving the new settings
         xbmc.sleep(500)
         # pass the previous user and pass to getsettings, so we can check if they have changed

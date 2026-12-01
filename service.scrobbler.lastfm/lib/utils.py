@@ -2,10 +2,8 @@ import base64
 import hashlib
 import json
 import os
-import socket
 import time
-import urllib.parse
-import urllib.request
+import requests
 import xbmc
 import xbmcgui
 import xbmcplugin
@@ -17,7 +15,7 @@ ADDONID = ADDON.getAddonInfo('id')
 
 APIURL = 'http://ws.audioscrobbler.com/2.0/'
 AUTHURL = 'https://ws.audioscrobbler.com/2.0/'
-HEADERS = {'User-Agent': 'Kodi Media center', 'Accept-Charset': 'utf-8'}
+HEADERS = {'User-Agent': 'Kodi Media Center', 'Accept-Charset': 'utf-8'}
 STATUS = 'YzkxMGMwOTlkMzY3MTdlMzM2ZmMwZDAwOTVhMGM4YWRhMjJhNzI1ZmMwODE2MWVmNzYyMGM5MDI2NTkxMzA1ZQ=='
 
 LANGUAGE = ADDON.getLocalizedString
@@ -27,14 +25,12 @@ DEBUG = ADDON.getSettingBool('Debug')
 DATAPATH = xbmcvfs.translatePath(ADDON.getAddonInfo('profile'))
 WINDOW = xbmcgui.Window(10000)
 
-socket.setdefaulttimeout(10)
-
-def log(txt, session):
+def log(txt):
     if DEBUG:
-        message = '%s - %s: %s' % (ADDONID, session, txt)
+        message = '%s: %s' % (ADDONID, txt)
         xbmc.log(msg=message, level=xbmc.LOGDEBUG)
 
-def read_settings(session, puser=False, ppwd=False):
+def read_settings(puser=False, ppwd=False):
     # read settings
     settings = {}
     user = ADDON.getSettingString('lastfmuser')
@@ -42,8 +38,8 @@ def read_settings(session, puser=False, ppwd=False):
     songs = ADDON.getSettingBool('lastfmsubmitsongs')
     radio = ADDON.getSettingBool('lastfmsubmitradio')
     videos = ADDON.getSettingBool('lastfmsubmitvideos')
-    confirm = ADDON.getSettingBool('lastfmconfirm')
     sesskey = ADDON.getSettingString('lastfmkey')
+    singleartist = ADDON.getSettingBool('lastfmsingleartist')
     # if puser or ppwd is true, we were called by onSettingsChanged
     if puser or ppwd:
         # check if user has changed it's username or password
@@ -57,21 +53,18 @@ def read_settings(session, puser=False, ppwd=False):
         data['username'] = user
         data['password'] = pwd
         data['method'] = 'auth.getMobileSession'
-        response = lastfm.post(data, session, True)
+        response = lastfm.post(data, True)
         if not response:
             sesskey = ''
         elif 'session' in response:
             sesskey = response['session']['key']
-            # set property for skins
-            set_prop('LastFM.CanLove', 'True')
-            set_prop('LastFM.CanBan', 'True')
         elif 'error' in response:
             msg  = response['message'] 
             xbmc.executebuiltin('Notification(%s,%s,%i)' % (LANGUAGE(32011), msg, 7000))
-            log('Last.fm returned failed response: %s' % msg, session)
+            log('Last.fm returned failed response: %s' % msg)
             sesskey = ''
         else:
-            log('Last.fm an unknown authentication response', session)
+            log('Last.fm an unknown authentication response')
             sesskey = ''
         if sesskey:
             ADDON.setSettingString('lastfmkey', sesskey)
@@ -83,11 +76,8 @@ def read_settings(session, puser=False, ppwd=False):
     settings['songs'] = songs
     settings['radio'] = radio
     settings['videos'] = videos
-    settings['confirm'] = confirm
     settings['sesskey'] = sesskey
-    if sesskey:
-        set_prop('LastFM.CanLove', 'True')
-        set_prop('LastFM.CanBan', 'True')
+    settings['singleartist'] = singleartist
     return settings
 
 def set_prop(key, val):
@@ -152,9 +142,9 @@ def drop_sesskey():
 
 class LastFM:
     def __init__(self):
-        pass
+        self.SESS = requests.Session()
 
-    def post(self, params, session, auth=False):
+    def post(self, params, auth=False):
         # create a signature
         apisig = getsig(params)
         # add response format
@@ -166,36 +156,19 @@ class LastFM:
             baseurl = AUTHURL
         else:
             baseurl = APIURL
-        # encode the data
-        str_params = {}
-        for k, v in params.items():
-            str_params[k] = v.encode('utf-8')
-        data = urllib.parse.urlencode(str_params).encode('utf-8')
-        # prepare post data
-        url = urllib.request.Request(baseurl, data, HEADERS)
-        return self.connect(url, session)
+        # submit post data
+        return self.connect(baseurl, params)
 
-    def get(self, params, session):
-        app = base64.b64decode(STATUS)[::-1]
-        # create request url
-        url = APIURL + '?method=' + params[0] + '&' + params[2] + '=' + params[1].replace(' ', '%20') + '&api_key=' + ''.join([app[48:64], app[16:32]]) + '&format=json'
-        log('list url %s' % url, session)
-        return self.connect(url, session)
-
-    def connect(self, url, session):
+    def connect(self, url, data):
         # connect to last.fm
         try:
-            req = urllib.request.urlopen(url)
-            result = req.read()
-            req.close()
-        except urllib.request.HTTPError as err:
-            if err.code == 403:
-                result = '{"error":9, "message":"updating session key"}'
+            req = self.SESS.post(url, data=data, headers=HEADERS, timeout=10)
+            result = req.json()
         except:
             xbmc.executebuiltin('Notification(%s,%s,%i)' % (LANGUAGE(32011), LANGUAGE(32026), 7000))
-            log('Failed to connect to Last.fm', session)
+            log('Failed to connect to Last.fm')
             return
-        log('response %s' % result, session)
-        return jsonparse(result)
+        log('post response %s' % str(result))
+        return result
 
 lastfm = LastFM()
