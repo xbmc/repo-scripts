@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "TDT Online",
+  "short_name": "TDT Online",
+  "description": "Reproductor de tus listas de canales de TV y radio (M3U, JSON, Enigma2…), con guía de programación.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#11161d",
+  "theme_color": "#11161d",
+  "categories": ["entertainment", "video", "music"],
+  "icons": [
+    {"src": "static/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "static/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "static/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "static/logo-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any"},
+    {"src": "static/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

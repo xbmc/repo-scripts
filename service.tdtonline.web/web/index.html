@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11161d">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>TDT Online</title>
+<link rel="icon" href="static/logo.svg" type="image/svg+xml">
+<link rel="icon" href="static/logo-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="static/logo-180.png">
+<!-- Instalable (PWA): iOS no lee el manifiesto para esto -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TDT Online">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Reproductor de tus listas de canales de TV y radio, con guía de programación.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="static/style.css">
+<script src="static/hls/hls.min.js" defer></script>
+<script src="static/countries.js" defer></script>
+<script src="static/i18n.js" defer></script>
+<!-- Complementos: antes de app.js, que los arranca. Si se quita uno, la web sigue sin esa función -->
+<script src="static/plugins/float.js" defer></script>
+<script src="static/plugins/viz.js" defer></script>
+<script src="static/plugins/ketepares.js" defer></script>
+<script src="static/plugins/gestures.js" defer></script>
+<script src="static/app.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <div class="top wrap">
+    <a class="brand" href="#/"><img src="static/logo.svg" alt="" width="36" height="36"><span id="site-name">TDT Online</span></a>
+    <nav class="modes" aria-label="Secciones" data-i18n-aria="Secciones"><a class="mode on" href="#/" data-mode="tv">TV</a><a class="mode" href="#/radio" data-mode="radio">Radio</a></nav>
+    <label class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><input id="q" type="search" placeholder="Buscar canal o programa" autocomplete="off" aria-label="Buscar canal o programa" data-i18n-ph="Buscar canal o programa"></label>
+    <button class="icon-btn" id="cfg-btn" type="button" aria-label="Ajustes" title="Ajustes" data-i18n-aria="Ajustes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button>
+  </div>
+</header>
+<main id="app" class="wrap"><p class="empty" data-i18n="Cargando canales…">Cargando canales…</p></main>
+<footer class="footer"><div class="wrap"><span id="footer-info">TDT Online</span><div class="credit">Made with <span class="heart" role="img" aria-label="love">♥</span> by <a href="https://jairamrb.com" target="_blank" rel="noopener">jairamrb.com</a></div><div class="sources" id="footer-sources"></div><div class="legal"><a href="static/legal.html" data-i18n="Aviso legal, privacidad y licencias">Aviso legal, privacidad y licencias</a></div></div></footer>
+<div id="cfg" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

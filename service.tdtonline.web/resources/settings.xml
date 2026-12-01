@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings version="1">
+  <section id="service.tdtonline.web">
+    <category id="server" label="30010">
+      <group id="1" label="30010">
+        <setting id="enabled" type="boolean" label="30011" help="30111">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="autostart" type="boolean" label="30012" help="30112">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="port" type="integer" label="30001" help="30101">
+          <level>0</level>
+          <default>8586</default>
+          <constraints><minimum>1024</minimum><maximum>65535</maximum></constraints>
+          <control type="edit" format="integer"><heading>30001</heading></control>
+        </setting>
+        <setting id="notify" type="boolean" label="30013" help="30113">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
+      <group id="2" label="30020">
+        <setting id="action_status" type="action" label="30021">
+          <level>0</level>
+          <data>RunScript(service.tdtonline.web,status)</data>
+          <constraints><allowempty>true</allowempty></constraints>
+          <control type="button" format="action"><close>false</close></control>
+        </setting>
+        <setting id="action_check_port" type="action" label="30022" help="30122">
+          <level>0</level>
+          <data>RunScript(service.tdtonline.web,check_port)</data>
+          <constraints><allowempty>true</allowempty></constraints>
+          <control type="button" format="action"><close>false</close></control>
+        </setting>
+        <setting id="action_refresh" type="action" label="30023" help="30123">
+          <level>0</level>
+          <data>RunScript(service.tdtonline.web,refresh)</data>
+          <constraints><allowempty>true</allowempty></constraints>
+          <control type="button" format="action"><close>false</close></control>
+        </setting>
+        <setting id="action_restart" type="action" label="30024" help="30124">
+          <level>0</level>
+          <data>RunScript(service.tdtonline.web,restart)</data>
+          <constraints><allowempty>true</allowempty></constraints>
+          <control type="button" format="action"><close>false</close></control>
+        </setting>
+      </group>
+    </category>
+    <category id="channels" label="30030">
+      <group id="1" label="30030">
+        <setting id="refresh_hours" type="integer" label="30031" help="30131">
+          <level>0</level>
+          <default>12</default>
+          <constraints>
+            <options>
+              <option label="30040">6</option>
+              <option label="30041">12</option>
+              <option label="30042">24</option>
+            </options>
+          </constraints>
+          <control type="list" format="string"><heading>30031</heading></control>
+        </setting>
+        <setting id="own_lists" type="string" label="30058">
+          <level>4</level>
+          <default></default>
+          <constraints><allowempty>true</allowempty></constraints>
+          <control type="edit" format="string"><heading>30058</heading></control>
+        </setting>
+        <setting id="embeds" type="boolean" label="30033" help="30133">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="kodi_play" type="boolean" label="30035" help="30135">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+    <category id="general" label="30000">
+      <group id="1">
+        <setting id="site_name" type="string" label="30002">
+          <level>0</level>
+          <default>TDT Online</default>
+          <control type="edit" format="string"><heading>30002</heading></control>
+        </setting>
+        <setting id="username" type="string" label="30003">
+          <level>0</level>
+          <default>kodi</default>
+          <control type="edit" format="string"><heading>30003</heading></control>
+        </setting>
+        <setting id="password" type="string" label="30004">
+          <level>0</level>
+          <default></default>
+          <constraints><allowempty>true</allowempty></constraints>
+          <control type="edit" format="string">
+            <heading>30004</heading>
+            <hidden>true</hidden>
+          </control>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

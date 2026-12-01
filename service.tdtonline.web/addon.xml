@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.tdtonline.web" name="TDT Online" version="0.9.32" provider-name="jairamrb.com">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+  </requires>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <!-- The channels inside Kodi: Videos or Music > Add-ons > TDT Online (TV, Radio and Favourites) -->
+  <extension point="xbmc.python.pluginsource" library="plugin.py">
+    <provides>video audio</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Your TV and radio lists in the browser</summary>
+    <summary lang="es_ES">Tus listas de TV y radio en el navegador</summary>
+    <description lang="en_GB">TDT Online serves a web page on your local network to watch the live channels of your own lists from any browser: PC, phone, tablet or smart display.[CR][CR]Add your lists by their address (M3U, and also JSON, Enigma2, PLS or XSPF) for TV or radio, with their XMLTV programme guide. Groups from different lists and languages are merged by country or theme, and you can hide them, keep favourites and search. The "Watch on TV" button sends the channel to this Kodi, and the channels also show up in Kodi under Videos and Music > Add-ons, and as a list for the PVR IPTV Simple client.[CR][CR]If Kodi has several profiles, you can switch between them from the web. Access can be protected with a username and password.[CR][CR]No channels are included: to try it, the web offers a demo list of free-licence films.[CR][CR]Developed by jairamrb.com</description>
+    <description lang="es_ES">TDT Online sirve una web en tu red local para ver en directo los canales de tus propias listas desde cualquier navegador: PC, móvil, tableta o pantalla inteligente.[CR][CR]Añade tus listas por su dirección (M3U, y también JSON, Enigma2, PLS o XSPF) para TV o radio, con su guía de programación XMLTV. Los grupos de distintas listas e idiomas se unen por país o temática, y puedes ocultarlos, guardar favoritos y buscar. El botón «Ver en la tele» manda el canal a este Kodi, y los canales salen también en Kodi en Vídeos y Música > Add-ons, y como lista para el cliente PVR IPTV Simple.[CR][CR]Si Kodi tiene varios perfiles, se cambia de uno a otro desde la web. El acceso se puede proteger con usuario y contraseña.[CR][CR]No incluye canales: para probarlo, la web ofrece una lista de demostración con películas de licencia libre.[CR][CR]Desarrollado por jairamrb.com</description>
+    <disclaimer lang="en_GB">TDT Online does not include or host any channels: it only plays the lists the user adds, and the user is responsible for being entitled to watch their content. The legal notice is in the web, under Settings > About.</disclaimer>
+    <disclaimer lang="es_ES">TDT Online no incluye ni aloja canales: solo reproduce las listas que añade el usuario, que es responsable de tener derecho a ver su contenido. El aviso legal está en la web, en Ajustes > Acerca de.</disclaimer>
+    <license>GPL-2.0-or-later</license>
+    <website>https://jairamrb.com/tdtonline/</website>
+    <platform>all</platform>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.jpg</fanart>
+      <screenshot>resources/screenshot-01.jpg</screenshot>
+      <screenshot>resources/screenshot-02.jpg</screenshot>
+      <screenshot>resources/screenshot-03.jpg</screenshot>
+    </assets>
+    <news>Version 0.9.32
+- First version for the official Kodi repository
+- Only the lists you add: the built-in lists have been removed
+- The service starts when the Kodi profile is loaded, in each profile
+- Licence GPL-2.0-or-later
+
+Version 0.9.31
+- Kodi profiles in the web header, to switch from one to another
+- If another program uses the port, the web moves to the next free one
+- English and Spanish</news>
+  </extension>
+</addon>

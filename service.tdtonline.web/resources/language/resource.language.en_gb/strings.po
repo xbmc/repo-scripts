@@ -1,0 +1,278 @@
+# Kodi Media Center language file
+# Addon Name: TDT Online
+# Addon id: service.tdtonline.web
+# Addon Provider: jairamrb.com
+msgid ""
+msgstr ""
+"Project-Id-Version: TDT Online 0.9.32\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgctxt "Addon Summary"
+msgid "Your TV and radio lists in the browser"
+msgstr ""
+
+msgctxt "Addon Description"
+msgid "TDT Online serves a web page on your local network to watch the live channels of your own lists from any browser: PC, phone, tablet or smart display.[CR][CR]Add your lists by their address (M3U, and also JSON, Enigma2, PLS or XSPF) for TV or radio, with their XMLTV programme guide. Groups from different lists and languages are merged by country or theme, and you can hide them, keep favourites and search. The \"Watch on TV\" button sends the channel to this Kodi, and the channels also show up in Kodi under Videos and Music > Add-ons, and as a list for the PVR IPTV Simple client.[CR][CR]If Kodi has several profiles, you can switch between them from the web. Access can be protected with a username and password.[CR][CR]No channels are included: to try it, the web offers a demo list of free-licence films.[CR][CR]Developed by jairamrb.com"
+msgstr ""
+
+msgctxt "Addon Disclaimer"
+msgid "TDT Online does not include or host any channels: it only plays the lists the user adds, and the user is responsible for being entitled to watch their content. The legal notice is in the web, under Settings > About."
+msgstr ""
+
+msgctxt "#30000"
+msgid "Web and access"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Web port"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Site name"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Username"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Password (empty = no login)"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Server"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Server running"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Start with Kodi"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Show notifications"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Tools"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Status and web address"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Check a port"
+msgstr ""
+
+msgctxt "#30023"
+msgid "Update channels and guide now"
+msgstr ""
+
+msgctxt "#30024"
+msgid "Restart the server"
+msgstr ""
+
+msgctxt "#30030"
+msgid "Channels"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Update channels and guide"
+msgstr ""
+
+msgctxt "#30033"
+msgid "YouTube channels and embedded players"
+msgstr ""
+
+msgctxt "#30035"
+msgid "\"Watch on TV\" button"
+msgstr ""
+
+msgctxt "#30058"
+msgid "Your own lists"
+msgstr ""
+
+msgctxt "#30040"
+msgid "Every 6 hours"
+msgstr ""
+
+msgctxt "#30041"
+msgid "Every 12 hours"
+msgstr ""
+
+msgctxt "#30042"
+msgid "Every 24 hours"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Port where the web is served. If it is in use by another program, the current one is kept."
+msgstr ""
+
+msgctxt "#30111"
+msgid "Starts or stops the web right away, without restarting Kodi."
+msgstr ""
+
+msgctxt "#30112"
+msgid "When Kodi starts, the server starts only if this is on."
+msgstr ""
+
+msgctxt "#30113"
+msgid "Notifies when the server starts or stops. Errors are always shown."
+msgstr ""
+
+msgctxt "#30122"
+msgid "Tells whether a port is free before you change it."
+msgstr ""
+
+msgctxt "#30123"
+msgid "Downloads your lists and their guides right away."
+msgstr ""
+
+msgctxt "#30124"
+msgid "Stops any channel being watched in the browser."
+msgstr ""
+
+msgctxt "#30131"
+msgid "How often your lists and their guides are downloaded again."
+msgstr ""
+
+msgctxt "#30133"
+msgid "Channels that are watched through YouTube, Twitch or the player of their website. Some browsers block them."
+msgstr ""
+
+msgctxt "#30135"
+msgid "Lets the web send the channel to this Kodi. YouTube channels need the YouTube add-on."
+msgstr ""
+
+msgctxt "#32001"
+msgid "Web running at {}"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Web stopped"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Port {} is in use. Change it in the settings."
+msgstr ""
+
+msgctxt "#32004"
+msgid "Port {} is in use. Port {} is kept."
+msgstr ""
+
+msgctxt "#32005"
+msgid "Updating channels and guide in the background"
+msgstr ""
+
+msgctxt "#32006"
+msgid "Port {} is used by another program. The web is now at {}"
+msgstr ""
+
+msgctxt "#32010"
+msgid "The web is running at:[CR][B]{}[/B]"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Login required. Username: {}"
+msgstr ""
+
+msgctxt "#32012"
+msgid "The web is stopped."
+msgstr ""
+
+msgctxt "#32013"
+msgid "Version {}"
+msgstr ""
+
+msgctxt "#32020"
+msgid "Port to check"
+msgstr ""
+
+msgctxt "#32021"
+msgid "Use a port between 1024 and 65535."
+msgstr ""
+
+msgctxt "#32022"
+msgid "Port {} is free."
+msgstr ""
+
+msgctxt "#32023"
+msgid "Port {} is in use by TDT Online."
+msgstr ""
+
+msgctxt "#32024"
+msgid "Port {} is in use by another program."
+msgstr ""
+
+msgctxt "#32025"
+msgid "Port {} is free."
+msgstr ""
+
+msgctxt "#32030"
+msgid "Start the web"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Stop the web"
+msgstr ""
+
+msgctxt "#32032"
+msgid "Status and web address"
+msgstr ""
+
+msgctxt "#32033"
+msgid "Restart the server"
+msgstr ""
+
+msgctxt "#32034"
+msgid "Update channels and guide now"
+msgstr ""
+
+msgctxt "#32035"
+msgid "Check a port"
+msgstr ""
+
+msgctxt "#32036"
+msgid "Settings"
+msgstr ""
+
+# Add-on de vídeo (plugin.py): los canales en Kodi
+
+msgctxt "#32041"
+msgid "TV"
+msgstr ""
+
+msgctxt "#32042"
+msgid "Radio"
+msgstr ""
+
+msgctxt "#32043"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#32044"
+msgid "Now: {}"
+msgstr ""
+
+msgctxt "#32045"
+msgid "Next: {}"
+msgstr ""
+
+msgctxt "#32046"
+msgid "TDT Online is not running. Turn it on in the add-on settings."
+msgstr ""
+
+msgctxt "#32047"
+msgid "Kodi cannot play this channel"
+msgstr ""
+
+msgctxt "#32048"
+msgid "No channels yet: add your lists in the TDT Online web."
+msgstr ""
