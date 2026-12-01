@@ -1,3 +1,21 @@
+v4.2.0
+- option to Love tracks has been removed as it now requies a paid API subscription
+
+v4.1.0
+- migrate to python requests
+
+v4.0.7
+- added option to submit single artist on multi-artist tracks
+
+v4.0.6
+- fix syntax warning
+
+v4.0.5
+- fallback to albumartist if artist tag is empty
+
+v4.0.4
+- cosmetics
+
 v4.0.3
 - v19a2 update
 - fix crash on first run
