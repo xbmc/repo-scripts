@@ -23,6 +23,15 @@
             <animation effect="slide" start="-10,-10" end="20,20" time="9000" tween="cubic" easing="inout" condition="StringCompare(Window.Property(animation),panzoom)" pulse="true">Conditional</animation>
         </control>
         <control type="image">
+            <description>No photo sources background</description>
+            <posx>0</posx>
+            <posy>0</posy>
+            <width>1920</width>
+            <height>1080</height>
+            <texture>blackbackground.png</texture>
+            <visible>String.IsEqual(Window.Property(no-photo-sources),"true")</visible>
+        </control>
+        <control type="image">
             <description>Overlay</description>
             <posx>0</posx>
             <posy>250</posy>
@@ -165,6 +174,20 @@
                 <animation effect="fade" start="100" end="0" time="15000">Visible</animation>
                 <visible>!String.IsEqual(Window.Property(hide-pic-info),"true")</visible>
             </control>
+        </control>
+        <control type="label" id="32505">
+            <description>No photo sources message</description>
+            <posx>0</posx>
+            <posy>0</posy>
+            <width>1920</width>
+            <height>1080</height>
+            <font>font13</font>
+            <shadowcolor>FF000000</shadowcolor>
+            <textcolor>FFFFFFFF</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label></label>
+            <visible>String.IsEqual(Window.Property(no-photo-sources),"true")</visible>
         </control>
     </controls>
 </window>
