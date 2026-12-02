@@ -1450,15 +1450,41 @@ def manages_art(media_type: MediaType, libraries: LibraryConfig) -> bool:
 
 def _season_items(
     tracker: TrackerDB, show_id_map: dict[int, str], new_only: bool,
+    libraries: LibraryConfig, stats: dict[str, Any],
 ) -> list[dict[str, Any]]:
     """The library's seasons with their show's folder and ids
     (kodi.get_seasons_for_scan); with ``new_only`` those whose Kodi id the
-    tracker does not know yet."""
+    tracker does not know yet.
+
+    With ``new_only`` a season whose show folder is in a library or
+    subfolder that is not included is counted as excluded in ``stats`` and
+    dropped here, as _new_items does for the other types: it never gets a
+    tracker row, so every library-event scan lists it as new again, and
+    the item loop would stamp its last_seen one write at a time. The next
+    full scan stamps it."""
     items = kodi.get_seasons_for_scan(show_id_map, show_tvdb_map=tracker.get_show_tvdb_map())
-    if new_only:
-        known = tracker.known_kodi_ids(SEASON.name)
-        items = [i for i in items if i.get(SEASON.kodi_id_field) not in known]
-    return items
+    if not new_only:
+        return items
+    known = tracker.known_kodi_ids(SEASON.name)
+    fresh: list[dict[str, Any]] = []
+    excluded = 0
+    for item in items:
+        if item.get(SEASON.kodi_id_field) in known:
+            continue
+        file_path = str(item.get("file") or "")
+        if (libraries.for_file(file_path) is not None
+                and libraries.included_for(file_path) is None):
+            excluded += 1
+            continue
+        fresh.append(item)
+    stats["skipped"] += excluded
+    stats["excluded"] += excluded
+    log.info(
+        "New library items selected", event="scan.new_items",
+        media_type=SEASON.name, listed=len(items), new=len(fresh),
+        excluded=excluded,
+    )
+    return fresh
 
 
 def _entry_key(listed_item: dict[str, Any], media_type: MediaType) -> tuple[str, str] | None:
@@ -1763,7 +1789,7 @@ def run_scan(
         return stats
 
     if items is None and media_type is SEASON:
-        items = _season_items(tracker, shared.show_id_map, new_only)
+        items = _season_items(tracker, shared.show_id_map, new_only, libraries, stats)
     elif items is None and media_type is SET:
         items = prepare_sets(shared, libraries, new_only, only_set, stats,
                              _before_set_move(monitor, reset, stats),

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="script.metamender"
        name="MetaMender"
-       version="1.3.3"
+       version="1.3.4"
        provider-name="Rouzax">
     <requires>
         <import addon="xbmc.python" version="3.0.1" />
@@ -40,7 +40,10 @@
         <website>https://rouzax.github.io/script.metamender/</website>
         <source>https://github.com/Rouzax/script.metamender</source>
         <forum>https://forum.kodi.tv/showthread.php?tid=389809</forum>
-        <news>v1.3.3 (2026-11-29)
+        <news>v1.3.4 (2026-12-02)
+- The scan after a library update no longer goes through the seasons of shows in libraries you left out, so it takes about half as long on a slow device
+
+v1.3.3 (2026-11-29)
 - A manual scan always checks every item, so local art you deleted is filled straight away
 - Episodes of a deleted show count as gone; a drive that is not plugged in still counts as offline
 - Update now says "Nothing to look up" for an item without a TMDB, TheTVDB or IMDb id
