@@ -1,6 +1,18 @@
 MetaMender Changelog
 ====================
 
+v1.3.4 (2026-12-02)
+-------------------
+Performance:
+  - The scan after a library update drops the seasons of shows in a
+    library or subfolder that is not included from its listing, before
+    the item loop, as it already did for movies, shows and episodes
+    (_season_items with new_only). Each such season used to be skipped
+    one by one with a tracker last_seen write and a scan.skip line, which
+    made the scan take about twice as long as needed on a slow device.
+    They are counted as excluded in the season scan.complete line and a
+    scan.new_items line; the next full scan stamps them as before.
+
 v1.3.3 (2026-11-29)
 -------------------
 Bug Fixes:
