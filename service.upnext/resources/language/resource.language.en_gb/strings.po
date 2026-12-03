@@ -90,6 +90,10 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr ""
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr ""
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr ""
@@ -316,8 +320,16 @@ msgctxt "#30813"
 msgid "Test Skip button"
 msgstr ""
 
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr ""
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr ""
+
 msgctxt "#30900"
-msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Simple shows a compact popup."
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
 msgstr ""
 
 msgctxt "#30901"

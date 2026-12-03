@@ -317,7 +317,7 @@ msgid "Test Skip button"
 msgstr "测试跳过按钮"
 
 msgctxt "#30900"
-msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Simple shows a compact popup."
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
 msgstr "华丽模式在变暗的视频画面上显示下一集：剧集标志、剧集详情、剧情简介和剧照。简约模式则显示一个紧凑的弹窗。"
 
 msgctxt "#30901"

@@ -9,6 +9,7 @@
                 <constraints>
                     <options>
                         <option label="30038">0</option>
+                        <option label="30045">2</option>
                         <option label="30039">1</option>
                     </options>
                 </constraints>
@@ -328,6 +329,16 @@
                     <close>false</close>
                 </control>
             </setting>
+            <setting id="testUpNextClassic" type="action" label="30815" help="30923">
+                <level>0</level>
+                <data>RunScript(service.upnext,test_window,script-upnext-upnext-classic.xml)</data>
+                <constraints>
+                    <allowempty>true</allowempty>
+                </constraints>
+                <control type="button" format="action">
+                    <close>false</close>
+                </control>
+            </setting>
             <setting id="testStillWatching" type="action" label="30809" help="30923">
                 <level>0</level>
                 <data>RunScript(service.upnext,test_window,script-upnext-stillwatching.xml)</data>
@@ -341,6 +352,16 @@
             <setting id="testStillWatchingSimple" type="action" label="30811" help="30923">
                 <level>0</level>
                 <data>RunScript(service.upnext,test_window,script-upnext-stillwatching-simple.xml)</data>
+                <constraints>
+                    <allowempty>true</allowempty>
+                </constraints>
+                <control type="button" format="action">
+                    <close>false</close>
+                </control>
+            </setting>
+            <setting id="testStillWatchingClassic" type="action" label="30817" help="30923">
+                <level>0</level>
+                <data>RunScript(service.upnext,test_window,script-upnext-stillwatching-classic.xml)</data>
                 <constraints>
                     <allowempty>true</allowempty>
                 </constraints>

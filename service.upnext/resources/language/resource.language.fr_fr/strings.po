@@ -319,7 +319,7 @@ msgid "Test Skip button"
 msgstr "Tester le bouton Passer"
 
 msgctxt "#30900"
-msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Simple shows a compact popup."
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
 msgstr "Riche affiche le prochain épisode par-dessus la vidéo assombrie : logo de la série, détails de l’épisode, résumé et image. Simple affiche une fenêtre compacte."
 
 msgctxt "#30901"
