@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.duskmate.backup"
+    name="Duskmate Backup" version="0.1.14" provider-name="Duskmate; based on robweber/xbmcbackup">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+    <import addon="script.module.dateutil" version="2.8.0" />
+    <import addon="script.module.future" version="0.18.2+matrix.1" />
+    <import addon="script.module.pyqrcode" version="1.2.1+matrix.1" />
+    <import addon="script.module.pycryptodome" version="3.4.3" />
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+     <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py" />
+  <extension point="xbmc.addon.metadata">
+    <platform>all</platform>
+    <license>MIT</license>
+    <source>https://github.com/wildcat2020/script.duskmate.backup</source>
+    <assets>
+    	<icon>resources/images/icon.png</icon>
+		<fanart>resources/images/fanart.jpg</fanart>
+    </assets>
+    <news>Duskmate Backup 0.1.14
+Updated for current Kodi APIs and official-repository review rules. It contains no media helper, scraper, player pack or third-party repository installer.
+</news>
+    <summary lang="ar_SA">إنسخ إحتياطياً قاعده بيانات إكس بى إم سى وملفات اﻹعدادات فى حاله وقوع إنهيار مع إمكانيه اﻹسترجاع</summary>
+    <summary lang="bg_BG">Добавката може да създава резервни копия и възстановява базата данни и настройките на Kodi, в случай на срив или повреда на файловете.</summary>
+    <summary lang="bs_BA">Napravite sigurnosnu kopiju i vratite svoju Kodi bazu podataka i konfiguracijske datoteke u slučaju pada sistema ili oštećenja datoteke.</summary>
+    <summary lang="ca_ES">Feu còpies de seguretat i restaureu la vostra base de dades de l&apos;Kodi i dels fitxers de configuració en el cas de fallada o corrupció dels fitxers.</summary>
+    <summary lang="cs_CZ">Zálohování a obnovení vaší databáze Kodi a konfiguračních souborů v případě chyby nebo poškození souboru.</summary>
+    <summary lang="da_DK">Sikkerhedskopiér og genskab din Kodi database og konfigurationsfiler i tilfælde af et nedbrud eller en ødelagt fil.</summary>
+    <summary lang="de_DE">Die Kodi-Datenbank sichern und bei Dateiverlust oder Beschädigung wiederherstellen.</summary>
+    <summary lang="el_GR">Κρυπτογραφημένη μεταφορά και πλήρης επαναφορά της εγκατάστασης Kodi μέσω του Duskmate.</summary>
+    <summary lang="en_GB">Encrypted Kodi device transfer and full recovery through Duskmate.</summary>
+    <summary lang="en_NZ">Encrypted Kodi device transfer and full recovery through Duskmate.</summary>
+    <summary lang="en_US">Encrypted Kodi device transfer and full recovery through Duskmate.</summary>
+    <summary lang="es_ES">Realice una copia de seguridad y restaure su base de datos y archivos de configuración de Kodi en caso de error o corrupción de archivos.</summary>
+    <summary lang="es_MX">Respalda y restaura tu base de datos y archivos de configuración de Kodi dado el evento de un cierre inesperado o corrupción de archivos.</summary>
+    <summary lang="et_EE">Varunda ja taasta Kodi andmebaas ja seadistusfailid krahhi või failikahjustuse korral.</summary>
+    <summary lang="eu_ES">Kodi datu-basea eta konfigurazio fitxategien babes-kopia egin kraskatze edo fitxategi hondamena saihesteko</summary>
+    <summary lang="fi_FI">Varmuuskopioi ja palauttaa Kodin tietokannan ja asetukset kaatumisen tai tiedostojen vaurioitumisen varalta.</summary>
+    <summary lang="fr_CA">Sauvegarder et restaurer votre base de données et vos fichiers de configuration Kodi dans le cas d&apos;un plantage ou d&apos;une corruption de fichier.</summary>
+    <summary lang="fr_FR">Sauvegarder et restaurer les bases de données Kodi et les fichiers de configuration personnels en cas de plantage ou de fichiers corrompus.</summary>
+    <summary lang="gl_ES">Crear copia de seguranza e restaurar a base de datos e ficheiros de configuración de Kodi no caso dun fallo ou corrupción de ficheiros.</summary>
+    <summary lang="he_IL">גיבוי ושחזור מסד הנתונים וקבצי ההגדרות של קודי במקרה של קריסה או קבצים פגומים.</summary>
+    <summary lang="hr_HR">Sigurnosno kopirajte i obnovite vašu Kodi bazu podataka i datoteke podešavanja prilikom rušenja ili oštećenja datoteka.</summary>
+    <summary lang="hu_HU">Biztonsági mentés készítése az Kodi adatbázisról és a beállítófájlokról vagy állítsa helyre azokat egy rendszerösszeomlás vagy adatvesztés után.</summary>
+    <summary lang="id_ID">Cadangkan dan kembalikan basis data Kodi Anda beserta berkas konfigurasi apabila terjadi kerusakan atau korupsi berkas.</summary>
+    <summary lang="it_IT">Esegui il backup e ripristina il database e i file di configurazione di Kodi in caso di arresto anomalo o danneggiamento dei file.</summary>
+    <summary lang="ja_JP">システムのクラッシュやファイル破損に備えて、Kodi のデータベースや設定ファイルをバックアップ・リストアできます。</summary>
+    <summary lang="ko_KR">Kodi 데이터베이스와 설정 파일을 백업하고 복구합니다.</summary>
+    <summary lang="lt_LT">Sukurkite savo Kodi duomenų bazės ir konfigūracijos failų atsarginę kopiją ir atstatykite iš jos, jei sistema užstrigtų ar susigadintų failas.</summary>
+    <summary lang="nb_NO">Sikkerhetskopier og gjenopprett dine Kodi-databaser og -konfigurasjonsfiler i tilfelle et krasj eller filkorrupsjon.</summary>
+    <summary lang="nl_NL">Backup en herstel je Kodi database- en configuratiebestanden in geval van een crash of bestandscorruptie.</summary>
+    <summary lang="pl_PL">Tworzenie i przywracanie kopii zapasowej bazy danych i konfiguracji Kodi, na wypadek awarii lub uszkodzenia pliku.</summary>
+    <summary lang="pt_BR">Faça backup e restaure o banco de dados do Kodi e seus arquivos de configuração, no caso de falha ou corrupção de arquivo.</summary>
+    <summary lang="pt_PT">Crie cópias de segurança da base de dados do Kodi e dos ficheiros de configuração. Pode restaurar o conteúdo se ocorrer um crash ou corrupção de ficheiros.</summary>
+    <summary lang="ru_RU">Сохраняйте и восстанавливайте базу данных и конфигурационные файлы Kodi, чтобы не допустить потерю данных в случае аварии или повреждений файлов.</summary>
+    <summary lang="sk_SK">Zálohovanie a obnova Kodi databázy a konfiguračných súborov pre prípad havárie alebo poškodenia súboru.</summary>
+    <summary lang="sl_SI">Varnostno kopirajte in obnovite svojo zbirko podatkov Kodi in prilagoditvene datoteke za primer sesutja ali okvare datotek.</summary>
+    <summary lang="sv_SE">Ta backupp av eller återställ din Kodi-databas och konfigurationsfiler i händelse av en krash eller filkorruption.</summary>
+    <summary lang="zh_CN">备份和恢复 Kodi 数据库和配置文件，以防范系统崩溃或文件损坏问题。</summary>
+    <description lang="el_GR">Μεταφέρει ή επαναφέρει πρόσθετα, ρυθμίσεις, βιβλιοθήκη, skin και δεδομένα πρόσθετων του Kodi. Το αντίγραφο κρυπτογραφείται στη συσκευή πριν ανέβει και το κλειδί δεν αποθηκεύεται στο cloud.</description>
+    <description lang="en_GB">Move or recover Kodi add-ons, settings, library, skin and add-on data. The backup is encrypted on the device before upload and its key is never stored in the cloud.</description>
+    <description lang="en_NZ">Move or recover Kodi add-ons, settings, library, skin and add-on data. The backup is encrypted on the device before upload and its key is never stored in the cloud.</description>
+    <description lang="en_US">Move or recover Kodi add-ons, settings, library, skin and add-on data. The backup is encrypted on the device before upload and its key is never stored in the cloud.</description>
+  </extension>
+</addon>
