@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.timers" name="Timers" version="4.1.2" provider-name="Heckie">
+<addon id="script.timers" name="Timers" version="4.1.4" provider-name="Heckie">
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
   </requires>
@@ -66,6 +66,15 @@
     <website>https://github.com/Heckie75/kodi-addon-timers</website>
     <source>https://github.com/Heckie75/kodi-addon-timers</source>
     <news>
+v4.1.4 (2026-11-30)
+- Fixed midnight-crossing single-day timers that could be rescheduled to the following day
+- Fixed unattended powerdown timers to proceed without a confirmation dialog
+- Added a settings hint for Kodi 21 and newer
+
+v4.1.3 (2025-06-01)
+- Added translations for Swedish (provided by yeager)
+- Fixed bug when setting sleep timer via context menu in epg without having epg item (missing data or gap in epg)
+
 v4.1.2 (2025-04-27)
 * Fixed issue #50: Predefined time in sleep timer is incorrect (prob. if no PVR client is installed)
 
@@ -87,20 +96,6 @@ v4.0.0 (2024-08-31)
 - Improved stop behavior of overlapping media timers acc. its priority
 - Bugfix / workaround: [Kodi v21] Settings dialog is broken, issue #43
 - Bugfix: [Kodi v21] Addon can't play PVR items anymore, issue #42
-
-v3.9.3 (2024-08-02)
-- Bugfix: Fixed that 'running-high-prio-fading-only-timer' prevents starting other media timers within its period
-
-v3.9.2 (2024-07-21)
-- Bugfix: The repeat flag in Timer Addon doesn't work, issue #39
-
-v3.9.1 (2024-06-30)
-- Bugfix: Prevent exception after changing already running non-fading-timer to fading-timer
-
-v3.9.0 (2023-11-11)
-- Added new system action 'restart Kodi'
-- Added new extra feature to prevent display off when audio is playing
-- Bugfix: Prevent exception in fader context
 
 Complete changelog see https://github.com/Heckie75/kodi-addon-timers
     </news>
