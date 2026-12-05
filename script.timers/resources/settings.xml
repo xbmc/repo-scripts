@@ -3,6 +3,25 @@
   <section id="script.timers">
     <category id="c_timer" label="32256" help="">
       <group id="g_edit_timer" label="32255">
+        <setting id="g_edit_timer_hint" type="string" label="32193" help="">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string">
+            <heading>32193</heading>
+          </control>
+          <enable>false</enable>
+          <dependencies>
+            <dependency type="visible">
+              <and>
+                <condition setting="timer_id" operator="is">-1</condition>
+                <condition setting="kodiVersion" operator="gt">2100</condition>
+              </and>
+            </dependency>
+          </dependencies>
+        </setting>
         <setting id="edit_timer" type="action" label="32251" help="32381">
           <level>0</level>
           <data>RunScript($ID,edit)</data>

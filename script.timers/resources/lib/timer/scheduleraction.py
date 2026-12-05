@@ -163,7 +163,15 @@ class SchedulerAction:
 
         def _handleSystemAction() -> None:
 
-            if not self.timerWithSystemAction or self.timerWithSystemAction.system_action == SYSTEM_ACTION_CEC_STANDBY:
+            # Powerdown is skipped here too, not just CEC standby: an
+            # unattended overnight "Sleep timer" has nobody to answer the
+            # confirmation dialog below, and on CoreELEC/Kodi 21 Omega its
+            # 10s autoclose was confirmed to resolve as a silent cancel
+            # instead of proceeding - the box just stayed on all night with
+            # no error logged anywhere. A powerdown timer the user explicitly
+            # scheduled should not need standing confirmation.
+            if not self.timerWithSystemAction or self.timerWithSystemAction.system_action in (
+                    SYSTEM_ACTION_CEC_STANDBY, SYSTEM_ACTION_POWEROFF):
                 return
 
             addon = xbmcaddon.Addon()
