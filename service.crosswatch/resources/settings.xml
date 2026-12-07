@@ -21,16 +21,21 @@
                 </setting>
                 <setting id="unpair" type="action" label="30062">
                     <level>0</level>
-                    <dependencies>
-                        <dependency type="visible" setting="webhook_token" operator="!is"></dependency>
-                    </dependencies>
                     <data>RunScript(service.crosswatch,unpair)</data>
                     <control type="button" format="action">
                         <close>true</close>
                     </control>
                 </setting>
-                <setting id="webhook_base_url" type="string" label="30001">
+                <setting id="manual_setup" type="action" label="30004">
                     <level>2</level>
+                    <data>RunScript(service.crosswatch,manual)</data>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
+                </setting>
+                <!-- Read once, to move an older pairing into connection.json; never shown. -->
+                <setting id="webhook_base_url" type="string" label="30001">
+                    <level>4</level>
                     <default></default>
                     <constraints>
                         <allowempty>true</allowempty>
@@ -38,7 +43,7 @@
                     <control type="edit" format="string"/>
                 </setting>
                 <setting id="webhook_token" type="string" label="30002">
-                    <level>2</level>
+                    <level>4</level>
                     <default></default>
                     <constraints>
                         <allowempty>true</allowempty>
@@ -125,6 +130,62 @@
                     <level>0</level>
                     <default>true</default>
                     <control type="toggle"/>
+                </setting>
+            </group>
+        </category>
+        <category id="sync" label="30161">
+            <group id="1">
+                <setting id="sync_state" type="string" label="30247">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <enable>false</enable>
+                    <control type="edit" format="string"/>
+                </setting>
+                <setting id="sync_setup" type="action" label="30168">
+                    <level>0</level>
+                    <data>RunScript(service.crosswatch,sync_setup)</data>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
+                </setting>
+                <setting id="sync_status" type="action" label="30191">
+                    <level>0</level>
+                    <data>RunScript(service.crosswatch,sync_status)</data>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
+                </setting>
+                <setting id="sync_stop" type="action" label="30253">
+                    <level>0</level>
+                    <data>RunScript(service.crosswatch,sync_stop)</data>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
+                </setting>
+                <!-- The old switch, read once to fill in a 1.1.5 started file; never shown. -->
+                <setting id="sync_enabled" type="boolean" label="30162">
+                    <level>4</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="sync_send_removals" type="boolean" label="30163">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="sync_shared_rule" type="integer" label="30164">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <options>
+                            <option label="30165">0</option>
+                            <option label="30166">1</option>
+                        </options>
+                    </constraints>
+                    <control type="spinner" format="string"/>
                 </setting>
             </group>
         </category>
