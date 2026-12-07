@@ -88,9 +88,7 @@ def gate(
     shutting_down: bool,
 ) -> GateDecision:
     def refuse(reason: str) -> GateDecision:
-        _log.info(
-            "prompt.suppressed", reason=reason, media_type=media.media_type, library_id=media.library_id
-        )
+        _log.info("prompt.suppressed", reason=reason, media_type=media.media_type, library_id=media.library_id)
         return GateDecision(ask=False, reason=reason)
 
     # A remembered answer is not looked up here: start resolution used it, so a watch that

@@ -13,6 +13,8 @@ names come from playlists and prompts.
 This runs as a separate script with its own module state, so main() configures logging.
 """
 
+from __future__ import annotations
+
 from collections.abc import Callable, Sequence
 from dataclasses import replace
 from typing import NamedTuple
@@ -153,9 +155,7 @@ def rename_viewer(viewers: list[Viewer], old: str, new: str) -> list[Viewer]:
     return [replace(v, name=new) if v.name == old else v for v in viewers]
 
 
-def apply_edit(
-    viewers: list[Viewer], name: str, playlists: tuple[str, ...], profiles: tuple[str, ...]
-) -> list[Viewer]:
+def apply_edit(viewers: list[Viewer], name: str, playlists: tuple[str, ...], profiles: tuple[str, ...]) -> list[Viewer]:
     out = list(viewers)
     for index, viewer in enumerate(out):
         if viewer.name.casefold() == name.casefold():
@@ -508,9 +508,7 @@ def _add_viewer(
     return _add_people(kodi, store, memory, playlists, chosen, people or ())
 
 
-def _link_existing(
-    viewers: list[Viewer], person: Person, people: Sequence[Person]
-) -> tuple[list[Viewer], str] | None:
+def _link_existing(viewers: list[Viewer], person: Person, people: Sequence[Person]) -> tuple[list[Viewer], str] | None:
     """The viewers with the unlinked viewer already named like the person linked to them, and
     that viewer's old name; or None.
 

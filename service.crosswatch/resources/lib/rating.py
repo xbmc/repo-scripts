@@ -11,6 +11,8 @@ Skip, Back, the countdown and playback starting send nothing; a score is sent on
 is chosen, and 0 only for a deliberate Remove (contract, Ratings).
 """
 
+from __future__ import annotations
+
 from dataclasses import dataclass, replace
 
 from resources.lib.config import Settings

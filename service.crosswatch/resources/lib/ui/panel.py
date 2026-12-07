@@ -29,7 +29,7 @@ def fit(lines: Sequence[PanelLine], more: str, slots: int) -> tuple[PanelLine, .
     kept = list(lines[: slots - 1])
     while kept and kept[-1].heading:
         kept.pop()
-    hidden = lines[len(kept):]
+    hidden = lines[len(kept) :]
     left_out = sum(1 for line in hidden if not line.heading)
     # replace rather than %: a translation that drops the placeholder must not raise.
     return (*kept, PanelLine(more.replace("%s", str(left_out), 1), warn=any(line.warn for line in hidden)))
