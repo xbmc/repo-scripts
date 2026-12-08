@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.webhook.runner" version="2026.7.13" name="Webhook Runner" provider-name="Breezyslasher">
+<addon id="script.webhook.runner" version="2026.12.8" name="Webhook Runner" provider-name="Breezyslasher">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -16,5 +16,17 @@
     <assets>
       <icon>resources/icon.png</icon>
     </assets>
+    <news>2026.12.8
+- Release notes added; ready for Kodi's official repository
+
+2026.12.3
+- Kodi's keymap file (gen.xml) is no longer damaged when a button is
+  mapped: it is saved exactly as read, comments kept, and an unreadable
+  file is never overwritten.
+- Removing a button or a webhook removes only that webhook's mappings.
+- Remapping to the same button keeps it mapped; long press works for
+  named buttons; a declined keymap permission no longer says "Mapped".
+- Event webhooks are sent in the background, so playback and other Kodi
+  events never wait on the network.</news>
   </extension>
 </addon>
