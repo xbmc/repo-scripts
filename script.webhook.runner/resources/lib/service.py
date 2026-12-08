@@ -7,6 +7,8 @@ in default.py.
 """
 import json
 import os
+import queue
+import threading
 import urllib.parse
 import urllib.request
 
@@ -91,25 +93,69 @@ def _load_json(path):
         return {}
 
 
-def _fire(event_name):
+HTTP_TIMEOUT = 10
+# kodi_stop is sent while Kodi is shutting down: keep it short so the
+# service never holds up shutdown.
+SHUTDOWN_TIMEOUT = 3
+
+# Webhooks are sent from one background worker so Player/Monitor callbacks
+# return immediately (a slow server would otherwise make Kodi's events
+# queue up behind it). A single worker keeps the events in order.
+_queue = queue.Queue()
+_worker = None
+
+
+def _resolve(event_name):
+    """(webhook_id, webhook) mapped to an event, or None."""
     if not ADDON.getSettingBool('enable_event_triggers'):
-        return
+        return None
     events = _load_json(EVENTS_FILE)
     webhook_id = events.get(event_name)
     if not webhook_id:
-        return
+        return None
     webhooks = _load_json(WEBHOOKS_FILE)
     webhook = webhooks.get(str(webhook_id))
     if not webhook or not webhook.get('enabled', True) or not webhook.get('url'):
-        return
+        return None
+    return webhook_id, webhook
+
+
+def _send(event_name, webhook_id, webhook, timeout):
     try:
         _log(f"event={event_name} -> webhook {webhook_id} ({webhook.get('name', '')})")
         data = urllib.parse.urlencode({}).encode()
         req = urllib.request.Request(webhook['url'], data=data, method='POST')
-        with urllib.request.urlopen(req, timeout=10):
+        with urllib.request.urlopen(req, timeout=timeout):
             pass
     except Exception as e:
         _log(f"webhook for {event_name} failed: {e}", xbmc.LOGERROR)
+
+
+def _worker_loop():
+    while True:
+        item = _queue.get()
+        if item is None:
+            return
+        _send(*item, timeout=HTTP_TIMEOUT)
+
+
+def _fire(event_name):
+    """Queue the event's webhook; never blocks the calling callback."""
+    global _worker
+    target = _resolve(event_name)
+    if not target:
+        return
+    if _worker is None or not _worker.is_alive():
+        _worker = threading.Thread(target=_worker_loop, name='WebhookRunnerSender', daemon=True)
+        _worker.start()
+    _queue.put((event_name,) + target)
+
+
+def _fire_now(event_name, timeout):
+    """Send synchronously with a short timeout (used for kodi_stop)."""
+    target = _resolve(event_name)
+    if target:
+        _send(event_name, *target, timeout=timeout)
 
 
 class _Player(xbmc.Player):
@@ -236,7 +282,10 @@ def main():
     while not monitor.abortRequested():
         if monitor.waitForAbort(10):
             break
-    _fire('kodi_stop')
+    # Stop the worker (pending events are dropped on shutdown) and send
+    # kodi_stop directly with a short timeout so shutdown is not held up.
+    _queue.put(None)
+    _fire_now('kodi_stop', SHUTDOWN_TIMEOUT)
     _log("stopped")
 
 
