@@ -22,6 +22,10 @@ msgctxt "#30003"
 msgid "Status"
 msgstr ""
 
+msgctxt "#30004"
+msgid "Ask to resume from where I stopped on another device"
+msgstr ""
+
 msgctxt "#30010"
 msgid "Linked to Loopz"
 msgstr ""
@@ -40,5 +44,9 @@ msgstr ""
 
 msgctxt "#30014"
 msgid "Too many tries. Wait a minute"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Resume from %s? You stopped there on %s"
 msgstr ""
 

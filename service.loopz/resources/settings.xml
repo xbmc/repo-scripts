@@ -4,5 +4,6 @@
     <setting type="lsep" label="30002"/>
     <setting id="code" type="text" label="30001" default=""/>
     <setting id="status" type="text" label="30003" default="" enable="false"/>
+    <setting id="resume" type="bool" label="30004" default="true"/>
   </category>
 </settings>
