@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window type="dialog">
+	<allowoverlay>no</allowoverlay>
+	<defaultcontrol>1002</defaultcontrol>
+	<coordinates>
+		<system>1</system>
+		<posx>0</posx>
+		<posy>0</posy>
+	</coordinates>
+	<controls>
+		<!-- Prussian-Navy Base Background -->
+		<control type="image">
+			<aspectratio>fill</aspectratio>
+			<right>0</right>
+			<top>0</top>
+			<height>330</height>
+	        <width>50%</width>
+			<visible>!Player.HasMedia</visible>
+			<texture fallback="tvguide-logo-epg.png">$INFO[Container(1002).ListItem.Property(ProgramImage)]</texture>
+		</control>
+		
+		<!-- 2. Live Video Window in Top-Right Corner (When Playing) -->
+		<control type="videowindow">
+			<right>0</right>
+			<posy>0</posy>
+			<width>1280</width>
+			<height>720</height>
+			<animation type="Conditional" condition="Player.HasMedia">
+				<effect type="zoom" end="50" center="1280,0" time="1" />
+			</animation>
+		</control>
+
+		
+		<!-- 3. Single Full-Screen Prussian-Navy Background with Feathered Top-Right Cutout -->
+		<control type="image">
+			<posx>0</posx>
+			<posy>0</posy>
+			<width>1280</width>
+			<height>720</height>
+			<texture colordiffuse="ff002a4a">epg_bg_cutout.png</texture>
+		</control>
+		
+		<!-- Outer Screen Frame Overlay (Matches Main EPG) -->
+		<control type="image">
+			<posx>-20</posx>
+			<posy>0</posy>
+			<width>1580</width>
+			<height>720</height>
+			<texture colordiffuse="ffffffff">dialogbutton.png</texture>
+			<aspectratio>scale</aspectratio>
+		</control>
+
+		<!-- Top-Left Original iVue Logo -->
+		<control type="image">
+			<posx>12</posx>
+			<posy>8</posy>
+			<width>125</width>
+			<height>38</height>
+			<aspectratio align="left" aligny="center">keep</aspectratio>
+			<texture>iVuetvguide.png</texture>
+		</control>
+
+		<!-- Selected Programme Channel Logo + Title -->
+		<control type="image">
+			<posx>30</posx>
+			<posy>54</posy>
+			<width>70</width>
+			<height>26</height>
+			<aspectratio>fit</aspectratio>
+			<texture colordiffuse="ff181818">logobg.png</texture>
+			<visible>!String.IsEqual(Container(1002).ListItem.Icon,)</visible>
+		</control>
+		<control type="image">
+			<description>Channel logo</description>
+			<posx>30</posx>
+			<posy>54</posy>
+			<width>70</width>
+			<height>26</height>
+			<aspectratio>fit</aspectratio>
+			<fadetime>500</fadetime>
+			<texture>$INFO[Container(1002).ListItem.Icon]</texture>
+		</control>
+		<control type="label">
+			<description>Program title</description>
+			<posx>112</posx>
+			<posy>54</posy>
+			<width>590</width>
+			<height>26</height>
+			<textcolor>ffffffff</textcolor>
+			<shadowcolor>black</shadowcolor>
+			<font>font13</font>
+			<align>left</align>
+			<aligny>center</aligny>
+			<label>[B]$INFO[Container(1002).ListItem.Label][/B]</label>
+			<scroll>true</scroll>
+			<scrollspeed>10</scrollspeed>
+			<scrollsuffix> - </scrollsuffix>
+		</control>
+
+		<!-- Upcoming / On Now Status -->
+		<control type="label">
+			<description>Upcoming time</description>
+			<posx>30</posx>
+			<posy>92</posy>
+			<width>650</width>
+			<height>24</height>
+			<textcolor>FF12A0C7</textcolor>
+			<shadowcolor>black</shadowcolor>
+			<font>font10</font>
+			<align>left</align>
+			<aligny>center</aligny>
+			<label>[B]$INFO[Container(1002).ListItem.Property(When)]  - [COLOR FFFFFFFF]$INFO[Container(1002).ListItem.Property(DescDay)][/COLOR][/B]</label>
+		</control>
+
+		<!-- Channel Name Subtitle -->
+		<control type="label">
+			<description>Channel Name</description>
+			<posx>30</posx>
+			<posy>120</posy>
+			<width>650</width>
+			<height>24</height>
+			<textcolor>FF12A0C7</textcolor>
+			<shadowcolor>black</shadowcolor>
+			<font>font10</font>
+			<align>left</align>
+			<aligny>center</aligny>
+			<label>[B]Genre:  [COLOR FFFFFFFF]$INFO[Container(1002).ListItem.Property(Categories)][/COLOR][/B]</label>
+		</control>
+
+		<!-- Programme Plot Description -->
+		<control type="textbox">
+			<description>Program description</description>
+			<posx>30</posx>
+			<posy>154</posy>
+			<width>690</width>
+			<height>104</height>
+			<textcolor>ffffffff</textcolor>
+			<font>font13</font>
+			<aligny>justify</aligny>
+			<wrapmultiline>true</wrapmultiline>
+			<autoscroll time="3650" delay="5500" repeat="6000">true</autoscroll>
+			<pagecontrol>-</pagecontrol>
+			<label fallback="NO PROGRAMS FOUND">$INFO[Container(1002).ListItem.Property(Plot)]</label>
+		</control>
+
+		<!-- ==================== EPG TABLE HEADER BAR (y: 274, height: 45) ==================== -->
+		<control type="group">
+			<posx>0</posx>
+			<posy>274</posy>
+			<width>1280</width>
+			<height>45</height>
+
+			<control type="image">
+				<posx>0</posx>
+				<posy>0</posy>
+				<width>248</width>
+				<height>45</height>
+				<texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+			</control>
+			<control type="image">
+				<posx>250</posx>
+				<posy>0</posy>
+				<width>528</width>
+				<height>45</height>
+				<texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+			</control>
+			<control type="image">
+				<posx>780</posx>
+				<posy>0</posy>
+				<width>288</width>
+				<height>45</height>
+				<texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+			</control>
+			<control type="image">
+				<posx>1070</posx>
+				<posy>0</posy>
+				<width>210</width>
+				<height>45</height>
+				<texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+			</control>
+
+			<control type="label">
+				<posx>10</posx>
+				<posy>0</posy>
+				<width>228</width>
+				<height>45</height>
+				<textcolor>ffffffff</textcolor>
+				<font>font12</font>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>Channel</label>
+			</control>
+			<control type="label">
+				<posx>268</posx>
+				<posy>0</posy>
+				<width>496</width>
+				<height>45</height>
+				<textcolor>ffffffff</textcolor>
+				<font>font12</font>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>Programme</label>
+			</control>
+			<control type="label">
+				<posx>796</posx>
+				<posy>0</posy>
+				<width>260</width>
+				<height>45</height>
+				<textcolor>ffffffff</textcolor>
+				<font>font12</font>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>Start Time</label>
+			</control>
+			<control type="label">
+				<posx>1086</posx>
+				<posy>0</posy>
+				<width>180</width>
+				<height>45</height>
+				<textcolor>ffffffff</textcolor>
+				<font>font12</font>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>Duration</label>
+			</control>
+		</control>
+
+		<!-- ==================== EPG PROGRAMME ROWS LIST (Primary Focus Control 1002) ==================== -->
+		<control type="list" id="1002">
+			<posx>0</posx>
+			<posy>319</posy>
+			<width>1280</width>
+			<height>400</height>
+			<onup>1010</onup>
+			<ondown>1002</ondown>
+			<onleft>1002</onleft>
+			<onright>1002</onright>
+			<viewtype label="list">list</viewtype>
+			<orientation>vertical</orientation>
+			<pagecontrol>-</pagecontrol>
+
+			<itemlayout width="1280" height="50">
+				<control type="image">
+					<posx>0</posx>
+					<posy>0</posy>
+					<width>248</width>
+					<height>48</height>
+					<aspectratio>stretch</aspectratio>
+					<texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+				</control>
+				<control type="image">
+					<posx>250</posx>
+					<posy>0</posy>
+					<width>528</width>
+					<height>48</height>
+					<aspectratio>stretch</aspectratio>
+					<texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+				</control>
+				<control type="image">
+					<posx>780</posx>
+					<posy>0</posy>
+					<width>288</width>
+					<height>48</height>
+					<aspectratio>stretch</aspectratio>
+					<texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+				</control>
+				<control type="image">
+					<posx>1070</posx>
+					<posy>0</posy>
+					<width>210</width>
+					<height>48</height>
+					<aspectratio>stretch</aspectratio>
+					<texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+				</control>
+
+				<control type="image">
+					<posx>59</posx>
+					<posy>5</posy>
+					<width>130</width>
+					<height>38</height>
+					<aspectratio>fit</aspectratio>
+					<texture colordiffuse="ff181818">logobg.png</texture>
+					<visible>!String.IsEqual(ListItem.Icon,)</visible>
+				</control>
+				<control type="image">
+					<posx>59</posx>
+					<posy>5</posy>
+					<width>130</width>
+					<height>38</height>
+					<aspectratio>fit</aspectratio>
+					<info>ListItem.Icon</info>
+				</control>
+				<control type="label">
+					<posx>12</posx>
+					<posy>0</posy>
+					<width>224</width>
+					<height>48</height>
+					<font>font12</font>
+					<textcolor>ffffffff</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<info>ListItem.Property(ChannelName)</info>
+					<visible>String.IsEqual(ListItem.Icon,)</visible>
+				</control>
+
+				<control type="label">
+					<posx>268</posx>
+					<posy>0</posy>
+					<width>496</width>
+					<height>48</height>
+					<font>font13</font>
+					<textcolor>ffffffff</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<info>ListItem.Label</info>
+				</control>
+
+				<control type="label">
+					<posx>796</posx>
+					<posy>0</posy>
+					<width>260</width>
+					<height>48</height>
+					<font>font12</font>
+					<textcolor>FFCDCDCD</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Property(Day)] - $INFO[ListItem.Property(StartTime)]</label>
+				</control>
+
+				<control type="label">
+					<posx>1086</posx>
+					<posy>0</posy>
+					<width>130</width>
+					<height>48</height>
+					<font>font12</font>
+					<textcolor>FFCDCDCD</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<info>ListItem.Property(Duration)</info>
+				</control>
+
+				<control type="image">
+					<posx>1232</posx>
+					<posy>12</posy>
+					<width>24</width>
+					<height>24</height>
+					<aspectratio>keep</aspectratio>
+					<info>ListItem.Property(Remind)</info>
+				</control>
+			</itemlayout>
+
+			<focusedlayout width="1280" height="50">
+				<control type="image">
+					<posx>0</posx>
+					<posy>0</posy>
+					<width>248</width>
+					<height>48</height>
+					<aspectratio>stretch</aspectratio>
+					<texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+				</control>
+				<control type="image">
+					<posx>250</posx>
+					<posy>0</posy>
+					<width>528</width>
+					<height>48</height>
+					<aspectratio>stretch</aspectratio>
+					<texture colordiffuse="ffffffff">tvguide-program-grey-focus.png</texture>
+				</control>
+				<control type="image">
+					<posx>780</posx>
+					<posy>0</posy>
+					<width>288</width>
+					<height>48</height>
+					<aspectratio>stretch</aspectratio>
+					<texture colordiffuse="ffffffff">tvguide-program-grey-focus.png</texture>
+				</control>
+				<control type="image">
+					<posx>1070</posx>
+					<posy>0</posy>
+					<width>210</width>
+					<height>48</height>
+					<aspectratio>stretch</aspectratio>
+					<texture colordiffuse="ffffffff">tvguide-program-grey-focus.png</texture>
+				</control>
+
+				<control type="image">
+					<posx>59</posx>
+					<posy>5</posy>
+					<width>130</width>
+					<height>38</height>
+					<aspectratio>fit</aspectratio>
+					<texture colordiffuse="ff181818">logobg.png</texture>
+					<visible>!String.IsEqual(ListItem.Icon,)</visible>
+				</control>
+				<control type="image">
+					<posx>59</posx>
+					<posy>5</posy>
+					<width>130</width>
+					<height>38</height>
+					<aspectratio>fit</aspectratio>
+					<info>ListItem.Icon</info>
+				</control>
+				<control type="label">
+					<posx>12</posx>
+					<posy>0</posy>
+					<width>224</width>
+					<height>48</height>
+					<font>font12</font>
+					<textcolor>ffffffff</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<info>ListItem.Property(ChannelName)</info>
+					<visible>String.IsEqual(ListItem.Icon,)</visible>
+				</control>
+
+				<control type="label">
+					<posx>268</posx>
+					<posy>0</posy>
+					<width>496</width>
+					<height>48</height>
+					<font>font13</font>
+					<textcolor>ffffffff</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>[B]$INFO[ListItem.Label][/B]</label>
+					<scroll>true</scroll>
+				</control>
+
+				<control type="label">
+					<posx>796</posx>
+					<posy>0</posy>
+					<width>260</width>
+					<height>48</height>
+					<font>font12</font>
+					<textcolor>ffffffff</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Property(Day)] - $INFO[ListItem.Property(StartTime)]</label>
+				</control>
+
+				<control type="label">
+					<posx>1086</posx>
+					<posy>0</posy>
+					<width>130</width>
+					<height>48</height>
+					<font>font12</font>
+					<textcolor>ffffffff</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<info>ListItem.Property(Duration)</info>
+				</control>
+
+				<control type="image">
+					<posx>1232</posx>
+					<posy>12</posy>
+					<width>24</width>
+					<height>24</height>
+					<aspectratio>keep</aspectratio>
+					<info>ListItem.Property(Remind)</info>
+				</control>
+			</focusedlayout>
+		</control>
+
+		<!-- ==================== TOP-RIGHT PILL CAPSULE (Placed after list 1002 in focus order) ==================== -->
+		<control type="grouplist">
+			<right>10</right>
+			<posy>-7</posy>
+			<width>620</width>
+			<height>58</height>
+			<orientation>horizontal</orientation>
+			<align>right</align>
+			<itemgap>0</itemgap>
+
+			<!-- Rounded Left Cap -->
+			<control type="image">
+				<width>32</width>
+				<height>58</height>
+				<texture>pill_left.png</texture>
+			</control>
+
+			<!-- Active Category / Search Header Button -->
+			<control type="button" id="1003">
+				<description>Category or New Search Trigger</description>
+				<width>auto</width>
+				<height>58</height>
+				<label>[B]$INFO[Container(1002).ListItem.Property(Header)][/B]</label>
+				<textcolor>ffffffff</textcolor>
+				<focusedcolor>FF12A0C7</focusedcolor>
+				<shadowcolor>ff000000</shadowcolor>
+				<font>font12</font>
+				<aligny>center</aligny>
+				<textoffsetx>4</textoffsetx>
+				<ondown>1002</ondown>
+				<onleft>1011</onleft>
+				<onright>1011</onright>
+				<visible>String.IsEqual(Control.GetLabel(1006),Search)</visible>
+				<texturefocus>pill_mid.png</texturefocus>
+				<texturenofocus>pill_mid.png</texturenofocus>
+			</control>
+			
+			<control type="button" id="1009">
+				<description>Category or New Search Trigger</description>
+				<width>auto</width>
+				<height>58</height>
+				<label>[B]$INFO[Container(1002).ListItem.Property(Header)][/B]</label>
+				<textcolor>ffffffff</textcolor>
+				<focusedcolor>FF12A0C7</focusedcolor>
+				<shadowcolor>ff000000</shadowcolor>
+				<font>font12</font>
+				<aligny>center</aligny>
+				<textoffsetx>4</textoffsetx>
+				<ondown>1002</ondown>
+				<onleft>1011</onleft>
+				<onright>1011</onright>
+				<visible>String.IsEqual(Control.GetLabel(1006),ProgrammeCats)</visible>
+				<texturefocus>pill_mid.png</texturefocus>
+				<texturenofocus>pill_mid.png</texturenofocus>
+			</control>
+			
+			
+			
+
+
+			<!-- Dot Separator 1 -->
+			<control type="button">
+				<width>auto</width>
+				<height>58</height>
+				<label>•</label>
+				<textcolor>ffffffff</textcolor>
+				<disabledcolor>ffffffff</disabledcolor>
+				<shadowcolor>ff000000</shadowcolor>
+				<font>font12</font>
+				<aligny>center</aligny>
+				<textoffsetx>8</textoffsetx>
+				<enable>false</enable>
+				<texturefocus>pill_mid.png</texturefocus>
+				<texturenofocus>pill_mid.png</texturenofocus>
+			</control>
+
+			<!-- Clock -->
+			<control type="button">
+				<width>auto</width>
+				<height>58</height>
+				<label>[B]$INFO[System.Time(hh:mm:xx)][/B]</label>
+				<textcolor>ffffffff</textcolor>
+				<disabledcolor>ffffffff</disabledcolor>
+				<shadowcolor>ff000000</shadowcolor>
+				<font>font12</font>
+				<aligny>center</aligny>
+				<textoffsetx>4</textoffsetx>
+				<enable>false</enable>
+				<texturefocus>pill_mid.png</texturefocus>
+				<texturenofocus>pill_mid.png</texturenofocus>
+			</control>
+
+			<!-- Dot Separator 2 -->
+			<control type="button">
+				<width>auto</width>
+				<height>58</height>
+				<label>•</label>
+				<textcolor>ffffffff</textcolor>
+				<disabledcolor>ffffffff</disabledcolor>
+				<shadowcolor>ff000000</shadowcolor>
+				<font>font12</font>
+				<aligny>center</aligny>
+				<textoffsetx>8</textoffsetx>
+				<enable>false</enable>
+				<texturefocus>pill_mid.png</texturefocus>
+				<texturenofocus>pill_mid.png</texturenofocus>
+			</control>
+
+			<!-- Rounded Right Cap + Back Power Button -->
+			<control type="group">
+				<width>40</width>
+				<height>58</height>
+				<control type="image">
+					<posx>0</posx>
+					<posy>0</posy>
+					<width>40</width>
+					<height>58</height>
+					<texture>pill_right.png</texture>
+				</control>
+				<control type="button" id="1011">
+					<description>Back to Guide Button</description>
+					<posx>0</posx>
+					<posy>19</posy>
+					<width>21</width>
+					<height>21</height>
+					<ondown>1002</ondown>
+					<onleft>1010</onleft>
+					<onright>1010</onright>
+					<texturefocus colordiffuse="FF12A0C7">powericon.png</texturefocus>
+					<texturenofocus colordiffuse="ffffffff">powericon.png</texturenofocus>
+					<onclick>Back</onclick>
+				</control>
+			</control>
+		</control>
+
+		<!-- Hidden Script Controls Required by ProgramListDialog -->
+		<control type="button" id="1006">
+			<visible>false</visible>
+		</control>
+		<control type="image" id="1007">
+			<visible>false</visible>
+		</control>
+	</controls>
+</window>

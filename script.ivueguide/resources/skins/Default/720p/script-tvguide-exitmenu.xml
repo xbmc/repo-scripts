@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window type="dialog">
+	<allowoverlay>no</allowoverlay>
+	<defaultcontrol>9001</defaultcontrol>
+	<coordinates>
+		<system>1</system>
+		<posx>0</posx>
+		<posy>0</posy>
+	</coordinates>
+	<controls>
+		<control type="image">
+			<posx>0</posx>
+			<posy>0</posy>
+			<width>1280</width>
+			<height>720</height>
+			<texture colordiffuse="88000000">whiteDialog.png</texture>
+		</control>
+		<control type="group">
+			<animation effect="fade" start="0" end="100" time="160">WindowOpen</animation>
+			<animation effect="zoom" start="95" end="100" center="640,420" time="160">WindowOpen</animation>
+			<control type="image">
+				<posx>162</posx>
+				<posy>232</posy>
+				<width>956</width>
+				<height>376</height>
+				<texture border="36">panel-glass-hd.png</texture>
+			</control>
+			<control type="image">
+				<posx>631</posx>
+				<posy>247</posy>
+				<width>18</width>
+				<height>18</height>
+				<texture colordiffuse="CC67E8F9">osd_btn_up.png</texture>
+				<visible>Container(9001).HasPrevious</visible>
+			</control>
+			<control type="image">
+				<posx>631</posx>
+				<posy>573</posy>
+				<width>18</width>
+				<height>18</height>
+				<texture colordiffuse="CC67E8F9">osd_btn_down.png</texture>
+				<visible>Container(9001).HasNext</visible>
+			</control>
+		</control>
+		<control type="button">
+			<posx>0</posx>
+			<posy>0</posy>
+			<width>1280</width>
+			<height>231</height>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onclick>Back</onclick>
+			<label></label>
+		</control>
+		<control type="button">
+			<posx>0</posx>
+			<posy>609</posy>
+			<width>1280</width>
+			<height>111</height>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onclick>Back</onclick>
+			<label></label>
+		</control>
+		<control type="button">
+			<posx>0</posx>
+			<posy>232</posy>
+			<width>161</width>
+			<height>376</height>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onclick>Back</onclick>
+			<label></label>
+		</control>
+		<control type="button">
+			<posx>1119</posx>
+			<posy>232</posy>
+			<width>161</width>
+			<height>376</height>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onclick>Back</onclick>
+			<label></label>
+		</control>
+		<control type="panel" id="9001">
+			<posx>205</posx>
+			<posy>275</posy>
+			<width>870</width>
+			<height>290</height>
+			<viewtype label="list">list</viewtype>
+			<orientation>vertical</orientation>
+			<focusposition>0</focusposition>
+			<itemlayout width="290" height="145">
+				<control type="image">
+					<posx>25</posx>
+					<posy>10</posy>
+					<width>240</width>
+					<height>125</height>
+					<texture>$INFO[ListItem.Icon]</texture>
+					<colordiffuse>e6ffffff</colordiffuse>
+				</control>
+				<control type="label">
+					<posx>25</posx>
+					<posy>74</posy>
+					<width>240</width>
+					<height>48</height>
+					<font>font12</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>FFD8E6F3</textcolor>
+					<info>ListItem.Label</info>
+				</control>
+			</itemlayout>
+			<focusedlayout width="290" height="145">
+				<control type="group">
+					<animation effect="zoom" start="100" end="105" center="145,72" time="130">Focus</animation>
+					<control type="image">
+						<posx>25</posx>
+						<posy>10</posy>
+						<width>240</width>
+						<height>125</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="image">
+						<posx>9</posx>
+						<posy>-6</posy>
+						<width>272</width>
+						<height>157</height>
+						<texture>exit-focus-halo.png</texture>
+					</control>
+					<control type="label">
+						<posx>25</posx>
+						<posy>74</posy>
+						<width>240</width>
+						<height>48</height>
+						<font>font12</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<info>ListItem.Label</info>
+					</control>
+				</control>
+			</focusedlayout>
+			<content>
+				<item>
+					<label>Exit[CR]iVue TV Guide</label>
+					<icon>exit_icon_exit.png</icon>
+					<onclick>SendClick(2000)</onclick>
+				</item>
+				<item>
+					<label>Stop[CR]Playing Stream</label>
+					<icon>exit_icon_stop.png</icon>
+					<onclick>SendClick(2007)</onclick>
+					<visible>Player.HasMedia</visible>
+				</item>
+				<item>
+					<label>Channel[CR]Categories</label>
+					<icon>exit_icon_channels.png</icon>
+					<onclick>SendClick(2001)</onclick>
+				</item>
+				<item>
+					<label>Programme[CR]Categories</label>
+					<icon>exit_icon_programs.png</icon>
+					<onclick>SendClick(2005)</onclick>
+				</item>
+				<item>
+					<label>Search[CR]iVue TV Guide</label>
+					<icon>exit_icon_search.png</icon>
+					<onclick>SendClick(2002)</onclick>
+				</item>
+				<item>
+					<label>My[CR]Planner</label>
+					<icon>exit_icon_reminders.png</icon>
+					<onclick>SendClick(2003)</onclick>
+				</item>
+				<item>
+					<label>iVue[CR]Schedule</label>
+					<icon>exit_icon_schedule.png</icon>
+					<onclick>SendClick(2004)</onclick>
+				</item>
+				<item>
+					<label>iVue[CR]Tool Box</label>
+					<icon>exit_icon_toolbox.png</icon>
+					<onclick>SendClick(2006)</onclick>
+				</item>
+			</content>
+		</control>
+
+		<!-- Hidden Script Action Triggers -->
+		<control type="button" id="2000">
+			<visible>false</visible>
+		</control>
+		<control type="button" id="2001">
+			<visible>false</visible>
+		</control>
+		<control type="button" id="2002">
+			<visible>false</visible>
+		</control>
+		<control type="button" id="2003">
+			<visible>false</visible>
+		</control>
+		<control type="button" id="2004">
+			<visible>false</visible>
+		</control>
+		<control type="button" id="2005">
+			<visible>false</visible>
+		</control>
+		<control type="button" id="2006">
+			<visible>false</visible>
+		</control>
+		<control type="button" id="2007">
+			<visible>false</visible>
+		</control>
+	</controls>
+</window>
