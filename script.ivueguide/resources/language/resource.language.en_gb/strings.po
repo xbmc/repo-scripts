@@ -1,0 +1,986 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XBMC Addons\n"
+"Report-Msgid-Bugs-To: emailhere@xbmc.org\n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: XBMC Translation Team\n"
+"Language-Team: English (http://www.transifex.com/projects/p/xbmc-addons/language/en/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30000"
+msgid "No description"
+msgstr ""
+
+msgctxt "#30001"
+msgid "[B]Loading data from external source...[/B]"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Calculating remaining time..."
+msgstr ""
+
+msgctxt "#30003"
+msgid "Approximately %d seconds left..."
+msgstr ""
+
+msgctxt "#30004"
+msgid "Loading of data already in progress..."
+msgstr ""
+
+msgctxt "#30005"
+msgid "Mouse control"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Now"
+msgstr ""
+
+msgctxt "#30007"
+msgid "[B]Tip![/B] You can also use the scroll wheel"
+msgstr ""
+
+msgctxt "#30008"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#30009"
+msgid "No program available"
+msgstr ""
+
+#empty strings from id 30010 to 30099
+
+msgctxt "#30140"
+msgid "iVue Tools"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Source"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Show channels from category"
+msgstr ""
+
+msgctxt "#30103"
+msgid "XMLTV file"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Clear cache..."
+msgstr ""
+
+msgctxt "#30105"
+msgid "Done!"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Show notification before selected programs start"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Use program image as background"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Clear all reminders..."
+msgstr ""
+
+msgctxt "#30109"
+msgid "Remember to clear the cache when you change source"
+msgstr ""
+
+msgctxt "#30110"
+msgid "Update program information on XBMC startup"
+msgstr ""
+
+msgctxt "#30111"
+msgid "Play channels using the YouSee web-tv addon"
+msgstr ""
+
+msgctxt "#30112"
+msgid "Notifications"
+msgstr ""
+
+msgctxt "#30113"
+msgid "Play channels using the Danish Live TV addon"
+msgstr ""
+
+msgctxt "#30114"
+msgid "Startup"
+msgstr ""
+
+msgctxt "#30115"
+msgid "- clear cache first"
+msgstr ""
+
+msgctxt "#30116"
+msgid "Search for channel logos in"
+msgstr ""
+
+msgctxt "#30117"
+msgid "Show Channel Logos"
+msgstr ""
+
+msgctxt "#30118"
+msgid "Enable OSD menu"
+msgstr ""
+
+msgctxt "#30119"
+msgid "Disabling the OSD menu may fix video stuttering."
+msgstr ""
+
+msgctxt "#30120"
+msgid "Use alternate streaming method (required for some addons)"
+msgstr ""
+
+msgctxt "#30121"
+msgid "Alternative streaming is not compatible with OSD menu"
+msgstr ""
+
+msgctxt "#30122"
+msgid "XMLTV URL"
+msgstr ""
+
+msgctxt "#30123"
+msgid "XMLTV type"
+msgstr ""
+
+msgctxt "#30124"
+msgid "Local file"
+msgstr ""
+
+msgctxt "#30125"
+msgid "URL"
+msgstr ""
+
+msgctxt "#30126"
+msgid "IVUE (All)"
+msgstr ""
+
+msgctxt "#30127"
+msgid "IVUE (Basic)"
+msgstr ""
+
+msgctxt "#30128"
+msgid "File download interval"
+msgstr ""
+
+msgctxt "#30129"
+msgid "Every Startup"
+msgstr ""
+
+msgctxt "#30130"
+msgid "IVUE Guide User Details"
+msgstr ""
+
+msgctxt "#30131"
+msgid "IVUE Guide User Name"
+msgstr ""
+
+msgctxt "#30132"
+msgid "IVUE Guide Password"
+msgstr ""
+
+msgctxt "#30133"
+msgid "UK (Freeview)"
+msgstr ""
+
+msgctxt "#30134"
+msgid "UK (Sky Go)"
+msgstr ""
+
+msgctxt "#30135"
+msgid "USTVNow"
+msgstr ""
+
+msgctxt "#30136"
+msgid "US/UK (Basic)"
+msgstr ""
+
+msgctxt "#30137"
+msgid "** WARNING! ** Resetting your database or guide files can cause you to lose all linked channels and settings!"
+msgstr ""
+
+msgctxt "#30138"
+msgid "Only do so if your database has become corrupt! ***Last resort Full reset***"
+msgstr ""
+
+msgctxt "#30139"
+msgid "Yes, Full Reset of the Database***This WILL delete all linked channels***"
+msgstr ""
+
+
+
+
+msgctxt "#30141"
+msgid "Guide Theme"
+msgstr ""
+
+msgctxt "#30142"
+msgid "Custom File"
+msgstr ""
+
+msgctxt "#30143"
+msgid "IVUE Guide"
+msgstr ""
+
+msgctxt "#30144"
+msgid "addons.ini selection"
+msgstr ""
+
+msgctxt "#30145"
+msgid "addons.ini file"
+msgstr ""
+
+msgctxt "#30146"
+msgid "Logo source"
+msgstr ""
+
+msgctxt "#30147"
+msgid "Custom Folder"
+msgstr ""
+
+msgctxt "#30148"
+msgid "Appearance"
+msgstr ""
+
+msgctxt "#30149"
+msgid "XML Logos"
+msgstr ""
+
+#empty strings from id 30149 to 30149
+
+msgctxt "#30150"
+msgid "Oops, sorry about that!"
+msgstr ""
+
+msgctxt "#30151"
+msgid "It was not possible to load program data,"
+msgstr ""
+
+msgctxt "#30152"
+msgid "check settings or try again later..."
+msgstr ""
+
+msgctxt "#30153"
+msgid "because the settings are invalid!"
+msgstr ""
+
+msgctxt "#30154"
+msgid "It looks like your current skin has a special"
+msgstr ""
+
+msgctxt "#30155"
+msgid "version of the IVUE TV Guide skin that is not up-to-date."
+msgstr ""
+
+msgctxt "#30156"
+msgid "Please try with a different skin..."
+msgstr ""
+
+msgctxt "#30157"
+msgid "It looks like the IVUE TV Guide database is broken."
+msgstr ""
+
+msgctxt "#30158"
+msgid "The database will be deleted and recreated."
+msgstr ""
+
+msgctxt "#30159"
+msgid "Channel configuration, etc. is unfortunately lost."
+msgstr ""
+
+#empty strings from id 30160 to 30199
+
+msgctxt "#30200"
+msgid "on [B]%s[/B] in 5 minutes..."
+msgstr ""
+
+msgctxt "#30201"
+msgid "on [B]%s[/B] is starting now..."
+msgstr ""
+
+#empty strings from id 30202 to 30299
+
+msgctxt "#30300"
+msgid "Watch %s"
+msgstr ""
+
+msgctxt "#30301"
+msgid "Set A Reminder"
+msgstr ""
+
+msgctxt "#30302"
+msgid "Clear Reminder"
+msgstr ""
+
+
+
+
+
+
+msgctxt "#30303"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#30304"
+msgid "Choose stream"
+msgstr ""
+
+msgctxt "#30305"
+msgid ""
+msgstr ""
+
+msgctxt "#30306"
+msgid "Remove Stream"
+msgstr ""
+
+msgctxt "#30307"
+msgid "Channels"
+msgstr ""
+
+msgctxt "#30308"
+msgid "Exit Tv Guide"
+msgstr ""
+
+#empty strings from id 30309 to 30499
+
+msgctxt "#30500"
+msgid "[B]Edit channel order and visibility[/B]"
+msgstr ""
+
+msgctxt "#30501"
+msgid "Press left to pull a channel out, then move it up or down. When in place, press right again to set. Pressing on a channel in the list will enable or disable it.[CR]On touch devices swipe left on a channel to pull it out, move the list to the desired place and then long press on the pulled out channel to put it in its new place.[CR]Pressing the context key or long press on touch devices will switch between enabled and disabled channels"
+msgstr ""
+
+msgctxt "#30502"
+msgid "Save"
+msgstr ""
+
+msgctxt "#30503"
+msgid "Cancel"
+msgstr ""
+
+#empty strings from id 30504 to 30599
+
+msgctxt "#30600"
+msgid "[B]Setup stream[/B]"
+msgstr ""
+
+msgctxt "#30601"
+msgid ".strm file"
+msgstr ""
+
+msgctxt "#30602"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#30603"
+msgid "Addons"
+msgstr ""
+
+msgctxt "#30604"
+msgid "Preview stream"
+msgstr ""
+
+msgctxt "#30605"
+msgid "Save"
+msgstr ""
+
+msgctxt "#30606"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#30607"
+msgid "Stop preview"
+msgstr ""
+
+#empty strings from id 30608 to 30609
+
+msgctxt "#30610"
+msgid "Browse..."
+msgstr ""
+
+msgctxt "#30611"
+msgid "Click Browse... below and navigate to your stream file. When you have chosen your file you can preview the stream to test if it works in XBMC."
+msgstr ""
+
+#empty strings from id 30612 to 30619
+
+msgctxt "#30620"
+msgid "Choose a favourite below. Only [I]PlayMedia[/I] favourites are supported."
+msgstr ""
+
+#empty strings from id 30621 to 30699
+
+msgctxt "#30700"
+msgid "Multiple addons provide this channels.[CR]Choose one to watch the stream."
+msgstr ""
+
+#empty strings from id 30701 to 30799
+#weeb.tv mod
+
+msgctxt "#30800"
+msgid "JSON-EPG URL"
+msgstr ""
+
+msgctxt "#30801"
+msgid "Play channels using the Weeb.Tv addon"
+msgstr ""
+
+msgctxt "#30802"
+msgid "IVUE Guide is configured to stream using Weeb.Tv"
+msgstr ""
+
+msgctxt "#30803"
+msgid "addon which is not installed."
+msgstr ""
+
+msgctxt "#30804"
+msgid "Streaming using that addon is now disabled."
+msgstr ""
+
+msgctxt "#30900"
+msgid "Autostart IVUE Guide when Kodi starts up"
+msgstr ""
+
+msgctxt "#32200"
+msgid "Connection problem"
+msgstr ""
+
+msgctxt "#32201"
+msgid "It was not possible to update from the server."
+msgstr ""
+
+msgctxt "#32202"
+msgid "Current local data will be kept for now..."
+msgstr ""
+
+
+msgctxt "#32204"
+msgid "12 Hours"
+msgstr ""
+
+msgctxt "#32205"
+msgid "Daily"
+msgstr ""
+
+msgctxt "#32206"
+msgid "Every 48 Hours"
+msgstr ""
+
+msgctxt "#32207"
+msgid "Every 72 Hours"
+msgstr ""
+
+msgctxt "#32208"
+msgid "Every 96 Hours"
+msgstr ""
+
+msgctxt "#32209"
+msgid "Every 120 Hours"
+msgstr ""
+
+msgctxt "#32211"
+msgid "Every 144 Hours"
+msgstr ""
+
+
+
+msgctxt "#32000"
+msgid "iVue XML Types:"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Interval Settings:"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Number Of Days To Grab"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Programme Offset Time"
+msgstr ""
+
+msgctxt "#32004"
+msgid "Update Files"
+msgstr ""
+
+msgctxt "#32005"
+msgid "Download Latest Guide File"
+msgstr ""
+
+msgctxt "#32006"
+msgid "Download Latest Addons File"
+msgstr ""
+
+msgctxt "#32007"
+msgid "Skins:"
+msgstr ""
+
+msgctxt "#32008"
+msgid "Channel Appearance:"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Programme Grid Font Size"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Small"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Medium"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Normal (Default)"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Large"
+msgstr ""
+
+msgctxt "#32014"
+msgid "Extra Large"
+msgstr ""
+
+msgctxt "#32015"
+msgid "Show Channel Numbers"
+msgstr ""
+
+msgctxt "#32016"
+msgid "Stream Settings"
+msgstr ""
+
+msgctxt "#32017"
+msgid "Program Reminders"
+msgstr ""
+
+msgctxt "#32018"
+msgid "Auto play channel numbers in guide"
+msgstr ""
+
+msgctxt "#32019"
+msgid "Display osd epg (seconds)"
+msgstr ""
+
+msgctxt "#32020"
+msgid "Show osd mini guide"
+msgstr ""
+
+msgctxt "#32021"
+msgid "Use alternative playback"
+msgstr ""
+
+msgctxt "#32022"
+msgid "Have iVue always Prompt to choose addon"
+msgstr ""
+
+msgctxt "#32023"
+msgid "Show add-on linked to channel"
+msgstr ""
+
+msgctxt "#32024"
+msgid "Stop stream on exit"
+msgstr ""
+
+msgctxt "#32025"
+msgid "Channel Matching"
+msgstr ""
+
+msgctxt "#32026"
+msgid "Exact"
+msgstr ""
+
+msgctxt "#32027"
+msgid "Containing"
+msgstr ""
+
+msgctxt "#32028"
+msgid "Keymaps"
+msgstr ""
+
+msgctxt "#32029"
+msgid "Keymap Button For Channel Categories"
+msgstr ""
+
+msgctxt "#32030"
+msgid "Keymap Button For Programme Categories"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Reset Options"
+msgstr ""
+
+msgctxt "#32032"
+msgid "Do a Soft Reset  (Delete xmls and ivue addons ini)"
+msgstr ""
+
+msgctxt "#32033"
+msgid "Do a Hard Reset  (Start Fresh)"
+msgstr ""
+
+msgctxt "#32034"
+msgid "Delete Files"
+msgstr ""
+
+msgctxt "#32035"
+msgid "Delete addons2.ini"
+msgstr ""
+
+msgctxt "#32036"
+msgid "Delete database"
+msgstr ""
+
+msgctxt "#32037"
+msgid "Delete Logos"
+msgstr ""
+
+msgctxt "#32038"
+msgid "xmltv.type"
+msgstr ""
+
+msgctxt "#32039"
+msgid "logo"
+msgstr ""
+
+msgctxt "#32040"
+msgid "Keymap Button For Search Options"
+msgstr ""
+
+msgctxt "#32041"
+msgid "Keymap Button For iPlayer add-on"
+msgstr ""
+
+msgctxt "#32042"
+msgid "Keymap Button For ITV add-on"
+msgstr ""
+
+msgctxt "#32043"
+msgid "Keymap Button For Catch-up & More add-on"
+msgstr ""
+
+msgctxt "#32044"
+msgid "Search Options"
+msgstr ""
+
+msgctxt "#32045"
+msgid "Category Options"
+msgstr ""
+
+msgctxt "#32046"
+msgid "Add-on Options"
+msgstr ""
+
+msgctxt "#32047"
+msgid "Auto Start"
+msgstr ""
+
+msgctxt "#32048"
+msgid "Run iVue on Kodi Launch"
+msgstr ""
+
+msgctxt "#32138"
+msgid "-12:00"
+msgstr ""
+
+msgctxt "#32139"
+msgid "-11:00"
+msgstr ""
+
+msgctxt "#32140"
+msgid "-10:00"
+msgstr ""
+
+msgctxt "#32141"
+msgid "-09:30"
+msgstr ""
+
+msgctxt "#32142"
+msgid "-09:00"
+msgstr ""
+
+msgctxt "#32075"
+msgid "-08:00"
+msgstr ""
+
+msgctxt "#32076"
+msgid "-07:00"
+msgstr ""
+
+msgctxt "#32077"
+msgid "-06:00"
+msgstr ""
+
+msgctxt "#32078"
+msgid "-05:00"
+msgstr ""
+
+msgctxt "#32079"
+msgid "-04:30"
+msgstr ""
+
+msgctxt "#32080"
+msgid "-04:00"
+msgstr ""
+
+msgctxt "#32081"
+msgid "-03:30"
+msgstr ""
+
+msgctxt "#32082"
+msgid "-03:00"
+msgstr ""
+
+msgctxt "#32083"
+msgid "-02:00"
+msgstr ""
+
+msgctxt "#32084"
+msgid "-01:00"
+msgstr ""
+
+msgctxt "#32085"
+msgid "+00:00"
+msgstr ""
+
+msgctxt "#32086"
+msgid "+01:00"
+msgstr ""
+
+msgctxt "#32087"
+msgid "+02:00"
+msgstr ""
+
+msgctxt "#32088"
+msgid "+03:00"
+msgstr ""
+
+msgctxt "#32089"
+msgid "+03:30"
+msgstr ""
+
+msgctxt "#32090"
+msgid "+04:00"
+msgstr ""
+
+msgctxt "#32091"
+msgid "+04:30"
+msgstr ""
+
+msgctxt "#32092"
+msgid "+05:00"
+msgstr ""
+
+msgctxt "#32093"
+msgid "+05:30"
+msgstr ""
+
+msgctxt "#32094"
+msgid "+05:45"
+msgstr ""
+
+msgctxt "#32095"
+msgid "+06:00"
+msgstr ""
+
+msgctxt "#32096"
+msgid "+06:30"
+msgstr ""
+
+msgctxt "#32097"
+msgid "+07:00"
+msgstr ""
+
+msgctxt "#32098"
+msgid "+08:00"
+msgstr ""
+
+msgctxt "#32099"
+msgid "+09:00"
+msgstr ""
+
+msgctxt "#32100"
+msgid "+09:30"
+msgstr ""
+
+msgctxt "#32101"
+msgid "+10:00"
+msgstr ""
+
+msgctxt "#32102"
+msgid "+10:30"
+msgstr ""
+
+msgctxt "#32103"
+msgid "+11:00"
+msgstr ""
+
+msgctxt "#32104"
+msgid "+11:30"
+msgstr ""
+
+msgctxt "#32105"
+msgid "+12:00"
+msgstr ""
+
+msgctxt "#32106"
+msgid "+12:45"
+msgstr ""
+
+msgctxt "#32107"
+msgid "+13:00"
+msgstr ""
+
+msgctxt "#32108"
+msgid "+14:00"
+msgstr ""
+
+msgctxt "#32109"
+msgid "3"
+msgstr ""
+
+msgctxt "#32110"
+msgid "5"
+msgstr ""
+
+msgctxt "#32111"
+msgid "8"
+msgstr ""
+
+msgctxt "#32112"
+msgid "10"
+msgstr ""
+
+msgctxt "#32113"
+msgid "15"
+msgstr ""
+
+msgctxt "#32114"
+msgid "20"
+msgstr ""
+
+msgctxt "#32115"
+msgid "30"
+msgstr ""
+
+msgctxt "#32116"
+msgid "Grid Font Size"
+msgstr ""
+
+
+msgctxt "#32117"
+msgid "No channels found. Please select the channels you want in iVue settings."
+msgstr ""
+
+msgctxt "#32118"
+msgid "iVue XML Error"
+msgstr ""
+
+msgctxt "#32119"
+msgid "There was a problem creating the XML file. Please check your internet connection and try again. If the problem continues, contact Team iVue."
+msgstr ""
+
+msgctxt "#32120"
+msgid "Writing XML"
+msgstr ""
+
+msgctxt "#32121"
+msgid "Please Wait"
+msgstr ""
+
+msgctxt "#32122"
+msgid "Grabbing EPG"
+msgstr ""
+
+msgctxt "#32123"
+msgid "Team iVue"
+msgstr ""
+
+msgctxt "#32124"
+msgid "Keymap set successfully. Please run iVue and check that it is working."
+msgstr ""
+
+msgctxt "#32125"
+msgid "Soft Reset"
+msgstr ""
+
+msgctxt "#32126"
+msgid "Please restart Kodi for the changes to take effect. Thank you for using iVue Reset."
+msgstr ""
+
+msgctxt "#32127"
+msgid "Hard Reset"
+msgstr ""
+
+msgctxt "#32128"
+msgid "Please restart Kodi for the changes to take effect. Thank you for using Hard Reset."
+msgstr ""
+
+msgctxt "#32129"
+msgid "Failed to remove some files. Please try again."
+msgstr ""
+
+msgctxt "#32130"
+msgid "iVue %s Reset"
+msgstr ""
+
+msgctxt "#32131"
+msgid "Error removing %s. Thank you for using iVue Reset."
+msgstr ""
+
+msgctxt "#32132"
+msgid "iVue Guide Logo Reset"
+msgstr ""
+
+msgctxt "#32133"
+msgid "iVue Guide Reset"
+msgstr ""
+
+msgctxt "#32134"
+msgid "Error removing logos. Thank you for using iVue Reset."
+msgstr ""
+
+msgctxt "#32135"
+msgid "iVue Logos"
+msgstr ""
+
+msgctxt "#32136"
+msgid "Fetching HD logo list..."
+msgstr ""
+
+msgctxt "#32137"
+msgid "Building %d logos..."
+msgstr ""
+
+msgctxt "#32070"
+msgid "Built %d / %d logos..."
+msgstr ""
+
+msgctxt "#32071"
+msgid "Reminder"
+msgstr ""
+
+msgctxt "#32072"
+msgid "Dismiss"
+msgstr ""
+
+msgctxt "#32073"
+msgid "Watch"
+msgstr ""
+
+msgctxt "#32074"
+msgid "Sorry, there is no programme information available."
+msgstr ""
+
+msgctxt "#32143"
+msgid "%d channels updated."
+msgstr ""

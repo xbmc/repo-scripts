@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="1">
+    <section id="script.ivueguide">
+        <!-- Category 1: Source (30101) -->
+        <category id="general" label="30101">
+            <group id="1" label="32000">
+            	<visible>false</visible>
+                <setting id="xmltv.type_select" type="action" label="30123">
+                    <level>0</level>
+                    <data>RunScript($CWD/guideTypes.py)</data>
+                    <visible>false</visible>
+                    <control type="button" format="action" />
+                </setting>
+                <setting id="xmltv.type" type="integer" label="32038">
+                    <level>4</level>
+                    <default>3</default>
+                    <visible>false</visible>
+                    <control type="edit" format="integer" />
+                </setting>
+            </group>
+
+            <group id="2" label="32001">
+                <setting id="limit" type="integer" label="32002">
+                    <level>0</level>
+                    <default>7</default>
+                    <constraints>
+                        <minimum>1</minimum>
+                        <step>1</step>
+                        <maximum>7</maximum>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible">
+                            <or>
+                                <condition operator="is" setting="xmltv.type">3</condition>
+                                <condition operator="is" setting="xmltv.type">7</condition>
+                                <condition operator="is" setting="xmltv.type">8</condition>
+                                <condition operator="is" setting="xmltv.type">9</condition>
+                            </or>
+                        </dependency>
+                    </dependencies>
+                    <control type="slider" format="integer" />
+                </setting>
+
+                <setting id="ukoffset" type="string" label="32003">
+                    <level>0</level>
+                    <default>+00:00</default>
+                    <constraints>
+                        <options>
+                            <option label="32070">-12:00</option>
+                            <option label="32071">-11:00</option>
+                            <option label="32072">-10:00</option>
+                            <option label="32073">-09:30</option>
+                            <option label="32074">-09:00</option>
+                            <option label="32075">-08:00</option>
+                            <option label="32076">-07:00</option>
+                            <option label="32077">-06:00</option>
+                            <option label="32078">-05:00</option>
+                            <option label="32079">-04:30</option>
+                            <option label="32080">-04:00</option>
+                            <option label="32081">-03:30</option>
+                            <option label="32082">-03:00</option>
+                            <option label="32083">-02:00</option>
+                            <option label="32084">-01:00</option>
+                            <option label="32085">+00:00</option>
+                            <option label="32086">+01:00</option>
+                            <option label="32087">+02:00</option>
+                            <option label="32088">+03:00</option>
+                            <option label="32089">+03:30</option>
+                            <option label="32090">+04:00</option>
+                            <option label="32091">+04:30</option>
+                            <option label="32092">+05:00</option>
+                            <option label="32093">+05:30</option>
+                            <option label="32094">+05:45</option>
+                            <option label="32095">+06:00</option>
+                            <option label="32096">+06:30</option>
+                            <option label="32097">+07:00</option>
+                            <option label="32098">+08:00</option>
+                            <option label="32099">+09:00</option>
+                            <option label="32100">+09:30</option>
+                            <option label="32101">+10:00</option>
+                            <option label="32102">+10:30</option>
+                            <option label="32103">+11:00</option>
+                            <option label="32104">+11:30</option>
+                            <option label="32105">+12:00</option>
+                            <option label="32106">+12:45</option>
+                            <option label="32107">+13:00</option>
+                            <option label="32108">+14:00</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string" />
+                </setting>
+
+                <setting id="xmltv.interval" type="integer" label="30128">
+                    <level>0</level>
+                    <default>2</default>
+                    <constraints>
+                        <options>
+                            <option label="30129">0</option>
+                            <option label="32204">1</option>
+                            <option label="32205">2</option>
+                            <option label="32206">3</option>
+                            <option label="32207">4</option>
+                            <option label="32208">5</option>
+                            <option label="32209">6</option>
+                            <option label="32211">7</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="integer" />
+                </setting>
+            </group>
+            <group id="3" label="32047">
+                <setting id="autostart" type="boolean" label="32048">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+            </group>
+        </category>
+
+        <!-- Category 2: Appearance (30148) -->
+        <category id="appearance" label="30148">
+            <group id="1" label="32007">
+            	<visible>false</visible>
+                <setting id="skin" type="path" label="30141">
+                    <level>0</level>
+                    <default>special://home/addons/script.ivueguide/resources/skins/</default>
+                    <constraints>
+                        <sources>
+                            <source>special://home/addons/script.ivueguide/resources/skins/</source>
+                        </sources>
+                        <masking>/</masking>
+                        <writable>false</writable>
+                    </constraints>
+                    <control type="button" format="path">
+                        <heading>30141</heading>
+                    </control>
+                </setting>
+            </group>
+
+            <group id="2" label="32008">
+                <setting id="channel.num" type="boolean" label="32015">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="logos.enabled" type="boolean" label="30117">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="logospath" type="string" label="32039">
+                    <level>4</level>
+                    <default>special://home/userdata/addon_data/script.ivueguide/resources/logos/</default>
+                    <visible>false</visible>
+                    <control type="edit" format="string" />
+                </setting>
+            </group>
+
+            <group id="3" label="32116">
+                <setting id="grid_font" type="string" label="32009">
+                    <level>0</level>
+                    <default>font13</default>
+                    <constraints>
+                        <options>
+                            <option label="32010">font10</option>
+                            <option label="32011">font12</option>
+                            <option label="32012">font13</option>
+                            <option label="32013">font14</option>
+                            <option label="32014">font16</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string" />
+                </setting>
+            </group>
+        </category>
+
+        <!-- Category 3: Stream Settings -->
+        <category id="stream_settings" label="32016">
+            <group id="1" label="32017">
+                <setting id="notifications.enabled" type="boolean" label="30106">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+            </group>
+
+            <group id="2" label="30119">
+                <setting id="osd.timer" type="string" label="32019">
+                    <level>0</level>
+                    <default>5</default>
+                    <constraints>
+                        <options>
+                            <option label="32109">3</option>
+                            <option label="32110">5</option>
+                            <option label="32111">8</option>
+                            <option label="32112">10</option>
+                            <option label="32113">15</option>
+                            <option label="32114">20</option>
+                            <option label="32115">30</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string" />
+                </setting>
+                <setting id="osd.epg" type="boolean" label="32020">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="enable.osd" type="boolean" label="30118">
+                    <level>0</level>
+                    <default>true</default>
+                    <dependencies>
+                        <dependency type="enable">
+                            <condition operator="is" setting="alternative.playback">false</condition>
+                        </dependency>
+                    </dependencies>
+                    <control type="toggle" />
+                </setting>
+                <setting id="alternative.playback" type="boolean" label="30120">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="stop-stream" type="boolean" label="32024">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+            </group>
+        </category>
+
+        <!-- Category 4: Keymaps -->
+        <category id="keymaps" label="32028">
+            <group id="1" label="32044">
+                <setting id="search_keymap" type="string" label="32040">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>                  
+                    <control type="button" format="action">
+                        <data>RunScript(special://home/addons/script.ivueguide/utils.py, Search)</data>
+                        <close>true</close>
+                    </control>
+                </setting>
+            </group>
+            <group id="2" label="32045">
+            	<setting id="cat_keymap" type="string" label="32029">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>                    
+                    <control type="button" format="action">
+                    	<data>RunScript(special://home/addons/script.ivueguide/utils.py, Categories)</data>
+                        <close>true</close>
+                    </control>
+                </setting>
+                <setting id="pcategory_keymap" type="string" label="32030">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>                  
+                    <control type="button" format="action">
+                        <data>RunScript(special://home/addons/script.ivueguide/utils.py, pCategories)</data>
+                        <close>true</close>
+                    </control>
+                </setting>
+            </group>
+            <group id="3" label="32046">
+                
+                <setting id="iplayer_keymap" type="string" label="32041">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>                  
+                    <control type="button" format="action">
+                        <data>RunScript(special://home/addons/script.ivueguide/utils.py, iPlayer)</data>
+                        <close>true</close>
+                    </control>
+                </setting>
+                <setting id="itv_keymap" type="string" label="32042">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>                  
+                    <control type="button" format="action">
+                        <data>RunScript(special://home/addons/script.ivueguide/utils.py, itv)</data>
+                        <close>true</close>
+                    </control>
+                </setting>
+                <setting id="catchup_keymap" type="string" label="32043">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>                  
+                    <control type="button" format="action">
+                        <data>RunScript(special://home/addons/script.ivueguide/utils.py, Catchup)</data>
+                        <close>true</close>
+                    </control>
+                </setting>
+            </group>
+        </category>
+
+        <!-- Category 5: IVUE Guide Fixes (30140) -->
+        <category id="maintenance" label="30140">
+            <group id="1" label="32031">
+                <setting id="reset.soft" type="action" label="32032">
+                    <level>0</level>
+                    <data>RunScript($CWD/utils.py,soft)</data>
+                    <control type="button" format="action" />
+                </setting>
+                <setting id="reset.hard" type="action" label="32033">
+                    <level>0</level>
+                    <data>RunScript($CWD/utils.py,hard)</data>
+                    <control type="button" format="action" />
+                </setting>
+                <setting id="notification.action" type="action" label="30108">
+                    <level>0</level>
+                    <data>RunScript($CWD/notification.py)</data>
+                    <control type="button" format="action" />
+                </setting>
+            </group>
+
+            <group id="2" label="32034">
+                <setting id="reset.purge" type="action" label="32036">
+                    <level>0</level>
+                    <data>RunScript($CWD/utils.py,purge)</data>
+                    <control type="button" format="action" />
+                </setting>
+                <setting id="reset.setups" type="action" label="32037">
+                    <level>0</level>
+                    <data>RunScript($CWD/utils.py,logos)</data>
+                    <control type="button" format="action" />
+                </setting>
+            </group>
+        </category>
+    </section>
+</settings>

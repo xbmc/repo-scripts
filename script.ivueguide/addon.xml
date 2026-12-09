@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.ivueguide"
+       name="iVue TV Guide"
+       version="21.0.0"
+       provider-name="KLS">
+
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+        <import addon="script.module.requests" version="2.31.0"/>
+        <import addon="script.module.pil"/>
+    </requires>
+
+    <extension point="xbmc.python.script" library="addon.py"/>
+    <extension point="xbmc.service" library="service.py"/>
+
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Electronic Programme Guide for Kodi</summary>
+
+        <description lang="en_GB">
+            iVue TV Guide is an Electronic Programme Guide (EPG) for Kodi.
+            It displays television schedules and programme information from
+            configured EPG sources. It can optionally link programmes and
+            channels to compatible Kodi add-ons already installed and
+            configured by the user, including supported catch-up services.
+            iVue does not provide, host or stream television channels or media.
+        </description>
+
+        <disclaimer lang="en_GB">
+            iVue is an EPG interface only. It does not supply television
+            channels, subscriptions, playlists or media streams. Playback
+            and catch-up access are handled by separately installed
+            third-party add-ons and their respective services. Users are
+            responsible for configuring those add-ons and complying with
+            applicable terms and laws. iVue is not affiliated with or
+            endorsed by broadcasters or third-party add-on developers.
+        </disclaimer>
+
+        <platform>all</platform>
+        <license>GPL-2.0-or-later</license>
+        <source>https://github.com/totaltec2014/ivue4</source>
+        <news>Version 21.0.0: Updated EPG description, Kodi compatibility and maintenance improvements.</news>
+
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+            <screenshot>resources/images/screenshot-01.jpg</screenshot>
+            <screenshot>resources/images/screenshot-02.jpg</screenshot>
+            <screenshot>resources/images/screenshot-03.jpg</screenshot>
+        </assets>
+    </extension>
+</addon>
