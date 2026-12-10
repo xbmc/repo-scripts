@@ -1,5 +1,5 @@
 from abc import abstractmethod
-from typing import Mapping, Type
+from typing import Mapping, Optional, Type
 
 from ._util import _ValueWithUnit
 
@@ -111,3 +111,16 @@ TemperatureUnits: Mapping[str, Type[Temperature]] = {
     TemperatureDelisle.unit: TemperatureDelisle,
     TemperatureNewton.unit: TemperatureNewton,
 }
+
+_TEMPERATURE_ALIASES: Mapping[str, Type[Temperature]] = {
+    "C": TemperatureCelsius, "°c": TemperatureCelsius, "℃": TemperatureCelsius,
+    "F": TemperatureFahrenheit, "°f": TemperatureFahrenheit, "℉": TemperatureFahrenheit,
+}
+
+
+def temperature_unit(name, default: Optional[Type[Temperature]] = None) -> Optional[Type[Temperature]]:
+    """Unit class for a unit name, or default when we don't know the name (never raises)."""
+    if not isinstance(name, str):
+        return default
+    key = name.strip()
+    return TemperatureUnits.get(key) or _TEMPERATURE_ALIASES.get(key) or _TEMPERATURE_ALIASES.get(key.lower()) or default

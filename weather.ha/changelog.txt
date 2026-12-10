@@ -1,0 +1,31 @@
+0.0.7.1 Beta
+
+- installs on Kodi 19 now - addon.xml asked for Kodi 20 by mistake
+- passes Kodi's add-on checker, which now runs on every push together with the tests
+
+0.0.7.0 Beta
+
+No more copying tokens around, and the add-on looks after itself now.
+
+- new "Set up / fix weather" button in the settings: finds HA on the network, You log in on Your phone by scanning a QR code, it picks the weather and switches Kodi to it
+- the same button checks and repairs a setup that stopped working
+- HA with its own certificate (self-signed or home CA) - trust exactly that one certificate instead of switching checks off
+- small background service: follows HA when it gets a new IP, fixes http/https mixups and a renamed weather entity by itself. What it can't fix becomes one question, only on the home screen when nothing is playing, once per Kodi start
+- HA restarting for an update doesn't cause popups anymore
+- old Kodi logins in HA can be tidied up from the setup button (nothing gets removed without asking)
+- settings in Kodi's newer format, the raw connection settings are at the Expert level now
+- experts can switch the self-fixing off ("Fix problems by itself")
+- Polish translation for all of it
+
+0.0.6.7 Beta
+
+Mostly a stability release, nothing new to set up.
+
+- no more script errors when HA is restarting, unreachable or sends something unexpected (weather "unavailable", missing sun entity, wind in knots etc)
+- if HA is away for a while the last weather stays on screen instead of going blank
+- error messages now say what's actually wrong, and the same one doesn't pop up every 30 min anymore
+- token or address with extra spaces, "Bearer " in front or without http:// just works now
+- if the weather entity name is wrong it tells you which one it couldn't find
+- sun entity is optional now
+- removed 3 dependencies that weren't used at all
+- no space before ° anymore so -19°C fits on narrow skins (thanks @vkononov)
