@@ -16,10 +16,6 @@ msgstr ""
 "Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgctxt "#32101"
-msgid "OzWeather Settings"
-msgstr ""
-
 msgctxt "#32151"
 msgid "Overrule Closest Radar ID for Location 1"
 msgstr ""
@@ -50,14 +46,6 @@ msgstr ""
 
 msgctxt "#32195"
 msgid "Enter suburb name, or your 4 digit postcode e.g. 3051"
-msgstr ""
-
-msgctxt "#32196"
-msgid "ABC Weather Video Quality Level"
-msgstr ""
-
-msgctxt "#32197"
-msgid "Periodically Update Radar Backgrounds?"
 msgstr ""
 
 msgctxt "#32200"
@@ -114,4 +102,32 @@ msgstr ""
 
 msgctxt "#32213"
 msgid "Troubleshooting"
+msgstr ""
+
+msgctxt "#32214"
+msgid "Weather data source"
+msgstr ""
+
+msgctxt "#32215"
+msgid "Force a specific weather data source (normally Automatic)"
+msgstr ""
+
+msgctxt "#32216"
+msgid "Automatic"
+msgstr ""
+
+msgctxt "#32217"
+msgid "BOM - new API"
+msgstr ""
+
+msgctxt "#32218"
+msgid "BOM - classic API"
+msgstr ""
+
+msgctxt "#32219"
+msgid "BOM - FTP"
+msgstr ""
+
+msgctxt "#32220"
+msgid "Open-Meteo"
 msgstr ""

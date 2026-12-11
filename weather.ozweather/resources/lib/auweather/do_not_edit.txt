@@ -1,0 +1,2 @@
+This folder is a copy of the auweather package (E:\Git\auweather) - do not edit it here.
+Change it there, run its tests, then: python tools/sync.py
