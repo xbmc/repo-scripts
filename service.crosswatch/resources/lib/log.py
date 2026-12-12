@@ -10,6 +10,8 @@ and urllib puts whole URLs into exception messages, so one un-redacted error=str
 future call site would otherwise leak a credential at ERROR.
 """
 
+from __future__ import annotations
+
 import os
 import re
 import threading
@@ -34,15 +36,10 @@ MAX_BYTES = LOG_MAX_BYTES
 # why media.strip_credentials drops the query whole instead of relying on this.
 _VALUE = r"(?:[^\s'\".]|\.+(?=[^\s'\".]))*"
 _PAIR = r"[\w.\-%~+]+=" + _VALUE
-_QUERY = re.compile(
-    r"(?P<scheme>[a-z][a-z0-9+.\-]*://[^\s'\"]*?)\?" + _PAIR + r"(?:&" + _PAIR + r")*", re.IGNORECASE
-)
+_QUERY = re.compile(r"(?P<scheme>[a-z][a-z0-9+.\-]*://[^\s'\"]*?)\?" + _PAIR + r"(?:&" + _PAIR + r")*", re.IGNORECASE)
 _USERINFO = re.compile(r"(?P<scheme>[a-z][a-z0-9+.\-]*://)[^/\s'\"@]+@", re.IGNORECASE)
 # The bare form needs a host that looks like one: a dot or a port, then a path.
-_BARE_QUERY = re.compile(
-    r"(?P<host>(?:[\w\-]+\.[\w\-.]+|[\w\-]+:\d+)/[^\s'\"]*?)\?" + _PAIR + r"(?:&" + _PAIR + r")*"
-)
-
+_BARE_QUERY = re.compile(r"(?P<host>(?:[\w\-]+\.[\w\-.]+|[\w\-]+:\d+)/[^\s'\"]*?)\?" + _PAIR + r"(?:&" + _PAIR + r")*")
 
 
 def _null_sink(_message: str, _level: int) -> None:
@@ -219,7 +216,7 @@ class StructuredLogger:
         self._name = name
         self._bound = dict(bound or {})
 
-    def bind(self, **fields: Any) -> "StructuredLogger":
+    def bind(self, **fields: Any) -> StructuredLogger:
         return StructuredLogger(self._name, {**self._bound, **fields})
 
     def _emit(self, level: int, event: str, fields: dict[str, Any]) -> None:

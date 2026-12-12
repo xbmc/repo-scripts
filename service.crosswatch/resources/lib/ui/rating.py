@@ -3,8 +3,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Callable
 
 from resources.lib.constants import RATING_QUESTION_HOUSEHOLD, RATING_QUESTION_NAMED, RATING_WORDS, WINDOW_COUNT_SOME
 
@@ -27,6 +27,8 @@ class RateRequest:
     counter: str = ""
     autoclose_seconds: int = 0
     close_on_playback: bool = False
+    # The score focused when the window opens; 0 focuses Skip.
+    start_score: int = 0
 
 
 def question_text(localised: Localised, viewer: str | None) -> str:
