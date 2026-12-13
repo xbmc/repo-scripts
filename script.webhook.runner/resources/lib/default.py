@@ -234,12 +234,11 @@ def delete_webhook(webhook_id):
     webhooks = load_webhooks()
     wh_id = str(webhook_id)
     if wh_id in webhooks:
-        button = webhooks[wh_id].get('button')
-        button_type = webhooks[wh_id].get('button_type', 'remote')
         del webhooks[wh_id]
         save_webhooks(webhooks)
-        if button:
-            remove_from_keymap(button, button_type)
+        # Remove every mapping of this id: ids can be reused by a newer
+        # webhook, which a leftover mapping would then fire.
+        unmap_webhook(wh_id, everywhere=True)
         return True
     return False
 
@@ -247,6 +246,41 @@ def delete_webhook(webhook_id):
 # ============================================================================
 # KEYMAP (gen.xml)
 # ============================================================================
+# gen.xml is Keymap Editor's file and is shared with the user's own mappings.
+# Rules: never reformat it (only add/remove our own elements), never write it
+# if it could not be parsed, and only ever touch elements whose action is
+# exactly this webhook's RunScript(...).
+
+class KeymapError(Exception):
+    """gen.xml exists but could not be read; it must not be overwritten."""
+
+
+_ACTION_RE = re.compile(
+    r'^\s*RunScript\(\s*' + re.escape(ADDON_ID) + r'\s*,\s*([^)]*?)\s*\)\s*$',
+    re.IGNORECASE)
+
+
+def webhook_action(webhook_id):
+    return f'RunScript({ADDON_ID},{webhook_id})'
+
+
+def mapped_webhook_id(text):
+    """Webhook id a keymap action runs, or None if it is not one of ours."""
+    m = _ACTION_RE.match(text or '')
+    if not m:
+        return None
+    arg = m.group(1)
+    return arg.split('=', 1)[1].strip() if '=' in arg else arg
+
+
+def is_raw_code(button):
+    return bool(button) and button.isdigit() and int(button) > 1000
+
+
+def _is_element(elem):
+    # Comments/processing instructions have a non-string tag.
+    return isinstance(elem.tag, str)
+
 
 def ensure_keymaps_dir():
     if not os.path.exists(KEYMAPS_DIR):
@@ -254,191 +288,215 @@ def ensure_keymaps_dir():
 
 
 def load_gen_xml():
-    ensure_keymaps_dir()
-    if os.path.exists(GEN_XML_FILE):
+    """Parse gen.xml. Raises KeymapError if the file exists but is unreadable,
+    so callers never save an empty keymap over the user's mappings."""
+    if not os.path.exists(GEN_XML_FILE) or os.path.getsize(GEN_XML_FILE) == 0:
+        return ET.Element('keymap')
+    try:
         try:
-            tree = ET.parse(GEN_XML_FILE)
-            return tree.getroot()
-        except:
-            pass
-    return ET.Element('keymap')
+            parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+        except TypeError:  # Python < 3.8: comments cannot be kept
+            parser = ET.XMLParser()
+        root = ET.parse(GEN_XML_FILE, parser=parser).getroot()
+    except Exception as e:
+        raise KeymapError(f'{GEN_XML_FILE}: {e}')
+    if root.tag != 'keymap':
+        raise KeymapError(f'{GEN_XML_FILE}: root element is <{root.tag}>, not <keymap>')
+    return root
 
 
 def save_gen_xml(root):
+    """Write gen.xml as-is (no reformatting), atomically."""
     ensure_keymaps_dir()
-    # Write as single line XML with proper formatting
-    xml_string = ET.tostring(root, encoding='unicode', method='xml')
-    # Remove all newlines first
-    xml_string = ''.join(xml_string.split())
-    # Fix spacing issues step by step
-    # 1. Fix missing space after key
-    xml_string = xml_string.replace('<keyid=', '<key id=')
-    # 2. Ensure proper spacing for key elements
-    xml_string = xml_string.replace('<keyid', '<key id')
-    # 3. Ensure space for <key id=
-    xml_string = re.sub(r'<key(?!>)([^>]*)>', r'<key\1>', xml_string)
-    xml_string = re.sub(r'<key([^i])', r'<key \1', xml_string)
-    # 4. Ensure space before mod attribute
-    xml_string = xml_string.replace('"mod="', '" mod="')
-    # 5. Remove ALL spaces from specific tags - no spaces anywhere
-    xml_string = xml_string.replace('<keymap ', '<keymap')
-    xml_string = xml_string.replace('<keymap>', '<keymap>')  # keep as is
-    xml_string = xml_string.replace('<keyboard ', '<keyboard')
-    xml_string = xml_string.replace('<global ', '<global')
-    xml_string = xml_string.replace('<key ', '<key')  # remove all spaces after <key first
-    xml_string = xml_string.replace('<keyid=', '<key id=')  # then add back only for id
-    # 6. Clean up any double spaces
-    xml_string = xml_string.replace('  ', ' ')
-    with open(GEN_XML_FILE, 'w', encoding='utf-8') as f:
+    xml_string = ET.tostring(root, encoding='unicode')
+    ET.fromstring(xml_string)  # never write something we cannot read back
+    if not xml_string.endswith('\n'):
+        xml_string += '\n'
+    tmp_file = GEN_XML_FILE + '.tmp'
+    with open(tmp_file, 'w', encoding='utf-8') as f:
         f.write(xml_string)
+    os.replace(tmp_file, GEN_XML_FILE)
     xbmc.executebuiltin('Action(reloadkeymaps)')
 
 
-def indent_xml(elem, level=0):
-    # Don't add indentation - create single line XML
-    pass
+def _keymap_error(err):
+    xbmc.log(f"[Webhook Runner] Keymap not changed: {err}", xbmc.LOGERROR)
+    xbmcgui.Dialog().ok(
+        'Keymap Error',
+        'The keymap file (keymaps/gen.xml) could not be read, so it was left '
+        'unchanged to protect your existing button mappings.\n\n'
+        'Fix or remove it (e.g. with Keymap Editor), then try again.')
 
 
-def get_or_create(parent, tag):
-    elem = parent.find(tag)
-    if elem is None:
-        elem = ET.SubElement(parent, tag)
+def _append_child(parent, tag):
+    """Append a child, copying the sibling indentation if there is any."""
+    siblings = list(parent)
+    elem = ET.SubElement(parent, tag)
+    if siblings:
+        last = siblings[-1]
+        gap = siblings[-2].tail if len(siblings) > 1 else parent.text
+        elem.tail = last.tail
+        last.tail = gap
     return elem
 
 
-def add_to_keymap(button, button_type, webhook_id, longpress=False):
+def _remove_child(parent, child):
+    """Remove a child, keeping the surrounding indentation intact."""
+    siblings = list(parent)
+    idx = siblings.index(child)
+    if idx == len(siblings) - 1:
+        if idx > 0:
+            siblings[idx - 1].tail = child.tail
+        elif child.tail is not None and not child.tail.strip():
+            parent.text = child.tail
+    parent.remove(child)
+
+
+def _slot_parent(root, button, button_type, create):
+    """The global/<device> section a button is written to (raw codes are
+    always <key id="..."> under global/keyboard)."""
+    device = 'keyboard' if is_raw_code(button) else button_type
+    global_elem = root.find('global')
+    if global_elem is None:
+        if not create:
+            return None
+        global_elem = _append_child(root, 'global')
+    device_elem = global_elem.find(device)
+    if device_elem is None and create:
+        device_elem = _append_child(global_elem, device)
+    return device_elem
+
+
+def _slot_matches(elem, button, longpress):
+    if not _is_element(elem):
+        return False
+    if is_raw_code(button):
+        if elem.tag != 'key' or elem.get('id') != button:
+            return False
+    elif elem.tag != button:
+        return False
+    mod = elem.get('mod')
+    return mod == 'longpress' if longpress else not mod
+
+
+def _remove_webhook_elements(root, webhook_id, keep=None, everywhere=False):
+    """Remove every element whose action is exactly this webhook's action.
+    Only the <global> section unless everywhere=True."""
+    scope = root if everywhere else root.find('global')
+    if scope is None:
+        return 0
+    removed = 0
+    for parent in list(scope.iter()):
+        for child in list(parent):
+            if child is keep or not _is_element(child):
+                continue
+            if mapped_webhook_id(child.text) == str(webhook_id):
+                _remove_child(parent, child)
+                removed += 1
+    return removed
+
+
+def describe_button(button, longpress=False):
+    return f"{button}{' (long press)' if longpress else ''}"
+
+
+def map_button(webhook_id, button, button_type, longpress=False):
+    """Map a button to a webhook (replacing this webhook's previous button).
+    Returns True only if gen.xml now holds the mapping."""
+    dialog = xbmcgui.Dialog()
     # Writing gen.xml is outside our profile - requires explicit user opt-in.
     if not ensure_keymap_consent():
-        return None
-    root = load_gen_xml()
-    action = f'RunScript({ADDON_ID},{webhook_id})'
-    
-    # Use keyboard section for raw button codes with id attribute
-    if button.isdigit() and int(button) > 1000:
-        # Ensure the structure exists: keymap -> global -> keyboard
-        global_elem = get_or_create(root, 'global')
-        keyboard_elem = get_or_create(global_elem, 'keyboard')
-        
-        # Check if key with this id AND same longpress mode already exists
-        for key_elem in keyboard_elem.findall('key'):
-            if key_elem.get('id') == button:
-                existing_longpress = key_elem.get('mod') == 'longpress'
-                if existing_longpress == longpress:
-                    # Same button with same longpress mode already exists
-                    if key_elem.text and ADDON_ID in key_elem.text:
-                        xbmc.log(f"[Webhook Runner] Warning: Button {button} ({'longpress' if longpress else 'press'}) already mapped to webhook runner", xbmc.LOGWARNING)
-                    return key_elem.text  # Return existing mapping
-        
-        # Create new key element with id attribute
-        key_elem = ET.SubElement(keyboard_elem, 'key')
-        key_elem.set('id', button)
+        dialog.notification('Not mapped', 'Keymap permission was not given',
+                            xbmcgui.NOTIFICATION_WARNING, 3000)
+        return False
+    try:
+        root = load_gen_xml()
+    except KeymapError as e:
+        _keymap_error(e)
+        return False
+
+    parent = _slot_parent(root, button, button_type, create=True)
+    existing = next((e for e in parent if _slot_matches(e, button, longpress)), None)
+    if existing is not None and mapped_webhook_id(existing.text) != str(webhook_id):
+        if not dialog.yesno('Button Already Mapped',
+                            f'{describe_button(button, longpress)} is already mapped to:\n'
+                            f'{(existing.text or "").strip()}\n\n'
+                            f'Replace it with this webhook?'):
+            return False
+        _remove_child(parent, existing)
+        existing = None
+
+    # One button per webhook: drop this webhook's other mappings.
+    _remove_webhook_elements(root, webhook_id, keep=existing)
+
+    if existing is None:
+        if is_raw_code(button):
+            existing = _append_child(parent, 'key')
+            existing.set('id', button)
+        else:
+            existing = _append_child(parent, button)
         if longpress:
-            key_elem.set('mod', 'longpress')
-        key_elem.text = action
-        
-    else:
-        # Use regular mapping for standard button names
-        global_elem = get_or_create(root, 'global')
-        device_elem = get_or_create(global_elem, button_type)
-        
-        existing = device_elem.find(button)
-        if existing is not None:
-            # Check if it's already mapped to our webhook runner
-            if existing.text and ADDON_ID in existing.text:
-                xbmc.log(f"[Webhook Runner] Warning: Button {button} already mapped to webhook runner", xbmc.LOGWARNING)
-            return existing.text  # Return existing mapping
-        
-        btn = ET.SubElement(device_elem, button)
-        btn.text = action
-    
-    save_gen_xml(root)
-    xbmc.log(f"[Webhook Runner] Mapped: {button} ({'longpress' if longpress else 'press'}) -> webhook {webhook_id}", xbmc.LOGINFO)
-    return None
+            existing.set('mod', 'longpress')
+    existing.text = webhook_action(webhook_id)
+
+    try:
+        save_gen_xml(root)
+    except Exception as e:
+        xbmc.log(f"[Webhook Runner] Could not write gen.xml: {e}", xbmc.LOGERROR)
+        dialog.notification('Not mapped', str(e)[:40], xbmcgui.NOTIFICATION_ERROR, 4000)
+        return False
+    xbmc.log(f"[Webhook Runner] Mapped: {describe_button(button, longpress)} -> webhook {webhook_id}", xbmc.LOGINFO)
+    return True
 
 
-def remove_from_keymap(button, button_type):
+def unmap_webhook(webhook_id, everywhere=False):
+    """Remove this webhook's button mapping(s). Returns False if gen.xml could
+    not be read/written. everywhere=True also cleans window sections (used on
+    delete, since ids can be reused by a later webhook)."""
     if not os.path.exists(GEN_XML_FILE):
-        return
-    
-    root = load_gen_xml()
-    
-    # Remove from keyboard section if it's a raw button code
-    if button.isdigit() and int(button) > 1000:
-        keyboard_elem = root.find('keyboard')
-        if keyboard_elem is not None:
-            for key_elem in keyboard_elem.findall('key'):
-                if key_elem.get('id') == button and key_elem.text and ADDON_ID in key_elem.text:
-                    keyboard_elem.remove(key_elem)
-                    break
-    else:
-        # Remove from regular sections
-        global_elem = root.find('global')
-        if global_elem is None:
-            return
-        
-        # Remove from both button_type and universalremote sections
-        for section in [button_type, 'universalremote']:
-            device_elem = global_elem.find(section)
-            if device_elem is None:
-                continue
-            
-            btn = device_elem.find(button)
-            if btn is not None and btn.text and ADDON_ID in btn.text:
-                device_elem.remove(btn)
-    
-    save_gen_xml(root)
-    xbmc.log(f"[Webhook Runner] Removed mapping: {button}", xbmc.LOGINFO)
+        return True
+    try:
+        root = load_gen_xml()
+    except KeymapError as e:
+        _keymap_error(e)
+        return False
+    if not _remove_webhook_elements(root, webhook_id, everywhere=everywhere):
+        return True
+    try:
+        save_gen_xml(root)
+    except Exception as e:
+        xbmc.log(f"[Webhook Runner] Could not write gen.xml: {e}", xbmc.LOGERROR)
+        return False
+    xbmc.log(f"[Webhook Runner] Removed mapping for webhook {webhook_id}", xbmc.LOGINFO)
+    return True
 
 
 def get_keymap_mappings():
-    """Get all our webhook mappings from gen.xml."""
+    """Get our webhook mappings from gen.xml's <global> section (where
+    map_button writes them)."""
     mappings = {}
-    
-    if not os.path.exists(GEN_XML_FILE):
-        return mappings
-    
     try:
-        tree = ET.parse(GEN_XML_FILE)
-        root = tree.getroot()
-    except:
+        root = load_gen_xml()
+    except KeymapError:
         return mappings
-    
-    # Check keyboard section for raw button codes
-    keyboard_elem = root.find('keyboard')
-    if keyboard_elem is not None:
-        for key_elem in keyboard_elem.findall('key'):
-            if key_elem.text and ADDON_ID in key_elem.text:
-                button_id = key_elem.get('id')
-                if button_id:
-                    try:
-                        wh_id = key_elem.text.split(',')[1].rstrip(')')
-                        longpress = key_elem.get('mod') == 'longpress'
-                        # Create unique key for webhook mapping including longpress status
-                        map_key = f"{wh_id}_{button_id}_{'longpress' if longpress else 'press'}"
-                        mappings[wh_id] = {
-                            'button': button_id, 
-                            'button_type': 'keyboard',
-                            'longpress': longpress
-                        }
-                    except:
-                        pass
-    
-    # Check global section for regular mappings
     global_elem = root.find('global')
-    if global_elem is not None:
-        for device_type in ['remote', 'keyboard', 'universalremote']:
-            device_elem = global_elem.find(device_type)
-            if device_elem is None:
+    if global_elem is None:
+        return mappings
+    for device_elem in global_elem:
+        if not _is_element(device_elem):
+            continue
+        for btn in device_elem:
+            if not _is_element(btn):
                 continue
-            for btn in device_elem:
-                if btn.text and ADDON_ID in btn.text:
-                    try:
-                        wh_id = btn.text.split(',')[1].rstrip(')')
-                        if wh_id not in mappings:
-                            mappings[wh_id] = {'button': btn.tag, 'button_type': device_type, 'longpress': False}
-                    except:
-                        pass
-    
+            wh_id = mapped_webhook_id(btn.text)
+            if wh_id is None or wh_id in mappings:
+                continue
+            button = btn.get('id') if btn.tag == 'key' and btn.get('id') else btn.tag
+            mappings[wh_id] = {
+                'button': button,
+                'button_type': device_elem.tag,
+                'longpress': btn.get('mod') == 'longpress',
+            }
     return mappings
 
 
@@ -671,10 +729,10 @@ def show_main_menu():
         keymap = get_keymap_mappings()
         
         # Update with keymap data
+        # gen.xml is the source of truth for which button runs a webhook.
         for wh in webhooks:
-            if wh['id'] in keymap:
-                wh['button'] = keymap[wh['id']]['button']
-                wh['button_type'] = keymap[wh['id']]['button_type']
+            m = keymap.get(wh['id'])
+            wh['button'] = describe_button(m['button'], m['longpress']) if m else None
         
         items = []
         for wh in webhooks:
@@ -730,27 +788,10 @@ def add_webhook_dialog():
             else:
                 button, button_type, longpress = result
                 
-            if button:
-                # Check if button is already mapped to any webhook runner action
-                existing_mapping = add_to_keymap(button, button_type, new_id, longpress)
-                if existing_mapping:
-                    if dialog.yesno('Button Already Mapped', 
-                                  f'Button {button} is already mapped.\n\n'
-                                  f'Existing: {existing_mapping}\n\n'
-                                  f'Replace with webhook {new_id}?'):
-                        # Remove existing mapping by finding the webhook ID
-                        try:
-                            existing_wh_id = existing_mapping.split(',')[1].rstrip(')')
-                            remove_from_keymap(button, button_type)
-                            # Now add the new mapping
-                            add_to_keymap(button, button_type, new_id, longpress)
-                        except:
-                            pass
-                    else:
-                        return
-                
+            if button and map_button(new_id, button, button_type, longpress):
                 update_webhook(new_id, button=button, button_type=button_type)
-                dialog.notification('Mapped', f'{name} → {button}', xbmcgui.NOTIFICATION_INFO, 2000)
+                dialog.notification('Mapped', f'{name} → {describe_button(button, longpress)}',
+                                    xbmcgui.NOTIFICATION_INFO, 2000)
 
 
 def edit_webhook_dialog(webhook_id):
@@ -767,9 +808,8 @@ def edit_webhook_dialog(webhook_id):
         name = wh.get('name', '')
         url = wh.get('url', '')
         enabled = wh.get('enabled', True)
-        button = mapping['button'] if mapping else None
-        button_type = mapping['button_type'] if mapping else 'remote'
-        
+        button = describe_button(mapping['button'], mapping['longpress']) if mapping else None
+
         url_short = url if len(url) <= 35 else url[:35] + '...'
         
         items = [
@@ -820,45 +860,23 @@ def edit_webhook_dialog(webhook_id):
                 else:
                     new_button, new_type, longpress = result
                     
-                if new_button:
-                    # Check if button is already mapped to any webhook runner action
-                    existing_mapping = add_to_keymap(new_button, new_type, webhook_id, longpress)
-                    if existing_mapping:
-                        if dialog.yesno('Button Already Mapped', 
-                                      f'Button {new_button} is already mapped.\n\n'
-                                      f'Existing: {existing_mapping}\n\n'
-                                      f'Replace with webhook {webhook_id}?'):
-                            # Remove existing mapping by finding the webhook ID
-                            try:
-                                existing_wh_id = existing_mapping.split(',')[1].rstrip(')')
-                                remove_from_keymap(new_button, new_type)
-                                # Now add the new mapping
-                                add_to_keymap(new_button, new_type, webhook_id, longpress)
-                            except:
-                                pass
-                        else:
-                            continue
-                    
-                    # Remove old button mapping for this webhook
-                    if button:
-                        remove_from_keymap(button, button_type)
-                    
+                # map_button replaces this webhook's previous button itself,
+                # so remapping to the same button keeps it mapped.
+                if new_button and map_button(webhook_id, new_button, new_type, longpress):
                     update_webhook(webhook_id, button=new_button, button_type=new_type)
-                    dialog.notification('Mapped', f'{name} → {new_button}', xbmcgui.NOTIFICATION_INFO, 2000)
-        
+                    dialog.notification('Mapped', f'{name} → {describe_button(new_button, longpress)}',
+                                        xbmcgui.NOTIFICATION_INFO, 2000)
+
         elif 'Remove Button' in selected:
-            if button:
-                remove_from_keymap(button, button_type)
+            if button and unmap_webhook(webhook_id):
                 update_webhook(webhook_id, button=None)
                 dialog.notification('Removed', 'Button removed', xbmcgui.NOTIFICATION_INFO, 2000)
-        
+
         elif 'Test' in selected:
             run_webhook(webhook_id)
-        
+
         elif 'Delete' in selected:
             if dialog.yesno('Delete', f'Delete "{name}"?'):
-                if button:
-                    remove_from_keymap(button, button_type)
                 delete_webhook(webhook_id)
                 return
 
