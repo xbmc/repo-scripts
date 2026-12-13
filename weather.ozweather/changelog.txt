@@ -1,3 +1,14 @@
+v3.0.0 (2026-12-11)
+- Use the BOM's new API (api.bom.gov.au), as the BOM has blocked the classic API (api.weather.bom.gov.au).  Existing locations are switched over automatically
+- Weather data now comes from the BOM's new API, then the classic API, then the BOM's FTP products, then Open-Meteo (when none of the BOM's sources are available) - each part (observations, forecast, warnings) separately, so e.g. if just the new API's observations fail, they come from the FTP products.  A note (WeatherSourceNote) shows when a fallback is in use, e.g. '(via BOM FTP)' or '(observations via BOM FTP)'
+- The BOM FTP fallback works from just the location's coordinates, and includes the extended forecast text, fire danger and UV
+- Faster updates - responses are cached, requests made in parallel, and a failing source is skipped for 15 minutes
+- Location search now uses the BOM's new API (with the classic API, then Open-Meteo, as fallbacks)
+- New Troubleshooting setting to force a specific weather data source
+- Warnings and fire danger from the new API, and dew point and pressure from the FTP products
+- New labels for skinning: WeatherSource, WeatherSourceNote, LocationPlaceID
+- Extended features (radar, ABC weather video) are now on by default for new installs
+
 v2.2.2 (2026-08-26)
 - Fix blank Outlook/Condition text on any day where the BOM omits short_text (falls back to the first sentence of extended_text, then the icon descriptor)
 

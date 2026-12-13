@@ -25,6 +25,26 @@ from bossanova808.logger import Logger
 from resources.lib.store import Store
 
 
+def _make_folder(path, attempts=20):
+    """
+    Create the folder if it does not yet exist, retrying briefly (stopping if Kodi is shutting down)
+
+    :param path: the folder to create
+    :param attempts: how many times to try, 0.1 seconds apart
+    :return: True if the folder exists
+    """
+    monitor = xbmc.Monitor()
+    for _ in range(attempts):
+        if xbmcvfs.exists(os.path.join(path, '')):
+            return True
+        if xbmcvfs.mkdirs(path):
+            Logger.debug("Successfully created " + path)
+            return True
+        if monitor.waitForAbort(0.1):
+            break
+    return False
+
+
 def _download_to_path(url, dst_path, timeout=15):
     """
     Download from URL to destination path atomically with proper cleanup.
@@ -192,39 +212,13 @@ def build_images(radar_code, path, loop_path):
     for file in current_files:
         os.rename(file, os.path.dirname(file) + "/" + time_now + "." + os.path.basename(file)[13:])
 
-    # create the folder for the backgrounds path if it does not yet exist
-    if not os.path.exists(path):
-        attempts = 0
-        success = False
-        while not success and (attempts < 20):
-            # noinspection PyBroadException
-            try:
-                os.makedirs(path)
-                success = True
-                Logger.debug("Successfully created " + path)
-            except:
-                attempts += 1
-                time.sleep(0.1)
-        if not success:
-            Logger.error("ERROR: Failed to create directory for radar background images!")
-            return
-
-    # ...and create the folder for the radar loop if it does not yet exist
-    if not os.path.exists(loop_path):
-        attempts = 0
-        success = False
-        while not success and (attempts < 20):
-            # noinspection PyBroadException
-            try:
-                os.makedirs(loop_path)
-                success = True
-                Logger.debug("Successfully created " + loop_path)
-            except:
-                attempts += 1
-                time.sleep(0.1)
-        if not success:
-            Logger.error("ERROR: Failed to create directory for loop images!")
-            return
+    # create the folders for the backgrounds and the radar loop if they do not yet exist
+    if not _make_folder(path):
+        Logger.error("ERROR: Failed to create directory for radar background images!")
+        return
+    if not _make_folder(loop_path):
+        Logger.error("ERROR: Failed to create directory for loop images!")
+        return
 
     # If for any reason we're missing any background images, this will go get them...
     prepare_backgrounds(radar_code, path)
@@ -247,8 +241,9 @@ def build_images(radar_code, path, loop_path):
                 break
         except ftplib.all_errors as e:
             last_err = e
-            # 0.5s, 1s, 2s
-            time.sleep(0.5 * (2 ** attempt))
+            # 0.5s, 1s, 2s (stopping if Kodi is shutting down)
+            if xbmc.Monitor().waitForAbort(0.5 * (2 ** attempt)):
+                return
     else:
         Logger.error(f"Failed after 3 attempts to connect/list BOM FTP: {last_err}")
         return
