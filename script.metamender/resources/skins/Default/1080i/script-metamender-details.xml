@@ -187,7 +187,8 @@
             </control>
 
             <!-- Right: the focused entry's story. A field's whole value sits
-                 in its own box; the Ids entry has none. -->
+                 in its own box; the Ids entry has none. An art row shows its
+                 current image at the box's right, beside a narrower value. -->
             <control type="group">
                 <left>580</left><top>156</top><width>870</width><height>570</height>
                 <control type="image">
@@ -209,10 +210,25 @@
                     </control>
                     <control type="textbox">
                         <left>40</left><top>86</top><width>790</width><height>192</height>
+                        <visible>String.IsEmpty(Window.Property(MM.RowImage))</visible>
                         <font>font12</font>
                         <textcolor>FFF1F3F5</textcolor>
                         <autoscroll delay="5000" time="2000" repeat="8000">true</autoscroll>
                         <label>$INFO[Window.Property(MM.RowValue)]</label>
+                    </control>
+                    <control type="textbox">
+                        <left>40</left><top>86</top><width>440</width><height>192</height>
+                        <visible>!String.IsEmpty(Window.Property(MM.RowImage))</visible>
+                        <font>font12</font>
+                        <textcolor>FFF1F3F5</textcolor>
+                        <autoscroll delay="5000" time="2000" repeat="8000">true</autoscroll>
+                        <label>$INFO[Window.Property(MM.RowValue)]</label>
+                    </control>
+                    <control type="image">
+                        <left>500</left><top>86</top><width>330</width><height>192</height>
+                        <visible>!String.IsEmpty(Window.Property(MM.RowImage))</visible>
+                        <aspectratio align="right" aligny="center">keep</aspectratio>
+                        <texture background="true">$INFO[Window.Property(MM.RowImage)]</texture>
                     </control>
                     <control type="textbox">
                         <left>28</left><top>312</top><width>814</width><height>240</height>
@@ -232,20 +248,26 @@
                 </control>
             </control>
 
-            <!-- Restore or unlock (only when the focused row has one), Update
-                 now and Close, centred together. -->
+            <!-- The focused row's actions (31, 34, 35, each shown only when
+                 the row has that many, and as wide as its label), Update now
+                 and Close, centred together. font12 and the narrow fixed
+                 buttons keep the longest row, a locked art row with Restore
+                 original, Let MetaMender update this again and Choose image,
+                 inside the bar: a grouplist that overflows scrolls Close out
+                 of sight. -->
             <control type="grouplist" id="9001">
-                <left>50</left><top>766</top><width>1400</width><height>72</height>
+                <left>20</left><top>766</top><width>1460</width><height>72</height>
                 <onup>50</onup>
                 <onleft>50</onleft>
                 <orientation>horizontal</orientation>
                 <align>center</align>
-                <itemgap>28</itemgap>
+                <itemgap>20</itemgap>
                 <control type="button" id="31">
-                    <width>640</width><height>72</height>
+                    <width min="220">auto</width><height>72</height>
                     <visible>!String.IsEmpty(Window.Property(MM.RowAction))</visible>
+                    <textoffsetx>24</textoffsetx>
                     <align>center</align><aligny>center</aligny>
-                    <font>font13</font>
+                    <font>font12</font>
                     <textcolor>FFF1F3F5</textcolor>
                     <focusedcolor>$INFO[Window(Home).Property(MetaMender.ButtonTextFocused)]</focusedcolor>
                     <pulseonselect>false</pulseonselect>
@@ -253,10 +275,36 @@
                     <texturenofocus border="20" colordiffuse="FF2A2F38">metamender/button.png</texturenofocus>
                     <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(MetaMender.ButtonFocus)]">metamender/button.png</texturefocus>
                 </control>
-                <control type="button" id="32">
-                    <width>260</width><height>72</height>
+                <control type="button" id="34">
+                    <width min="220">auto</width><height>72</height>
+                    <visible>!String.IsEmpty(Window.Property(MM.RowAction2))</visible>
+                    <textoffsetx>24</textoffsetx>
                     <align>center</align><aligny>center</aligny>
-                    <font>font13</font>
+                    <font>font12</font>
+                    <textcolor>FFF1F3F5</textcolor>
+                    <focusedcolor>$INFO[Window(Home).Property(MetaMender.ButtonTextFocused)]</focusedcolor>
+                    <pulseonselect>false</pulseonselect>
+                    <label>$INFO[Window.Property(MM.RowAction2)]</label>
+                    <texturenofocus border="20" colordiffuse="FF2A2F38">metamender/button.png</texturenofocus>
+                    <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(MetaMender.ButtonFocus)]">metamender/button.png</texturefocus>
+                </control>
+                <control type="button" id="35">
+                    <width min="220">auto</width><height>72</height>
+                    <visible>!String.IsEmpty(Window.Property(MM.RowAction3))</visible>
+                    <textoffsetx>24</textoffsetx>
+                    <align>center</align><aligny>center</aligny>
+                    <font>font12</font>
+                    <textcolor>FFF1F3F5</textcolor>
+                    <focusedcolor>$INFO[Window(Home).Property(MetaMender.ButtonTextFocused)]</focusedcolor>
+                    <pulseonselect>false</pulseonselect>
+                    <label>$INFO[Window.Property(MM.RowAction3)]</label>
+                    <texturenofocus border="20" colordiffuse="FF2A2F38">metamender/button.png</texturenofocus>
+                    <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(MetaMender.ButtonFocus)]">metamender/button.png</texturefocus>
+                </control>
+                <control type="button" id="32">
+                    <width>220</width><height>72</height>
+                    <align>center</align><aligny>center</aligny>
+                    <font>font12</font>
                     <textcolor>FFF1F3F5</textcolor>
                     <focusedcolor>$INFO[Window(Home).Property(MetaMender.ButtonTextFocused)]</focusedcolor>
                     <pulseonselect>false</pulseonselect>
@@ -265,9 +313,9 @@
                     <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(MetaMender.ButtonFocus)]">metamender/button.png</texturefocus>
                 </control>
                 <control type="button" id="33">
-                    <width>260</width><height>72</height>
+                    <width>220</width><height>72</height>
                     <align>center</align><aligny>center</aligny>
-                    <font>font13</font>
+                    <font>font12</font>
                     <textcolor>FFF1F3F5</textcolor>
                     <focusedcolor>$INFO[Window(Home).Property(MetaMender.ButtonTextFocused)]</focusedcolor>
                     <pulseonselect>false</pulseonselect>

@@ -1004,6 +1004,14 @@ def _tracker_facts(
     return holders, names, set_moves, merged
 
 
+def member_files_after(
+    member_files: tuple[str, ...], moved_in: list[dict[str, Any]],
+) -> tuple[str, ...]:
+    """A set's member files once ``moved_in`` (Kodi movies) are moved into
+    it, sorted: what its NFO state is read from (set_nfo_state)."""
+    return tuple(sorted(set(member_files) | {str(m.get("file") or "") for m in moved_in}))
+
+
 def describe_set(setid: int, libraries: LibraryConfig, tracker: Any) -> Optional[SetPlan]:
     """The plan of one Kodi set as the next scan would make it, for Details
     and Update now; None when Kodi has no such set.
@@ -1028,6 +1036,16 @@ def describe_set(setid: int, libraries: LibraryConfig, tracker: Any) -> Optional
     plans, moves = plan_sets(kodi_sets, members, libraries, collections, holders, names,
                              set_moves, merged_names=merged)
     plan = next(p for p in plans if p.setid == setid)
+    # The member files the set pass reads the NFO state from: the merge
+    # moves the duplicates' movies in before the set is scanned. A movie
+    # the pass would join to the set from no set at all is not counted:
+    # finding it can take TMDB requests, and the set pass lists the set
+    # again from Kodi once it has joined.
+    by_movieid = {int(m.get("movieid") or 0): m for m in members}
+    moved_in = [by_movieid[m.movieid] for m in moves
+                if m.to_setid == setid and m.movieid in by_movieid]
+    if moved_in:
+        plan = replace(plan, member_files=member_files_after(plan.member_files, moved_in))
     if plan.reason == LEFT_DUPLICATE and not any(m.from_setid == setid for m in moves):
         return replace(plan, reason=LEFT_SHARED)
     if plan.reason != LEFT_SHARED:
@@ -1174,8 +1192,7 @@ def prepare_sets(
             file=plan.file,
             premiered=max([plan.premiered] + [str(m.get("premiered") or "") for m in joined]),
             collection_id=plan.collection_id,
-            member_files=tuple(sorted(set(plan.member_files) | {
-                str(m.get("file") or "") for m in joined})),
+            member_files=member_files_after(plan.member_files, joined),
         )
         items.append(item)
     return items

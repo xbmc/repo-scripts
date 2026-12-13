@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Choose image picker: the slot's candidates on the left, grouped by
+     language under headings, a large preview of the selected one on the
+     right, "Use this image" and Close below. Same rules as the details
+     window: every control inline, fonts font10/12/13, textures white and
+     tinted here, accent colours from the Home window properties. The
+     list's items carry a "heading" property for the group headings, which
+     are drawn without a row box and stepped over in Python; the preview
+     pane reads the selected item's properties, so moving through the list
+     needs no Python. Window.Property(MM.Wide) switches the preview to a
+     wide image on top with the details under it. Each note under the
+     heading is one line: for each note past the first
+     (Window.Property(MM.NoteLines)) everything under the notes moves down
+     a line, the panel grows by one and the dialog moves up by half, so
+     with one note or none the window keeps its size. -->
+<window>
+    <zorder>2</zorder>
+    <defaultcontrol always="true">50</defaultcontrol>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="E6060607">metamender/white.png</texture>
+            <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+            <animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+        </control>
+        <control type="group">
+            <left>210</left><top>100</top><width>1500</width><height>880</height>
+            <animation effect="slide" end="0,-17" time="0" condition="String.IsEqual(Window.Property(MM.NoteLines),2)">Conditional</animation>
+            <animation effect="slide" end="0,-34" time="0" condition="String.IsEqual(Window.Property(MM.NoteLines),3)">Conditional</animation>
+            <animation type="WindowOpen" reversible="false">
+                <effect type="fade" start="0" end="100" time="300" delay="100"/>
+                <effect type="zoom" start="96" end="100" center="auto" tween="sine" easing="out" time="300" delay="100"/>
+            </animation>
+            <animation type="WindowClose" reversible="false">
+                <effect type="zoom" start="100" end="96" center="auto" tween="sine" easing="out" time="200"/>
+                <effect type="fade" start="100" end="0" tween="cubic" easing="out" time="200"/>
+            </animation>
+            <control type="image">
+                <left>0</left><top>0</top><width>1500</width><height>880</height>
+                <visible>!String.IsEqual(Window.Property(MM.NoteLines),2) + !String.IsEqual(Window.Property(MM.NoteLines),3)</visible>
+                <texture border="20" colordiffuse="FF1A1D23">metamender/panel.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1500</width><height>880</height>
+                <visible>!String.IsEqual(Window.Property(MM.NoteLines),2) + !String.IsEqual(Window.Property(MM.NoteLines),3)</visible>
+                <texture border="20" colordiffuse="$INFO[Window(Home).Property(MetaMender.Accent)]">metamender/frame.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1500</width><height>914</height>
+                <visible>String.IsEqual(Window.Property(MM.NoteLines),2)</visible>
+                <texture border="20" colordiffuse="FF1A1D23">metamender/panel.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1500</width><height>914</height>
+                <visible>String.IsEqual(Window.Property(MM.NoteLines),2)</visible>
+                <texture border="20" colordiffuse="$INFO[Window(Home).Property(MetaMender.Accent)]">metamender/frame.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1500</width><height>948</height>
+                <visible>String.IsEqual(Window.Property(MM.NoteLines),3)</visible>
+                <texture border="20" colordiffuse="FF1A1D23">metamender/panel.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1500</width><height>948</height>
+                <visible>String.IsEqual(Window.Property(MM.NoteLines),3)</visible>
+                <texture border="20" colordiffuse="$INFO[Window(Home).Property(MetaMender.Accent)]">metamender/frame.png</texture>
+            </control>
+
+            <!-- Header: the badge, the art type and the item, the count and
+                 the sites under it, and the notes (a site that failed, why
+                 there is no "MetaMender's pick"). -->
+            <control type="grouplist">
+                <left>50</left><top>30</top><width>1400</width><height>56</height>
+                <orientation>horizontal</orientation>
+                <itemgap>16</itemgap>
+                <usecontrolcoords>true</usecontrolcoords>
+                <control type="group">
+                    <top>6</top><width>44</width><height>44</height>
+                    <control type="image"><width>44</width><height>44</height><texture colordiffuse="$INFO[Window(Home).Property(MetaMender.Accent)]">metamender/badge.png</texture></control>
+                    <control type="image"><width>44</width><height>44</height><texture colordiffuse="FF060607">metamender/pulse.png</texture></control>
+                </control>
+                <control type="label">
+                    <width>1320</width><height>56</height>
+                    <aligny>center</aligny>
+                    <font>font13</font>
+                    <textcolor>$INFO[Window(Home).Property(MetaMender.Accent)]</textcolor>
+                    <label>[B]$INFO[Window.Property(MM.Heading)][/B]</label>
+                </control>
+            </control>
+            <control type="label">
+                <left>110</left><top>84</top><width>1340</width><height>34</height>
+                <aligny>center</aligny>
+                <font>font10</font>
+                <textcolor>FFA8AEB8</textcolor>
+                <label>$INFO[Window.Property(MM.Sub)]</label>
+            </control>
+            <control type="textbox">
+                <left>110</left><top>120</top><width>1340</width><height>126</height>
+                <visible>!String.IsEmpty(Window.Property(MM.Notes))</visible>
+                <font>font10</font>
+                <textcolor>FFCFD3DA</textcolor>
+                <label>$INFO[Window.Property(MM.Notes)]</label>
+            </control>
+            <!-- Everything under the notes, moved down a line for each
+                 note past the first. -->
+            <control type="group">
+                <animation effect="slide" end="0,34" time="0" condition="String.IsEqual(Window.Property(MM.NoteLines),2)">Conditional</animation>
+                <animation effect="slide" end="0,68" time="0" condition="String.IsEqual(Window.Property(MM.NoteLines),3)">Conditional</animation>
+                <control type="image">
+                    <left>50</left><top>186</top><width>1400</width><height>3</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(MetaMender.Accent)]">metamender/divider.png</texture>
+                    <animation effect="fade" start="70" end="70" time="0" condition="true">Conditional</animation>
+                </control>
+
+                <!-- Left: the candidates under their language headings. -->
+                <control type="list" id="50">
+                    <left>50</left><top>206</top><width>560</width><height>540</height>
+                    <onright>31</onright>
+                    <ondown>9001</ondown>
+                    <onleft>noop</onleft>
+                    <onup>noop</onup>
+                    <scrolltime tween="sine" easing="out">200</scrolltime>
+                    <orientation>vertical</orientation>
+                    <!-- One layout per state, a heading and a row told apart by
+                         ListItem.Property(heading) on each control, as in the
+                         details window. -->
+                    <itemlayout height="90">
+                        <control type="label">
+                            <left>10</left><top>40</top><width>540</width><height>46</height>
+                            <visible>!String.IsEmpty(ListItem.Property(heading))</visible>
+                            <aligny>center</aligny>
+                            <font>font10</font>
+                            <textcolor>$INFO[Window(Home).Property(MetaMender.Accent)]</textcolor>
+                            <label>[B][UPPERCASE]$INFO[ListItem.Label][/UPPERCASE][/B]</label>
+                        </control>
+                        <control type="group">
+                            <visible>String.IsEmpty(ListItem.Property(heading))</visible>
+                            <control type="image">
+                                <left>0</left><top>4</top><width>560</width><height>82</height>
+                                <texture border="20" colordiffuse="FF222731">metamender/button.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>12</left><top>12</top><width>112</width><height>66</height>
+                                <aspectratio align="center" aligny="center">keep</aspectratio>
+                                <texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="label">
+                                <left>140</left><top>10</top><width>230</width><height>36</height>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFF1F3F5</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>330</left><top>10</top><width>210</width><height>36</height>
+                                <align>right</align><aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>FF7D8592</textcolor>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                            <control type="label">
+                                <left>140</left><top>46</top><width>400</width><height>32</height>
+                                <aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>$INFO[Window(Home).Property(MetaMender.Accent)]</textcolor>
+                                <label>$INFO[ListItem.Property(MM.Markers)]</label>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout height="90">
+                        <control type="label">
+                            <left>10</left><top>40</top><width>540</width><height>46</height>
+                            <visible>!String.IsEmpty(ListItem.Property(heading))</visible>
+                            <aligny>center</aligny>
+                            <font>font10</font>
+                            <textcolor>$INFO[Window(Home).Property(MetaMender.Accent)]</textcolor>
+                            <label>[B][UPPERCASE]$INFO[ListItem.Label][/UPPERCASE][/B]</label>
+                        </control>
+                        <!-- The selected row: the button colour while the list has
+                             focus, a lighter row while the buttons have it. -->
+                        <control type="group">
+                            <visible>String.IsEmpty(ListItem.Property(heading))</visible>
+                            <control type="image">
+                                <left>0</left><top>4</top><width>560</width><height>82</height>
+                                <texture border="20" colordiffuse="FF353B47">metamender/button.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>0</left><top>4</top><width>560</width><height>82</height>
+                                <visible>Control.HasFocus(50)</visible>
+                                <texture border="20" colordiffuse="$INFO[Window(Home).Property(MetaMender.ButtonFocus)]">metamender/button.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>12</left><top>12</top><width>112</width><height>66</height>
+                                <aspectratio align="center" aligny="center">keep</aspectratio>
+                                <texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+                            </control>
+                            <control type="label">
+                                <left>140</left><top>10</top><width>230</width><height>36</height>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFF1F3F5</textcolor>
+                                <visible>!Control.HasFocus(50)</visible>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>140</left><top>10</top><width>230</width><height>36</height>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>$INFO[Window(Home).Property(MetaMender.ButtonTextFocused)]</textcolor>
+                                <visible>Control.HasFocus(50)</visible>
+                                <label>[B]$INFO[ListItem.Label][/B]</label>
+                            </control>
+                            <control type="label">
+                                <left>330</left><top>10</top><width>210</width><height>36</height>
+                                <align>right</align><aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>FFA8AEB8</textcolor>
+                                <visible>!Control.HasFocus(50)</visible>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                            <control type="label">
+                                <left>330</left><top>10</top><width>210</width><height>36</height>
+                                <align>right</align><aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>$INFO[Window(Home).Property(MetaMender.ButtonTextFocused)]</textcolor>
+                                <visible>Control.HasFocus(50)</visible>
+                                <label>$INFO[ListItem.Label2]</label>
+                            </control>
+                            <control type="label">
+                                <left>140</left><top>46</top><width>400</width><height>32</height>
+                                <aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>$INFO[Window(Home).Property(MetaMender.Accent)]</textcolor>
+                                <visible>!Control.HasFocus(50)</visible>
+                                <label>$INFO[ListItem.Property(MM.Markers)]</label>
+                            </control>
+                            <control type="label">
+                                <left>140</left><top>46</top><width>400</width><height>32</height>
+                                <aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>$INFO[Window(Home).Property(MetaMender.ButtonTextFocused)]</textcolor>
+                                <visible>Control.HasFocus(50)</visible>
+                                <label>$INFO[ListItem.Property(MM.Markers)]</label>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+
+                <!-- Right: the selected candidate at full size, with its
+                     language, site, score and size, and its markers. -->
+                <control type="group">
+                    <left>640</left><top>206</top><width>810</width><height>540</height>
+                    <control type="image">
+                        <left>0</left><top>0</top><width>810</width><height>540</height>
+                        <texture border="20" colordiffuse="FF222731">metamender/panel.png</texture>
+                    </control>
+                    <!-- Tall art: the image on the left, the details beside it. -->
+                    <control type="group">
+                        <visible>String.IsEmpty(Window.Property(MM.Wide))</visible>
+                        <control type="image">
+                            <left>20</left><top>20</top><width>340</width><height>500</height>
+                            <aspectratio align="center" aligny="center">keep</aspectratio>
+                            <texture background="true">$INFO[Container(50).ListItem.Property(MM.Preview)]</texture>
+                        </control>
+                        <!-- A grouplist, so a detail the row lacks (a TMDB
+                             image has no size, most rows no marker) leaves no
+                             gap. -->
+                        <control type="grouplist">
+                            <left>390</left><top>24</top><width>400</width><height>496</height>
+                            <orientation>vertical</orientation>
+                            <itemgap>4</itemgap>
+                            <usecontrolcoords>true</usecontrolcoords>
+                            <control type="label">
+                                <width>400</width><height>44</height>
+                                <aligny>center</aligny>
+                                <font>font13</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>[B]$INFO[Container(50).ListItem.Property(MM.Lang)][/B]</label>
+                            </control>
+                            <control type="label">
+                                <width>400</width><height>36</height>
+                                <visible>!String.IsEmpty(Container(50).ListItem.Property(MM.Source))</visible>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFCFD3DA</textcolor>
+                                <label>$INFO[Container(50).ListItem.Property(MM.Source)]</label>
+                            </control>
+                            <control type="label">
+                                <width>400</width><height>36</height>
+                                <visible>!String.IsEmpty(Container(50).ListItem.Property(MM.Score))</visible>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFCFD3DA</textcolor>
+                                <label>$INFO[Container(50).ListItem.Property(MM.Score)]</label>
+                            </control>
+                            <control type="label">
+                                <width>400</width><height>36</height>
+                                <visible>!String.IsEmpty(Container(50).ListItem.Property(MM.Size))</visible>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFCFD3DA</textcolor>
+                                <label>$INFO[Container(50).ListItem.Property(MM.Size)]</label>
+                            </control>
+                            <!-- Space between the details and the markers. -->
+                            <control type="label">
+                                <width>400</width><height>12</height>
+                                <visible>!String.IsEmpty(Container(50).ListItem.Property(MM.Markers))</visible>
+                                <label></label>
+                            </control>
+                            <control type="label">
+                                <width>400</width><height>36</height>
+                                <visible>!String.IsEmpty(Container(50).ListItem.Property(MM.Now))</visible>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>$INFO[Window(Home).Property(MetaMender.Accent)]</textcolor>
+                                <label>[B]$INFO[Container(50).ListItem.Property(MM.Now)][/B]</label>
+                            </control>
+                            <control type="label">
+                                <width>400</width><height>36</height>
+                                <visible>!String.IsEmpty(Container(50).ListItem.Property(MM.Pick))</visible>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>$INFO[Window(Home).Property(MetaMender.Accent)]</textcolor>
+                                <label>[B]$INFO[Container(50).ListItem.Property(MM.Pick)][/B]</label>
+                            </control>
+                        </control>
+                    </control>
+                    <!-- Wide art: the image across the top, the details under it. -->
+                    <control type="group">
+                        <visible>!String.IsEmpty(Window.Property(MM.Wide))</visible>
+                        <control type="image">
+                            <left>20</left><top>20</top><width>770</width><height>420</height>
+                            <aspectratio align="center" aligny="center">keep</aspectratio>
+                            <texture background="true">$INFO[Container(50).ListItem.Property(MM.Preview)]</texture>
+                        </control>
+                        <control type="label">
+                            <left>28</left><top>452</top><width>754</width><height>36</height>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>FFCFD3DA</textcolor>
+                            <label>[B]$INFO[Container(50).ListItem.Property(MM.Lang)][/B]$INFO[Container(50).ListItem.Property(MM.Source),   ·   ]$INFO[Container(50).ListItem.Property(MM.Score),   ·   ]$INFO[Container(50).ListItem.Property(MM.Size),   ·   ]</label>
+                        </control>
+                        <control type="label">
+                            <left>28</left><top>490</top><width>754</width><height>36</height>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>$INFO[Window(Home).Property(MetaMender.Accent)]</textcolor>
+                            <label>[B]$INFO[Container(50).ListItem.Property(MM.Markers)][/B]</label>
+                        </control>
+                    </control>
+                </control>
+
+                <!-- Use this image and Close, centred. -->
+                <control type="grouplist" id="9001">
+                    <left>20</left><top>766</top><width>1460</width><height>72</height>
+                    <onup>50</onup>
+                    <orientation>horizontal</orientation>
+                    <align>center</align>
+                    <itemgap>20</itemgap>
+                    <control type="button" id="31">
+                        <width min="300">auto</width><height>72</height>
+                        <onleft>50</onleft>
+                        <textoffsetx>36</textoffsetx>
+                        <align>center</align><aligny>center</aligny>
+                        <font>font13</font>
+                        <textcolor>FFF1F3F5</textcolor>
+                        <focusedcolor>$INFO[Window(Home).Property(MetaMender.ButtonTextFocused)]</focusedcolor>
+                        <pulseonselect>false</pulseonselect>
+                        <label>$INFO[Window.Property(MM.Use)]</label>
+                        <texturenofocus border="20" colordiffuse="FF2A2F38">metamender/button.png</texturenofocus>
+                        <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(MetaMender.ButtonFocus)]">metamender/button.png</texturefocus>
+                    </control>
+                    <control type="button" id="33">
+                        <width>260</width><height>72</height>
+                        <align>center</align><aligny>center</aligny>
+                        <font>font13</font>
+                        <textcolor>FFF1F3F5</textcolor>
+                        <focusedcolor>$INFO[Window(Home).Property(MetaMender.ButtonTextFocused)]</focusedcolor>
+                        <pulseonselect>false</pulseonselect>
+                        <label>$INFO[Window.Property(MM.Close)]</label>
+                        <texturenofocus border="20" colordiffuse="FF2A2F38">metamender/button.png</texturenofocus>
+                        <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(MetaMender.ButtonFocus)]">metamender/button.png</texturefocus>
+                    </control>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

@@ -10,12 +10,15 @@ Logging: none (the session logs what it does).
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, Protocol, cast
 
+import xbmc
 import xbmcgui
 
 from resources.lib.ui.details_model import (
+    ACTION_CHOOSE,
     ACTION_KEEP,
     ACTION_RESTORE,
     ACTION_UNLOCK,
@@ -29,8 +32,17 @@ from resources.lib.utils import get_addon, lang
 _XML = "script-metamender-details.xml"
 ROW_LIST = 50
 ROW_ACTION = 31
+ROW_ACTION_2 = 34
+ROW_ACTION_3 = 35
 UPDATE_NOW = 32
 CLOSE = 33
+# The row's buttons in order, each with the property that labels it; an
+# empty label hides the button.
+_ACTION_BUTTONS = {
+    ROW_ACTION: "MM.RowAction",
+    ROW_ACTION_2: "MM.RowAction2",
+    ROW_ACTION_3: "MM.RowAction3",
+}
 
 _ACTION_PREVIOUS_MENU = 10
 _ACTION_NAV_BACK = 92
@@ -38,7 +50,9 @@ _ACTION_NAV_BACK = 92
 _UPWARD = frozenset({3, 5, 104})      # up, page up, wheel up
 _DOWNWARD = frozenset({4, 6, 105})    # down, page down, wheel down
 
-_ACTION_LABELS = {ACTION_RESTORE: 32586, ACTION_UNLOCK: 32587, ACTION_KEEP: 32626}
+_ACTION_LABELS = {
+    ACTION_RESTORE: 32586, ACTION_UNLOCK: 32587, ACTION_KEEP: 32626, ACTION_CHOOSE: 32792,
+}
 # The grey of a label in the right pane's "label  text" lines.
 _LABEL_COLOUR = "FF7D8592"
 
@@ -66,7 +80,8 @@ class SessionLike(Protocol):
 
     def reload(self) -> ViewLike | None: ...
     def update_now(self) -> None: ...
-    def run_action(self, row: DetailRow) -> None: ...
+    def run_action(self, row: DetailRow, action: str) -> None: ...
+    def choose_image(self, row: DetailRow) -> None: ...
 
 
 def list_entries(rows: list[DetailRow]) -> list[ListEntry]:
@@ -99,7 +114,15 @@ def first_field_position(entries: list[ListEntry]) -> int:
     return 0
 
 
-def skip_heading(entries: list[ListEntry], position: int, step: int) -> int:
+class _Entry(Protocol):
+    """A list entry as skip_heading sees it (ListEntry, the art picker's
+    PickerEntry)."""
+
+    @property
+    def heading(self) -> bool: ...
+
+
+def skip_heading(entries: Sequence[_Entry], position: int, step: int) -> int:
     """The row to select when a move left the list on ``position``: past a
     heading in the direction of the move, or back the other way at an end."""
     for direction in (step, -step):
@@ -126,16 +149,56 @@ def _row_lines(row: DetailRow) -> tuple[str, str]:
 
 
 def details_properties(rows: list[DetailRow], focused: int) -> dict[str, str]:
-    """The right pane's window properties for ``rows[focused]``."""
+    """The right pane's window properties for ``rows[focused]``: one button
+    label per action, in order, and the art preview of an art row."""
     row = rows[focused]
     value, lines = _row_lines(row)
-    action = _ACTION_LABELS.get(row.action)
-    return {
+    props = {
         "MM.RowTitle": row.title,
         "MM.RowValue": value,
         "MM.RowLines": lines,
-        "MM.RowAction": lang(action) if action else "",
+        "MM.RowImage": row.image,
     }
+    for index, prop in enumerate(_ACTION_BUTTONS.values()):
+        label = _ACTION_LABELS.get(row.actions[index]) if index < len(row.actions) else None
+        props[prop] = lang(label) if label else ""
+    return props
+
+
+def press_row_action(session: SessionLike, row: DetailRow | None, control_id: int) -> str | None:
+    """Run the action behind the row's button ``control_id`` and return it.
+    None when the button has none, so there is nothing to reload."""
+    index = list(_ACTION_BUTTONS).index(control_id)
+    if row is None or index >= len(row.actions):
+        return None
+    action = row.actions[index]
+    if action == ACTION_CHOOSE:
+        session.choose_image(row)
+    else:
+        session.run_action(row, action)
+    return action
+
+
+def focus_after_action(key: str, action: str, row: DetailRow | None) -> int:
+    """The button to focus once the reload after ``action`` on row ``key``
+    has selected ``row``. The buttons are positional and an action changes
+    which ones the row has, so the control that was pressed may now carry
+    another action (after a pick, the first button becomes Restore and the
+    one after it the unlock). Focus follows the action itself; when the row
+    no longer has it, it goes to Update now."""
+    if row is not None and row.key == key and action in row.actions:
+        return list(_ACTION_BUTTONS)[row.actions.index(action)]
+    return UPDATE_NOW
+
+
+def row_for_key(rows: list[DetailRow], key: str) -> DetailRow | None:
+    """The row ``key`` of a view, None when the view no longer has it."""
+    return next((row for row in rows if row.key == key), None)
+
+
+def focus_builtin(control_id: int) -> str:
+    """The builtin that moves the focus to ``control_id``."""
+    return "SetFocus({})".format(control_id)
 
 
 def header_properties(heading: str, sub: str) -> dict[str, str]:
@@ -199,21 +262,21 @@ class DetailsWindow(xbmcgui.WindowXMLDialog):
             return self.entries[position].row
         return None
 
-    def _reload(self) -> None:
-        """Read the item again after a change, keeping the selected row."""
+    def _reload(self) -> bool:
+        """Read the item again after a change, keeping the selected row.
+        False when the window closed instead."""
         row = self._selected()
         view = self.session.reload()
         if view is None:
             # The item left the library or could not be read; the session
             # has told the user which.
             self.close()
-            return
+            return False
         self.view = view
         for key, value in header_properties(view.heading, view.sub).items():
             self.setProperty(key, value)
         self._fill(row.key if row else None)
-        if not self.getProperty("MM.RowAction") and self.getFocusId() == ROW_ACTION:
-            self.setFocusId(UPDATE_NOW)
+        return True
 
     def onAction(self, action: Any) -> None:
         action_id = action.getId()
@@ -238,11 +301,16 @@ class DetailsWindow(xbmcgui.WindowXMLDialog):
         elif controlId == UPDATE_NOW:
             self.session.update_now()
             self._reload()
-        elif controlId == ROW_ACTION:
+        elif controlId in _ACTION_BUTTONS:
             row = self._selected()
-            if row is not None and row.action:
-                self.session.run_action(row)
-                self._reload()
+            action = press_row_action(self.session, row, controlId)
+            if row is not None and action is not None and self._reload():
+                # Kodi will not focus a button this callback just made visible
+                # (setFocusId); the queued builtin runs once the GUI has caught up.
+                # The list's selection is read from the view: Kodi applies
+                # _fill's selectItem after this callback, so it is stale here.
+                xbmc.executebuiltin(focus_builtin(focus_after_action(
+                    row.key, action, row_for_key(self.view.rows, row.key))))
 
 
 def show_details_window(session: SessionLike, view: ViewLike) -> None:

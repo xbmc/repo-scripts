@@ -1,6 +1,67 @@
 MetaMender Changelog
 ====================
 
+v1.4.0 (2026-12-13)
+-------------------
+New Features:
+  - Choose image in the Details window. Every art row of a movie, show,
+    season or movie set (not episode thumbs) offers Choose image, which
+    opens a window listing the slot's images from TMDB and fanart.tv,
+    grouped by language in the order the scan tries them for the item's
+    library (library or folder language, fallback language, no text;
+    English last), with the site's score and an HD/SD mark for
+    fanart.tv. The current image is marked Now and the image the next
+    scan would choose is marked MetaMender's pick; when the scan would
+    leave the slot alone, a line under the heading says why. Use this
+    image writes the pick to Kodi over JSON-RPC under the scan lock,
+    rolls back if Kodi refuses it, and hard-locks the slot so no scan
+    replaces it. The tracker records the source as "<provider>:user"
+    (tracker.record_pick) without touching fetch_count, next_retry,
+    settings_fp or fallback_checks. Restore original puts back the value
+    from before MetaMender or the user changed the slot, never an earlier
+    pick; a local file is checked on the press, and if it is gone the
+    pick stays and a notification says so. A pick on an item no scan has
+    seen yet creates its tracker row (pruned once the item leaves Kodi).
+    A season of a show without a TMDB id and a movie set MetaMender does
+    not manage cannot take a pick and say why. Without a TMDB API key
+    only fanart.tv is asked and the window says the key is missing. New
+    modules engine/artpick, service/artfetch, service/artchoice,
+    ui/artpicker_model and ui/artpicker_window, with the skin
+    script-metamender-artpicker.xml; strings 32791-32820.
+
+Improvements:
+  - A Details row shows every action that applies to it (Restore
+    original, Let MetaMender update this again, Choose image) instead of
+    one, and focus stays on the pressed action after the row changes.
+  - fanart.tv image links are accepted only from the fanart.tv and TMDB
+    image hosts, in scans as in the picker.
+
+Internal:
+  - The scan and the picker share one implementation of a slot's art
+    decision (engine/artpick), its language rule
+    (scan.folder_language_rules), NFO state (scan.item_nfo_state), lookup
+    ids (ids.known_ids), fanart.tv request (artsources.fanart_request) and
+    a set's member files (sets.member_files_after). Scan results are
+    unchanged: a full scan, a library-update scan and a second scan were
+    run on Kodi 21.3 and 22 RC1 with zero warnings.
+  - Tracker setters report whether they wrote a row.
+  - The test suite runs in parallel with pytest-xdist; the JSON-RPC stub
+    is restored after each test. 3151 tests.
+  - Docs: Choose image section in details.md with screenshots of real
+    fanart.tv art; screenshot scenes for the picker.
+
+v1.3.4 (2026-12-02)
+-------------------
+Performance:
+  - The scan after a library update drops the seasons of shows in a
+    library or subfolder that is not included from its listing, before
+    the item loop, as it already did for movies, shows and episodes
+    (_season_items with new_only). Each such season used to be skipped
+    one by one with a tracker last_seen write and a scan.skip line, which
+    made the scan take about twice as long as needed on a slow device.
+    They are counted as excluded in the season scan.complete line and a
+    scan.new_items line; the next full scan stamps them as before.
+
 v1.3.3 (2026-11-29)
 -------------------
 Bug Fixes:

@@ -1766,3 +1766,123 @@ msgstr ""
 msgctxt "#32790"
 msgid "Nothing to look up for {}: no TMDB, TheTVDB or IMDb id found"
 msgstr ""
+
+msgctxt "#32791"
+msgid "{} (chosen by you)"
+msgstr ""
+
+msgctxt "#32792"
+msgid "Choose image"
+msgstr ""
+
+msgctxt "#32793"
+msgid "Use this image"
+msgstr ""
+
+msgctxt "#32794"
+msgid "Without text"
+msgstr ""
+
+msgctxt "#32795"
+msgid "Other"
+msgstr ""
+
+msgctxt "#32796"
+msgid "MetaMender's pick"
+msgstr ""
+
+msgctxt "#32797"
+msgid "Looking up images..."
+msgstr ""
+
+msgctxt "#32798"
+msgid "Nothing was changed: the image changed since this window opened."
+msgstr ""
+
+msgctxt "#32799"
+msgid "The choice could not be saved. Nothing was changed."
+msgstr ""
+
+msgctxt "#32800"
+msgid "Kodi did not accept the image. Nothing was changed."
+msgstr ""
+
+msgctxt "#32801"
+msgid "This image cannot be used."
+msgstr ""
+
+msgctxt "#32802"
+msgid "The images could not be fetched. Try again later."
+msgstr ""
+
+msgctxt "#32803"
+msgid "No images were found for this item."
+msgstr ""
+
+msgctxt "#32804"
+msgid "TMDB rejected the API key. Check the TMDB API key setting."
+msgstr ""
+
+msgctxt "#32805"
+msgid "This item has no TMDB or fanart.tv id to look images up with."
+msgstr ""
+
+msgctxt "#32806"
+msgid "fanart.tv could not be reached: only TMDB's images are listed."
+msgstr ""
+
+msgctxt "#32807"
+msgid "TMDB could not be reached: only fanart.tv's images are listed."
+msgstr ""
+
+msgctxt "#32808"
+msgid "Only images without text are listed: key art never has text."
+msgstr ""
+
+msgctxt "#32809"
+msgid "This image is locked, so the scan leaves it alone."
+msgstr ""
+
+msgctxt "#32810"
+msgid "The scan leaves this image alone: it was changed outside MetaMender."
+msgstr ""
+
+msgctxt "#32811"
+msgid "The scan leaves this image alone: it is a local file or from another site."
+msgstr ""
+
+msgctxt "#32812"
+msgid "The scan only fills this image when it is empty."
+msgstr ""
+
+msgctxt "#32813"
+msgid "MetaMender's pick is unknown: the media folder could not be read."
+msgstr ""
+
+msgctxt "#32814"
+msgid "{} images from {}"
+msgstr ""
+
+msgctxt "#32815"
+msgid "Now"
+msgstr ""
+
+msgctxt "#32816"
+msgid "Likes: {}"
+msgstr ""
+
+msgctxt "#32817"
+msgid "MetaMender does not manage this image, so it has no pick of its own."
+msgstr ""
+
+msgctxt "#32818"
+msgid "Something went wrong. Nothing was changed."
+msgstr ""
+
+msgctxt "#32819"
+msgid "MetaMender does not track this item, so it cannot keep a chosen image."
+msgstr ""
+
+msgctxt "#32820"
+msgid "The original image file is gone, so there is nothing to restore."
+msgstr ""
