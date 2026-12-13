@@ -21,6 +21,21 @@ WATCHED_CHECK_DELAY = 10
 WATCHED_SWITCH_TIMEOUT = 60
 # Don't seek when the next episode already started this close to its resume point (seconds)
 RESUME_MARGIN = 10
+# The popup style setting (simpleMode) and the end of its windows' file names; Fancy is also the fallback
+POPUP_STYLES = {0: '-simple', 1: '', 2: '-classic'}
+
+
+def popup_windows(style):
+    """The Up Next and Still Watching windows for a popup style"""
+    suffix = POPUP_STYLES.get(style, '')
+    return 'script-upnext-upnext%s.xml' % suffix, 'script-upnext-stillwatching%s.xml' % suffix
+
+
+def popup_pages(style):
+    """The Up Next and Still Watching popups for a popup style"""
+    next_up_window, still_watching_window = popup_windows(style)
+    return (UpNext(next_up_window, addon_path(), 'default', '1080i'),
+            StillWatching(still_watching_window, addon_path(), 'default', '1080i'))
 
 
 class PlaybackManager:
@@ -118,12 +133,7 @@ class PlaybackManager:
             queued = False
 
         # We have a next up episode choose mode
-        if get_setting_int('simpleMode') == 0:
-            next_up_page = UpNext('script-upnext-upnext-simple.xml', addon_path(), 'default', '1080i')
-            still_watching_page = StillWatching('script-upnext-stillwatching-simple.xml', addon_path(), 'default', '1080i')
-        else:
-            next_up_page = UpNext('script-upnext-upnext.xml', addon_path(), 'default', '1080i')
-            still_watching_page = StillWatching('script-upnext-stillwatching.xml', addon_path(), 'default', '1080i')
+        next_up_page, still_watching_page = popup_pages(get_setting_int('simpleMode'))
 
         showing_next_up_page, showing_still_watching_page = self._show_popup(episode, next_up_page, still_watching_page)
         should_play_default, should_play_non_default = self.extract_play_info(next_up_page,

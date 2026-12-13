@@ -14,7 +14,7 @@ A lot of existing add-ons already integrate with this service out-of-the-box.
 ## Settings
 The add-on has various settings to fine-tune the experience, however the default settings should be fine for most. Each setting is explained in the help area at the bottom of Kodi's settings window.
 
-  * Simple or fancy mode (defaults to fancy mode, but a more simple interface is possible)
+  * Three popup styles: Fancy (the default) over the dimmed video, Classic, a bar across the top of the screen that leaves the video in view, or a compact Simple popup
   * Optional OK/Select access to playback controls alongside the next-episode popup. Press an arrow first to select Watch now or Close; press Up to return to playback-control focus. If Kodi hides the popup while controls are open, it is restored when the controls close. Normal episode-end advancement remains active.
   * With the optional arrow-seeking mode enabled, arrows seek the video while playback controls have focus. Use the Context Menu action to switch between playback focus and the popup buttons; on some remotes this is a long press of OK. The default arrow behavior is unchanged when the option is disabled.
   * The notification time can be adjusted (defaults to 30 seconds before the end)
@@ -32,6 +32,10 @@ Credits autoplay uses the provider's absolute `notification_offset`; it does not
 For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integration) and [Skinners](https://github.com/im85288/service.upnext/wiki/Skinners) see the [wiki](https://github.com/im85288/service.upnext/wiki)
 
 ## Releases
+
+### v1.5.0 (2026-12-03)
+- Bring back the popup from before 1.4.0 as a third popup style, Classic: a bar across the top of the screen with the next episode's still, details and end time, which leaves the end of the episode in view. Requested by @level0dev in #404 (@im85288)
+- Update Italian translation (@manthock)
 
 ### v1.4.1 (2026-11-24)
 - Move the settings to Kodi's current settings format: shorter labels, with an explanation of each setting in the help area, which was always empty before; French labels shortened to match. Reported by @casebtwo (@im85288)
