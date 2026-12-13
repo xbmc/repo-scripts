@@ -380,9 +380,17 @@ class Timer():
         elif self.is_timer_by_date():
             return True
 
-        _, upcoming_event = self._apply_weekday_periods(
+        current_period, upcoming_event = self._apply_weekday_periods(
             datetime_utils.DateTimeDelta(base))
-        self.date = datetime_utils.to_date_str(upcoming_event)
+        # If we're currently inside the timer's own active period (eg. a sleep
+        # timer created right at its own start time), upcoming_event is the
+        # period's END, not its start - using that date here would shift a
+        # timer whose period crosses midnight a full day later than intended
+        # (reported live: a 23:15 start + 1h duration never fired, because it
+        # got rescheduled to the next day's 23:15 instead of tonight's).
+        # Use the period's actual start date in that case instead.
+        reference_event = current_period.start if current_period else upcoming_event
+        self.date = datetime_utils.to_date_str(reference_event)
         if len(self.days) == 1:
             self.set_timer_by_date(self.date)
             return True
