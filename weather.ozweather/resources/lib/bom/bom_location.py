@@ -1,4 +1,3 @@
-import requests
 import sys
 import xbmc
 import xbmcgui
@@ -10,42 +9,42 @@ if not xbmc.getUserAgent():
     sys.path.insert(0, '../../..')
     sys.path.insert(0, '../../../../script.module.bossanova808/resources/lib')
 
-from resources.lib.store import Store
 from resources.lib.bom.bom_radar import closest_radar_to_lat_lon
+from resources.lib.weather_data import search_locations
+from resources.lib.location_settings import LocationSettings
 from bossanova808.constants import ADDON, ADDON_NAME, TRANSLATE
 from bossanova808.logger import Logger
 
 
-def get_bom_locations_for(text):
+def get_places_for(text):
     """
-    Return list of location names and geohashes the match the given text
+    Places matching the given text (from the BOM's new API, else the classic API, else Open-Meteo's geocoding)
+    Each is a dict with the display name (e.g. 'Ascot Vale, VIC 3032 (o2141205888)'), BOM place ID (new API) or
+    geohash (classic API), latitude & longitude
     """
-
-    locations = []
-    location_geohashes = []
-
-    try:
-        r = requests.get(Store.BOM_API_LOCATIONS_URL, params={'search': text}, timeout=15)
-        for result in r.json()['data']:
-            Logger.debug(result)
-            locations.append(f'{result["name"]}, {result["state"]} {result["postcode"]} ({result["geohash"]})')
-            location_geohashes.append(result["geohash"])
-        Logger.debug(locations)
-        Logger.debug(location_geohashes)
-
-        return locations, location_geohashes
-
-    except Exception as inst:
-        Logger.error(f'Exception getting locations from {Store.BOM_API_LOCATIONS_URL} for search term {text}')
-        Logger.error(str(inst))
-        raise
+    places = []
+    for place in search_locations(text):
+        if place.get('latitude') is None or place.get('longitude') is None:
+            continue
+        place_id = place.get('bom_place_id') or ""
+        geohash = place.get('geohash') or ""
+        postcode = f" {place['postcode']}" if place.get('postcode') else ""
+        identifier = f" ({place_id or geohash})" if (place_id or geohash) else ""
+        places.append({
+            'name': f"{place.get('name')}, {place.get('state') or ''}{postcode}{identifier}",
+            'place_id': place_id,
+            'geohash': geohash,
+            'latitude': place['latitude'],
+            'longitude': place['longitude'],
+        })
+    return places
 
 
 def find_bom_location():
     """
     Find BOM locations when the user inputs a postcode or suburb
-    What we need is actually a geohash we can then use with the BOM API
-    Save the chosen result, e.g. Ascot Vale, VIC 3032 and geohash r1r11df
+    Searches with the BOM's new API (or the classic API, or Open-Meteo, if it fails), and saves the chosen result,
+    e.g. 'Ascot Vale, VIC (o2141205888)' with its place ID (new API) or geohash (classic API), latitude & longitude
     """
     keyboard = xbmc.Keyboard('', TRANSLATE(32195), False)
     keyboard.doModal()
@@ -54,35 +53,35 @@ def find_bom_location():
         text = keyboard.getText()
 
         Logger.info("Doing locations search for " + text)
-        locations, location_geohashes = get_bom_locations_for(text)
+        try:
+            places = get_places_for(text)
+        except Exception as inst:
+            Logger.error(f'Error searching for locations matching {text}: {inst}')
+            places = []
 
         # Now get them to choose an actual location from the returned matched
         dialog = xbmcgui.Dialog()
 
         # None  found?
-        if not locations:
+        if not places:
             dialog.ok(ADDON_NAME, xbmc.getLocalizedString(284))
         # Show the list, let the user choose
         else:
-            selected = dialog.select(xbmc.getLocalizedString(396), locations)
+            selected = dialog.select(xbmc.getLocalizedString(396), [place['name'] for place in places])
             if selected != -1:
-                # Get the full location info for the chosen geohash, notably lat & long
-                # Don't save the settings is this goes wrong
-                location_info_url = f'https://api.weather.bom.gov.au/v1/locations/{location_geohashes[selected]}'
-                try:
-                    location_info = requests.get(location_info_url, timeout=15).json()['data']
-                    Logger.debug(location_info)
-                except:
-                    Logger.debug(f"Error retrieving location info for geohash {location_geohashes[selected]}")
-                    raise
+                place = places[selected]
+                Logger.info(f'Chosen location: {place}')
 
-                # Save the geohash and latitude and longitude of the location
-                ADDON.setSetting(sys.argv[1] + 'BOM', locations[selected])
-                ADDON.setSetting(sys.argv[1] + 'BOMGeoHash', location_geohashes[selected])
-                ADDON.setSetting(sys.argv[1] + 'Lat', str(location_info['latitude']))
-                ADDON.setSetting(sys.argv[1] + 'Lon', str(location_info['longitude']))
+                # Save the location, its place ID or geohash, latitude and longitude, and forget any details cached for the previous location
+                location = LocationSettings(sys.argv[1][-1])
+                location.clear_cache()
+                ADDON.setSetting(sys.argv[1] + 'BOM', place['name'])
+                ADDON.setSetting(sys.argv[1] + 'BOMPlaceID', place['place_id'])
+                ADDON.setSetting(sys.argv[1] + 'BOMGeoHash', place['geohash'])
+                ADDON.setSetting(sys.argv[1] + 'Lat', str(place['latitude']))
+                ADDON.setSetting(sys.argv[1] + 'Lon', str(place['longitude']))
                 # Use the lat, long to find the closest radar
-                radar = closest_radar_to_lat_lon((location_info['latitude'], location_info['longitude']))
+                radar = closest_radar_to_lat_lon((place['latitude'], place['longitude']))
                 Logger.info(f'Closest radar found: {radar}')
                 ADDON.setSetting('Radar' + sys.argv[1][-1] + 'Lat', str(radar[0]))
                 ADDON.setSetting('Radar' + sys.argv[1][-1] + 'Lon', str(radar[1]))
@@ -97,25 +96,5 @@ if __name__ == "__main__":
     places_to_test = ['3032', 'ascot vale', 'MYRTLE BANK', 'no_results']
     for place in places_to_test:
         Logger.info(f'Testing location term "{place}"')
-        get_bom_locations_for(place)
+        get_places_for(place)
         Logger.info('')
-
-"""
-{
-    "data": {
-        "geohash": "r659gg5", 
-        "has_wave": true, 
-        "id": "Gosford-r659gg5", 
-        "latitude": -33.42521667480469, 
-        "longitude": 151.3414764404297, 
-        "marine_area_id": "NSW_MW009", 
-        "name": "Gosford", 
-        "state": "NSW", 
-        "tidal_point": "NSW_TP036", 
-        "timezone": "Australia/Sydney"
-    }, 
-    "metadata": {
-        "response_timestamp": "2021-04-28T04:50:20Z"
-    }
-}
-"""

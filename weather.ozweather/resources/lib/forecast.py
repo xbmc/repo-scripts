@@ -17,7 +17,11 @@ from .abc.abc_video import get_abc_weather_video_link
 # noinspection PyPackages
 from .bom.bom_radar import build_images
 # noinspection PyPackages
-from .bom.bom_forecast import bom_forecast, utc_str_to_local_str
+from .weather_common import utc_str_to_local_str
+# noinspection PyPackages
+from .weather_data import get_weather_data
+# noinspection PyPackages
+from .location_settings import LocationSettings
 
 
 def clear_properties():
@@ -32,6 +36,9 @@ def clear_properties():
         clear_property(WEATHER_WINDOW, 'WeatherProviderLogo')
         clear_property(WEATHER_WINDOW, 'WeatherProvider')
         clear_property(WEATHER_WINDOW, 'WeatherVersion')
+        clear_property(WEATHER_WINDOW, 'WeatherSource')
+        clear_property(WEATHER_WINDOW, 'WeatherSourceNote')
+        clear_property(WEATHER_WINDOW, 'LocationPlaceID')
         clear_property(WEATHER_WINDOW, 'Location')
         clear_property(WEATHER_WINDOW, 'Updated')
         clear_property(WEATHER_WINDOW, 'Radar')
@@ -131,18 +138,18 @@ def clear_properties():
             clear_property(WEATHER_WINDOW, 'Daily.%i.ShortDay' % count)
 
     except Exception:
-        Logger.error("********** Oz Weather Couldn't clear all the properties, sorry!!")
+        Logger.error("********** OzWeather Couldn't clear all the properties, sorry!!")
 
 
 # noinspection PyShadowingNames
-def forecast(geohash, radar_code):
+def forecast(location, radar_code):
     """
-    Retrieve forecast data from the BOM and populate Kodi weather window properties.
-    
+    Retrieve forecast data and populate Kodi weather window properties.
+
     Performs an optional extended update: may purge stored radar backgrounds, build radar background and loop images for the supplied radar code, set loop time labels from generated image filenames, fetch an ABC weather video link, and write all retrieved weather and status properties to the weather window (including fetch flags and update timestamp).
-    
+
     Parameters:
-        geohash (str): BOM geohash for the location.
+        location (LocationSettings): the location's settings.
         radar_code (str): BOM radar code (e.g. 'IDR063') used to build radar backgrounds and loop images.
     """
 
@@ -191,17 +198,18 @@ def forecast(geohash, radar_code):
             set_property(WEATHER_WINDOW, 'RadarOldest', time_oldest)
             set_property(WEATHER_WINDOW, 'RadarNewest', time_newest)
 
-    # Get all the weather & forecast data from the BOM API
-    weather_data = None
-
-    if geohash:
-        Logger.info(f'Using the BOM API.  Getting weather data for {geohash}')
-        weather_data = bom_forecast(geohash)
+    # Get all the weather & forecast data (each part from the first source that has it - see weather_data.py)
+    weather_data, source, source_note = get_weather_data(location)
 
     # At this point, we should have _something_ - if not, log the issue, and we're done...
     if not weather_data:
-        Logger.error("Unable to get weather_data from BOM - internet connection issue or addon not configured?")
+        Logger.error("Unable to get weather data from any source - internet connection issue or addon not configured?")
         return
+
+    set_property(WEATHER_WINDOW, 'WeatherSource', source)
+    set_property(WEATHER_WINDOW, 'WeatherSourceNote', source_note)
+    if source == 'open_meteo':
+        set_property(WEATHER_WINDOW, 'WeatherProvider', 'Open-Meteo.com')
 
     # We have weather_data - set all the properties on Kodi's weather window...
     for weather_key in sorted(weather_data):
@@ -242,8 +250,9 @@ def get_weather():
     except IndexError:
         pass
 
-    # Retrieve the currently chosen location geohash & radar code
-    geohash = get_setting(f'Location{sys.argv[1]}BOMGeoHash')
+    # Retrieve the currently chosen location & radar code
+    location = LocationSettings(sys.argv[1])
+    geohash = location.geohash
     radar = get_setting(f'Radar{sys.argv[1]}') or get_setting(f'Location{sys.argv[1]}ClosestRadar') or ""
 
     # With the new closest radar system, the radar is stored as e.g. 'Melbourne - IDR023' so strip the name off...
@@ -252,8 +261,8 @@ def get_weather():
         Logger.warning(f"Radar code: transforming [{radar}] to: [{split_code[-1]}]")
         radar = split_code[-1]
 
-    if not geohash:
-        Logger.error("No BOM location geohash - can't retrieve weather data!")
+    if not location.display_name or not location.coordinates:
+        Logger.error("No location set - can't retrieve weather data!")
         return
 
     # If we don't have a radar code, get the national radar by default
@@ -261,20 +270,21 @@ def get_weather():
         radar = 'IDR00004'
         Logger.warning(f'Radar code empty for location, so using default radar code {radar} (= national radar)')
 
-    Logger.info(f'Current location: BOM geohash "{geohash}", radar code {radar}')
+    Logger.info(f'Current location: {location.display_name}, BOM place "{location.get("BOMPlaceID")}", geohash "{geohash}", radar code {radar}')
 
-    # Now scrape the weather data & radar images
-    forecast(geohash, radar)
-
-    # Set basic properties/'brand'
+    # Set basic properties/'brand' (the provider is changed by forecast() if the Open-Meteo fallback is used)
     set_property(WEATHER_WINDOW, 'WeatherProviderLogo', xbmcvfs.translatePath(os.path.join(CWD, 'resources', 'banner.png')))
     set_property(WEATHER_WINDOW, 'WeatherProvider', 'Bureau of Meteorology Australia')
+
+    # Now scrape the weather data & radar images
+    forecast(location, radar)
+
     set_property(WEATHER_WINDOW, 'WeatherVersion', ADDON_VERSION)
 
     # Set the location we updated
     location_in_use = get_setting(f'Location{sys.argv[1]}BOM') or ""
-    latitude = get_setting(f'Location{sys.argv[1]}Lat')
-    longitude = get_setting(f'Location{sys.argv[1]}Lon')
+    latitude = get_setting(f'Location{sys.argv[1]}Lat') or (f'{location.coordinates[0]:.4f}' if location.coordinates else "")
+    longitude = get_setting(f'Location{sys.argv[1]}Lon') or (f'{location.coordinates[1]:.4f}' if location.coordinates else "")
     try:
         location_in_use = location_in_use[0:location_in_use.index(',')]
     except ValueError:
@@ -286,6 +296,7 @@ def get_weather():
     set_property(WEATHER_WINDOW, 'RadarLocation', Store.RADAR_LOCATION.get(radar[:-1]))
     set_property(WEATHER_WINDOW, 'RadarRange', Store.RADAR_RANGE(radar))
     set_property(WEATHER_WINDOW, 'LocationGeohash', geohash)
+    set_property(WEATHER_WINDOW, 'LocationPlaceID', location.get('BOMPlaceID'))
     set_property(WEATHER_WINDOW, 'Updated', time.strftime("%d/%m %H:%M").lower())
     set_property(WEATHER_WINDOW, 'Current.Location', location_in_use)
     set_property(WEATHER_WINDOW, 'Forecast.City', location_in_use)
