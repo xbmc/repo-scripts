@@ -21,6 +21,8 @@ from resources.lib.log import get_logger
 if TYPE_CHECKING:
     from resources.lib.ui.list_window import ListRequest, ListResult, ListState
     from resources.lib.ui.rating import RateRequest
+    from resources.lib.ui.sync_setup import SetupRequest, SetupResult
+    from resources.lib.ui.sync_status import StatusRequest
     from resources.lib.ui.viewers_window import ViewersRequest, ViewersResult
     from resources.lib.ui.who_watched import WhoWatchedRequest
 
@@ -32,9 +34,16 @@ WINDOW_INVALID = 9999
 MAX_SETTINGS_FILE_BYTES = 256 * 1024
 
 
+class Progress(Protocol):
+    def update(self, percent: int, message: str) -> None: ...
+    def canceled(self) -> bool: ...
+    def close(self) -> None: ...
+
+
 class KodiApi(Protocol):
     def jsonrpc(self, method: str, params: dict[str, Any] | None = None) -> dict[str, Any]: ...
     def setting(self, key: str) -> str: ...
+    def reload_settings(self) -> None: ...
     def setting_bool(self, key: str) -> bool: ...
     def setting_int(self, key: str) -> int: ...
     def set_setting(self, key: str, value: str) -> None: ...
@@ -43,6 +52,7 @@ class KodiApi(Protocol):
     def translate(self, path: str) -> str: ...
     def read_text(self, path: str, max_bytes: int = MAX_SETTINGS_FILE_BYTES) -> str | None: ...
     def is_playing(self) -> bool: ...
+    def is_playing_video(self) -> bool: ...
     def player_times(self) -> tuple[int | None, int | None]: ...
     def topmost_dialog_id(self) -> int: ...
     def who_watched(self, request: WhoWatchedRequest) -> tuple[str, ...] | None: ...
@@ -52,12 +62,30 @@ class KodiApi(Protocol):
     def list_window(self, request: ListRequest, state: ListState) -> ListResult: ...
     def remembered_window(self, request: ListRequest, state: ListState) -> ListResult: ...
     def viewers_window(self, request: ViewersRequest, key: str) -> ViewersResult: ...
+    def sync_setup_window(self, request: SetupRequest) -> SetupResult | None: ...
+    def progress(self, heading: str, message: str) -> Progress: ...
+    def sync_status_window(self, request: StatusRequest) -> str | None: ...
+    def choice_window(self, heading: str, message: str, yes: str, no: str) -> bool | None: ...
     def text_input(self, heading: str, default: str = "") -> str: ...
     def confirm(self, heading: str, message: str, autoclose: int = 0) -> bool: ...
     def notify(self, heading: str, message: str) -> None: ...
     def ok(self, heading: str, message: str) -> None: ...
     def localised(self, string_id: int) -> str: ...
     def log(self, message: str, level: int) -> None: ...
+
+
+class _DialogProgress:
+    def __init__(self, dialog: Any) -> None:
+        self._dialog = dialog
+
+    def update(self, percent: int, message: str) -> None:
+        self._dialog.update(max(0, min(100, percent)), message)
+
+    def canceled(self) -> bool:
+        return bool(self._dialog.iscanceled())
+
+    def close(self) -> None:
+        self._dialog.close()
 
 
 class KodiRpcError(RuntimeError):
@@ -83,6 +111,7 @@ class KodiRuntime:
         self._xbmc = xbmc
         self._xbmcgui = xbmcgui
         self._xbmcvfs = xbmcvfs
+        self._xbmcaddon = xbmcaddon
         self._addon = xbmcaddon.Addon()
         self._player = player if player is not None else xbmc.Player()
         # Kodi's add-on rules allow only the debug level for routine output, so INFO lines
@@ -99,6 +128,16 @@ class KodiRuntime:
 
     def setting(self, key: str) -> str:
         return str(self._addon.getSetting(key) or "")
+
+    def reload_settings(self) -> None:
+        """Read the settings from disk again, through a new Addon object.
+
+        After a save Kodi reloads one live Addon object for the add-on, the first one
+        registered (CAddonMgr::ReloadSettings), and that need not be this one: OK on the
+        add-on info screen then left the service reading its old copy. A new object loads
+        the file when first read.
+        """
+        self._addon = self._xbmcaddon.Addon()
 
     def setting_bool(self, key: str) -> bool:
         return bool(self._addon.getSettingBool(key))
@@ -139,6 +178,12 @@ class KodiRuntime:
     def is_playing(self) -> bool:
         try:
             return bool(self._player.isPlaying())
+        except Exception:
+            return False
+
+    def is_playing_video(self) -> bool:
+        try:
+            return bool(self._player.isPlayingVideo())
         except Exception:
             return False
 
@@ -231,10 +276,59 @@ class KodiRuntime:
             self.jsonrpc(method, {key: library_id, "userrating": value})
         except Exception as exc:
             _log.warning(
-                "rating.library_write_failed", media_type=media_type, library_id=library_id, error_type=type(exc).__name__
+                "rating.library_write_failed",
+                media_type=media_type,
+                library_id=library_id,
+                error_type=type(exc).__name__,
             )
             return False
         return True
+
+    def sync_setup_window(self, request: SetupRequest) -> SetupResult | None:
+        """Start or Cancel on the library sync setup screen; None when the window failed."""
+
+        def make(path: str) -> Any:
+            from resources.lib.ui import window
+
+            dialog = window.SyncSetupDialog(window.SYNC_SETUP_XML, path, "Default", "1080i")
+            dialog.prepare(request, self.localised)
+            return dialog
+
+        dialog = self._modal("sync_setup", make)
+        return None if dialog is None else dialog.result
+
+    def sync_status_window(self, request: StatusRequest) -> str | None:
+        """The chosen row's key or SEND_RATINGS; "" for Close and Back, None when the window failed."""
+
+        def make(path: str) -> Any:
+            from resources.lib.ui import window
+
+            dialog = window.SyncStatusDialog(window.SYNC_STATUS_XML, path, "Default", "1080i")
+            dialog.prepare(request, self.localised)
+            return dialog
+
+        dialog = self._modal("sync_status", make)
+        return None if dialog is None else dialog.result
+
+    def choice_window(self, heading: str, message: str, yes: str, no: str) -> bool | None:
+        """The confirm window with its own button labels: True for yes, False for no, and None
+        for Back or a failed window, which leave the question open."""
+
+        def make(path: str) -> Any:
+            from resources.lib.ui import window
+
+            dialog = window.ConfirmDialog(window.CONFIRM_XML, path, "Default", "1080i")
+            dialog.prepare(heading, message, self.localised, yes, no)
+            return dialog
+
+        dialog = self._modal("confirm", make)
+        return None if dialog is None else dialog.result
+
+    def progress(self, heading: str, message: str) -> Progress:
+        """Kodi's progress dialog with a Cancel button, open until close()."""
+        dialog = self._xbmcgui.DialogProgress()
+        dialog.create(heading, message)
+        return _DialogProgress(dialog)
 
     def confirm_window(self, heading: str, message: str) -> bool:
         """True only for Yes; No, Back and a failed window all leave things as they are."""
@@ -256,7 +350,8 @@ class KodiRuntime:
         def make(path: str) -> Any:
             from resources.lib.ui import window
 
-            dialog = window.PickListDialog(window.LIST_XML, path, "Default", "1080i")
+            kind = window.ListDialog if request.read_only else window.PickListDialog
+            dialog = kind(window.LIST_XML, path, "Default", "1080i")
             dialog.prepare(request, state, self.localised)
             return dialog
 

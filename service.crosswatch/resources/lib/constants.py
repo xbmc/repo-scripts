@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Addon-wide constants. No behaviour lives here."""
 
+from __future__ import annotations
+
 ADDON_ID = "service.crosswatch"
 LOG_NAME = "crosswatch"
 
@@ -36,6 +38,8 @@ RETRY_BACKOFF_SECONDS = (1.0, 2.0, 5.0, 10.0, 20.0, 30.0)
 # (xbmc/interfaces/python/PythonInvoker.cpp:62), so the shutdown path must finish well inside it.
 SHUTDOWN_HTTP_TIMEOUT_SECONDS = 1.0
 SHUTDOWN_DRAIN_SECONDS = 2.5
+# The service loop's wait between ticks, and so the spacing of playback samples.
+TICK_SECONDS = 1.0
 
 DEFAULT_QUEUE_SIZE = 100
 
@@ -143,6 +147,14 @@ STATUS_NOT_PAIRED = 30074
 UNPAIR_CONFIRM = 30075
 REMEMBERED_COVERED_BY = 30077
 PAIR_CERTIFICATE = 30078
+CONNECTION_NOT_SAVED = 30079
+SYNC_LINE_NOT_SET_UP = 30248
+SYNC_LINE_ON = 30249
+SYNC_LINE_STOPPED = 30250
+SYNC_LINE_OTHER_DEVICE = 30251
+SYNC_LINE_ID_CHANGED = 30252
+MANUAL_URL = 30005
+MANUAL_TOKEN = 30006
 
 LOG_MAX_BYTES = 500 * 1024
 LOG_BACKUP_COUNT = 3

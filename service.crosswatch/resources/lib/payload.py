@@ -44,6 +44,8 @@ def build_payload(event: PlaybackEvent | PingEvent, device: Device) -> dict[str,
         body["event"] = "ping"
         if event.pkc_skipped:
             body["pkc_skipped"] = event.pkc_skipped
+        if event.library_sync is not None:
+            body["library_sync"] = event.library_sync
         return body
 
     body["event"] = event.kind

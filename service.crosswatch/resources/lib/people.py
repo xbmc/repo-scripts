@@ -3,9 +3,11 @@
 
 A viewer linked to a person keeps that person's id and carries the person's exact name, taken
 over at the link and again whenever it changes, because the profile name is what CrossWatch
-routes on. Pure, so the service and the
-settings script share it without either importing the other.
+routes on. Pure, so the service and the settings script share it without either importing the
+other.
 """
+
+from __future__ import annotations
 
 import unicodedata
 from collections.abc import Collection, Sequence
@@ -91,10 +93,11 @@ class Reconciled:
     renamed: tuple[tuple[str, str], ...]
     linked: int
     skipped: int
+    unlinked: int = 0
 
     @property
     def changed(self) -> bool:
-        return bool(self.renamed or self.linked)
+        return bool(self.renamed or self.linked or self.unlinked)
 
 
 def _clashes(viewers: Sequence[Viewer], index: int, name: str) -> bool:
@@ -103,14 +106,20 @@ def _clashes(viewers: Sequence[Viewer], index: int, name: str) -> bool:
 
 
 def reconcile(viewers: Sequence[Viewer], people: Sequence[Person]) -> Reconciled:
-    """Rename linked viewers to their person's current name, then link the rest.
+    """Unlink viewers whose person is gone, rename linked viewers to their person's current
+    name, then link the rest.
 
+    A person is gone when the reply no longer lists its id. For a whitelist name that happens
+    on every rename in CrossWatch, as its id is the name; a viewer left linked to it would keep
+    the old name with no way to rename it, since only unlinked viewers can be renamed. Unlinked,
+    it keeps its name, playlists and answers, and links again below if its name matches.
     A viewer linked on a loose match is renamed to the person's spelling in the same pass, and
     reported in renamed like any other rename, so remembered answers and kept watches follow.
     A rename that would clash with another viewer is skipped, link included.
     """
     by_id = {p.id: p for p in people}
-    out = list(viewers)
+    out = [replace(v, person_id=None) if v.person_id and v.person_id not in by_id else v for v in viewers]
+    unlinked = sum(1 for before, after in zip(viewers, out) if before is not after)
     renamed: list[tuple[str, str]] = []
     skipped = 0
     for index, viewer in enumerate(out):
@@ -138,4 +147,4 @@ def reconcile(viewers: Sequence[Viewer], people: Sequence[Person]) -> Reconciled
         out[index] = replace(viewer, name=person.name, person_id=person.id)
         taken.add(person.id)
         linked += 1
-    return Reconciled(out, tuple(renamed), linked, skipped)
+    return Reconciled(out, tuple(renamed), linked, skipped, unlinked)
