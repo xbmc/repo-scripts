@@ -9,6 +9,96 @@
 <window>
     <defaultcontrol>9000</defaultcontrol>
     <controls>
+        <!-- ============ TV rating box at the start of a programme (tv.rating_tick): 1997 style,
+             top left; top right when the logo bug is in the top-left corner ============ -->
+        <control type="group">
+            <left>96</left><top>54</top><width>212</width><height>124</height>
+            <visible>String.IsEqual(Window.Property(rating),1) + !String.IsEqual(Window.Property(static),1) + !String.IsEqual(Window.Property(osd),1) + !String.IsEqual(Window.Property(bug_corner),tl)</visible>
+            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="300">Hidden</animation>
+            <control type="group">
+                <left>0</left><top>0</top><width>100</width><height>124</height>
+                <control type="image">
+                    <left>0</left><top>0</top><width>100</width><height>124</height>
+                    <texture colordiffuse="FFF2F2F2">white.png</texture>
+                </control>
+                <control type="image">
+                    <left>4</left><top>4</top><width>92</width><height>116</height>
+                    <texture colordiffuse="F0000000">white.png</texture>
+                </control>
+                <control type="label">
+                    <left>4</left><top>6</top><width>92</width><height>40</height>
+                    <font>font27</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny>
+                    <label>TV</label>
+                </control>
+                <control type="label">
+                    <left>4</left><top>46</top><width>92</width><height>70</height>
+                    <font>font45</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny>
+                    <label>$INFO[Window.Property(rating_code)]</label>
+                </control>
+            </control>
+            <control type="group">
+                <left>112</left><top>0</top><width>100</width><height>124</height>
+                <visible>String.IsEqual(Window.Property(now_cc),1)</visible>
+                <control type="image">
+                    <left>0</left><top>0</top><width>100</width><height>124</height>
+                    <texture colordiffuse="FFF2F2F2">white.png</texture>
+                </control>
+                <control type="image">
+                    <left>4</left><top>4</top><width>92</width><height>116</height>
+                    <texture colordiffuse="F0000000">white.png</texture>
+                </control>
+                <control type="label">
+                    <left>4</left><top>4</top><width>92</width><height>116</height>
+                    <font>font45</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny>
+                    <label>CC</label>
+                </control>
+            </control>
+        </control>
+        <control type="group">
+            <left>1612</left><top>54</top><width>212</width><height>124</height>
+            <visible>String.IsEqual(Window.Property(rating),1) + !String.IsEqual(Window.Property(static),1) + !String.IsEqual(Window.Property(osd),1) + String.IsEqual(Window.Property(bug_corner),tl) + !String.IsEqual(Window.Property(osd),1)</visible>
+            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="300">Hidden</animation>
+            <control type="group">
+                <left>0</left><top>0</top><width>100</width><height>124</height>
+                <control type="image">
+                    <left>0</left><top>0</top><width>100</width><height>124</height>
+                    <texture colordiffuse="FFF2F2F2">white.png</texture>
+                </control>
+                <control type="image">
+                    <left>4</left><top>4</top><width>92</width><height>116</height>
+                    <texture colordiffuse="F0000000">white.png</texture>
+                </control>
+                <control type="label">
+                    <left>4</left><top>6</top><width>92</width><height>40</height>
+                    <font>font27</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny>
+                    <label>TV</label>
+                </control>
+                <control type="label">
+                    <left>4</left><top>46</top><width>92</width><height>70</height>
+                    <font>font45</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny>
+                    <label>$INFO[Window.Property(rating_code)]</label>
+                </control>
+            </control>
+            <control type="group">
+                <left>112</left><top>0</top><width>100</width><height>124</height>
+                <visible>String.IsEqual(Window.Property(now_cc),1)</visible>
+                <control type="image">
+                    <left>0</left><top>0</top><width>100</width><height>124</height>
+                    <texture colordiffuse="FFF2F2F2">white.png</texture>
+                </control>
+                <control type="image">
+                    <left>4</left><top>4</top><width>92</width><height>116</height>
+                    <texture colordiffuse="F0000000">white.png</texture>
+                </control>
+                <control type="label">
+                    <left>4</left><top>4</top><width>92</width><height>116</height>
+                    <font>font45</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny>
+                    <label>CC</label>
+                </control>
+            </control>
+        </control>
         <!-- ============ Station logo "bug" (Settings > Viewing): during programmes only ============ -->
         <control type="group" id="350">
             <visible>String.IsEqual(Window.Property(bug),1) + !String.IsEmpty(Window.Property(bug_logo)) + !String.IsEqual(Window.Property(banner),1) + !String.IsEqual(Window.Property(osd),1) + !String.IsEqual(Window.Property(static),1)</visible>
@@ -61,6 +151,49 @@
             <randomize>true</randomize>
             <aspectratio>stretch</aspectratio>
             <visible>String.IsEqual(Window.Property(static),1)</visible>
+        </control>
+
+        <!-- ============ Boombox video caption: the classic music-channel lower third ============
+             Artist, "title", album, label, year - lines without information are hidden and
+             the rest close up (grouplist).  Plain white with a soft shadow, inside the 4:3
+             safe area (x 312-1608).  Set by tv.caption_tick. -->
+        <control type="grouplist" id="460">
+            <left>330</left><top>726</top><width>1180</width><height>240</height>
+            <orientation>vertical</orientation><itemgap>0</itemgap><usecontrolcoords>false</usecontrolcoords>
+            <align>right</align>  <!-- on a vertical grouplist: the lines sit on the bottom edge -->
+            <visible>String.IsEqual(Window.Property(mvcap),1) + !String.IsEqual(Window.Property(banner),1) + !String.IsEqual(Window.Property(static),1)</visible>
+            <animation effect="fade" start="0" end="100" time="400">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="400">Hidden</animation>
+            <control type="label">
+                <width>1180</width><height>52</height>
+                <font>font37</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B0000000</shadowcolor>
+                <label>[B]$INFO[Window.Property(mvc_artist)][/B]</label>
+                <visible>!String.IsEmpty(Window.Property(mvc_artist))</visible>
+            </control>
+            <control type="label">
+                <width>1180</width><height>50</height>
+                <font>font37</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B0000000</shadowcolor>
+                <label>$INFO[Window.Property(mvc_title)]</label>
+                <visible>!String.IsEmpty(Window.Property(mvc_title))</visible>
+            </control>
+            <control type="label">
+                <width>1180</width><height>44</height>
+                <font>font30_title</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B0000000</shadowcolor>
+                <label>[I]$INFO[Window.Property(mvc_album)][/I]</label>
+                <visible>!String.IsEmpty(Window.Property(mvc_album))</visible>
+            </control>
+            <control type="label">
+                <width>1180</width><height>40</height>
+                <font>font27</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B0000000</shadowcolor>
+                <label>$INFO[Window.Property(mvc_label)]</label>
+                <visible>!String.IsEmpty(Window.Property(mvc_label))</visible>
+            </control>
+            <control type="label">
+                <width>1180</width><height>40</height>
+                <font>font27</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B0000000</shadowcolor>
+                <label>$INFO[Window.Property(mvc_year)]</label>
+                <visible>!String.IsEmpty(Window.Property(mvc_year))</visible>
+            </control>
         </control>
 
         <!-- ============ Channel banner (now / next) ============ -->
@@ -144,30 +277,6 @@
             </control>
         </control>
 
-        <!-- ============ VCR style channel number, top right ============ -->
-        <control type="group" id="300">
-            <visible>String.IsEqual(Window.Property(osd),1)</visible>
-            <!-- emitted by the tube, not pasted on: slight transparency + faint interference flicker -->
-            <animation effect="fade" start="92" end="78" time="120" condition="true" pulse="true">Conditional</animation>
-            <!-- "CH 03": stroke-style cable-box digits, left-aligned after the CH label -->
-            <control type="image">
-                <left>1290</left><top>60</top><width>230</width><height>140</height>
-                <texture colordiffuse="E6FFFFFF">digits/ch.png</texture>
-            </control>
-            <control type="image">
-                <left>1560</left><top>60</top><width>110</width><height>140</height>
-                <texture colordiffuse="E6FFFFFF">$INFO[Window.Property(d1)]</texture>
-            </control>
-            <control type="image">
-                <left>1652</left><top>60</top><width>110</width><height>140</height>
-                <texture colordiffuse="E6FFFFFF">$INFO[Window.Property(d2)]</texture>
-            </control>
-            <control type="image">
-                <left>1744</left><top>60</top><width>110</width><height>140</height>
-                <texture colordiffuse="E6FFFFFF">$INFO[Window.Property(d3)]</texture>
-            </control>
-        </control>
-
         <!-- small toast (sleep timer etc.) -->
         <control type="label">
             <left>70</left><top>60</top><width>1300</width><height>60</height>
@@ -243,6 +352,291 @@
                 <texture>crt_bezel.png</texture>
                 <visible>String.IsEqual(Window.Property(crt),2)</visible>
             </control>
+        </control>
+
+        <!-- ============ Channel number, top right ============
+             Drawn after (above) the CRT layer, so the CRT effect never touches it, and steady:
+             no fade, no pulse. The digits are pictures of the viewer's number style
+             (Settings > On screen > Channel number style): tv.show_digits sets chl (the "CH"
+             label) and d1-d3 to files in media/digits/<style>/. 110 x 140 each, pitch 110. -->
+        <control type="group" id="300">
+            <visible>String.IsEqual(Window.Property(osd),1)</visible>
+            <control type="image">
+                <left>1284</left><top>60</top><width>220</width><height>140</height>
+                <texture>$INFO[Window.Property(chl)]</texture>
+            </control>
+            <control type="image">
+                <left>1524</left><top>60</top><width>110</width><height>140</height>
+                <texture>$INFO[Window.Property(d1)]</texture>
+            </control>
+            <control type="image">
+                <left>1634</left><top>60</top><width>110</width><height>140</height>
+                <texture>$INFO[Window.Property(d2)]</texture>
+            </control>
+            <control type="image">
+                <left>1744</left><top>60</top><width>110</width><height>140</height>
+                <texture>$INFO[Window.Property(d3)]</texture>
+            </control>
+        </control>
+
+        <!-- ============ Retro volume bar, bottom left ============
+             Shown by tv.volume_tick for 3 s when Kodi's own volume (or mute) changes; CableBox
+             only reads the level. vol = 0-20 ticks, voltxt = the number. Drawn from the channel-number style's own
+             letters (digits/<style>/l_*.png): a tick for each filled step, a dash for each empty one. Above the CRT
+             layer like the channel number. No video control here (N2 redraw rule). -->
+        <control type="group" id="310">
+            <visible>String.IsEqual(Window.Property(volume),1)</visible>
+            <control type="image">
+                <left>360</left><top>770</top><width>55</width><height>70</height>
+                <texture>$INFO[Window.Property(vl1)]</texture>
+            </control>
+            <control type="image">
+                <left>415</left><top>770</top><width>55</width><height>70</height>
+                <texture>$INFO[Window.Property(vl2)]</texture>
+            </control>
+            <control type="image">
+                <left>470</left><top>770</top><width>55</width><height>70</height>
+                <texture>$INFO[Window.Property(vl3)]</texture>
+            </control>
+            <control type="image">
+                <left>525</left><top>770</top><width>55</width><height>70</height>
+                <texture>$INFO[Window.Property(vl4)]</texture>
+            </control>
+            <control type="image">
+                <left>580</left><top>770</top><width>55</width><height>70</height>
+                <texture>$INFO[Window.Property(vl5)]</texture>
+            </control>
+            <control type="image">
+                <left>635</left><top>770</top><width>55</width><height>70</height>
+                <texture>$INFO[Window.Property(vl6)]</texture>
+            </control>
+            <control type="image">
+                <left>1520</left><top>770</top><width>55</width><height>70</height>
+                <texture>$INFO[Window.Property(vr1)]</texture>
+            </control>
+            <control type="image">
+                <left>1575</left><top>770</top><width>55</width><height>70</height>
+                <texture>$INFO[Window.Property(vr2)]</texture>
+            </control>
+            <control type="image">
+                <left>1630</left><top>770</top><width>55</width><height>70</height>
+                <texture>$INFO[Window.Property(vr3)]</texture>
+            </control>
+            <control type="image">
+                <left>1685</left><top>770</top><width>55</width><height>70</height>
+                <texture>$INFO[Window.Property(vr4)]</texture>
+            </control>
+            <control type="image">
+                <left>360</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),0)</visible>
+            </control>
+            <control type="image">
+                <left>360</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),0)</visible>
+            </control>
+            <control type="image">
+                <left>426</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),1)</visible>
+            </control>
+            <control type="image">
+                <left>426</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),1)</visible>
+            </control>
+            <control type="image">
+                <left>492</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),2)</visible>
+            </control>
+            <control type="image">
+                <left>492</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),2)</visible>
+            </control>
+            <control type="image">
+                <left>558</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),3)</visible>
+            </control>
+            <control type="image">
+                <left>558</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),3)</visible>
+            </control>
+            <control type="image">
+                <left>624</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),4)</visible>
+            </control>
+            <control type="image">
+                <left>624</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),4)</visible>
+            </control>
+            <control type="image">
+                <left>690</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),5)</visible>
+            </control>
+            <control type="image">
+                <left>690</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),5)</visible>
+            </control>
+            <control type="image">
+                <left>756</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),6)</visible>
+            </control>
+            <control type="image">
+                <left>756</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),6)</visible>
+            </control>
+            <control type="image">
+                <left>822</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),7)</visible>
+            </control>
+            <control type="image">
+                <left>822</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),7)</visible>
+            </control>
+            <control type="image">
+                <left>888</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),8)</visible>
+            </control>
+            <control type="image">
+                <left>888</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),8)</visible>
+            </control>
+            <control type="image">
+                <left>954</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),9)</visible>
+            </control>
+            <control type="image">
+                <left>954</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),9)</visible>
+            </control>
+            <control type="image">
+                <left>1020</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),10)</visible>
+            </control>
+            <control type="image">
+                <left>1020</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),10)</visible>
+            </control>
+            <control type="image">
+                <left>1086</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),11)</visible>
+            </control>
+            <control type="image">
+                <left>1086</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),11)</visible>
+            </control>
+            <control type="image">
+                <left>1152</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),12)</visible>
+            </control>
+            <control type="image">
+                <left>1152</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),12)</visible>
+            </control>
+            <control type="image">
+                <left>1218</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),13)</visible>
+            </control>
+            <control type="image">
+                <left>1218</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),13)</visible>
+            </control>
+            <control type="image">
+                <left>1284</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),14)</visible>
+            </control>
+            <control type="image">
+                <left>1284</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),14)</visible>
+            </control>
+            <control type="image">
+                <left>1350</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),15)</visible>
+            </control>
+            <control type="image">
+                <left>1350</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),15)</visible>
+            </control>
+            <control type="image">
+                <left>1416</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),16)</visible>
+            </control>
+            <control type="image">
+                <left>1416</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),16)</visible>
+            </control>
+            <control type="image">
+                <left>1482</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),17)</visible>
+            </control>
+            <control type="image">
+                <left>1482</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),17)</visible>
+            </control>
+            <control type="image">
+                <left>1548</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),18)</visible>
+            </control>
+            <control type="image">
+                <left>1548</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),18)</visible>
+            </control>
+            <control type="image">
+                <left>1614</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vi)]</texture>
+                <visible>Integer.IsGreater(Window.Property(vol),19)</visible>
+            </control>
+            <control type="image">
+                <left>1614</left><top>860</top><width>66</width><height>84</height>
+                <texture>$INFO[Window.Property(vu)]</texture>
+                <visible>!Integer.IsGreater(Window.Property(vol),19)</visible>
+            </control>
+        </control>
+
+        <!-- ============ Redraw heartbeat (N2) ============
+             1.2.1's number group had an always-true pulsing animation that, hidden or not, kept
+             Kodi drawing the window every frame (System.FPS 60). Without it the TV window sat at
+             ~13-16 fps on the N2 (build 4). A one-pixel, all but invisible image pulses the same way,
+             so the redraw rate stays as it was. Not tied to any setting. -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1</width><height>1</height>
+            <texture colordiffuse="01FFFFFF">white.png</texture>
+            <animation effect="fade" start="92" end="78" time="120" condition="true" pulse="true">Conditional</animation>
         </control>
     </controls>
 </window>
