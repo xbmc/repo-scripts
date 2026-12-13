@@ -129,6 +129,9 @@ PROVIDER_CIRCUIT_BREAKER_THRESHOLD = 5
 HTTP_CONNECT_TIMEOUT = 5
 HTTP_READ_TIMEOUT = 15
 HTTP_DEADLINE_SEC = 30
+# How long the Choose image picker waits for a site before listing what the
+# other one gave.
+PICKER_FETCH_DEADLINE_SEC = 12
 HTTP_MAX_BODY_BYTES = 5_000_000
 
 # Certification sites (engine/certchain): the national rating websites are

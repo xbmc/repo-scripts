@@ -39,6 +39,7 @@ from resources.lib.engine.art import (
     LOCAL,
     TEXT_ART_FIELDS,
     TEXTLESS_SOURCE_SUFFIX,
+    USER_SOURCE_SUFFIX,
     WEB_FANART,
     WEB_OTHER,
     WEB_TMDB,
@@ -71,6 +72,7 @@ from resources.lib.engine.sets import (
     LEFT_TIE_LIBRARY,
 )
 from resources.lib.service.details import can_restore
+from resources.lib.ui.field_labels import FIELD_LABELS
 from resources.lib.utils import is_empty, lang, remove_suffix
 
 GROUP_UPDATED = "updated"
@@ -83,20 +85,16 @@ ACTION_RESTORE = "restore"
 ACTION_UNLOCK = "unlock"
 # Locks a field as it is now, for a value with no Restore (a hand edit).
 ACTION_KEEP = "keep"
+# Opens the art picker for the slot.
+ACTION_CHOOSE = "choose"
+# Art the picker does not offer: the scan has at most one still per site for
+# an episode thumb, too few to choose from.
+_NO_CHOICE_ART = frozenset({"thumb"})
 
 IDS_KEY = "ids"
 
 # The scan's own default for stale_threshold_days (settings.xml, daemon).
 DEFAULT_THRESHOLD_DAYS = 365
-
-_FIELD_LABELS = {
-    "plot": 32511, "title": 32512, "rating": 32513, "runtime": 32514,
-    "director": 32515, "writer": 32516, "genre": 32517, "studio": 32518,
-    "country": 32519, "tagline": 32520, "trailer": 32521, "firstaired": 32522,
-    "mpaa": 32523, "poster": 32719, "thumb": 32720, "fanart": 32744,
-    "clearlogo": 32755, "keyart": 32756, "landscape": 32757, "banner": 32758,
-    "discart": 32759, "clearart": 32760, "characterart": 32761,
-}
 
 # Brand names, not translated. A rating source is a Kodi rating slot name;
 # a certification source may be a country's own site, or "tmdb-<country>"
@@ -113,6 +111,8 @@ _WITHOUT_TEXT = 32741
 # "{}, in English as a last resort": art filled from English for want of
 # anything in the library's languages or without text.
 _ENGLISH_LAST_RESORT = 32754
+# "{} (chosen by you)": art the user picked in the art picker.
+_CHOSEN_BY_YOU = 32791
 
 # Short month names, January first; then "12 Nov 2026", "12 Nov" and the
 # separator between the header's two parts.
@@ -188,7 +188,8 @@ class DetailRow:
     """One entry of the left list and the right pane's story for it.
 
     ``lines`` are (label, text) pairs; an empty label marks the field's
-    current value, shown whole above the labelled lines.
+    current value, shown whole above the labelled lines. ``actions`` are the
+    row's buttons, in the order shown.
     """
 
     key: str
@@ -197,9 +198,11 @@ class DetailRow:
     hint: str
     title: str
     lines: list[tuple[str, str]]
-    action: str
+    actions: tuple[str, ...] = ()
     # The field is locked: the list shows a padlock beside its hint.
     locked: bool = False
+    # Kodi's current value of an art slot the picker offers, for the preview.
+    image: str = ""
 
 
 def long_date(iso: str | None) -> str:
@@ -231,7 +234,8 @@ def _parse(iso: str | None) -> date | None:
 def _source_name(source: str | None) -> str:
     if not source:
         return ""
-    source = remove_suffix(remove_suffix(source, TEXTLESS_SOURCE_SUFFIX), ENGLISH_SOURCE_SUFFIX)
+    for suffix in (USER_SOURCE_SUFFIX, TEXTLESS_SOURCE_SUFFIX, ENGLISH_SOURCE_SUFFIX):
+        source = remove_suffix(source, suffix)
     if source == _SCRAPER_SOURCE:
         return lang(32534)
     if source.startswith("tmdb-"):
@@ -301,7 +305,7 @@ def _field_row(
     a field shown only for its lock is not, and gets no next-scan promise.
     ``no_country``: an unmanaged certification is left out for want of a
     usable age rating country, not because the field is switched off."""
-    label = lang(_FIELD_LABELS.get(field, 0)) or field
+    label = lang(FIELD_LABELS.get(field, 0)) or field
     entry = keep.get(field) or {}
     rating = field in RATING_FIELDS
     locked = bool(entry.get("locked")) and not rating
@@ -338,8 +342,7 @@ def _field_row(
             item.get("file_runtime") or reason == REASON_FROM_FILE):
         shown = {"runtime": item.get("file_runtime") or current}
         return DetailRow(field, label, GROUP_LEFT, lang(_FROM_FILE_HINT), label,
-                         [("", _value_text(field, shown)), (lang(32531), lang(_FROM_FILE_WHY))],
-                         "", False)
+                         [("", _value_text(field, shown)), (lang(32531), lang(_FROM_FILE_WHY))])
     if locked:
         group, hint = GROUP_LEFT, lang(32548)
         why = _WHY[REASON_CHANGED_OUTSIDE if reason == REASON_CHANGED_OUTSIDE
@@ -410,19 +413,26 @@ def _field_row(
     if why:
         lines.append((lang(32531), lang(why)))
 
-    action = ""
+    actions: list[str] = []
     if not rating:
+        # restore_field locks again, so Restore suits a locked row as well.
+        if can_restore(field, current, fs, keep):
+            actions.append(ACTION_RESTORE)
         if locked:
-            action = ACTION_UNLOCK
-        elif can_restore(field, current, fs, keep):
-            action = ACTION_RESTORE
-        elif managed:
-            action = ACTION_KEEP
-    return DetailRow(field, label, group, hint, label, lines, action, locked)
+            actions.append(ACTION_UNLOCK)
+        elif managed and not actions:
+            actions.append(ACTION_KEEP)
+    image = ""
+    if field in ART_FIELDS and field not in _NO_CHOICE_ART:
+        actions.append(ACTION_CHOOSE)
+        image = str(current or "")
+    return DetailRow(field, label, group, hint, label, lines, tuple(actions), locked, image)
 
 
 def _from_text(field: str, source: str | None, fs: dict[str, Any], language: str) -> str:
     name = _source_name(source) or "MetaMender"
+    if field in ART_FIELDS and (source or "").endswith(USER_SOURCE_SUFFIX):
+        return lang(_CHOSEN_BY_YOU).format(name)
     if field == "mpaa" and fs.get("from_fallback") and source != _NOT_FOUND_SOURCE:
         # Another country's rating converted to this system: it is not
         # this country's own decision and is re-checked monthly.
@@ -510,7 +520,7 @@ def _ids_row(media_type: MediaType, item: dict[str, Any],
     if media_type.name == "set":
         # A set has no ids of its own; its row's TMDB id is its collection.
         lines = _set_ids_lines(item, item_row or {}) or [("", lang(32558))]
-        return DetailRow(IDS_KEY, lang(32510), "", "", lang(32510), lines, "")
+        return DetailRow(IDS_KEY, lang(32510), "", "", lang(32510), lines)
     kodi_tmdb, kodi_imdb, kodi_tvdb, kodi_unknown = extract_ids(item)
     row = item_row or {}
     number_matched = bool(row.get("number_matched"))
@@ -593,7 +603,7 @@ def _ids_row(media_type: MediaType, item: dict[str, Any],
     else:
         hint = ""
     label = lang(32510)
-    return DetailRow(IDS_KEY, label, "", hint, label, lines, "")
+    return DetailRow(IDS_KEY, label, "", hint, label, lines)
 
 
 def build_rows(
@@ -624,7 +634,7 @@ def build_rows(
     when a field is settled. Rating and votes are one "Rating" row.
     ``second_entry``: Kodi lists the item's file twice and the rows belong to
     the other entry, so the Ids entry says so and no row has an action: a
-    Restore or Lock here would act on the other entry's row.
+    Restore, Lock or picked image here would act on the other entry's row.
     """
     names = sorted(set(fields if fields is not None else media_type.backfill_fields))
     managed_set = set(managed) if managed is not None else set(names)
@@ -643,7 +653,7 @@ def build_rows(
     ]
     ids = _ids_row(media_type, item, item_row)
     if second_entry:
-        rows = [replace(r, action="") for r in rows]
+        rows = [replace(r, actions=()) for r in rows]
         ids.lines.insert(0, ("", lang(_SECOND_ENTRY)))
     ordered = [ids]
     for group in GROUP_HEADINGS:
@@ -658,9 +668,12 @@ def header_line(
 ) -> str:
     """"Dutch folder · last looked at 12 Nov 2026": the folder language's
     display name and when MetaMender last looked at the item (its last scan
-    pass, else its latest field check)."""
+    pass, else its latest field check). Every scan pass stores the item's
+    Kodi id, so a row without one was made by Choose image and its
+    last_seen is the pick's, not a look."""
     folder = lang(32568).format(folder_language) if folder_language else lang(32569)
-    seen = (item_row or {}).get("last_seen") or max(
+    row = item_row or {}
+    seen = (row.get("last_seen") if row.get("kodi_id") is not None else "") or max(
         (str(fs["fetched_at"]) for fs in fs_map.values() if fs.get("fetched_at")),
         default="",
     )

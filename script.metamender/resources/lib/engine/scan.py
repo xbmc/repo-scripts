@@ -50,7 +50,7 @@ Logging:
           fanart.tv rejected the add-on's credentials; that provider is
           disabled for the cycle, the scan continues
         - scan.art_gated (DEBUG): An art field is left alone before any fetch
-          (verdict: local, other, changed; see art.art_gate)
+          (verdict: local, other, changed; see artpick.slot_verdict)
         - scan.local_art (DEBUG): A local art file was checked; state is
           exists, missing or unreachable (data/localart.py)
         - scan.imdb_lookup_failed (ERROR): The IMDb ratings store raised
@@ -134,20 +134,24 @@ from resources.lib.data.tracker import (
 from resources.lib.engine.art import (
     ART_FIELDS,
     ENGLISH,
-    ENGLISH_SOURCE_SUFFIX,
     FANART_ONLY_FIELDS,
     GATE_CHANGED,
     GATE_LOCAL,
     LOCAL,
     TEXT_ART_FIELDS,
     TMDB_ART_FIELDS,
-    art_gate,
     classify,
-    is_placeholder_art,
     name_gate,
     unwrap,
 )
-from resources.lib.engine.artsources import image_language, resolve_art
+from resources.lib.engine.artpick import (
+    english_allowed,
+    image_language,
+    protected_refused,
+    slot_verdict,
+    written_fp_for,
+)
+from resources.lib.engine.artsources import resolve_art
 from resources.lib.engine.breaker import CircuitBreaker
 from resources.lib.engine.certchain import (
     DERIVED,
@@ -368,7 +372,7 @@ def content_age_days(
         return None
 
 
-def _item_title(item: dict[str, Any], media_type: MediaType) -> str:
+def item_title(item: dict[str, Any], media_type: MediaType) -> str:
     """Build the display title for an item (logging/UI, not the tracker key).
 
     The tracker key is produced separately by compute_identity. Movies and TV
@@ -386,6 +390,18 @@ def _item_title(item: dict[str, Any], media_type: MediaType) -> str:
             episode=item.get("episode", 0),
         )
     return item.get("title", "")
+
+
+def item_kodi_ids(
+    item: dict[str, Any], media_type: MediaType,
+) -> tuple[str | None, str | None, str | None, str | None]:
+    """(tmdb, imdb, tvdb, untyped) ids as Kodi gives them: a season has its
+    show's, a set its collection's TMDB id."""
+    if media_type is SEASON:
+        return item.get("show_tmdb_id"), None, item.get("show_tvdb_id"), None
+    if media_type is SET:
+        return item.get("collection_id"), None, None, None
+    return extract_ids(item)
 
 
 def _extract_fields(
@@ -585,7 +601,7 @@ def _resolve_fields(
 
     A field in ``reopened`` runs its chain as if empty, so a fallback step may
     replace its current value (see _reopened_fallbacks). An art field in
-    ``english`` may take the English last resort (_english_allowed); one in
+    ``english`` may take the English last resort (artpick.english_allowed); one in
     ``missing`` (its local file no longer exists) is picked as if empty.
 
     Returns (outcomes keyed by Kodi field, provider values keyed by TMDB key
@@ -714,7 +730,31 @@ def _field_reason(
     return REASON_NOTHING
 
 
-def _image_languages(language: str, fallback_lang: str) -> tuple[str, ...]:
+def folder_language_rules(
+    folder_language: str, ui_language: str,
+) -> tuple[str, frozenset[str]]:
+    """(the language an item is fetched in, the fields that only fill an
+    empty slot there). A folder without a configured language is fetched in
+    Kodi's interface language, a guess, so its text and its art with text
+    only fill empty fields. Key art has no text, so it is not held back.
+    The Choose image picker reads a slot by the same rule."""
+    if folder_language:
+        return folder_language, frozenset()
+    return ui_language, LANGUAGE_FIELDS.union(TEXT_ART_FIELDS)
+
+
+def item_nfo_state(media_type: MediaType, item: dict[str, Any]) -> str:
+    """The item's NFO state (data.nfo). A season has no NFO of its own: its
+    show's tvshow.nfo governs it, ``file`` being the show's folder. Nor has
+    a set: it is NFO-managed when all its ``member_files`` are. The Choose
+    image picker reads a slot's protection by the same rule."""
+    if media_type is SET:
+        return set_nfo_state(tuple(item.get("member_files") or ()))
+    kind = "tvshow" if media_type is SEASON else media_type.name
+    return nfo_state(kind, str(item.get("file") or ""))
+
+
+def image_languages(language: str, fallback_lang: str) -> tuple[str, ...]:
     """The languages to ask images in: the folder's, then its fallback when
     different, then English for the last resort (textless ones always come
     along)."""
@@ -723,31 +763,6 @@ def _image_languages(language: str, fallback_lang: str) -> tuple[str, ...]:
         codes.append(image_language(fallback_lang))
     codes.append(ENGLISH)
     return tuple(dict.fromkeys(codes))
-
-
-def _english_allowed(
-    field: str,
-    item: dict[str, Any],
-    fs: dict[str, Any],
-    keep_entry: dict[str, Any],
-    missing: set[str],
-) -> bool:
-    """Whether the English last resort may fill this art slot: it holds no
-    art worth keeping (empty, a placeholder, a local file that no longer
-    exists), or Kodi still holds MetaMender's own English pick, which may
-    then move to a better English image or give way to a higher step.
-    English never replaces any other existing art. MetaMender's own is
-    recognised by field_keep's written_fp first, which outlives Reset
-    tracker, as _gate_art does."""
-    if field in missing:
-        return True
-    current = kodi_form(item.get(field) or "")
-    if is_placeholder_art(current):
-        return True
-    if not str(fs.get("source") or "").endswith(ENGLISH_SOURCE_SUFFIX):
-        return False
-    written_fp = keep_entry.get("written_fp") or fs.get("written_value")
-    return written_fp is not None and fingerprint(current) == written_fp
 
 
 def _art_reason(
@@ -771,7 +786,7 @@ def _gate_art(
     set_folder: str = "",
 ) -> None:
     """Take the art fields MetaMender may not touch out of ``decisions``
-    (art.art_gate) before anything is fetched, and record why. A field in
+    (artpick.slot_verdict) before anything is fetched, and record why. A field in
     ``missing`` holds a local file that no longer exists, fair game.
 
     The URL Kodi holds at MetaMender's first look is stored as first seen,
@@ -797,9 +812,8 @@ def _gate_art(
         first_fp = tracker.get_first_fp(media_type, identity, f)
         if first_fp is None:
             tracker.set_first_fp(media_type, identity, f, current_fp)
-        written_fp = ((keep.get(f) or {}).get("written_fp")
-                      or (fs_map.get(f) or {}).get("written_value"))
-        verdict = art_gate(f, current, current_fp, first_fp, written_fp, f in missing)
+        written_fp = written_fp_for(keep.get(f) or {}, fs_map.get(f) or {})
+        verdict = slot_verdict(f, current, first_fp, written_fp, f in missing, protected=False)
         if verdict is None:
             continue
         del decisions[f]
@@ -834,8 +848,7 @@ def _gate_set_name(
     if first_fp is None:
         tracker.set_first_fp(SET.name, identity, "title", current_fp)
         tracker.add_set_names(identity, [current])
-    written_fp = ((keep.get("title") or {}).get("written_fp")
-                  or (fs_map.get("title") or {}).get("written_value"))
+    written_fp = written_fp_for(keep.get("title") or {}, fs_map.get("title") or {})
     if name_gate(current_fp, first_fp, written_fp) is None:
         if current and folder_for(set_folder, [current]) == current:
             del decisions["title"]
@@ -894,7 +907,7 @@ def _readd_due(
         if f in RATING_FIELDS:
             differs = ratings_differ and bool(_parse_slots(fs.get("written_value")))
         else:
-            written = (keep.get(f) or {}).get("written_fp") or fs.get("written_value")
+            written = written_fp_for(keep.get(f) or {}, fs)
             current = kodi_form(item.get(f) or "") if f in ART_FIELDS else kodi_form(item.get(f))
             differs = written is not None and fingerprint(current) != written
         if differs:
@@ -924,10 +937,9 @@ def _drop_protected_art(
               if decisions[f] != FINAL]
     keep = tracker.get_keep(media_type, identity) if fields else {}
     for f in fields:
-        current = "" if f in missing else kodi_form(item.get(f) or "")
-        written_fp = ((keep.get(f) or {}).get("written_fp")
-                      or (fs_map.get(f) or {}).get("written_value"))
-        if may_write(True, current, written_fp):
+        current = kodi_form(item.get(f) or "")
+        written_fp = written_fp_for(keep.get(f) or {}, fs_map.get(f) or {})
+        if not protected_refused(current, written_fp, f in missing):
             continue
         del decisions[f]
         _art_reason(tracker, media_type, identity, f, fs_map, reason)
@@ -958,7 +970,7 @@ def _keep_originals(
     keep = tracker.get_keep(media_type, identity) if fields else {}
     for f in fields:
         current = kodi_form(item.get(f))
-        ours = (keep.get(f) or {}).get("written_fp") or fs_map.get(f, {}).get("written_value")
+        ours = written_fp_for(keep.get(f) or {}, fs_map.get(f) or {})
         if f not in missing and fingerprint(current) == ours:
             continue
         if current is None:
@@ -1450,15 +1462,41 @@ def manages_art(media_type: MediaType, libraries: LibraryConfig) -> bool:
 
 def _season_items(
     tracker: TrackerDB, show_id_map: dict[int, str], new_only: bool,
+    libraries: LibraryConfig, stats: dict[str, Any],
 ) -> list[dict[str, Any]]:
     """The library's seasons with their show's folder and ids
     (kodi.get_seasons_for_scan); with ``new_only`` those whose Kodi id the
-    tracker does not know yet."""
+    tracker does not know yet.
+
+    With ``new_only`` a season whose show folder is in a library or
+    subfolder that is not included is counted as excluded in ``stats`` and
+    dropped here, as _new_items does for the other types: it never gets a
+    tracker row, so every library-event scan lists it as new again, and
+    the item loop would stamp its last_seen one write at a time. The next
+    full scan stamps it."""
     items = kodi.get_seasons_for_scan(show_id_map, show_tvdb_map=tracker.get_show_tvdb_map())
-    if new_only:
-        known = tracker.known_kodi_ids(SEASON.name)
-        items = [i for i in items if i.get(SEASON.kodi_id_field) not in known]
-    return items
+    if not new_only:
+        return items
+    known = tracker.known_kodi_ids(SEASON.name)
+    fresh: list[dict[str, Any]] = []
+    excluded = 0
+    for item in items:
+        if item.get(SEASON.kodi_id_field) in known:
+            continue
+        file_path = str(item.get("file") or "")
+        if (libraries.for_file(file_path) is not None
+                and libraries.included_for(file_path) is None):
+            excluded += 1
+            continue
+        fresh.append(item)
+    stats["skipped"] += excluded
+    stats["excluded"] += excluded
+    log.info(
+        "New library items selected", event="scan.new_items",
+        media_type=SEASON.name, listed=len(items), new=len(fresh),
+        excluded=excluded,
+    )
+    return fresh
 
 
 def _entry_key(listed_item: dict[str, Any], media_type: MediaType) -> tuple[str, str] | None:
@@ -1763,7 +1801,7 @@ def run_scan(
         return stats
 
     if items is None and media_type is SEASON:
-        items = _season_items(tracker, shared.show_id_map, new_only)
+        items = _season_items(tracker, shared.show_id_map, new_only, libraries, stats)
     elif items is None and media_type is SET:
         items = prepare_sets(shared, libraries, new_only, only_set, stats,
                              _before_set_move(monitor, reset, stats),
@@ -1820,7 +1858,7 @@ def run_scan(
         if not reset:
             _yield_to_playback(shared, monitor, stats["processed"])
 
-        title = _item_title(item, media_type)
+        title = item_title(item, media_type)
         file_path = item.get("file", "")
         # An item in no library has no settings to scan it with, on Update
         # now too; it is not tracked, so it leaves no trace.
@@ -1938,11 +1976,7 @@ def run_scan(
             stats["skipped"] += 1
             continue
 
-        # A folder without a configured language is fetched in Kodi's
-        # interface language, a guess, so its text and its art with text
-        # only fill empty fields. Key art has no text, so it is not held back.
-        language = folder_language or ui_language
-        fill_only = frozenset() if folder_language else LANGUAGE_FIELDS.union(TEXT_ART_FIELDS)
+        language, fill_only = folder_language_rules(folder_language, ui_language)
         if fill_only and "language_unconfigured" not in ctx.logged_once:
             ctx.logged_once.add("language_unconfigured")
             log.info(
@@ -1951,14 +1985,7 @@ def run_scan(
                 media_type=media_type.name, source_path=file_path,
             )
 
-        # Extract external IDs; a season has its show's, a set its
-        # collection's TMDB id.
-        if media_type is SEASON:
-            kodi_ids = (item.get("show_tmdb_id"), None, item.get("show_tvdb_id"), None)
-        elif media_type is SET:
-            kodi_ids = (item.get("collection_id"), None, None, None)
-        else:
-            kodi_ids = extract_ids(item)
+        kodi_ids = item_kodi_ids(item, media_type)
         # An episode without ids of its own can still be matched by its
         # number under the show (engine/numbermatch.py).
         if not any(kodi_ids) and media_type.name != "episode":
@@ -2128,13 +2155,7 @@ def run_scan(
         # as it is, ids_checked and cycle flag included, and retried later.
         nfo_managed = False
         if due:
-            # A season has no NFO of its own: its show's tvshow.nfo governs
-            # it. Nor has a set: it is NFO-managed when all its movies are.
-            if media_type is SET:
-                state = set_nfo_state(tuple(item.get("member_files") or ()))
-            else:
-                nfo_kind = "tvshow" if media_type is SEASON else media_type.name
-                state = nfo_state(nfo_kind, item.get("file", ""))
+            state = item_nfo_state(media_type, item)
             if (state == UNREACHABLE and media_type is not SET
                     and media_gone(item.get("file", ""),
                                    root=libraries.root_for(item.get("file", "")))):
@@ -2241,7 +2262,7 @@ def run_scan(
         if TMDB_ART_FIELDS.intersection(nonfinal):
             # The primary fetch brings TMDB's posters, backdrops and logos
             # along; fanart.tv-only art does not need them.
-            ctx = replace(ctx, image_languages=_image_languages(language, fallback_lang))
+            ctx = replace(ctx, image_languages=image_languages(language, fallback_lang))
         tmdb_lang = tmdb_language(language)
         fetch_primary = {
             "episode": _fetch_episode, "season": _fetch_season,
@@ -2260,7 +2281,7 @@ def run_scan(
         due_keep = tracker.get_keep(media_type.name, identity) if art_due else {}
         english = {
             f for f in art_due
-            if _english_allowed(f, item, fs_map.get(f) or {}, due_keep.get(f) or {}, missing)
+            if english_allowed(f, item, fs_map.get(f) or {}, due_keep.get(f) or {}, missing)
         }
         outcomes, values, providers = _resolve_fields(
             ctx, item, identity, primary, ids, language, fallback_lang, nonfinal,

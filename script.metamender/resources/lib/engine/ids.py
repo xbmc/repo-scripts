@@ -410,6 +410,21 @@ def _episode_tmdb_from_tvdb(
         )
 
 
+def known_ids(
+    kodi_ids: tuple[str | None, str | None, str | None, str | None],
+    stored: dict[str, Any],
+) -> tuple[str | None, str | None, str | None]:
+    """(tmdb, imdb, tvdb) before any lookup: Kodi's typed ids win, each
+    missing one comes from the tracker row earlier scans filled. The Choose
+    image picker asks the sites with these too (artfetch.pick_ids)."""
+    kodi_tmdb, kodi_imdb, kodi_tvdb, _unknown = kodi_ids
+    return (
+        kodi_tmdb or stored.get("tmdb_id"),
+        kodi_imdb or stored.get("imdb_id"),
+        kodi_tvdb or stored.get("tvdb_id"),
+    )
+
+
 def _resolve_ids(
     ctx: _ScanCtx,
     item: dict[str, Any],
@@ -429,12 +444,13 @@ def _resolve_ids(
     _fetch_episode_tmdb, which has the TMDB episode numbers. Found ids go to
     the tracker only, never to Kodi.
     """
-    kodi_tmdb, kodi_imdb, kodi_tvdb, unknown_id = kodi_ids
+    kodi_tmdb, unknown_id = kodi_ids[0], kodi_ids[3]
     kind = ctx.media_type.name
+    tmdb_id, imdb_id, tvdb_id = known_ids(kodi_ids, stored)
     ids = _Ids(
-        tmdb=kodi_tmdb or stored.get("tmdb_id"),
-        imdb=kodi_imdb or stored.get("imdb_id"),
-        tvdb=kodi_tvdb or stored.get("tvdb_id"),
+        tmdb=tmdb_id,
+        imdb=imdb_id,
+        tvdb=tvdb_id,
         may_look_up=may_look_up,
         # A Kodi-typed TMDB id goes with Kodi's own season number.
         tmdb_season=None if kodi_tmdb else stored.get("tmdb_season"),

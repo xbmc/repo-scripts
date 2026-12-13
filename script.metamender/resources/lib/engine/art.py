@@ -89,6 +89,10 @@ TEXTLESS_SOURCE_SUFFIX = ":textless"
 # empty slot: the scan reads it back to know Kodi still holds its own
 # English pick rather than existing art.
 ENGLISH_SOURCE_SUFFIX = ":english"
+# Appended to the provider of an image the user chose in Choose image, in
+# place of the two suffixes above: the English one would let the scan take
+# the user's image for its own English pick and replace it.
+USER_SOURCE_SUFFIX = ":user"
 
 ORDER_TEXT_FIRST = "text_first"
 ORDER_TEXTLESS_FIRST = "textless_first"
@@ -165,7 +169,7 @@ def tmdb_image_url(path: str) -> str:
     return TMDB_IMAGE_BASE + path
 
 
-def _image_key(url: str) -> str:
+def image_key(url: str) -> str:
     """What identifies an image: TMDB serves one file at several sizes
     (``/t/p/w500/abc.jpg``, ``/t/p/original/abc.jpg``), so its key is the
     file path after the size segment; any other URL is its own key."""
@@ -192,7 +196,7 @@ def _is_rated(poster: Poster) -> bool:
     return (poster.score[1] if poster.provider == "tmdb" else poster.score[0]) > 0
 
 
-def _rank(
+def rank_images(
     posters: List[Poster], tie_break: Optional[Callable[[Poster], int]] = None,
 ) -> List[Tuple[Poster, float]]:
     """Images of one provider, best first, with their primary score.
@@ -288,11 +292,11 @@ def pick_art(
         return fetched[0]
 
     current_url = unwrap(current)
-    current_key = _image_key(current_url) if current_url else ""
+    current_key = image_key(current_url) if current_url else ""
     text_langs = _text_languages(lang, fallback)
 
     def is_current(poster: Poster) -> bool:
-        return bool(current_key) and _image_key(poster.url) == current_key
+        return bool(current_key) and image_key(poster.url) == current_key
 
     def pick_from(poster: Poster) -> PosterPick:
         # The current image at another size is still the current image, so
@@ -316,7 +320,7 @@ def pick_art(
         tier = [p for p in pool if p.lang == code]
         if not tier:
             continue
-        ranked = _rank(_hd_first(tier), tie_break)
+        ranked = rank_images(_hd_first(tier), tie_break)
         best, best_score = ranked[0]
         pick = best
         for poster, score in ranked:
@@ -395,10 +399,10 @@ def season_tie_break(others: List[List[Poster]]) -> Callable[[Poster], int]:
 def drop_show_copies(season: List[Poster], show: List[Poster]) -> List[Poster]:
     """A season's candidates without the TMDB images that are the same file
     as one of the show's TMDB posters, at whatever size."""
-    show_keys = {_image_key(p.url) for p in show if classify(p.url) == WEB_TMDB}
+    show_keys = {image_key(p.url) for p in show if classify(p.url) == WEB_TMDB}
     return [
         p for p in season
-        if classify(p.url) != WEB_TMDB or _image_key(p.url) not in show_keys
+        if classify(p.url) != WEB_TMDB or image_key(p.url) not in show_keys
     ]
 
 

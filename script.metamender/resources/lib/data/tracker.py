@@ -21,7 +21,7 @@ import re
 import sqlite3
 from collections.abc import Iterable
 from datetime import date
-from typing import Any
+from typing import Any, NamedTuple, Optional
 
 from resources.lib.constants import SCHEMA_VERSION
 from resources.lib.utils import get_logger
@@ -230,6 +230,18 @@ _IDENTITY_TABLES = ("field_keep", "art_seen", "art_checks")
 # with that type's items.
 _TYPE_TABLES = {"set": ("set_names", "set_merged_names"),
                 "movie": ("set_moves", "set_seen")}
+
+
+class SlotState(NamedTuple):
+    """One art slot's bookkeeping as read by `TrackerDB.read_slot`.
+    `keep` is the `get_keep` entry (None without a field_keep row); `status`
+    holds written_value, source and last_reason (None without a field_status
+    row or for an untracked item); `tracked` is whether the item had an
+    items row."""
+
+    keep: Optional[dict[str, Any]]
+    status: Optional[dict[str, Any]]
+    tracked: bool = True
 
 
 class TrackerDB:
@@ -557,8 +569,9 @@ class TrackerDB:
             status=status,
         )
 
-    def update_last_seen(self, media_type: str, identity: str, today: str) -> None:
-        """Record that this item was present in the Kodi library on `today`."""
+    def update_last_seen(self, media_type: str, identity: str, today: str) -> bool:
+        """Record that this item was present in the Kodi library on `today`.
+        False when the write failed."""
         try:
             self._conn.execute(
                 "UPDATE items SET last_seen = ? WHERE media_type = ? AND identity = ?",
@@ -571,11 +584,15 @@ class TrackerDB:
                 media_type=media_type,
                 identity=identity,
             )
+            return False
+        return True
 
     def prune_orphans(self, media_type: str, cutoff: str) -> int:
         """Delete items of this type whose last_seen is older than `cutoff`.
 
         Items with a NULL last_seen are kept (never confirmed present yet).
+        A row Choose image made is stamped when the pick is saved, so it
+        goes like any other once its item has left Kodi.
         Associated field_status, field_keep, art_seen and art_checks rows are
         deleted too, and a set's names or a movie's set move and set sighting.
         `cutoff` is an ISO date string (callers pass today minus the
@@ -887,14 +904,15 @@ class TrackerDB:
 
     def record_field_reason(
         self, media_type: str, identity: str, field: str, reason: str
-    ) -> None:
+    ) -> bool:
         """Record only why a field is as it is, for a field that was not
         sampled (a transient failure, a locked field). The row is created
         with fetch_count 0 when missing; no clock, date or provenance changes,
-        so the maturity model sees no fetch that did not happen."""
+        so the maturity model sees no fetch that did not happen. True on
+        success and for an untracked item; False when the write failed."""
         item_id = self._get_item_id(media_type, identity)
         if item_id is None:
-            return
+            return True
         try:
             self._conn.execute(
                 "INSERT INTO field_status (item_id, field, fetch_count, last_reason) "
@@ -907,6 +925,39 @@ class TrackerDB:
                 "Failed to record field reason", event="tracker.error",
                 media_type=media_type, identity=identity, field=field,
             )
+            return False
+        return True
+
+    def record_pick(
+        self, media_type: str, identity: str, field: str,
+        written_value: str, source: str,
+    ) -> bool:
+        """Record the art the user picked: only written_value and source of
+        the field's row change (created with fetch_count 0 when missing), so
+        the maturity clock does not move. No commit. False when the item has
+        no row (the source would be lost and Details could not tell the pick
+        from a scan's write) or the write failed."""
+        item_id = self._get_item_id(media_type, identity)
+        if item_id is None:
+            log.error("No item row to record the pick on", event="tracker.error",
+                      media_type=media_type, identity=identity, field=field)
+            return False
+        try:
+            self._conn.execute(
+                "INSERT INTO field_status (item_id, field, fetch_count, "
+                "written_value, source) VALUES (?, ?, 0, ?, ?) "
+                "ON CONFLICT(item_id, field) DO UPDATE SET "
+                "written_value = excluded.written_value, "
+                "source = excluded.source",
+                (item_id, field, written_value, source),
+            )
+        except sqlite3.Error:
+            log.exception(
+                "Failed to record pick", event="tracker.error",
+                media_type=media_type, identity=identity, field=field,
+            )
+            return False
+        return True
 
     # ------------------------------------------------------------------
     # Kept originals and locks (survive clear_field_status)
@@ -914,10 +965,10 @@ class TrackerDB:
 
     def keep_original(
         self, media_type: str, identity: str, field: str, value: Any
-    ) -> None:
+    ) -> bool:
         """Remember the Kodi value MetaMender is about to replace. The value
         is stored as JSON so a list stays a list and "" stays "". A lock on
-        the field is kept."""
+        the field is kept. False when the write failed."""
         try:
             self._conn.execute(
                 "INSERT INTO field_keep (media_type, identity, field, original, "
@@ -931,6 +982,8 @@ class TrackerDB:
                 "Failed to keep original", event="tracker.error",
                 media_type=media_type, identity=identity, field=field,
             )
+            return False
+        return True
 
     def set_locked(
         self, media_type: str, identity: str, field: str, locked: bool
@@ -956,9 +1009,9 @@ class TrackerDB:
 
     def set_written_fp(
         self, media_type: str, identity: str, field: str, written_fp: str
-    ) -> None:
+    ) -> bool:
         """Record the fingerprint of the value metamender wrote; a kept
-        original and a lock are left alone."""
+        original and a lock are left alone. False when the write failed."""
         try:
             self._conn.execute(
                 "INSERT INTO field_keep (media_type, identity, field, written_fp) "
@@ -972,6 +1025,80 @@ class TrackerDB:
                 "Failed to record written fingerprint", event="tracker.error",
                 media_type=media_type, identity=identity, field=field,
             )
+            return False
+        return True
+
+    def read_slot(self, media_type: str, identity: str, field: str) -> SlotState:
+        """Snapshot a field's keep and status bookkeeping for `write_back_slot`."""
+        keep = self.get_keep(media_type, identity).get(field)
+        item_id = self._get_item_id(media_type, identity)
+        status: Optional[dict[str, Any]] = None
+        if item_id is not None:
+            row = self._conn.execute(
+                "SELECT written_value, source, last_reason FROM field_status "
+                "WHERE item_id = ? AND field = ?",
+                (item_id, field),
+            ).fetchone()
+            if row is not None:
+                status = {k: row[k] for k in ("written_value", "source", "last_reason")}
+        return SlotState(keep, status, item_id is not None)
+
+    def write_back_slot(
+        self, media_type: str, identity: str, field: str, saved: SlotState
+    ) -> bool:
+        """Restore a field's keep and status bookkeeping to a `read_slot`
+        snapshot, undoing a pick whose Kodi write was refused. No commit.
+        A field_status row the pick created stays at fetch_count 0 with the
+        three columns cleared; an items row it created goes, with its
+        field_status rows, so the next scan meets a new item. False when a
+        write failed."""
+        try:
+            if saved.keep is None:
+                self._conn.execute(
+                    "DELETE FROM field_keep WHERE media_type = ? AND identity = ? "
+                    "AND field = ?",
+                    (media_type, identity, field),
+                )
+            else:
+                # keep_original always stores json.dumps output, so encoding
+                # the decoded value again reproduces the stored text.
+                original = (
+                    json.dumps(saved.keep["original"])
+                    if saved.keep["has_original"] else None
+                )
+                self._conn.execute(
+                    "INSERT INTO field_keep (media_type, identity, field, locked, "
+                    "has_original, original, written_fp) VALUES (?, ?, ?, ?, ?, ?, ?) "
+                    "ON CONFLICT(media_type, identity, field) DO UPDATE SET "
+                    "locked = excluded.locked, has_original = excluded.has_original, "
+                    "original = excluded.original, written_fp = excluded.written_fp",
+                    (
+                        media_type, identity, field,
+                        int(saved.keep["locked"]), int(saved.keep["has_original"]),
+                        original, saved.keep["written_fp"],
+                    ),
+                )
+            item_id = self._get_item_id(media_type, identity)
+            if item_id is not None and not saved.tracked:
+                self._conn.execute("DELETE FROM field_status WHERE item_id = ?", (item_id,))
+                self._conn.execute("DELETE FROM items WHERE id = ?", (item_id,))
+            elif item_id is not None:
+                status = saved.status or {}
+                self._conn.execute(
+                    "UPDATE field_status SET written_value = ?, source = ?, "
+                    "last_reason = ? WHERE item_id = ? AND field = ?",
+                    (
+                        status.get("written_value"), status.get("source"),
+                        status.get("last_reason"), item_id, field,
+                    ),
+                )
+        except sqlite3.Error:
+            log.exception(
+                "Failed to write back slot", event="tracker.error",
+                media_type=media_type, identity=identity, field=field,
+            )
+            return False
+        return True
 
     def get_keep(self, media_type: str, identity: str) -> dict[str, dict[str, Any]]:
         """field -> {"original": decoded value, "has_original", "locked",

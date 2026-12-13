@@ -16,8 +16,9 @@ Auth:
 Logging:
     Logger: 'fanart'
     Key events:
-        - fanart.movie: movie art fetched (count per Kodi art key)
-        - fanart.show: show and season art fetched (count per Kodi art key)
+        - fanart.movie: movie art fetched (count per Kodi art key, dropped off-host images)
+        - fanart.show: show and season art fetched (count per Kodi art key,
+          dropped off-host images)
     Failures from providers/http.py log as `fanart.movie.transient` etc.
 """
 from __future__ import annotations
@@ -25,7 +26,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 from resources.lib.constants import FANART_BASE_URL
-from resources.lib.engine.art import Poster
+from resources.lib.engine.art import WEB_FANART, WEB_TMDB, Poster, classify
 from resources.lib.providers.http import provider_get
 from resources.lib.utils import (
     ApiKeyError,
@@ -82,11 +83,23 @@ def _get(
     return data
 
 
-def _poster(item: Dict[str, Any], sd: bool = False) -> Optional[Poster]:
-    """One image from a fanart.tv item; None when it has no url or its
-    ``likes`` (a string) is not a number. Missing or empty likes count as 0."""
+_IMAGE_HOSTS = (WEB_FANART, WEB_TMDB)
+
+
+def _poster(
+    item: Dict[str, Any], sd: bool = False, dropped: Optional[List[str]] = None,
+) -> Optional[Poster]:
+    """One image from a fanart.tv item; None when it has no url, its url is
+    not on the fanart.tv or TMDB image host, or its ``likes`` (a string) is
+    not a number. Missing or empty likes count as 0. Off-host urls are
+    appended to ``dropped``: the picker writes a chosen image with a hard
+    lock, so a url fanart.tv should never serve must not reach it."""
     url = item.get("url")
     if not url:
+        return None
+    if classify(url) not in _IMAGE_HOSTS:
+        if dropped is not None:
+            dropped.append(url)
         return None
     try:
         likes = int(item.get("likes") or 0)
@@ -100,19 +113,22 @@ def _poster(item: Dict[str, Any], sd: bool = False) -> Optional[Poster]:
     )
 
 
-def _posters(items: Any, sd: bool = False) -> List[Poster]:
-    parsed = (_poster(item, sd) for item in items or [])
+def _posters(items: Any, sd: bool = False, dropped: Optional[List[str]] = None) -> List[Poster]:
+    parsed = (_poster(item, sd, dropped) for item in items or [])
     return [p for p in parsed if p is not None]
 
 
-def _art(data: Dict[str, Any], types: Dict[str, Tuple[str, ...]]) -> Dict[str, List[Poster]]:
+def _art(
+    data: Dict[str, Any], types: Dict[str, Tuple[str, ...]],
+    dropped: Optional[List[str]] = None,
+) -> Dict[str, List[Poster]]:
     """Every Kodi art key of ``types`` (an empty list when fanart.tv has
     none), HD types before SD ones."""
     return {
         key: [
             poster
             for rank, name in enumerate(names)
-            for poster in _posters(data.get(name), sd=rank > 0)
+            for poster in _posters(data.get(name), sd=rank > 0, dropped=dropped)
         ]
         for key, names in types.items()
     }
@@ -141,8 +157,12 @@ def fetch_movie_art(
     )
     if data is None:
         return None
-    art = _art(data, _MOVIE_TYPES)
-    log.info("Movie art fetched", event="fanart.movie", movie_id=movie_id, **_counts(art))
+    dropped: List[str] = []
+    art = _art(data, _MOVIE_TYPES, dropped)
+    log.info(
+        "Movie art fetched", event="fanart.movie", movie_id=movie_id,
+        dropped=len(dropped), **_counts(art),
+    )
     return art
 
 
@@ -161,17 +181,18 @@ def fetch_show_art(
     if data is None:
         return None
     seasons: Dict[int, List[Poster]] = {}
+    dropped: List[str] = []
     for item in data.get("seasonposter") or []:
         try:
             season = int(item.get("season"))
         except (TypeError, ValueError):
             continue
-        poster = _poster(item)
+        poster = _poster(item, dropped=dropped)
         if poster is not None:
             seasons.setdefault(season, []).append(poster)
-    show = _art(data, _SHOW_TYPES)
+    show = _art(data, _SHOW_TYPES, dropped)
     log.info(
         "Show art fetched", event="fanart.show", tvdb_id=tvdb_id,
-        seasons=len(seasons), **_counts(show),
+        seasons=len(seasons), dropped=len(dropped), **_counts(show),
     )
     return {"show": show, "seasons": seasons}
