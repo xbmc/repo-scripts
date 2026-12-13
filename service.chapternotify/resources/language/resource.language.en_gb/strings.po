@@ -1,0 +1,250 @@
+# Kodi Media Center language file
+# Addon Name: Chapter Notify
+# Addon id: service.chapternotify
+# Addon Provider: martijn
+msgid ""
+msgstr ""
+"Project-Id-Version: Kodi Addons\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Kodi Translation Team\n"
+"Language-Team: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# =============================================================================
+# Categories and Groups (32000-32009)
+# =============================================================================
+
+msgctxt "#32000"
+msgid "General"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Library Paths"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Display"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Overlay"
+msgstr ""
+
+msgctxt "#32004"
+msgid "Advanced"
+msgstr ""
+
+msgctxt "#32005"
+msgid "Debugging"
+msgstr ""
+
+# =============================================================================
+# Settings Labels (32010-32029)
+# =============================================================================
+
+msgctxt "#32010"
+msgid "Library path 1"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Library path 2"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Library path 3"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Display duration (seconds)"
+msgstr ""
+
+msgctxt "#32014"
+msgid "Animation style"
+msgstr ""
+
+msgctxt "#32015"
+msgid "Position"
+msgstr ""
+
+msgctxt "#32016"
+msgid "Background opacity (%)"
+msgstr ""
+
+msgctxt "#32018"
+msgid "Debug logging"
+msgstr ""
+
+msgctxt "#32017"
+msgid "Show background"
+msgstr ""
+
+msgctxt "#32019"
+msgid "Test overlay"
+msgstr ""
+
+msgctxt "#32020"
+msgid "Show record label"
+msgstr ""
+
+
+# =============================================================================
+# Option Labels (32030-32049)
+# =============================================================================
+
+msgctxt "#32030"
+msgid "Fade"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Slide"
+msgstr ""
+
+msgctxt "#32032"
+msgid "Bottom center"
+msgstr ""
+
+msgctxt "#32033"
+msgid "Bottom left"
+msgstr ""
+
+msgctxt "#32034"
+msgid "Top right"
+msgstr ""
+
+msgctxt "#32035"
+msgid "Bottom right"
+msgstr ""
+
+msgctxt "#32036"
+msgid "Top center"
+msgstr ""
+
+msgctxt "#32037"
+msgid "Top left"
+msgstr ""
+
+msgctxt "#32040"
+msgid "Golden Hour"
+msgstr ""
+
+msgctxt "#32041"
+msgid "Ultraviolet"
+msgstr ""
+
+msgctxt "#32042"
+msgid "Ember"
+msgstr ""
+
+msgctxt "#32043"
+msgid "Nightfall"
+msgstr ""
+
+msgctxt "#32044"
+msgid "Theme"
+msgstr ""
+
+# =============================================================================
+# Help Text (32050-32069)
+# =============================================================================
+
+msgctxt "#32050"
+msgid "Folder path to monitor for chapter notifications"
+msgstr ""
+
+msgctxt "#32051"
+msgid "Additional folder path (optional)"
+msgstr ""
+
+msgctxt "#32052"
+msgid "How long the notification stays on screen"
+msgstr ""
+
+msgctxt "#32053"
+msgid "How the notification appears and disappears"
+msgstr ""
+
+msgctxt "#32054"
+msgid "Where the notification appears on screen"
+msgstr ""
+
+msgctxt "#32055"
+msgid "Transparency of the notification background"
+msgstr ""
+
+msgctxt "#32056"
+msgid "Show the panel background and accent border"
+msgstr ""
+
+msgctxt "#32057"
+msgid "Log detailed debug information to the Kodi log"
+msgstr ""
+
+msgctxt "#32058"
+msgid "Show a sample notification to test your display settings"
+msgstr ""
+
+msgctxt "#32059"
+msgid "Color theme for the notification border and accents"
+msgstr ""
+
+msgctxt "#32060"
+msgid "Show the record label line when the chapter name includes a [Label] tag. When off, the overlay shrinks to a 2-line layout."
+msgstr ""
+
+msgctxt "#32100"
+msgid "Trigger"
+msgstr ""
+
+msgctxt "#32101"
+msgid "Mode"
+msgstr ""
+
+msgctxt "#32102"
+msgid "Button"
+msgstr ""
+
+msgctxt "#32103"
+msgid "Remove keymap binding"
+msgstr ""
+
+msgctxt "#32110"
+msgid "Auto"
+msgstr ""
+
+msgctxt "#32111"
+msgid "Manual"
+msgstr ""
+
+msgctxt "#32112"
+msgid "Both"
+msgstr ""
+
+msgctxt "#32151"
+msgid "Auto: notifications appear on chapter change for the library paths above. Manual: notifications appear only when you press the configured key (works for any media with chapters, not just the library paths). Both: combines Auto and Manual."
+msgstr ""
+
+msgctxt "#32152"
+msgid "Type the Kodi keyboard tag your remote sends when you press the button you want to use. Examples: f1, yellow, p, browser_back. To find what your remote sends, enable Kodi debug logging and watch kodi.log for 'Keyboard' events while pressing the button. Only lowercase letters, digits, and underscores are accepted. The binding is global, so it replaces whatever Kodi normally does with that key; pick one you do not use elsewhere."
+msgstr ""
+
+msgctxt "#32153"
+msgid "Removes the button binding installed by this addon. Use before uninstalling the addon to avoid leaving an orphaned keymap entry."
+msgstr ""
+
+msgctxt "#32200"
+msgid "Keymap binding removed"
+msgstr ""
+
+msgctxt "#32201"
+msgid "Failed to remove keymap (see log)"
+msgstr ""
+
+msgctxt "#32202"
+msgid "No keymap binding to remove"
+msgstr ""

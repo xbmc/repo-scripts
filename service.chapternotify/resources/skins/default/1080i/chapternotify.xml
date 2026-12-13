@@ -1,0 +1,1237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+    <zorder>3</zorder>
+    <defaultcontrol>-1</defaultcontrol>
+
+    <!-- Fade animations -->
+    <animation effect="fade" start="0" end="100" time="500" condition="String.IsEqual(Window.Property(animation),fade)">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="500" condition="String.IsEqual(Window.Property(animation),fade) + !String.IsEqual(Window.Property(quickclose),true)">WindowClose</animation>
+
+    <!-- Slide up animations (for bottom positions) -->
+    <animation effect="slide" start="0,80" end="0,0" time="400" tween="sine" easing="out" condition="String.IsEqual(Window.Property(animation),slide_up)">WindowOpen</animation>
+    <animation effect="slide" start="0,0" end="0,80" time="400" tween="sine" easing="in" condition="String.IsEqual(Window.Property(animation),slide_up) + !String.IsEqual(Window.Property(quickclose),true)">WindowClose</animation>
+
+    <!-- Slide down animations (for top positions) -->
+    <animation effect="slide" start="0,-80" end="0,0" time="400" tween="sine" easing="out" condition="String.IsEqual(Window.Property(animation),slide_down)">WindowOpen</animation>
+    <animation effect="slide" start="0,0" end="0,-80" time="400" tween="sine" easing="in" condition="String.IsEqual(Window.Property(animation),slide_down) + !String.IsEqual(Window.Property(quickclose),true)">WindowClose</animation>
+
+    <controls>
+        <!-- Bottom Center -->
+        <control type="group">
+            <visible>String.IsEqual(Window.Property(position),bottom_center)</visible>
+            <centerleft>50%</centerleft>
+            <bottom>120</bottom>
+            <width>700</width>
+
+            <!-- Full layout: track + accent + artist + record label (150px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),full)</visible>
+                <height>150</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>150</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>154</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>110</top>
+                    <width>100</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(prefix_label)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>110</top>
+                    <width>540</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(label)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Medium layout: track + accent + artist (120px, no label row) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),medium)</visible>
+                <height>120</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>120</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>124</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Single layout: one centered line, no accent (80px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),single)</visible>
+                <height>80</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>80</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>84</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>20</top>
+                    <width>640</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <align>center</align>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(raw)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+        </control>
+
+        <!-- Bottom Left -->
+        <control type="group">
+            <visible>String.IsEqual(Window.Property(position),bottom_left)</visible>
+            <left>60</left>
+            <bottom>120</bottom>
+            <width>700</width>
+
+            <!-- Full layout: track + accent + artist + record label (150px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),full)</visible>
+                <height>150</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>150</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>154</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>110</top>
+                    <width>100</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(prefix_label)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>110</top>
+                    <width>540</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(label)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Medium layout: track + accent + artist (120px, no label row) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),medium)</visible>
+                <height>120</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>120</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>124</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Single layout: one centered line, no accent (80px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),single)</visible>
+                <height>80</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>80</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>84</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>20</top>
+                    <width>640</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <align>center</align>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(raw)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+        </control>
+
+        <!-- Bottom Right -->
+        <control type="group">
+            <visible>String.IsEqual(Window.Property(position),bottom_right)</visible>
+            <right>60</right>
+            <bottom>120</bottom>
+            <width>700</width>
+
+            <!-- Full layout: track + accent + artist + record label (150px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),full)</visible>
+                <height>150</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>150</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>154</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>110</top>
+                    <width>100</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(prefix_label)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>110</top>
+                    <width>540</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(label)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Medium layout: track + accent + artist (120px, no label row) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),medium)</visible>
+                <height>120</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>120</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>124</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Single layout: one centered line, no accent (80px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),single)</visible>
+                <height>80</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>80</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>84</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>20</top>
+                    <width>640</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <align>center</align>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(raw)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+        </control>
+
+        <!-- Top Center -->
+        <control type="group">
+            <visible>String.IsEqual(Window.Property(position),top_center)</visible>
+            <centerleft>50%</centerleft>
+            <top>60</top>
+            <width>700</width>
+
+            <!-- Full layout: track + accent + artist + record label (150px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),full)</visible>
+                <height>150</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>150</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>154</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>110</top>
+                    <width>100</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(prefix_label)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>110</top>
+                    <width>540</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(label)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Medium layout: track + accent + artist (120px, no label row) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),medium)</visible>
+                <height>120</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>120</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>124</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Single layout: one centered line, no accent (80px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),single)</visible>
+                <height>80</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>80</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>84</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>20</top>
+                    <width>640</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <align>center</align>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(raw)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+        </control>
+
+        <!-- Top Left -->
+        <control type="group">
+            <visible>String.IsEqual(Window.Property(position),top_left)</visible>
+            <left>60</left>
+            <top>60</top>
+            <width>700</width>
+
+            <!-- Full layout: track + accent + artist + record label (150px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),full)</visible>
+                <height>150</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>150</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>154</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>110</top>
+                    <width>100</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(prefix_label)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>110</top>
+                    <width>540</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(label)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Medium layout: track + accent + artist (120px, no label row) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),medium)</visible>
+                <height>120</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>120</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>124</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Single layout: one centered line, no accent (80px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),single)</visible>
+                <height>80</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>80</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>84</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>20</top>
+                    <width>640</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <align>center</align>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(raw)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+        </control>
+
+        <!-- Top Right -->
+        <control type="group">
+            <visible>String.IsEqual(Window.Property(position),top_right)</visible>
+            <right>60</right>
+            <top>60</top>
+            <width>700</width>
+
+            <!-- Full layout: track + accent + artist + record label (150px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),full)</visible>
+                <height>150</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>150</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>154</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>110</top>
+                    <width>100</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(prefix_label)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>110</top>
+                    <width>540</width>
+                    <height>30</height>
+                    <font>font10</font>
+                    <textcolor>99FFFFFF</textcolor>
+                    <label>$INFO[Window.Property(label)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Medium layout: track + accent + artist (120px, no label row) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),medium)</visible>
+                <height>120</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>120</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>124</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>14</top>
+                    <width>100</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_track)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>14</top>
+                    <width>540</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(track)]</label>
+                    <scroll>true</scroll>
+                </control>
+                <control type="image">
+                    <left>30</left>
+                    <top>62</top>
+                    <width>640</width>
+                    <height>2</height>
+                    <texture colordiffuse="$INFO[Window(Home).Property(ChapterNotify.AccentGlow)]">chapternotify/line_fade.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>70</top>
+                    <width>100</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(prefix_artist)]</label>
+                </control>
+                <control type="label">
+                    <left>130</left>
+                    <top>70</top>
+                    <width>540</width>
+                    <height>35</height>
+                    <font>font13</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(artist)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+
+            <!-- Single layout: one centered line, no accent (80px) -->
+            <control type="group">
+                <visible>String.IsEqual(Window.Property(layout),single)</visible>
+                <height>80</height>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>0</left>
+                    <top>0</top>
+                    <width>700</width>
+                    <height>80</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Background)]">chapternotify/white_rounded.png</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
+                    <left>-2</left>
+                    <top>-2</top>
+                    <width>704</width>
+                    <height>84</height>
+                    <texture border="12" colordiffuse="$INFO[Window(Home).Property(ChapterNotify.Accent)]">chapternotify/border_rounded.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left>
+                    <top>20</top>
+                    <width>640</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <align>center</align>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>AA000000</shadowcolor>
+                    <label>$INFO[Window.Property(raw)]</label>
+                    <scroll>true</scroll>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

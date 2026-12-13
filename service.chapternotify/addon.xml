@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.chapternotify" name="Chapter Notify" version="0.8.3" provider-name="Rouzax">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+  </requires>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Show chapter notifications during video playback</summary>
+    <description lang="en_GB">Displays a styled overlay notification when a new chapter starts playing in videos from configured library folders. Designed for concert recordings and festival DJ sets with named chapters (Artist - Track [Label]). Perfect companion to CrateDigger, which embeds chapter markers from 1001Tracklists.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-only</license>
+    <forum>https://forum.kodi.tv/showthread.php?tid=385354</forum>
+    <source>https://github.com/Rouzax/service.chapternotify</source>
+    <news>v0.8.3 (2026-12-13)
+- Prepared for Kodi's official add-on repository; Chapter Notify works as before
+- The messages from the Remove keymap binding button can now be translated
+
+v0.8.2 (2026-12-13)
+- Chapter Notify now has its own background art in Kodi's add-on browser
+
+v0.8.1 (2026-12-11)
+- Fixed Kodi crashing when a video's file name or chapter names contain an invalid character; such characters now show as a placeholder symbol in the overlay
+- The overlay's own images can no longer be replaced by a skin that uses the same file names
+
+v0.8.0 (2026-12-07)
+- The overlay now uses fonts from your skin, so the track, artist and label lines keep three distinct sizes on skins such as Arctic Zephyr Mod and Martian
+- Fixed the overlay's coloured border and background briefly disappearing when Kodi refreshed the screen behind it, for example during a library update
+
+v0.7.4 (2026-05-26)
+- MKV tag reader now uses the new CrateDigger track title tag, fixing VLC/MediaInfo showing the wrong title for the last chapter
+- Older CrateDigger files with the legacy tag name still work automatically
+
+    </news>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>
