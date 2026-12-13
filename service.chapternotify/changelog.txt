@@ -1,0 +1,313 @@
+Chapter Notify Changelog
+========================
+
+v0.8.3 (2026-12-13)
+--------------------------
+Improvements:
+  - The three messages the Remove keymap binding button shows are now in
+    strings.po, so they can be translated.
+
+Internal:
+  - Changes asked for by the Kodi repository's add-on review: keymap.sync()
+    reads the Trigger mode and key settings itself, so the setting that
+    decides each write to userdata/keymaps sits in the same file as the
+    write; service.py and default.py are two-line entry points calling
+    resources/lib/service_main.py and resources/lib/actions.py; the test
+    overlay waits with waitForAbort; Addon() no longer passes its own id;
+    the empty <language> element is gone.
+  - New tests for the actions and the service loop; coverage floor 59 -> 61.
+
+v0.8.2 (2026-12-13)
+--------------------------
+Improvements:
+  - Added fanart.jpg (1920x1080), declared in addon.xml, so Kodi's add-on
+    browser shows background art for Chapter Notify.
+
+Internal:
+  - New docs/art/build_art.py renders the fanart, the README banner and the
+    GitHub social preview from one frame per chapter of a festival set.
+    The frames and fonts it reads stay out of the repository.
+  - The README screenshot is a real Kodi 21 capture of the overlay.
+
+v0.8.1 (2026-12-11)
+--------------------------
+Bug Fixes:
+  - Fixed: Kodi crashing on a file path or chapter name that is not valid
+    UTF-8. Kodi hands such bytes to Python as lone surrogates and does not
+    check the NULL PyUnicode_AsUTF8 returns for them, so passing the string
+    back (xbmc.log, setProperty, xbmcvfs.File) crashed Kodi. Chapter names now
+    get U+FFFD for invalid bytes, log lines are always encodable, and MKV tags
+    are not read from a path that is not valid UTF-8 (the overlay then shows
+    the chapter name Kodi reports).
+  - Fixed: a skin could replace the overlay's textures. Kodi looks a texture up
+    in the active skin first, so the generic media/common/ names could resolve
+    to the skin's file. They now live in media/chapternotify/.
+  - Fixed: addon.xml <news> exceeded the 1500 characters the Kodi metadata
+    schema allows, which failed kodi-addon-checker.
+  - Fixed: the trigger key's help text said the binding only applies in
+    fullscreen video; it is global.
+
+Internal:
+  - Removed the unused textures white.png and menu.png and the unused colour
+    button strings.
+  - Added a Validate workflow, pre-commit hooks, pinned dev tools, Dependabot
+    and issue forms, matching EasyTV and EasyMovie.
+  - Added the Kodi forum thread link to addon.xml, the README and the issue
+    chooser.
+  - New tests for addon.xml, changelog headers, overlay XML structure and
+    invalid UTF-8 handling.
+
+v0.8.0 (2026-12-07)
+--------------------------
+New Features:
+  - The overlay adapts its fonts to the active skin. Skins that do not
+    define font10/font13/font14 (Arctic Zephyr Mod, Martian) drew the
+    track, artist and label lines all in font13; each missing anchor is
+    now mapped to the nearest font of the same weight in the skin's main
+    family. Skins that define all three (Estuary, Arctic Fuse 3) are
+    unchanged.
+
+Bug Fixes:
+  - Fixed: the accent border, separator and background panel flashing
+    empty when the window behind the overlay redraws (for example a
+    library update during playback).
+
+Internal:
+  - New resources/lib/skin_fonts.py (KODI-FONT-WORKAROUND, kodi#28534):
+    parses the skin's Font.xml (includes and $PARAM sizes too), writes a
+    font-substituted copy of the overlay XML and media to
+    addon_data/service.chapternotify/skingen, and falls back to the
+    shipped path on any failure. create_chapter_overlay loads from
+    ensure_generated(ADDON_ID).
+  - Colours are published on the Home window as ChapterNotify.Accent,
+    ChapterNotify.AccentGlow and ChapterNotify.Background; the skin XML
+    reads Window(Home).Property(ChapterNotify.*), because Kodi evaluates
+    a colour's $INFO against the topmost window.
+  - conftest stubs gain xbmc.getSkinDir and xbmc.executeJSONRPC; new
+    tests/test_skin_fonts.py and tests/test_overlay_theme.py.
+  - tests/test_smoke.py constructs WindowXMLDialog with the arguments
+    Kodi requires, so pyright passes against the Kodi stubs.
+
+v0.7.4 (2026-05-26)
+--------------------------
+Improvements:
+  - MKV tag reader now prefers CRATEDIGGER_TRACK_TITLE over legacy TITLE when
+    reading per-chapter tags, matching the CrateDigger rename that prevents
+    VLC/MediaInfo from flattening the last chapter title into the file-level
+    display. Falls back to TITLE for older CrateDigger files.
+
+Internal:
+  - Updated _build_formatted_name and title_map builder to use the same
+    prefixed-with-fallback pattern already used for PERFORMER and LABEL.
+  - New test_build_legacy_title_fallback test covering the TITLE fallback path.
+
+v0.7.3 (2026-05-19)
+--------------------------
+Bug Fixes:
+  - Fixed CrateDig tag detection failing on mkvmerge-produced files where the
+    Chapters element is placed inline in the Segment header without a SeekHead
+    entry. The EBML parser now scans the header buffer as a fallback when the
+    SeekHead does not reference Chapters directly.
+  - Fixed secondary SeekHead chains not being followed. When the primary
+    SeekHead only references another SeekHead deeper in the file, the parser
+    now seeks to it and reads its entries.
+  - Fixed _ID_TARGET_CHAPTER_UID using the wrong EBML element ID (0x63C5
+    TagTrackUID instead of 0x63C4 TagChapterUID). UID-based chapter matching
+    was silently broken since introduction; only the title-based fallback was
+    functioning.
+
+Improvements:
+  - Tags-only files (no Chapters section found) now proceed with title-based
+    matching instead of returning an empty result.
+
+Internal:
+  - Extracted _parse_seekhead_entries helper from _find_seekhead_positions so
+    both primary and secondary SeekHead buffers share the same parsing logic.
+  - _find_seekhead_positions now returns a 4-tuple including seg_data_start
+    and a list of secondary SeekHead positions.
+  - Added _SEEKHEAD_ID_BYTES constant (0x114D9B74).
+  - New tests: _find_seekhead_positions with synthetic EBML buffers covering
+    direct SeekHead lookup, inline fallback scan, secondary SeekHead detection,
+    and empty SeekHead.
+
+v0.7.2 (2026-04-15)
+--------------------------
+Bug Fixes:
+  - Fixed festival set overlays failing to show the full Artist / Track / Label
+    layout on CrateDig-enriched MKV files. The v0.7.1 ChapterDisplay reader
+    relied on a multi-language "en" entry that CrateDig does not consistently
+    write. The new reader targets the MKV Tags section directly, matching tags
+    by TITLE field against Player.ChapterName as the primary strategy, with
+    TagChapterUID-based UID matching as a secondary fallback.
+  - Fixed file handle leak in read_mkv_chapter_tags: xbmcvfs.File is now
+    closed in a try/finally block regardless of exception path.
+  - Fixed early exit on empty uid_to_idx that would skip Tags parsing even
+    when title-based fallback could still succeed.
+  - Fixed accent separator line disappearing in floating text mode. The
+    separator is now always visible when a parsed chapter is shown.
+
+Improvements:
+  - Opacity setting clamped to 0-100 to prevent malformed bgcolor strings.
+  - Debug log level refreshed immediately when toggled in settings.
+
+Internal:
+  - MKV reader rewritten: Tags section parsed via SeekHead direct seek.
+    Builds uid_to_tags (TagChapterUID-matched) and title_map (TITLE-keyed
+    fallback) in a single pass.
+  - SEEK_END fallback for 32-bit seek platforms (Amlogic/OSMC) where absolute
+    seeks beyond 4 GB are silently truncated.
+  - read_mkv_chapter_tags returns a mixed-key dict: integer keys for UID-matched
+    chapters, string keys for title-based fallback.
+  - _resolve_chapter_name tries title string key first, then integer chapter
+    index key.
+  - FakeWindow in test conftest now shares state per window_id, matching Kodi
+    singleton behaviour.
+  - New tests/test_chapters.py: 20 tests covering parse_chapter_name,
+    _build_formatted_name, and _resolve_chapter_name.
+
+v0.7.1 (2026-04-14)
+--------------------------
+Bug Fixes:
+  - Fixed festival set overlays showing a single-line raw track title instead
+    of the formatted Artist / Track / Label layout. CrateDig-enriched MKV
+    files store two ChapterDisplay entries per chapter: an undetermined-
+    language entry with just the title (which Kodi returns via
+    Player.ChapterName) and an English-language entry with the full
+    "Artist - Track [Label]" string. Chapter Notify now reads the preferred-
+    language display string directly from the MKV file, falling back to
+    Kodi's InfoLabel only when the file cannot be read.
+
+Internal:
+  - New read_mkv_chapter_names(filepath) in resources/lib/chapters.py.
+    Reads the first 4 MiB via xbmcvfs, scans for the Chapters EBML element
+    (0x1043A770), and parses EditionEntry > ChapterAtom > ChapterDisplay
+    elements into {1-based index: display_string}. Language preference:
+    "en" -> "eng" -> "und" -> first available. Only processes .mkv files.
+  - New _resolve_chapter_name(chapter_num, filepath, fallback) in
+    ChapterPlayer. Lazily loads and caches MKV chapter names per filepath.
+    Used in both _poll_chapter_change and _on_manual_trigger.
+
+v0.7.0 (2026-04-09)
+--------------------------
+New Features:
+  - Adaptive overlay panel height. The dialog now picks one of three sizes
+    based on what it has to show:
+      * 150px (full): track + artist + record label, with accent separator
+      * 120px (medium): track + artist only, with accent separator
+      * 80px (single): one centered line for raw chapters that do not
+        match the "Artist - Track [Label]" festival format. No accent line.
+  - "Show record label" toggle in the Display > Overlay settings group.
+    Default on. When off, the overlay always uses the medium 120px layout
+    even when the chapter name has a [Label] tag.
+  - Raw chapter support. Chapters that do not match the festival parser
+    format now render as a clean centered single line instead of an
+    awkward 3-row layout with empty rows and an orphaned accent line.
+
+Bug Fixes:
+  - Fixed reversed track/artist labeling in the overlay. The top row used
+    to bind to the wrong window property due to a swap in Python that
+    cancelled an inverse swap in the XML. Both sides now agree: the top
+    row is "Track:" and the middle row is "Artist:". No visible behavior
+    change in v0.6.0 because the swaps cancelled out, but the property
+    names in the XML and Python now match what they actually carry.
+
+Internal:
+  - New _decide_layout helper in resources/lib/overlay.py decides which
+    of the three layouts to render based on parser output and the new
+    show_label setting. Pure function, fully unit tested.
+  - Six position groups (bottom_center, bottom_left, bottom_right,
+    top_center, top_left, top_right) in chapternotify.xml each contain
+    three visibility-gated sub-groups (full/medium/single) selected by
+    Window.Property(layout). Inner sub-group blocks are byte-identical
+    across all 6 positions; only the outer anchor differs.
+  - Pytest scaffolding extended: WindowXMLDialog stub in conftest.py now
+    stores window properties in an instance dict so tests can assert
+    which properties create_chapter_overlay sets. Two new test files
+    (test_overlay_layout.py, test_overlay_create.py) cover the layout
+    decision logic and the property bindings for each layout.
+
+v0.6.0 (2026-04-08)
+--------------------------
+New Features:
+  - Manual trigger mode. The chapter overlay can now be summoned on demand by
+    pressing a configurable key during playback, in addition to (or instead of)
+    the automatic chapter-change trigger. Three trigger modes available in the
+    new "Trigger" settings group:
+      * Auto (default) - matches v0.5.1 behavior, no change for upgraders
+      * Manual - overlay only appears when the trigger key is pressed
+      * Both - combines automatic chapter detection AND the manual trigger
+  - Free-form trigger key setting. Type any Kodi keyboard tag (f1, yellow, p,
+    browser_back, etc.) to bind it. Default is f1. Programmable remotes like
+    Logitech Harmony can be configured to send the chosen key.
+  - Manual trigger bypasses the library path filter. Press the key on any
+    media that has chapters to see the current chapter info, even if the file
+    is not in a configured library path.
+  - Each press of the trigger key always shows or replaces the overlay,
+    giving visible feedback every time. The overlay's open animation plays
+    on every press. To dismiss manually, press any other key.
+  - "Remove keymap binding" action button in settings for clean cleanup
+    before disabling or uninstalling the addon.
+
+Internal:
+  - New resources/lib/keymap.py module that owns the lifecycle of
+    userdata/keymaps/service.chapternotify.xml. Reconciles the file with
+    settings on startup and on settings change. Never reads or modifies any
+    other keymap file.
+  - Keymap binding is written in BOTH <FullscreenVideo> and <global> scopes.
+    Global is needed because while the overlay (a WindowXMLDialog) is on
+    screen, the active window context is the dialog itself, not
+    FullscreenVideo - so without a global binding the keymap lookup would
+    fall through to Kodi's default action for that key.
+  - IPC between default.py (fired by the keymap) and the running service
+    via a millisecond timestamp written to a Home window property. The
+    service polls the property on its tick loop, with a 3-second stale
+    threshold to discard old triggers from before the service started.
+  - Adaptive service tick interval: 250ms in Manual or Both mode for
+    responsive button trigger; 1000ms in Auto-only mode to minimize
+    wakeups for users who do not enable the manual trigger.
+  - Settings change callback via xbmc.Monitor.onSettingsChanged forwards
+    to a player.reload_settings() method that re-reads the trigger config
+    and reconciles the keymap file via keymap.sync().
+  - Pytest scaffolding added (tests/conftest.py mocks xbmc/xbmcgui/xbmcvfs)
+    with 35 unit tests covering keymap rendering, install/remove/sync
+    logic, and the manual trigger property handler.
+
+Notes:
+  - Default trigger_mode is Auto, so v0.5.1 upgraders see no behavior change.
+  - The trigger key is bound globally, but the handler is a silent no-op
+    when there is no active playback. Pressing the key in the home menu
+    or settings does nothing.
+  - Click "Remove keymap binding" before downgrading to v0.5.1 to avoid
+    leaving an orphaned binding behind.
+
+v0.5.1 (2026-04-07)
+--------------------------
+Bug Fixes:
+  - Fixed text descenders (g, y, p, q) overlapping the accent separator line.
+    Applied EasyTV descender padding rules with minimum 4px visual gap between
+    all text lines and the accent line. Moved line 1 to top=14, accent to
+    top=62, line 2 to top=70, line 3 to top=110.
+
+v0.5.0 (2026-04-07)
+--------------------------
+New Features:
+  - Styled overlay notification for chapter changes during video playback.
+    Designed for concert recordings and festival DJ sets with named chapters
+    created by CrateDigger.
+  - Chapter name parsing for "Artist - Track [Label]" format with split
+    prefix/value labels. Prefixes stay fixed, values scroll for long text.
+  - 6 overlay positions (top/bottom × left/center/right) with fade and slide
+    animation styles.
+  - EasyTV-style theming with 4 color themes: Golden Hour, Ultraviolet,
+    Ember, and Nightfall. Accent border and separator line tinted to match.
+  - Rounded panel background with configurable opacity (0-100%) and toggle
+    to show/hide background entirely (floating text mode).
+  - Configurable library paths (up to 3), display duration, and debug logging.
+  - Test overlay button in addon settings.
+  - Any button press dismisses overlay instantly. No input blocking.
+
+Internal:
+  - Layered background: white_rounded.png (dark panel, opacity-controlled) +
+    border_rounded.png (hollow accent ring, full opacity on top).
+  - WindowXMLDialog with quickclose property to skip closing animation on
+    user dismiss, preventing action blocking during animation.
