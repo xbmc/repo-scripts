@@ -33,16 +33,16 @@ msgid "Screensaver Mode"
 msgstr "Screensavermodus"
 
 msgctxt "#32004"
-msgid "Only google photos"
-msgstr "Alleen Google foto's"
+msgid "Only online photos"
+msgstr "Alleen online foto's"
 
 msgctxt "#32005"
 msgid "Only my photos"
 msgstr "Alleen mijn foto's"
 
 msgctxt "#32006"
-msgid "Google photos + my photos"
-msgstr "Google foto's + mijn foto's"
+msgid "Online photos + my photos"
+msgstr "Online foto's + mijn foto's"
 
 msgctxt "#32007"
 msgid "Unknown"
@@ -103,3 +103,35 @@ msgstr "Verberg gedimde bedekking"
 msgctxt "#32021"
 msgid "Show black background"
 msgstr "Toon donkere achtergrond"
+
+msgctxt "#32022"
+msgid "Additional online image lists"
+msgstr "Extra online afbeeldingslijsten"
+
+msgctxt "#32023"
+msgid "Select the custom lists to load. To remove a list, deselect it and press OK."
+msgstr "Selecteer de aangepaste lijsten die u wilt laden. Om een lijst te verwijderen, deselecteert u deze en drukt u op OK."
+
+msgctxt "#32024"
+msgid "Google Photos"
+msgstr "Google Foto's"
+
+msgctxt "#32025"
+msgid "Chromecast Ambient"
+msgstr "Chromecast Ambient"
+
+msgctxt "#32026"
+msgid "Unsplash"
+msgstr "Unsplash"
+
+msgctxt "#32027"
+msgid "Unsplash API Key"
+msgstr "Unsplash API-sleutel"
+
+msgctxt "#32028"
+msgid "Create a free app at https://unsplash.com/oauth/applications and paste its Access Key here. Used only when Unsplash is enabled."
+msgstr "Maak een gratis app aan op https://unsplash.com/oauth/applications en plak hier de toegangssleutel. Wordt alleen gebruikt als Unsplash is ingeschakeld."
+
+msgctxt "#32029"
+msgid "No photo sources configured"
+msgstr "Geen fotobronnen geconfigureerd"

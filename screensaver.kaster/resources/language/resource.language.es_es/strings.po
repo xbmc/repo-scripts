@@ -33,16 +33,16 @@ msgid "Screensaver Mode"
 msgstr "Modo de Salvapantallas"
 
 msgctxt "#32004"
-msgid "Only google photos"
-msgstr "Solo Google Photos"
+msgid "Only online photos"
+msgstr "Solo fotos en línea"
 
 msgctxt "#32005"
 msgid "Only my photos"
 msgstr "Solo Mis Fotos"
 
 msgctxt "#32006"
-msgid "Google photos + my photos"
-msgstr "Google Photos + Mis Fotos"
+msgid "Online photos + my photos"
+msgstr "Fotos en línea + mis fotos"
 
 msgctxt "#32007"
 msgid "Unknown"
@@ -103,3 +103,35 @@ msgstr "Ocultar superposición tenue"
 msgctxt "#32021"
 msgid "Show black background"
 msgstr "Mostrar fondo negro"
+
+msgctxt "#32022"
+msgid "Additional online image lists"
+msgstr "Listas de imágenes en línea adicionales"
+
+msgctxt "#32023"
+msgid "Select the custom lists to load. To remove a list, deselect it and press OK."
+msgstr "Selecciona las listas personalizadas que quieres cargar. Para quitar una lista, desmárcala y pulsa Aceptar."
+
+msgctxt "#32024"
+msgid "Google Photos"
+msgstr "Google Fotos"
+
+msgctxt "#32025"
+msgid "Chromecast Ambient"
+msgstr "Chromecast Ambient"
+
+msgctxt "#32026"
+msgid "Unsplash"
+msgstr "Unsplash"
+
+msgctxt "#32027"
+msgid "Unsplash API Key"
+msgstr "Clave de API de Unsplash"
+
+msgctxt "#32028"
+msgid "Create a free app at https://unsplash.com/oauth/applications and paste its Access Key here. Used only when Unsplash is enabled."
+msgstr "Crea una aplicación gratuita en https://unsplash.com/oauth/applications y pega aquí su clave de acceso. Solo se usa cuando Unsplash está activado."
+
+msgctxt "#32029"
+msgid "No photo sources configured"
+msgstr "No hay fuentes de fotos configuradas"
