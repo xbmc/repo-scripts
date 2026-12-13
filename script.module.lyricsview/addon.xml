@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.module.lyricsview" name="Lyrics View" version="2026.12.9" provider-name="Breezyslasher">
+	<requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+	</requires>
+	<!-- A lyrics add-on first: Kodi takes an add-on's type from its first
+	     extension, so it is listed with the lyrics add-ons and can be chosen
+	     for the player's Lyrics button. It hands Apple Music (or any add-on
+	     that sets the home window property lyricsview.handler) its own items,
+	     and otherwise shows the item's lyrics: its tag, a .lrc next to it, or
+	     Plex's. -->
+	<extension point="xbmc.python.lyrics" library="provider.py"/>
+	<!-- Also a module that other add-ons import (Apple Music does). Kodi
+	     finds a module extension in any position when an add-on imports it
+	     (CAddonInfo::HasType) and uses its own library folder. -->
+	<extension point="xbmc.python.module" library="lib"/>
+	<!-- "Display lyrics automatically": opens the lyrics in the full-screen
+	     music player for each song, as CU LRC Lyrics does. -->
+	<extension point="xbmc.service" library="service.py"/>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Synced, word-by-word lyrics over Kodi's player</summary>
+		<description lang="en_GB">A lyrics add-on with a full-screen lyrics view over the player. The line being sung is large and white and fills in word by word when the lyrics have word timing; the view follows the song, scrolls with keys, the mouse wheel and touch, and plays from a line when you click it. Reads LRC (including word-timed LRC) and TTML: the song's own lyrics, a .lrc file next to it, or Plex's lyrics for PlexKodiConnect songs. Choose it as the player's lyrics add-on; it can also display lyrics automatically. Add-ons can use it too, as Apple Music does for its word-timed lyrics.</description>
+		<platform>all</platform>
+		<license>GPL-3.0-or-later</license>
+		<source>https://github.com/Breezyslasher/Kodi-Addons</source>
+		<news>2026.12.9
+- Plex lyrics no longer open PlexKodiConnect's database: the track is found from its address, or by name on your Plex server
+
+2026.12.8
+- Licence file included
+- Release notes shortened; ready for Kodi's official repository
+
+2026.12.6
+- Tells an add-on that shows its own lyrics (lyricsview.handler) when the lyrics were opened automatically, so it can stay quiet when there are none (iHeartRadio)
+- Online lyrics for any song (local files, Plex): Apple Music (word-timed), Musixmatch (word-timed when it has it), LRCLIB and NetEase Cloud Music, in that order by default; settings for each source, their order and preferring online lyrics
+- A tap or click outside the lyrics panel closes it
+
+2026.12.5
+- Fetches Apple Music's lyrics itself (word-timed, and live radio's song on air) with the tokens the Apple Music add-on saved
+- Listed as a lyrics add-on (it is still a module other add-ons can import)
+- Setting: display lyrics automatically in the full-screen music player, for each song (like CU LRC Lyrics)
+- Lyrics from Plex for PlexKodiConnect songs: a .lrc or .txt next to the music on your Plex server (preferred), or Plex's LyricFind lyrics
+
+2026.12.4
+- Date version, like the repository's other add-ons
+
+v1.0.2
+- Same as 1.0.1 under a new number, so Kodi replaces an early 1.0.1 copy that lacked watch=
+</news>
+		<assets>
+			<icon>icon.png</icon>
+		</assets>
+	</extension>
+</addon>

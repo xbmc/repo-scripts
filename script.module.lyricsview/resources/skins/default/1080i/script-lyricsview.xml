@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- script.module.lyricsview: synced lyrics drawn the Kodi way, a skin
+     window over the player (the visualisation or video stays visible), a
+     dark panel on the right with the player's own info labels (or the
+     calling add-on's title/subtitle window properties), and a Kodi list of
+     lyric lines that Kodi scrolls itself. -->
+<window>
+	
+	<animation type="WindowOpen" reversible="false">
+		<effect type="fade" start="0" end="100" time="300"/>
+		<effect type="slide" start="120,0" end="0,0" time="300" tween="cubic" easing="out"/>
+	</animation>
+	<animation type="WindowClose" reversible="false">
+		<effect type="fade" start="100" end="0" time="200"/>
+	</animation>
+	<controls>
+		<control type="image">
+			<left>1080</left>
+			<top>0</top>
+			<width>840</width>
+			<height>1080</height>
+			<texture colordiffuse="D8000000">white.png</texture>
+		</control>
+		<control type="image">
+			<left>1080</left>
+			<top>0</top>
+			<width>3</width>
+			<height>1080</height>
+			<texture colordiffuse="33FFFFFF">white.png</texture>
+		</control>
+		<control type="image">
+			<left>1140</left>
+			<top>56</top>
+			<width>120</width>
+			<height>120</height>
+			<aspectratio>keep</aspectratio>
+			<texture>$INFO[Player.Art(thumb)]</texture>
+			<visible>String.IsEmpty(Window.Property(art))</visible>
+		</control>
+		<control type="image">
+			<left>1140</left>
+			<top>56</top>
+			<width>120</width>
+			<height>120</height>
+			<aspectratio>keep</aspectratio>
+			<texture>$INFO[Window.Property(art)]</texture>
+			<visible>!String.IsEmpty(Window.Property(art))</visible>
+		</control>
+		<control type="label">
+			<left>1290</left>
+			<top>62</top>
+			<width>580</width>
+			<height>40</height>
+			<font>font30_title</font>
+			<textcolor>FFFFFFFF</textcolor>
+			<label>$INFO[Window.Property(title)]</label>
+			<visible>!String.IsEmpty(Window.Property(title))</visible>
+		</control>
+		<control type="label">
+			<left>1290</left>
+			<top>62</top>
+			<width>580</width>
+			<height>40</height>
+			<font>font30_title</font>
+			<textcolor>FFFFFFFF</textcolor>
+			<label>$INFO[Player.Title]</label>
+			<visible>String.IsEmpty(Window.Property(title))</visible>
+		</control>
+		<control type="label">
+			<left>1290</left>
+			<top>104</top>
+			<width>580</width>
+			<height>34</height>
+			<font>font13</font>
+			<textcolor>B3FFFFFF</textcolor>
+			<label>$INFO[Window.Property(subtitle)]</label>
+			<visible>!String.IsEmpty(Window.Property(subtitle))</visible>
+		</control>
+		<control type="label">
+			<left>1290</left>
+			<top>104</top>
+			<width>580</width>
+			<height>34</height>
+			<font>font13</font>
+			<textcolor>B3FFFFFF</textcolor>
+			<label>$INFO[MusicPlayer.Artist]$INFO[VideoPlayer.Artist]$INFO[MusicPlayer.Album, · ]</label>
+			<visible>String.IsEmpty(Window.Property(subtitle))</visible>
+		</control>
+		<control type="label" id="201">
+			<left>1290</left>
+			<top>140</top>
+			<width>580</width>
+			<height>30</height>
+			<font>font12</font>
+			<textcolor>80FFFFFF</textcolor>
+		</control>
+		<!-- The lyrics: build 22's fixedlist, so Kodi scrolls it, follows
+		     keys and the mouse, and animates. Every row of a Kodi list is the
+		     same height, so the addon splits long lines into rows of one line
+		     each; the rows of the line being sung (property "current") are
+		     large and white, the rest small and dimmed, and a row browsed to
+		     is brighter. -->
+		<control type="fixedlist" id="100">
+			<left>1140</left>
+			<top>215</top>
+			<width>730</width>
+			<!-- Exactly 13 rows of 64, so no row is half shown. -->
+			<height>832</height>
+			<onleft>noop</onleft>
+			<onright>noop</onright>
+			<orientation>vertical</orientation>
+			<focusposition>6</focusposition>
+			<!-- Scrolling as Vita_plex does it: the sung line glides to the
+			     middle, and you move the lyrics yourself with the wheel or
+			     by dragging (Kodi's list drags pixel by pixel), with no
+			     scrolling just because the pointer is near an edge. Kodi
+			     scrolls on hover only past the rows within movement of the
+			     focus position (GUIFixedListContainer::SelectItemFromPoint);
+			     movement 7 from the middle row reaches all 13, so hovering
+			     only highlights the line under the pointer. -->
+			<movement>7</movement>
+			<scrolltime tween="cubic" easing="out">380</scrolltime>
+			<itemlayout height="64" width="730">
+				<control type="label">
+					<left>0</left>
+					<top>0</top>
+					<width>730</width>
+					<height>64</height>
+					<font>font27</font>
+					<aligny>center</aligny>
+					<textcolor>66FFFFFF</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Property(current))</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>0</top>
+					<width>730</width>
+					<height>64</height>
+					<font>font37</font>
+					<aligny>center</aligny>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!String.IsEmpty(ListItem.Property(current))</visible>
+				</control>
+			</itemlayout>
+			<focusedlayout height="64" width="730">
+				<control type="label">
+					<left>0</left>
+					<top>0</top>
+					<width>730</width>
+					<height>64</height>
+					<font>font27</font>
+					<aligny>center</aligny>
+					<textcolor>CCFFFFFF</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Property(current))</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>0</top>
+					<width>730</width>
+					<height>64</height>
+					<font>font37</font>
+					<aligny>center</aligny>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!String.IsEmpty(ListItem.Property(current))</visible>
+				</control>
+			</focusedlayout>
+		</control>
+	</controls>
+</window>

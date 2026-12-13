@@ -1,0 +1,114 @@
+# Kodi Media Center language file
+# Addon Name: Lyrics View
+# Addon id: script.module.lyricsview
+msgid ""
+msgstr ""
+"Language-Team: English (United Kingdom)\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30000"
+msgid "No lyrics for this item"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Synced lyrics, word by word"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Synced lyrics"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Lyrics"
+msgstr ""
+
+msgctxt "#30010"
+msgid "General"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Display lyrics automatically"
+msgstr ""
+
+msgctxt "#30012"
+msgid "While the full-screen music player is showing, open the lyrics for each song that has them, as CU LRC Lyrics does. Closed lyrics come back with the next song."
+msgstr ""
+
+msgctxt "#30020"
+msgid "Online lyrics"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Find lyrics online"
+msgstr ""
+
+msgctxt "#30022"
+msgid "For songs without lyrics of their own (local files, Plex, anything Kodi plays), look them up online. Sends the song's title, artist, album and length to the chosen sources."
+msgstr ""
+
+msgctxt "#30023"
+msgid "Order"
+msgstr ""
+
+msgctxt "#30024"
+msgid "The order the sources switched on below are tried in. The first one with lyrics for the song is used."
+msgstr ""
+
+msgctxt "#30025"
+msgid "Apple Music, Musixmatch, LRCLIB, NetEase"
+msgstr ""
+
+msgctxt "#30026"
+msgid "LRCLIB, NetEase, Musixmatch, Apple Music"
+msgstr ""
+
+msgctxt "#30027"
+msgid "Musixmatch, Apple Music, LRCLIB, NetEase"
+msgstr ""
+
+msgctxt "#30028"
+msgid "NetEase, LRCLIB, Musixmatch, Apple Music"
+msgstr ""
+
+msgctxt "#30029"
+msgid "Prefer online lyrics over the song's own"
+msgstr ""
+
+msgctxt "#30030"
+msgid "Look online first, and use the song's own lyrics (tags, .lrc file, Plex) only when nothing is found online. Useful when your own lyrics are plain text and online ones are timed."
+msgstr ""
+
+msgctxt "#30031"
+msgid "Apple Music"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Word-by-word timing for many songs. Needs the Apple Music add-on signed in (or the Apple TV add-on's sign-in)."
+msgstr ""
+
+msgctxt "#30033"
+msgid "LRCLIB"
+msgstr ""
+
+msgctxt "#30034"
+msgid "lrclib.net, a free lyrics database. Line-by-line timing."
+msgstr ""
+
+msgctxt "#30035"
+msgid "NetEase Cloud Music"
+msgstr ""
+
+msgctxt "#30036"
+msgid "music.163.com, a large catalogue including Western music. Line-by-line timing."
+msgstr ""
+
+msgctxt "#30037"
+msgid "Musixmatch"
+msgstr ""
+
+msgctxt "#30038"
+msgid "The largest lyrics catalogue, word-by-word for many songs. Uses the API of Musixmatch's own app without an account; Musixmatch may block it at any time."
+msgstr ""
