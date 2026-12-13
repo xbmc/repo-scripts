@@ -5,6 +5,8 @@ import xbmc
 
 class _KodiMagicValues:
     WEATHER_WINDOW_ID = 12600  # see https://kodi.wiki/view/Weather_addons at "Required output"
+    HOME_WINDOW_ID = 10000     # its properties live exactly as long as Kodi runs
+    ADDON_INFO_PROFILE_ID = "profile"
     ADDON_INFO_PATH_ID = "path"
     ADDON_INFO_ADDON_ID = "id"
     ADDON_INFO_NAME_ID = "name"

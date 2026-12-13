@@ -1,5 +1,5 @@
 from abc import abstractmethod
-from typing import Mapping, Type
+from typing import Mapping, Optional, Type
 
 from ._util import _ValueWithUnit
 
@@ -214,3 +214,19 @@ SpeedUnits: Mapping[str, Type[Speed]] = {
     SpeedYdps.unit: SpeedYdps,
     SpeedFpf.unit: SpeedFpf,
 }
+
+# Other spellings of the same units, as Home Assistant (and some integrations) write them
+_SPEED_ALIASES: Mapping[str, Type[Speed]] = {
+    "kn": SpeedKts, "kt": SpeedKts, "knots": SpeedKts,
+    "kmh": SpeedKph, "kph": SpeedKph,
+    "in/s": SpeedInps,
+    "bft": SpeedBft, "beaufort": SpeedBft,
+}
+
+
+def speed_unit(name, default: Optional[Type[Speed]] = None) -> Optional[Type[Speed]]:
+    """Unit class for a unit name, or default when we don't know the name (never raises)."""
+    if not isinstance(name, str):
+        return default
+    key = name.strip()
+    return SpeedUnits.get(key) or _SPEED_ALIASES.get(key) or _SPEED_ALIASES.get(key.lower()) or default

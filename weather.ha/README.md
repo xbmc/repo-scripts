@@ -1,14 +1,20 @@
 # KODI weather forecast from HomeAssistant
 
-## Instructions
-In order to make it work there are a couple of actions which have to be performed on both HomeAssistant and Kodi.
+Shows the weather from Your Home Assistant in Kodi. Needs Kodi 19 or newer.
 
-1. In Home Assistant you have to [create a token](https://community.home-assistant.io/t/how-to-get-long-lived-access-token/162159/5) for this plugin.
-   -  get to your Profile page on Home Assistant by clicking on your username in the bottom left panel of the HA page (under Notifications)
-   -  then click on Create Token all the way at the bottom
-   -  give it a meaningful name and then copy it for use in your application.
-2. In Kodi you have to do the following:
-   - Install plugin
-   - In settings put the long live token and url to your Home Assistant server
-   - Check the entity IDs
-   - Done. Enjoy :) 
+## Wiki
+This repo has a [Wiki section](https://github.com/Eugeniusz-Gienek/kodi_weather_ha/wiki/Manual) describing the installation and configuring steps
+## ...or you may use these quick instructions
+1. Install the add-on in Kodi
+2. Open its settings and press **Set up / fix weather**
+3. Scan the QR code with Your phone (camera or any QR reader app - not the Kodi remote app) and log in to Home Assistant there
+4. Done. Enjoy :)
+
+The add-on finds Home Assistant on the network by itself, picks the weather entity (asks only if there's more than one) and makes Kodi use it for the weather.
+
+If something stops working later - HA got a new IP, the login was removed, the certificate changed... - the add-on fixes what it can on its own and asks about the rest. It only asks when You're on the home screen and nothing is playing. Pressing the same button again also checks and repairs everything.
+
+### The old way still works
+Address and token can still be typed in by hand, switch the settings level to Expert for that. A token is made in Home Assistant under Your profile -> Security -> Long-lived access tokens -> Create token.
+
+HA with a self-signed certificate or Your own CA: no need to switch off certificate checking anymore, the setup button can trust exactly that one certificate.

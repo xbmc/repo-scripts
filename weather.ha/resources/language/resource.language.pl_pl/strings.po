@@ -69,6 +69,30 @@ msgctxt "#30014"
 msgid "Unexpected response from Home Assistant weather server. This is an error."
 msgstr "Dostaliśmy nieoczeniwaną odpowiedź od serwera Home Assistant - to jest błąd."
 
+msgctxt "#30021"
+msgid "Can't reach Home Assistant. Check the address and that it's switched on."
+msgstr "Nie mogę połączyć się z Home Assistantem. Sprawdź adres i czy jest włączony."
+
+msgctxt "#30022"
+msgid "Something answered at that address, but it isn't Home Assistant."
+msgstr "Pod tym adresem odpowiada coś, co nie jest Home Assistantem."
+
+msgctxt "#30023"
+msgid "Certificate problem. Press \"Set up / fix weather\" in the add-on settings, it can trust Home Assistant's own certificate."
+msgstr "Problem z certyfikatem. Naciśnij \"Skonfiguruj / napraw pogodę\" w ustawieniach dodatku, może on zaufać własnemu certyfikatowi Home Assistanta."
+
+msgctxt "#30024"
+msgid "The Home Assistant address in the settings looks wrong."
+msgstr "Adres Home Assistanta w ustawieniach wygląda na niepoprawny."
+
+msgctxt "#30025"
+msgid "Home Assistant has no entity called %s."
+msgstr "Home Assistant nie ma encji o nazwie %s."
+
+msgctxt "#30026"
+msgid "Home Assistant sent data the add-on couldn't read."
+msgstr "Home Assistant przysłał dane, których dodatek nie potrafi odczytać."
+
 msgctxt "#30018"
 msgid "General"
 msgstr "Ogólne"
@@ -83,8 +107,332 @@ msgstr "Używaj nazwy lokacji z HA"
 
 msgctxt "#30200"
 msgid "Home Assistant Weather"
-msgstr ""
+msgstr "Pogoda Home Assistant"
 
 msgctxt "#30201"
-msgid "Sprawdzać certyfikat SSL"
-msgstr ""
+msgid "Check SSL certificate"
+msgstr "Sprawdzać certyfikat SSL"
+
+msgctxt "#30202"
+msgid "Do not inform about errors"
+msgstr "Nie informować o błędach"
+
+msgctxt "#30203"
+msgid "Request attempts"
+msgstr "Ilość prób pobierania"
+
+msgctxt "#30204"
+msgid "Remove seconds"
+msgstr "Nie pokazywać sekundy"
+
+msgctxt "#30300"
+msgid "Set up / fix weather"
+msgstr "Skonfiguruj / napraw pogodę"
+
+msgctxt "#30301"
+msgid "Finds your Home Assistant, logs in and picks the weather. Also checks and repairs a setup that stopped working. The raw connection settings are at the Expert settings level."
+msgstr "Znajduje Twój Home Assistant, loguje się i wybiera pogodę. Sprawdza też i naprawia konfigurację, która przestała działać. Surowe ustawienia połączenia są na poziomie Ekspert."
+
+msgctxt "#30340"
+msgid "The name shown for this weather location."
+msgstr "Nazwa wyświetlana dla tej lokalizacji pogody."
+
+msgctxt "#30341"
+msgid "Show the name of the weather entity from Home Assistant instead."
+msgstr "Pokazuj zamiast tego nazwę encji pogody z Home Assistanta."
+
+msgctxt "#30342"
+msgid "For example http://192.168.1.10:8123 - normally filled in by the setup button."
+msgstr "Na przykład http://192.168.1.10:8123 - zwykle wypełniane przez przycisk konfiguracji."
+
+msgctxt "#30343"
+msgid "Long-lived access token from your Home Assistant profile (Security tab). The setup button gets one for you."
+msgstr "Token długoterminowy z profilu Home Assistanta (karta Bezpieczeństwo). Przycisk konfiguracji zdobędzie go za Ciebie."
+
+msgctxt "#30344"
+msgid "For example weather.forecast_home."
+msgstr "Na przykład weather.forecast_home."
+
+msgctxt "#30345"
+msgid "Optional - only used for sunrise, sunset and night icons."
+msgstr "Opcjonalne - tylko do wschodu i zachodu słońca oraz nocnych ikon."
+
+msgctxt "#30346"
+msgid "Leave it on. If Home Assistant uses its own certificate, the setup button can trust exactly that one."
+msgstr "Zostaw włączone. Jeśli Home Assistant używa własnego certyfikatu, przycisk konfiguracji może zaufać dokładnie temu jednemu."
+
+msgctxt "#30347"
+msgid "No pop-ups about problems. They are still written to the log."
+msgstr "Bez powiadomień o problemach. Nadal trafiają do logu."
+
+msgctxt "#30348"
+msgid "Writes more details to Kodi's log. Problems are always logged."
+msgstr "Zapisuje więcej szczegółów w logu Kodi. Problemy są logowane zawsze."
+
+msgctxt "#30349"
+msgid "How many times to ask Home Assistant before giving up."
+msgstr "Ile razy pytać Home Assistanta, zanim się podda."
+
+msgctxt "#30302"
+msgid "Looking for Home Assistant..."
+msgstr "Szukam Home Assistanta..."
+
+msgctxt "#30303"
+msgid "Checking..."
+msgstr "Sprawdzam..."
+
+msgctxt "#30304"
+msgid "Which Home Assistant?"
+msgstr "Który Home Assistant?"
+
+msgctxt "#30305"
+msgid "Home Assistant address, e.g. http://192.168.1.10:8123"
+msgstr "Adres Home Assistanta, np. http://192.168.1.10:8123"
+
+msgctxt "#30306"
+msgid "Log in to Home Assistant"
+msgstr "Zaloguj się do Home Assistanta"
+
+msgctxt "#30307"
+msgid "With my phone (easiest)"
+msgstr "Telefonem (najprościej)"
+
+msgctxt "#30308"
+msgid "Type or paste a token"
+msgstr "Wpisz lub wklej token"
+
+msgctxt "#30309"
+msgid "Load the token from a file"
+msgstr "Wczytaj token z pliku"
+
+msgctxt "#30310"
+msgid "Scan this with your phone's camera"
+msgstr "Zeskanuj to aparatem w telefonie"
+
+msgctxt "#30311"
+msgid "Use the camera app or any QR code reader - not the Kodi remote app. Then log in to Home Assistant as usual."
+msgstr "Użyj aplikacji aparatu albo dowolnego czytnika kodów QR - nie aplikacji pilota Kodi. Potem zaloguj się do Home Assistanta jak zwykle."
+
+msgctxt "#30312"
+msgid "No camera? Open this on your phone:"
+msgstr "Bez aparatu? Otwórz to w telefonie:"
+
+msgctxt "#30313"
+msgid "Back = cancel"
+msgstr "Wstecz = anuluj"
+
+msgctxt "#30314"
+msgid "Which weather?"
+msgstr "Która pogoda?"
+
+msgctxt "#30315"
+msgid "not working right now"
+msgstr "teraz nie działa"
+
+msgctxt "#30316"
+msgid "Home Assistant has no weather yet. Add a weather integration there (e.g. Met.no), then press this button again."
+msgstr "Home Assistant nie ma jeszcze pogody. Dodaj w nim integrację pogody (np. Met.no), potem naciśnij ten przycisk ponownie."
+
+msgctxt "#30317"
+msgid "Everything works. Change something?"
+msgstr "Wszystko działa. Zmienić coś?"
+
+msgctxt "#30318"
+msgid "Another Home Assistant"
+msgstr "Inny Home Assistant"
+
+msgctxt "#30319"
+msgid "Another weather source"
+msgstr "Inne źródło pogody"
+
+msgctxt "#30320"
+msgid "Log in again"
+msgstr "Zaloguj ponownie"
+
+msgctxt "#30321"
+msgid "Home Assistant's certificate can't be checked. Connect anyway?"
+msgstr "Nie można sprawdzić certyfikatu Home Assistanta. Połączyć mimo to?"
+
+msgctxt "#30322"
+msgid "This Home Assistant isn't set up yet. Finish its setup in a browser first, then press this button again."
+msgstr "Ten Home Assistant nie jest jeszcze skonfigurowany. Najpierw dokończ jego konfigurację w przeglądarce, potem naciśnij ten przycisk ponownie."
+
+msgctxt "#30323"
+msgid "Home Assistant didn't accept the login. Please try again."
+msgstr "Home Assistant nie przyjął logowania. Spróbuj ponownie."
+
+msgctxt "#30324"
+msgid "The login wasn't finished in time."
+msgstr "Logowanie nie zostało dokończone na czas."
+
+msgctxt "#30325"
+msgid "Kodi couldn't talk to Home Assistant to finish the login."
+msgstr "Kodi nie mógł połączyć się z Home Assistantem, żeby dokończyć logowanie."
+
+msgctxt "#30326"
+msgid "Kodi couldn't open its little web page for the phone. Please choose another way."
+msgstr "Kodi nie mógł otworzyć swojej małej strony dla telefonu. Wybierz inny sposób."
+
+msgctxt "#30327"
+msgid "All set - the weather is on its way."
+msgstr "Gotowe - pogoda już się wczytuje."
+
+msgctxt "#30328"
+msgid "That file has no token in it."
+msgstr "W tym pliku nie ma tokenu."
+
+msgctxt "#30329"
+msgid "Weather isn't set up yet. Open the weather settings and press \"Set up / fix weather\"."
+msgstr "Pogoda nie jest jeszcze skonfigurowana. Otwórz ustawienia pogody i naciśnij \"Skonfiguruj / napraw pogodę\"."
+
+msgctxt "#30330"
+msgid "Done! Kodi is now connected to Home Assistant. You can put your phone away."
+msgstr "Gotowe! Kodi jest połączony z Home Assistantem. Możesz odłożyć telefon."
+
+msgctxt "#30331"
+msgid "That didn't work. Please try again from Kodi."
+msgstr "Nie udało się. Spróbuj ponownie z Kodi."
+
+msgctxt "#30332"
+msgid "This link is old. Please scan the code that Kodi shows right now."
+msgstr "Ten link jest nieaktualny. Zeskanuj kod, który Kodi pokazuje teraz."
+
+msgctxt "#30333"
+msgid "Continue to Home Assistant"
+msgstr "Przejdź do Home Assistanta"
+
+msgctxt "#30334"
+msgid "Type the address myself"
+msgstr "Wpiszę adres sam"
+
+msgctxt "#30335"
+msgid "Use Home Assistant for the weather in Kodi?"
+msgstr "Używać Home Assistanta jako pogody w Kodi?"
+
+msgctxt "#30336"
+msgid "Home Assistant still has older logins of this Kodi that aren't used any more (%d). Removing them is tidier and a little safer - the weather keeps working either way."
+msgstr "Home Assistant wciąż ma starsze, nieużywane już logowania tego Kodi (%d). Usunięcie ich to porządek i odrobina bezpieczeństwa - pogoda działa tak czy inaczej."
+
+msgctxt "#30337"
+msgid "Old Kodi logins"
+msgstr "Stare logowania Kodi"
+
+msgctxt "#30338"
+msgid "Keep them"
+msgstr "Zostaw"
+
+msgctxt "#30339"
+msgid "Remove"
+msgstr "Usuń"
+
+msgctxt "#30350"
+msgid "Remove which logins? Only ticked ones are removed."
+msgstr "Które logowania usunąć? Usunięte zostaną tylko zaznaczone."
+
+msgctxt "#30351"
+msgid "this Kodi"
+msgstr "to Kodi"
+
+msgctxt "#30352"
+msgid "older add-on version"
+msgstr "starsza wersja dodatku"
+
+msgctxt "#30353"
+msgid "created %s"
+msgstr "utworzone %s"
+
+msgctxt "#30354"
+msgid "last used %s"
+msgstr "ostatnio użyte %s"
+
+msgctxt "#30355"
+msgid "No old Kodi logins - nothing to tidy up."
+msgstr "Brak starych logowań Kodi - nie ma czego sprzątać."
+
+msgctxt "#30356"
+msgid "Old logins removed: %d"
+msgstr "Usunięte stare logowania: %d"
+
+msgctxt "#30357"
+msgid "Home Assistant uses its own certificate. Trust exactly this one?"
+msgstr "Home Assistant używa własnego certyfikatu. Ufać dokładnie temu?"
+
+msgctxt "#30358"
+msgid "Home Assistant's certificate has changed. Trust the new one?"
+msgstr "Certyfikat Home Assistanta się zmienił. Ufać nowemu?"
+
+msgctxt "#30359"
+msgid "Fingerprint: %s"
+msgstr "Odcisk: %s"
+
+msgctxt "#30360"
+msgid "Trust it"
+msgstr "Ufaj"
+
+msgctxt "#30361"
+msgid "Weather from Home Assistant isn't set up yet. Set it up now?"
+msgstr "Pogoda z Home Assistanta nie jest jeszcze skonfigurowana. Skonfigurować teraz?"
+
+msgctxt "#30362"
+msgid "Set it up"
+msgstr "Skonfiguruj"
+
+msgctxt "#30363"
+msgid "Not now"
+msgstr "Nie teraz"
+
+msgctxt "#30364"
+msgid "Fix it"
+msgstr "Napraw"
+
+msgctxt "#30365"
+msgid "Kodi isn't logged in to Home Assistant. Log in now?"
+msgstr "Kodi nie jest zalogowany do Home Assistanta. Zalogować teraz?"
+
+msgctxt "#30366"
+msgid "Home Assistant doesn't accept Kodi's login any more. Log in again now?"
+msgstr "Home Assistant nie przyjmuje już logowania Kodi. Zalogować ponownie?"
+
+msgctxt "#30367"
+msgid "Home Assistant's certificate has changed. Have a look now?"
+msgstr "Certyfikat Home Assistanta się zmienił. Sprawdzić teraz?"
+
+msgctxt "#30368"
+msgid "Kodi can't check Home Assistant's certificate any more. Fix it now?"
+msgstr "Kodi nie może już sprawdzić certyfikatu Home Assistanta. Naprawić teraz?"
+
+msgctxt "#30369"
+msgid "Home Assistant doesn't answer at its usual address any more, but Kodi found Home Assistant on your network. Use it?"
+msgstr "Home Assistant nie odpowiada już pod swoim zwykłym adresem, ale Kodi znalazł Home Assistanta w Twojej sieci. Użyć go?"
+
+msgctxt "#30370"
+msgid "The Home Assistant address in the settings looks wrong. Fix it now?"
+msgstr "Adres Home Assistanta w ustawieniach wygląda na błędny. Naprawić teraz?"
+
+msgctxt "#30371"
+msgid "The weather Kodi used is gone from Home Assistant. Pick another one now?"
+msgstr "Pogody, której używał Kodi, nie ma już w Home Assistancie. Wybrać inną?"
+
+msgctxt "#30372"
+msgid "The weather in Home Assistant hasn't worked for a few hours, but there is another one. Switch now?"
+msgstr "Pogoda w Home Assistancie nie działa od kilku godzin, ale jest inna. Przełączyć teraz?"
+
+msgctxt "#30373"
+msgid "The weather in Home Assistant isn't working at the moment."
+msgstr "Pogoda w Home Assistancie w tej chwili nie działa."
+
+msgctxt "#30374"
+msgid "Home Assistant needs to be set up again in a browser."
+msgstr "Home Assistanta trzeba ponownie skonfigurować w przeglądarce."
+
+msgctxt "#30375"
+msgid "Home Assistant has no weather. Add a weather integration there, e.g. Met.no."
+msgstr "Home Assistant nie ma żadnej pogody. Dodaj tam integrację pogodową, np. Met.no."
+
+msgctxt "#30376"
+msgid "Fix problems by itself"
+msgstr "Naprawiaj problemy samodzielnie"
+
+msgctxt "#30377"
+msgid "When Home Assistant gets a new address, switches between http and https, or its weather gets renamed, the add-on quietly follows. Turned off, it asks first."
+msgstr "Gdy Home Assistant dostanie nowy adres, przełączy się między http i https albo jego pogoda zmieni nazwę, dodatek po cichu się dostosuje. Po wyłączeniu najpierw zapyta."

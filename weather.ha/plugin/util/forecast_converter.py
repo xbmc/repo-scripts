@@ -1,28 +1,49 @@
+import re
 from datetime import datetime
-from typing import Union
+from typing import Optional, Union
 
 from lib.homeassistant import (
     HomeAssistantHourlyForecast, HomeAssistantForecastMeta, HomeAssistantDailyForecast,
     HomeAssistantForecast, HomeAssistantSunInfo, HomeAssistantWeatherCondition
 )
+from lib.homeassistant._sun import HomeAssistantSunState
 from lib.kodi import (
     KodiHourlyForecastData, KodiWindDirectionCode, KodiDailyForecastData, KodiForecastData,
     KodiGeneralForecastData, KodiCurrentForecastData, KodiConditionCode
 )
-from lib.unit.speed import SpeedUnits
-from lib.unit.temperature import TemperatureUnits
+from lib.unit.speed import Speed, SpeedKph, speed_unit
+from lib.unit.temperature import Temperature, TemperatureCelsius, temperature_unit
 from lib.util.thermal_comfort import ThermalComfort
 
 
 class ForecastConverter:
     @staticmethod
+    def __temperature(unit_name, value) -> Temperature:
+        # an unknown unit shows as blank rather than as a wrong number
+        unit = temperature_unit(unit_name)
+        return unit(value) if unit is not None else TemperatureCelsius(None)
+
+    @staticmethod
+    def __speed(unit_name, value) -> Speed:
+        unit = speed_unit(unit_name)
+        return unit(value) if unit is not None else SpeedKph(None)
+
+    @staticmethod
+    def __is_night(moment: datetime, sunrise: Optional[datetime], sunset: Optional[datetime]) -> bool:
+        if sunrise is None or sunset is None:
+            return False
+        return not (sunrise.time() < moment.time() < sunset.time())
+
+    @staticmethod
     def __translate_hourly_ha_forecast_to_kodi_forecast(
             ha_forecast: HomeAssistantHourlyForecast, forecast_meta: HomeAssistantForecastMeta,
-            sunset: datetime, sunrise: datetime
-    ) -> KodiHourlyForecastData:
-        temperature = TemperatureUnits[forecast_meta.temperature_unit](ha_forecast.temperature)
-        wind_speed = SpeedUnits[forecast_meta.wind_speed_unit](ha_forecast.wind_speed)
+            sunset: Optional[datetime], sunrise: Optional[datetime]
+    ) -> Optional[KodiHourlyForecastData]:
         timestamp = ForecastConverter.__parse_homeassistant_datetime(datetime_str=ha_forecast.datetime)
+        if timestamp is None:
+            return None     # an hour we can't place in time is useless
+        temperature = ForecastConverter.__temperature(forecast_meta.temperature_unit, ha_forecast.temperature)
+        wind_speed = ForecastConverter.__speed(forecast_meta.wind_speed_unit, ha_forecast.wind_speed)
         return KodiHourlyForecastData(
             temperature=temperature,
             wind_speed=wind_speed,
@@ -40,7 +61,8 @@ class ForecastConverter:
                 humidity_percent=ha_forecast.humidity
             ),
             condition=ForecastConverter.__translate_condition(
-                ha_condition=ha_forecast.condition, is_night=not (sunrise.time() < timestamp.time() < sunset.time())
+                ha_condition=ha_forecast.condition,
+                is_night=ForecastConverter.__is_night(timestamp, sunrise, sunset)
             ),
             timestamp=timestamp,
             pressure="",
@@ -48,79 +70,89 @@ class ForecastConverter:
 
     @staticmethod
     def __translate_daily_ha_forecast_to_kodi_forecast(
-            ha_forecast: HomeAssistantDailyForecast, forecast_meta: HomeAssistantForecastMeta) -> KodiDailyForecastData:
-        temperature = TemperatureUnits[forecast_meta.temperature_unit](ha_forecast.temperature)
-        low_temperature = TemperatureUnits[forecast_meta.temperature_unit](ha_forecast.templow)
-        wind_speed = SpeedUnits[forecast_meta.wind_speed_unit](ha_forecast.wind_speed)
+            ha_forecast: HomeAssistantDailyForecast,
+            forecast_meta: HomeAssistantForecastMeta) -> Optional[KodiDailyForecastData]:
+        timestamp = ForecastConverter.__parse_homeassistant_datetime(datetime_str=ha_forecast.datetime)
+        if timestamp is None:
+            return None
         return KodiDailyForecastData(
-            temperature=temperature,
-            wind_speed=wind_speed,
+            temperature=ForecastConverter.__temperature(forecast_meta.temperature_unit, ha_forecast.temperature),
+            wind_speed=ForecastConverter.__speed(forecast_meta.wind_speed_unit, ha_forecast.wind_speed),
             wind_direction=KodiWindDirectionCode.from_bearing(bearing=ha_forecast.wind_bearing),
             precipitation=ForecastConverter.__format_precipitation(
                 precipitation=ha_forecast.precipitation, precipitation_unit=forecast_meta.precipitation_unit
             ),
             condition=ForecastConverter.__translate_condition(ha_condition=ha_forecast.condition),
-            timestamp=ForecastConverter.__parse_homeassistant_datetime(datetime_str=ha_forecast.datetime),
-            low_temperature=low_temperature,
+            timestamp=timestamp,
+            low_temperature=ForecastConverter.__temperature(forecast_meta.temperature_unit, ha_forecast.templow),
         )
 
     @staticmethod
     def translate_ha_forecast_to_kodi_forecast(
-            ha_forecast: HomeAssistantForecast, ha_sun_info: HomeAssistantSunInfo) -> KodiForecastData:
-        temperature = TemperatureUnits[ha_forecast.current.temperature_unit](ha_forecast.current.temperature)
-        wind_speed = SpeedUnits[ha_forecast.current.wind_speed_unit](ha_forecast.current.wind_speed)
-        sunrise = ForecastConverter.__parse_homeassistant_datetime(ha_sun_info.next_rising)
-        sunset = ForecastConverter.__parse_homeassistant_datetime(ha_sun_info.next_setting)
+            ha_forecast: HomeAssistantForecast, ha_sun_info: Optional[HomeAssistantSunInfo]) -> KodiForecastData:
+        current = ha_forecast.current
+        temperature = ForecastConverter.__temperature(current.temperature_unit, current.temperature)
+        wind_speed = ForecastConverter.__speed(current.wind_speed_unit, current.wind_speed)
+        # the sun entity is a nice-to-have: without it we just don't know sunrise/sunset
+        sunrise = ForecastConverter.__parse_homeassistant_datetime(ha_sun_info.next_rising) if ha_sun_info else None
+        sunset = ForecastConverter.__parse_homeassistant_datetime(ha_sun_info.next_setting) if ha_sun_info else None
+        if ha_sun_info is not None and ha_sun_info.state is not None:
+            is_night_now = ha_sun_info.state == HomeAssistantSunState.BELOW_HORIZON
+        else:
+            is_night_now = ForecastConverter.__is_night(datetime.now(), sunrise, sunset)
+
+        ha_condition = current.condition
+        if ha_condition is None and len(ha_forecast.hourly) > 0:
+            ha_condition = ha_forecast.hourly[0].condition
+        if ha_condition is None and len(ha_forecast.daily) > 0:
+            ha_condition = ha_forecast.daily[0].condition
+
+        hourly = [
+            ForecastConverter.__translate_hourly_ha_forecast_to_kodi_forecast(
+                ha_forecast=hourly_forecast, forecast_meta=current, sunrise=sunrise, sunset=sunset,
+            )
+            for hourly_forecast in ha_forecast.hourly
+        ]
+        daily = [
+            ForecastConverter.__translate_daily_ha_forecast_to_kodi_forecast(
+                ha_forecast=daily_forecast, forecast_meta=current
+            )
+            for daily_forecast in ha_forecast.daily
+        ]
+
         return KodiForecastData(
             General=KodiGeneralForecastData(
-                location=ha_forecast.current.friendly_name,
-                attribution=ha_forecast.current.attribution,
+                location=current.friendly_name or "",
+                attribution=current.attribution or "",
             ),
             Current=KodiCurrentForecastData(
                 temperature=temperature,
                 wind_speed=wind_speed,
-                wind_direction=KodiWindDirectionCode.from_bearing(bearing=ha_forecast.current.wind_bearing),
+                wind_direction=KodiWindDirectionCode.from_bearing(bearing=current.wind_bearing),
                 precipitation=ForecastConverter.__format_precipitation(
                     precipitation=ha_forecast.hourly[0].precipitation if len(ha_forecast.hourly) > 0 else None,
-                    precipitation_unit=ha_forecast.current.precipitation_unit
+                    precipitation_unit=current.precipitation_unit
                 ),  # conversion not implemented in Kodi
-                condition=ForecastConverter.__translate_condition(
-                    ha_condition=ha_forecast.hourly[0].condition if len(ha_forecast.hourly) > 0 else None,
-                    is_night=not (sunrise.time() < datetime.now().time() < sunset.time())
-                ),
-                humidity=ha_forecast.current.humidity,
+                condition=ForecastConverter.__translate_condition(ha_condition=ha_condition, is_night=is_night_now),
+                humidity=current.humidity,
                 feels_like=ThermalComfort.feels_like(
                     temperature=temperature,
                     wind_speed=wind_speed,
                 ),
                 dew_point=ThermalComfort.dew_point(
                     temperature=temperature,
-                    humidity_percent=ha_forecast.current.humidity
+                    humidity_percent=current.humidity
                 ),
-                uv_index=int(ha_forecast.current.uv_index if ha_forecast.current.uv_index != None else 0),
-                cloudiness=int(ha_forecast.current.cloud_coverage if ha_forecast.current.cloud_coverage != None else 0),
+                uv_index=int(round(current.uv_index)) if current.uv_index is not None else None,
+                cloudiness=int(round(current.cloud_coverage)) if current.cloud_coverage is not None else None,
                 pressure=ForecastConverter.__format_pressure(
-                    pressure=ha_forecast.current.pressure if ha_forecast.current.pressure != None else 0, pressure_unit=ha_forecast.current.pressure_unit
+                    pressure=current.pressure, pressure_unit=current.pressure_unit
                 ),
                 sunrise=sunrise,
                 sunset=sunset,
             ),
-            HourlyForecasts=[
-                ForecastConverter.__translate_hourly_ha_forecast_to_kodi_forecast(
-                    ha_forecast=hourly_forecast,
-                    forecast_meta=ha_forecast.current,
-                    sunrise=sunrise,
-                    sunset=sunset,
-                )
-                for hourly_forecast in ha_forecast.hourly
-            ],
-            DailyForecasts=[
-                ForecastConverter.__translate_daily_ha_forecast_to_kodi_forecast(
-                    ha_forecast=daily_forecast,
-                    forecast_meta=ha_forecast.current
-                )
-                for daily_forecast in ha_forecast.daily
-            ]
+            HourlyForecasts=[h for h in hourly if h is not None],
+            DailyForecasts=[d for d in daily if d is not None],
         )
 
     @staticmethod
@@ -160,12 +192,13 @@ class ForecastConverter:
         elif ha_condition == HomeAssistantWeatherCondition.EXCEPTIONAL.value:
             return KodiConditionCode.SEVERE_THUNDERSTORMS
         else:
-            raise ValueError(f"Unknown condition: {ha_condition}")
+            return None     # a condition we don't know yet - no icon is better than no weather
 
     @staticmethod
     def __format_precipitation(precipitation: Union[float, None], precipitation_unit: str) -> Union[str, None]:
         if precipitation is None:
             return None
+        precipitation_unit = precipitation_unit or ""
         # scientific rounding to 0 or 1 significant decimal
         if precipitation > 3:
             fmt = "{:.0f} {}"
@@ -177,9 +210,32 @@ class ForecastConverter:
     def __format_pressure(pressure: Union[float, None], pressure_unit: str) -> str:
         if pressure is None:
             return ""
-        return "{:.0f} {}".format(pressure, pressure_unit)
+        return "{:.0f} {}".format(pressure, pressure_unit or "").strip()
+
+    # 2026-12-06T15:00:00+00:00, ...Z, with any number of fractional digits, 'T' or space
+    _ISO_DATETIME = re.compile(
+        r"^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2})(:\d{2})?(?:[.,](\d+))?)?\s*(Z|[+-]\d{2}:?\d{2})?$",
+        re.IGNORECASE
+    )
 
     @staticmethod
-    def __parse_homeassistant_datetime(datetime_str: str) -> datetime:
-        # tz=None adds time offset to match Kodi's set time
-        return datetime.fromisoformat(datetime_str).astimezone(tz=None)
+    def __parse_homeassistant_datetime(datetime_str) -> Optional[datetime]:
+        """Tolerant ISO 8601 parsing that also works on Python 3.8 (Kodi 19), whose fromisoformat()
+        doesn't know 'Z' and wants exactly 3 or 6 fractional digits. None if it can't be parsed."""
+        if not isinstance(datetime_str, str):
+            return None
+        match = ForecastConverter._ISO_DATETIME.match(datetime_str.strip())
+        if not match:
+            return None
+        date, hours_minutes, seconds, fraction, tz = match.groups()
+        text = "%sT%s%s" % (date, hours_minutes or "00:00", seconds or ":00")
+        if fraction:
+            text += "." + fraction[:6].ljust(6, "0")
+        if tz:
+            tz = "+00:00" if tz.upper() == "Z" else tz
+            text += tz if ":" in tz else tz[:3] + ":" + tz[3:]
+        try:
+            # tz=None adds time offset to match Kodi's set time
+            return datetime.fromisoformat(text).astimezone(tz=None)
+        except (ValueError, OverflowError, OSError):
+            return None
