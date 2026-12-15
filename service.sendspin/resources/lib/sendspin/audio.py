@@ -120,12 +120,18 @@ class AudioPipeline:
         self.generation = 0
         self.active = False
         self.lead_us = int(lead_ms * 1000)
+        self.base_lead_us = self.lead_us  # the configured lead; what we advertise to the server
+        self.next_lead_us = None  # lead for the next new stream (learned per device), <= base
         self.static_delay_us = int(static_delay_ms * 1000)
         self.volume = 100
         self.muted = False
         self._cursor = None  # local µs up to which audio has been written
         self.last_block_start = None  # local play time of the last block returned
         self._adjust_bytes = 0  # >0: drop this much output (Kodi late); <0: insert silence (early)
+        self._pending_adjust = 0  # queued correction (same sign rule), applied at a quiet moment
+        self._pending_deadline = 0.0
+        self._fade_in = False  # fade in the next audio after a splice
+        self._slew_frames = 0  # small correction absorbed gradually: + drop frames, - add frames
         self.stats = {"received": 0, "written": 0, "dropped_late": 0, "dropped_full": 0, "silence_us": 0,
                       "trimmed": 0}
 
@@ -144,7 +150,12 @@ class AudioPipeline:
             if not keep:
                 self.fmt = fmt
                 self._cursor = None
+                if self.next_lead_us is not None:
+                    self.lead_us = int(min(self.base_lead_us, max(500_000, self.next_lead_us)))
                 self._adjust_bytes = 0
+                self._pending_adjust = 0
+                self._fade_in = False
+                self._slew_frames = 0
                 self.generation += 1
             self.active = True
             self._cond.notify_all()
@@ -152,11 +163,15 @@ class AudioPipeline:
                  "continuous" if keep else "new")
         return self.generation, keep
 
-    def clear(self):
-        """Seek / skip: drop queued audio but keep Kodi's stream and the timeline."""
+    def clear(self, from_timestamp=None):
+        """Seek / skip: drop queued audio but keep Kodi's stream and the timeline.
+        With ``from_timestamp`` (server µs) only audio at or after it is dropped."""
         with self._cond:
-            self._chunks = deque()
-            self._queued = 0
+            if from_timestamp is None:
+                self._chunks = deque()
+            else:
+                self._chunks = deque(c for c in self._chunks if c[0] < from_timestamp)
+            self._queued = sum(len(c[1]) for c in self._chunks)
             self._cond.notify_all()
         log.info("stream clear (generation %d)", self.generation)
         return self.generation
@@ -198,26 +213,130 @@ class AudioPipeline:
             return None
         return local + self.static_delay_us
 
+    # Sync corrections wait for a quiet moment so they are not heard mid-song (issue #1).
+    QUIET_PEAK = 600  # 16-bit peak below which a block counts as quiet (about -35 dBFS)
+    QUIET_WAIT_S = 20.0  # apply anyway (with fades) if no quiet moment comes
+    FADE_US = 5000  # fade-out / fade-in around a splice, so it never clicks
+    SLEW_MAX_US = 300_000  # corrections up to this size are absorbed gradually instead
+    SLEW_RATE = 0.005  # add/drop 0.5% of frames (about 8 cents of pitch: inaudible)
+
     def adjust_output(self, delta_us):
         """Shift what the output device hears: +delta = it is late, drop audio; - = insert silence."""
         with self._cond:
             if self.fmt is None:
                 return
             n = self.fmt.bytes_for_us(abs(int(delta_us)))
-            self._adjust_bytes += n if delta_us > 0 else -n
-            log.info("sync correction: %s %d ms", "dropping" if delta_us > 0 else "inserting silence",
-                     abs(delta_us) // 1000)
+            signed = n if delta_us > 0 else -n
+            action = "dropping" if delta_us > 0 else "inserting silence"
+            if self.fmt.bit_depth != 16:  # quiet detection / fades are 16-bit only: apply now
+                self._adjust_bytes += signed
+                log.info("sync correction: %s %d ms", action, abs(delta_us) // 1000)
+                return
+            if abs(delta_us) <= self.SLEW_MAX_US and not self._pending_adjust:
+                frames = n // self.fmt.frame_bytes
+                self._slew_frames += frames if delta_us > 0 else -frames
+                log.info("sync correction: %s %d ms gradually (over about %.0f s)",
+                         "dropping" if delta_us > 0 else "adding", abs(delta_us) // 1000,
+                         abs(delta_us) / 1e6 / self.SLEW_RATE)
+                return
+            if not self._pending_adjust:
+                self._pending_deadline = time.monotonic() + self.QUIET_WAIT_S
+            self._pending_adjust += signed
+            log.info("sync correction queued: %s %d ms (at the next quiet moment, max %.0f s)",
+                     action, abs(delta_us) // 1000, self.QUIET_WAIT_S)
+
+    @property
+    def adjust_pending(self):
+        with self._cond:
+            return bool(self._pending_adjust or self._adjust_bytes or self._slew_frames)
+
+    def _samples(self, pcm):
+        a = array.array("h")
+        a.frombytes(pcm[: len(pcm) // 2 * 2])
+        if sys.byteorder == "big":
+            a.byteswap()
+        return a
+
+    def _is_quiet(self, block):
+        a = self._samples(block)[::7]  # a sparse look is plenty and cheap on weak CPUs
+        return not a or max(max(a), -min(a)) < self.QUIET_PEAK
+
+    def _fade(self, block, fade_in):
+        fb = self.fmt.frame_bytes
+        frames = min(self.fmt.bytes_for_us(self.FADE_US) // fb, len(block) // fb)
+        if frames <= 0:
+            return block
+        seg = block[: frames * fb] if fade_in else block[len(block) - frames * fb:]
+        a = self._samples(seg)
+        ch = self.fmt.channels
+        for i in range(frames):
+            g = i / frames if fade_in else (frames - 1 - i) / frames
+            for c in range(ch):
+                k = i * ch + c
+                a[k] = int(a[k] * g)
+        if sys.byteorder == "big":
+            a.byteswap()
+        seg = a.tobytes()
+        return seg + block[frames * fb:] if fade_in else block[: len(block) - frames * fb] + seg
+
+    def _slew(self, block):
+        """Add (slew < 0) or drop (slew > 0) a few single frames, spread evenly over the block."""
+        fb = self.fmt.frame_bytes
+        n = len(block) // fb
+        if n < 8:
+            return block
+        k = min(abs(self._slew_frames), max(1, int(n * self.SLEW_RATE + 0.5)))
+        step = n // (k + 1)
+        out = []
+        prev = 0
+        for i in range(1, k + 1):
+            pos = i * step * fb
+            out.append(block[prev:pos])
+            if self._slew_frames < 0:  # add a frame: the mean of its two neighbours
+                a = self._samples(block[pos - fb:pos + fb])
+                ch = self.fmt.channels
+                mid = array.array("h", ((a[c] + a[ch + c]) // 2 for c in range(ch)))
+                if sys.byteorder == "big":
+                    mid.byteswap()
+                out.append(mid.tobytes())
+                prev = pos
+            else:  # drop a frame
+                prev = pos + fb
+        out.append(block[prev:])
+        self._slew_frames += k if self._slew_frames < 0 else -k
+        return b"".join(out)
 
     def _apply_adjust(self, block):
-        if not self._adjust_bytes or not block:
+        if not block:
             return block
-        if self._adjust_bytes < 0:  # insert silence before the block
+        if self._adjust_bytes < 0:  # immediate insert (non-16-bit formats)
             pad = -self._adjust_bytes
             self._adjust_bytes = 0
             return bytes(pad) + block
-        drop = min(self._adjust_bytes, len(block))
-        self._adjust_bytes -= drop
-        return block[drop:]
+        if self._adjust_bytes > 0:  # a drop in progress
+            drop = min(self._adjust_bytes, len(block))
+            self._adjust_bytes -= drop
+            block = block[drop:]
+            if not block:
+                return block
+        if self._fade_in:
+            block = self._fade(block, fade_in=True)
+            self._fade_in = False
+        if self._slew_frames:
+            block = self._slew(block)
+        if self._pending_adjust:
+            quiet = self._is_quiet(block)
+            if quiet or time.monotonic() >= self._pending_deadline:
+                n, self._pending_adjust = self._pending_adjust, 0
+                log.info("sync correction: %s %d ms (%s)", "dropping" if n > 0 else "inserting silence",
+                         self.fmt.duration_us(abs(n)) // 1000, "quiet moment" if quiet else "no quiet moment, faded")
+                block = self._fade(block, fade_in=False)
+                if n < 0:
+                    block += bytes(-n)
+                else:
+                    self._adjust_bytes = n  # dropped from the following audio
+                self._fade_in = True
+        return block
 
     def next_block(self, generation, timeout=0.5):
         block = self._next_block(generation, timeout)
@@ -529,6 +648,9 @@ class _Handler(BaseHTTPRequestHandler):
             callback = self.server.control_callback
             if callback and action in ("next", "previous"):
                 callback(action, self.path)
+            # An error makes Kodi stop until MA's next stream starts. (A silent placeholder that
+            # keeps Kodi playing was tried: Kodi's stop of it then cancelled the new stream and
+            # moved on to the next sentinel - a second, unwanted skip.)
             try:
                 self.send_error(404)
             except OSError:

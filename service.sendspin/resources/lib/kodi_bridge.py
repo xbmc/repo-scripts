@@ -1,5 +1,6 @@
 """Glue between the Sendspin client and Kodi's player / GUI."""
 
+import json
 import logging
 import os
 import queue
@@ -16,9 +17,10 @@ import xbmcvfs
 
 from sendspin import __version__
 from sendspin.audio import AudioPipeline, WavStreamServer
-from sendspin.client import Listener, SendspinClient
+from sendspin.client import MODE_AUTO, MODE_LEGACY, MODE_SECURE, Listener, SendspinClient
 from sendspin.clock import ClockSync, now_us
-from sendspin.discovery import discover
+from sendspin.discovery import discover, reachable
+from sendspin.identity import Identity
 
 ADDON = xbmcaddon.Addon()
 ADDON_ID = ADDON.getAddonInfo("id")
@@ -71,11 +73,69 @@ def _setting_int(key, default):
         return default
 
 
-def client_id():
-    """Stable per-installation id, stored in the add-on profile folder."""
+class StartLead:
+    """Release lead learned per device, so Kodi starts in sync and needs no mid-song fix (issue #1).
+
+    Kodi starts our stream once it has a fixed amount buffered, so its start-up error is roughly
+    (its buffer + start-up time) - lead. Releasing audio that much later on the next new stream
+    cancels the error. Only ever lowers the lead (the server was told the configured lead)."""
+
+    def __init__(self, base_ms):
+        self.base_ms = int(base_ms)
+        self.offset_ms = 0.0  # <= 0: how much less lead this device needs
+        self._path = None
+        try:
+            profile = xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
+            os.makedirs(profile, exist_ok=True)
+            self._path = os.path.join(profile, "sync_state.json")
+            with open(self._path) as f:
+                data = json.load(f)
+            self.offset_ms = float(data.get("lead_offset_ms", {}).get(str(self.base_ms), 0.0))
+        except (OSError, ValueError, TypeError, AttributeError):
+            pass
+        self.offset_ms = max(-2500.0, min(0.0, self.offset_ms))
+
+    @property
+    def lead_us(self):
+        return int((self.base_ms + self.offset_ms) * 1000)
+
+    def learn(self, error_ms):
+        """``error_ms``: first settled Kodi error of a new stream (+ late, - early)."""
+        step = error_ms if abs(error_ms) > 250 else error_ms / 2  # small residuals are partly noise
+        new = max(-2500.0, min(0.0, self.offset_ms + step))
+        if abs(new - self.offset_ms) < 1:
+            return
+        self.offset_ms = new
+        log.info("sync: next streams start with a %d ms lead (configured %d ms)",
+                 self.base_ms + new, self.base_ms)
+        if not self._path:
+            return
+        try:
+            tmp = self._path + ".tmp"
+            with open(tmp, "w") as f:
+                json.dump({"lead_offset_ms": {str(self.base_ms): new}}, f)
+            os.replace(tmp, self._path)
+        except OSError as e:
+            log.debug("could not save sync state: %s", e)
+
+
+def profile_dir():
     profile = xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
     os.makedirs(profile, exist_ok=True)
-    path = os.path.join(profile, "client_id")
+    return profile
+
+
+def identity():
+    """Keypair (the encrypted wire's client id) and pairings, in the add-on profile folder."""
+    return Identity(profile_dir())
+
+
+CONNECTION_MODES = {0: MODE_AUTO, 1: MODE_SECURE, 2: MODE_LEGACY}
+
+
+def client_id():
+    """Stable per-installation id for the legacy wire, stored in the add-on profile folder."""
+    path = os.path.join(profile_dir(), "client_id")
     try:
         with open(path) as f:
             cid = f.read().strip()
@@ -99,6 +159,26 @@ def device_name():
     return "Kodi (%s)" % socket.gethostname()
 
 
+def show_token():
+    """Settings button: show the pairing token (also saved to a file, easier to copy than off a TV)."""
+    ident = identity()
+    path = os.path.join(ident.folder, "pairing_token.txt")
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)  # a credential: owner only
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(ident.token + "\n")
+    xbmcgui.Dialog().textviewer(L(30211), L(30212) % (ident.token, path))
+
+
+def forget_pairings():
+    """Settings button: forget every pairing with a server."""
+    if xbmcgui.Dialog().yesno(ADDON.getAddonInfo("name"), L(30213)):
+        identity().forget_all()
+        xbmcgui.Dialog().notification(ADDON.getAddonInfo("name"), L(30214), ICON, 4000, False)
+
+
+SETTINGS_ACTIONS = {"show_token": show_token, "forget_pairings": forget_pairings}
+
+
 def L(string_id):
     return ADDON.getLocalizedString(string_id)
 
@@ -118,11 +198,15 @@ class SendspinPlayer(xbmc.Player):
 
     def onPlayBackPaused(self):  # noqa: N802
         if self.bridge.is_our_item():
-            self.bridge.user_action("pause")
+            self.bridge.on_kodi_paused()
 
     def onPlayBackResumed(self):  # noqa: N802
         if self.bridge.is_our_item():
-            self.bridge.user_action("play")
+            self.bridge.on_kodi_resumed()
+
+    def onAVStarted(self):  # noqa: N802 - audio is really playing now
+        if self.bridge.is_our_item():
+            self.bridge.on_kodi_started()
 
     def onPlayBackStopped(self):  # noqa: N802
         self.bridge.on_kodi_stopped()
@@ -153,6 +237,7 @@ class Bridge(Listener):
         self.player = SendspinPlayer(self)
         self.client = None
         self.url_prefix = None
+        self.ctl_prefix = None
         self._current_url = None
         self._expect_stop = False
         self._lock = threading.Lock()
@@ -162,7 +247,17 @@ class Bridge(Listener):
         self._last_skip_path = None
         self._last_skip_at = 0.0
         self._last_play_call = 0.0
+        self._user_paused = False  # paused from Kodi (remote): keep Kodi paused through MA's stream end
+        self._now_playing_pending = False
+        self._skip_gen = None  # generation of the last skip forwarded from Kodi's Next/Previous
+        self._skip_at = 0.0  # when it was forwarded
+        self._failing_gen = None  # generation Kodi ended unexpectedly (we restarted it)
+        self._refusals = 0  # in a row, reset on connect
+        self._told_refused = False
         self._sync_gen, self._sync_since, self._sync_samples, self._sync_last = None, 0.0, [], 0.0
+        self._sync_first = True
+        self.start_lead = StartLead(self.pipeline.base_lead_us // 1000)
+        self.pipeline.next_lead_us = self.start_lead.lead_us if _setting_bool("auto_sync", True) else None
         self._queue = queue.Queue()
         self._worker_thread = threading.Thread(target=self._worker, name="sendspin-kodi", daemon=True)
 
@@ -172,12 +267,18 @@ class Bridge(Listener):
         self.http.set_control_callback(self.on_remote_skip)
         self.http.start()
         self.url_prefix = "http://127.0.0.1:%d/stream/" % self.http.port
+        self.ctl_prefix = "http://127.0.0.1:%d/ctl/" % self.http.port  # Next/Previous sentinels
+        ident = identity()
+        mode = CONNECTION_MODES.get(_setting_int("connection", 0), MODE_AUTO)
         self.client = SendspinClient(
             server_url, client_id(), device_name(), self.pipeline, self,
             version=__version__, product="Kodi %s" % xbmc.getInfoLabel("System.BuildVersion").split(" ")[0],
+            identity=ident, mode=mode, unpaired_access=_setting_bool("unpaired_access", True),
         )
-        log.info("starting: name=%r id=%s url=%s http=%s", self.client.name, self.client.client_id,
-                 server_url, self.url_prefix)
+        from sendspin import crypto as _crypto  # noqa: PLC0415
+        log.info("crypto: %s", _crypto.BACKEND)
+        log.info("starting: name=%r id=%s legacy id=%s mode=%s url=%s http=%s", self.client.name,
+                 ident.client_id, self.client.client_id, mode, server_url, self.url_prefix)
         self.client.start()
 
     def stop(self):
@@ -196,7 +297,10 @@ class Bridge(Listener):
 
     def other_media_playing(self):
         try:
-            return self.player.isPlaying() and not self.is_our_item()
+            if not self.player.isPlaying() or self.is_our_item():
+                return False
+            # Kodi on one of our Next/Previous sentinels is ours too, not other media.
+            return not self.player.getPlayingFile().startswith(self.ctl_prefix or "\x00")
         except RuntimeError:
             return False
 
@@ -244,6 +348,16 @@ class Bridge(Listener):
             if path is not None and path == self._last_skip_path and now - self._last_skip_at < self.SKIP_DEDUP_S:
                 return
             self._last_skip_path, self._last_skip_at = path, now
+            # Kodi also moves to a sentinel by itself when it cannot play our stream (no audio
+            # device, decoder error). Then we restart the same stream and Kodi fails again: never
+            # let that loop turn into a string of skips in MA.
+            gen = self.pipeline.generation
+            if gen == self._skip_gen and gen == self._failing_gen:
+                log.warning("ignoring Kodi %s: Kodi keeps failing to play the stream, not a button press",
+                            action)
+                return
+            self._skip_gen = gen
+            self._skip_at = now
         log.info("Kodi %s button -> Music Assistant", action)
         with self._lock:
             self._expect_stop = True
@@ -268,6 +382,7 @@ class Bridge(Listener):
             return
         with self._lock:
             self._current_url = url
+            self._user_paused = False
             self._expect_stop = True  # play() stops the previous item first
             self._last_play_call = time.monotonic()
         log.info("Kodi play %s", url)
@@ -285,6 +400,25 @@ class Bridge(Listener):
         else:
             self.player.play(url, self._listitem(url))
         self._output_running = True
+        self._now_playing_pending = True  # opened from onAVStarted: Kodi refuses before audio starts
+
+    NOW_PLAYING_NEVER, NOW_PLAYING_HOME, NOW_PLAYING_ALWAYS = 0, 1, 2
+
+    def _show_now_playing(self):
+        """Open Kodi's music Now Playing screen (with its on-screen controls) when music starts."""
+        mode = _setting_int("now_playing", self.NOW_PLAYING_HOME)
+        log.debug("now playing: mode=%s window=%s", mode, xbmcgui.getCurrentWindowId())
+        if mode == self.NOW_PLAYING_NEVER:
+            return
+        try:
+            if xbmc.getCondVisibility("Window.IsActive(fullscreenvideo)") or \
+                    xbmc.getCondVisibility("Window.IsActive(visualisation)"):
+                return
+            if mode == self.NOW_PLAYING_HOME and xbmcgui.getCurrentWindowId() != 10000:  # Home
+                return
+            xbmc.executebuiltin("ActivateWindow(visualisation)")
+        except RuntimeError:
+            pass
 
     def _stop_kodi_player(self):
         try:
@@ -308,7 +442,42 @@ class Bridge(Listener):
         return self._output_running
 
     def on_connected(self, server_name):
+        self._refusals = 0
         self._post(notify, L(30200) % server_name)
+        if self.client is None or getattr(self.client, "_legacy_wire", True):
+            return
+        profile = profile_dir()
+        if getattr(self.client, "_psk_category", None) == "lt":
+            # paired: the copy of the pairing token (a credential) isn't needed any more
+            try:
+                os.remove(os.path.join(profile, "pairing_token.txt"))
+            except OSError:
+                pass
+        # Upgraded from the legacy wire: Music Assistant lists the encrypted player as a new
+        # device (its id is now the public key). Say so once, whatever the notification setting.
+        flag = os.path.join(profile, "secure_notice_shown")
+        if os.path.exists(os.path.join(profile, "client_id")) and not os.path.exists(flag):
+            try:
+                open(flag, "w").close()
+            except OSError:
+                return
+            self._post(lambda: xbmcgui.Dialog().notification(
+                ADDON.getAddonInfo("name"), L(30215), ICON, 15000, False))
+
+    def on_refused(self, reason, legacy):
+        # In Automatic mode one refusal is expected (the client then tries the other wire).
+        self._refusals += 1
+        automatic = self.client is not None and self.client.mode == MODE_AUTO
+        if self._told_refused or (automatic and self._refusals < 2):
+            return
+        self._told_refused = True
+        self._post(notify, L(30209) if legacy else L(30210) % reason, 10000)
+
+    def on_paired(self, server_name):
+        self._post(notify, L(30207) % server_name)
+
+    def on_unpaired(self, server_name):
+        self._post(notify, L(30208) % server_name)
 
     def on_disconnected(self):
         self._post(self._stop_kodi_player)
@@ -328,6 +497,11 @@ class Bridge(Listener):
         # its own. Only fall back to Player.stop() once all readers are gone (no deadlock).
         def _end():
             with self._lock:
+                if self._user_paused:
+                    # paused with Kodi's remote: stay paused (controls stay on screen) so the
+                    # remote's Play can resume; MA ends the stream on pause.
+                    log.info("paused from Kodi - keeping Kodi paused until Play")
+                    return
                 self._current_url = None
                 self._expect_stop = True
             if self.http.broadcaster.wait_readers_closed(5.0):
@@ -371,6 +545,24 @@ class Bridge(Listener):
         if self.client:
             self.client.send_controller(command)
 
+    def on_kodi_started(self):
+        if self._now_playing_pending:
+            self._now_playing_pending = False
+            self._show_now_playing()
+
+    def on_kodi_paused(self):
+        with self._lock:
+            self._user_paused = True
+        self.user_action("pause")
+
+    def on_kodi_resumed(self):
+        # Paused from Kodi: MA ended the stream, so ask it to play again. Its new stream's
+        # play() replaces the paused item. (Don't stop() it first: Kodi queues stop() and it
+        # would land after that play() and cancel the new stream.)
+        with self._lock:
+            self._user_paused = False
+        self.user_action("play")
+
     def _stop_is_ours(self):
         log.debug("stop check: expect_stop=%s since_play=%.1fs", self._expect_stop,
                   time.monotonic() - self._last_play_call)
@@ -380,6 +572,8 @@ class Bridge(Listener):
         return expected
 
     def on_kodi_stopped(self):
+        with self._lock:
+            self._user_paused = False
         expected = self._stop_is_ours()
         was_running = self._output_running
         self._output_running = False
@@ -393,9 +587,17 @@ class Bridge(Listener):
             with self._lock:
                 self._current_url = None
 
+    SKIP_SETTLE_S = 10.0  # after a forwarded skip, Kodi leaving our stream is expected
+
     def on_kodi_ended(self):
         """Kodi hit end-of-stream / an error on our live stream: restart, don't stop MA."""
         self._stop_is_ours()
+        if time.monotonic() - self._skip_at < self.SKIP_SETTLE_S:
+            # Kodi moved on to a Next/Previous sentinel: MA is about to start the next track.
+            # Restarting the old stream here replaced the sentinel and cost a full restart.
+            log.debug("Kodi left our stream for a skip sentinel - not restarting")
+            self._output_running = False
+            return
         self._output_running = False
         with self._lock:
             ours = self._current_url is not None
@@ -406,6 +608,7 @@ class Bridge(Listener):
         if len(self._restarts) > 5:
             log.error("Kodi keeps ending the stream - giving up until the next stream")
             return
+        self._failing_gen = self.pipeline.generation
         log.warning("Kodi ended our live stream unexpectedly - restarting playback")
         threading.Timer(0.5, self._post, args=(self._play_generation, self.pipeline.generation)).start()
 
@@ -429,6 +632,7 @@ class Bridge(Listener):
     SYNC_SETTLE_S = 3.0  # let Kodi's player settle after (re)starting
     SYNC_THRESHOLD_MS = 35.0  # Player.getTime() jitters by about ±10-15 ms
     SYNC_INTERVAL_S = 5.0
+    SYNC_MAX_SPREAD_MS = 150.0  # ignore a window whose readings disagree by more than this
 
     def _auto_sync(self):
         """Measure Kodi's output vs the Sendspin timeline and nudge it into place."""
@@ -438,6 +642,10 @@ class Bridge(Listener):
         now = time.monotonic()
         if self._sync_gen != gen:
             self._sync_gen, self._sync_since, self._sync_samples, self._sync_last = gen, now, [], 0.0
+            self._sync_first = True
+            return
+        if self.pipeline.adjust_pending:  # a correction is still waiting for a quiet moment
+            self._sync_since, self._sync_samples = now, []
             return
         if now - self._sync_since < self.SYNC_SETTLE_S:
             return
@@ -448,7 +656,14 @@ class Bridge(Listener):
         log.debug("sync: Kodi output is %+.0f ms vs timeline", err)
         if len(self._sync_samples) < 5 or now - self._sync_last < self.SYNC_INTERVAL_S:
             return
-        median = sorted(self._sync_samples)[2]
+        ordered = sorted(self._sync_samples)
+        if ordered[-1] - ordered[0] > self.SYNC_MAX_SPREAD_MS or not self.pipeline.active:
+            return  # readings still moving (Kodi starting, stream ending): don't act on them
+        median = ordered[2]
+        if self._sync_first:
+            self._sync_first = False
+            self.start_lead.learn(median)  # used from the next new stream on
+            self.pipeline.next_lead_us = self.start_lead.lead_us
         if abs(median) >= self.SYNC_THRESHOLD_MS:
             self.pipeline.adjust_output(int(median * 1000))
             self._sync_last = now
@@ -505,5 +720,8 @@ def resolve_server_url():
         servers = []
     if servers:
         log.info("discovered %s", servers)
-        return servers[0]["url"]
+        for server in servers:
+            if reachable(server):
+                return server["url"]
+            log.info("skipping unreachable %s", server["url"])
     return None
