@@ -1,0 +1,231 @@
+# Kodi Media Center language file
+# Addon Name: Madnox Ambient
+# Addon id: screensaver.madnox
+# Addon Provider: Kittmaster
+msgid ""
+msgstr ""
+"Project-Id-Version: screensaver.madnox\n"
+"Last-Translator: Kittmaster\n"
+"Language-Team: Danish\n"
+"Language: da_DK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: screensaver.madnox:/resources/lib/ambient.py script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32001"
+msgid "Unwatched"
+msgstr "Ikke set"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32002"
+msgid "Continue watching"
+msgstr "Fortsæt med at se"
+
+#: screensaver.madnox:/resources/skins/default/1080i/screensaver-madnox.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32003"
+msgid "Now playing"
+msgstr "Afspilles nu"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32004"
+msgid "Watched"
+msgstr "Set"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32010"
+msgid "General"
+msgstr "Generelt"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32011"
+msgid "Slideshow"
+msgstr "Billed diasshow"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32012"
+msgid "Pictures from"
+msgstr "Kilde til billederne"
+
+msgctxt "#32013"
+msgid "Which library items the slideshow uses."
+msgstr "Hvilke biblioteksgenstande slideshowet bruger."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32014"
+msgid "Movies and TV shows"
+msgstr "Film og tv-serier"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32015"
+msgid "Movies"
+msgstr "Film"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32016"
+msgid "TV shows"
+msgstr "TV-shows"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32017"
+msgid "Unwatched only"
+msgstr "Kun titler, der endnu ikke er set"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32018"
+msgid "Seconds per picture"
+msgstr "Sekunder pr. billede"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32019"
+msgid "How long each picture stays before the next one fades in."
+msgstr "Hvor længe hvert billede bliver, før det næste toner ind."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32020"
+msgid "Cards"
+msgstr "Informationspaneler"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32021"
+msgid "Featured title card"
+msgstr "Informationspanel for film eller tv-udsendelser"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32022"
+msgid "Clock"
+msgstr "Ur"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32023"
+msgid "Weather"
+msgstr "Vejret"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32024"
+msgid "Now playing (music)"
+msgstr "Spiller i øjeblikket (musik)"
+
+msgctxt "#32025"
+msgid "Shows the artist and track while music plays. Kodi only starts the screensaver during music when Settings > Interface > Screensaver > \"Disable screensaver for audio\" (or \"Use visualisation if playing audio\") is off."
+msgstr "Viser kunstneren og nummeret, mens musikken afspilles. Kodi starter kun pauseskærmen under musik, når Indstillinger > Grænseflade > Pauseskærm > \"Deaktiver pauseskærm for lyd\" (eller \"Brug visualisering ved afspilning af lyd\") er slået fra."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32030"
+msgid "Screen care"
+msgstr "Skærmbeskyttelse"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32031"
+msgid "Burn-in protection"
+msgstr "Skærmens indbrændingsbeskyttelse"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32032"
+msgid "Move the cards slightly every few minutes"
+msgstr "Flyt informationspanelerne lidt med få minutters mellemrum"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32033"
+msgid "Shifts the cards by a few pixels every 3 minutes, so nothing stays on the same spot all night."
+msgstr "Flytter informationspanelerne med et par pixel hvert 3. minut, så intet forbliver på det samme sted hele natten."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32034"
+msgid "Night dim"
+msgstr "Reduceret lysstyrke om natten"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32035"
+msgid "Dim the screen at night"
+msgstr "Dæmp skærmen om natten"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32036"
+msgid "Darkens the whole screensaver between the hours below."
+msgstr "Gør hele pauseskærmen mørkere mellem timerne nedenfor."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32037"
+msgid "Night starts at (hour)"
+msgstr "Starttid for nat (time)"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32038"
+msgid "Night ends at (hour)"
+msgstr "Sluttidspunkt for natten (time)"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32039"
+msgid "Dim level"
+msgstr "Dæmpningsniveau"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32040"
+msgid "New episodes"
+msgstr "Nye afsnit"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32041"
+msgid "The next new episodes of shows in your library (needs TMDb Helper)."
+msgstr "De næste nye episoder af shows i dit bibliotek (TMDb Helper)."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32042"
+msgid "Night mode"
+msgstr "Nattilstand"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32043"
+msgid "At night the screensaver changes to a quieter look, and a small moon badge says Night mode is on."
+msgstr "Om natten skifter pauseskærmen til et mere stille udseende, og et lille måneikon viser, at nattilstand er aktiveret."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32044"
+msgid "When"
+msgstr "Tidsperiode"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32045"
+msgid "Sunset to sunrise"
+msgstr "Solnedgang til solopgang"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32046"
+msgid "Fixed hours"
+msgstr "Faste tider"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32047"
+msgid "Show the Night mode badge"
+msgstr "Vis ikonet for nattilstand"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32048"
+msgid "Night look"
+msgstr "Natudseende"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32049"
+msgid "Bedside clock"
+msgstr "Sengebordsur"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32050"
+msgid "Calm"
+msgstr "Rolig"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32051"
+msgid "Lights out"
+msgstr "Sort skærm"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32052"
+msgid "Bedside clock: black, a big clock, the date and the moon. Calm: darker fanart, only the clock and weather. Lights out: black with only the moon badge."
+msgstr "Sengebordsur: sort baggrund med et stort ur, datoen og månen. Rolig: mørkere baggrundsbilleder, kun uret og vejret. Sort skærm: helt sort, med kun det lille måneikon."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32053"
+msgid "A small moon top right with the time Night mode ends, so a dark screen never looks broken."
+msgstr "Viser en lille måne øverst til højre med det tidspunkt, hvor Nattilstand slutter, så du ved, at den mørke skærm ikke er en fejl."

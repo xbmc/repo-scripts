@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="screensaver.madnox"
+       name="Madnox Ambient"
+       version="1.0.0"
+       provider-name="Kittmaster">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+        <import addon="script.madnox.strings" version="1.0.0"/>
+    </requires>
+    <extension point="xbmc.ui.screensaver" library="default.py"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Ambient screensaver: your library's fanart with a clock</summary>
+        <description lang="en_GB">Madnox Ambient shows fanart from your movie and TV library with a slow pan and zoom, plus a clock. It is styled to match the Madnox skin and also works with any other skin.</description>
+        <platform>all</platform>
+        <license>GPL-2.0-or-later</license>
+        <source>https://github.com/kittmaster/KittmasterRepo</source>
+        <website>https://kittmaster.github.io/KittmasterRepo/Madnox_Website/</website>
+        <forum>https://forum.kodi.tv/showthread.php?tid=389035</forum>
+        <news>v1.0.0 - First release: library fanart slideshow with pan and zoom, clock and date; featured title card, Now Playing, settings and burn-in drift; weather card with today's moon (phase, illumination to one decimal, next full or new moon) and a three-day forecast; Continue watching slides (films and episodes in progress, time left and a progress bar); On this day slides (films released on today's date, e.g. Released 11 years ago today); New episodes card with the next three airings of your shows (needs TMDb Helper, switch in the settings); Night mode: from sunset to sunrise (or fixed hours) the screensaver changes to a quieter look - Bedside clock (big amber clock, date and moon), Calm (darker fanart, clock and weather only, amber text) or Lights out (black) - with a small moon badge saying Night mode is on and until when</news>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>

@@ -1,0 +1,231 @@
+# Kodi Media Center language file
+# Addon Name: Madnox Ambient
+# Addon id: screensaver.madnox
+# Addon Provider: Kittmaster
+msgid ""
+msgstr ""
+"Project-Id-Version: screensaver.madnox\n"
+"Last-Translator: Kittmaster\n"
+"Language-Team: Sinhala (Sri Lanka)\n"
+"Language: si_LK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: screensaver.madnox:/resources/lib/ambient.py script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32001"
+msgid "Unwatched"
+msgstr "නරඹා නැත"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32002"
+msgid "Continue watching"
+msgstr "නැරඹීම දිගටම කරගෙන යන්න"
+
+#: screensaver.madnox:/resources/skins/default/1080i/screensaver-madnox.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32003"
+msgid "Now playing"
+msgstr "දැන් වාදනය වේ"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32004"
+msgid "Watched"
+msgstr "නරඹා ඇත"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32010"
+msgid "General"
+msgstr "සාමාන්‍ය"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32011"
+msgid "Slideshow"
+msgstr "පින්තූර විනිවිදක දර්ශනය"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32012"
+msgid "Pictures from"
+msgstr "පින්තූරවල මූලාශ්රය"
+
+msgctxt "#32013"
+msgid "Which library items the slideshow uses."
+msgstr "විනිවිදක දර්ශනය භාවිතා කරන පුස්තකාල අයිතම මොනවාද."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32014"
+msgid "Movies and TV shows"
+msgstr "චිත්රපට සහ රූපවාහිනී වැඩසටහන්"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32015"
+msgid "Movies"
+msgstr "චිත්රපට"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32016"
+msgid "TV shows"
+msgstr "රූපවාහිනී වැඩසටහන්"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32017"
+msgid "Unwatched only"
+msgstr "මාතෘකා පමණක් තවමත් නරඹා නැත"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32018"
+msgid "Seconds per picture"
+msgstr "පින්තූරයකට තත්පර"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32019"
+msgid "How long each picture stays before the next one fades in."
+msgstr "සෑම පින්තූරයක්ම ඊළඟ එක මැකී යාමට පෙර කොපමණ කාලයක් පවතීද යන්න."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32020"
+msgid "Cards"
+msgstr "තොරතුරු පුවරු"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32021"
+msgid "Featured title card"
+msgstr "චිත්‍රපට හෝ රූපවාහිනී වැඩසටහන් තොරතුරු පුවරුව"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32022"
+msgid "Clock"
+msgstr "ඔරලෝසුව"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32023"
+msgid "Weather"
+msgstr "කාලගුණය"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32024"
+msgid "Now playing (music)"
+msgstr "දැනට වාදනය වේ (සංගීතය)"
+
+msgctxt "#32025"
+msgid "Shows the artist and track while music plays. Kodi only starts the screensaver during music when Settings > Interface > Screensaver > \"Disable screensaver for audio\" (or \"Use visualisation if playing audio\") is off."
+msgstr "සංගීතය වාදනය වන අතරතුර කලාකරුවා සහ ධාවන පථය පෙන්වයි. සැකසීම් > අතුරුමුහුණත > තිර සුරැකුම > \"ශ්‍රව්‍ය සඳහා තිර සුරැකුම අක්‍රිය කරන්න\" (හෝ \"ශ්‍රව්‍ය වාදනය කරන්නේ නම් දෘශ්‍යකරණය භාවිතා කරන්න\") ක්‍රියාවිරහිත වූ විට Kodi සංගීතය අතරතුර පමණක් තිර සුරැකුම ආරම්භ කරයි."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32030"
+msgid "Screen care"
+msgstr "තිර ආරක්ෂණය"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32031"
+msgid "Burn-in protection"
+msgstr "තිර පිළිස්සුම් ආරක්ෂාව"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32032"
+msgid "Move the cards slightly every few minutes"
+msgstr "සෑම මිනිත්තු කිහිපයකට වරක් තොරතුරු පුවරු තරමක් ගෙන යන්න"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32033"
+msgid "Shifts the cards by a few pixels every 3 minutes, so nothing stays on the same spot all night."
+msgstr "සෑම මිනිත්තු 3 කට වරක් පික්සල කිහිපයකින් තොරතුරු පැනල ගෙන යයි, එම නිසා මුළු රාත්‍රිය පුරාම කිසිවක් එකම ස්ථානයේ රැඳෙන්නේ නැත."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32034"
+msgid "Night dim"
+msgstr "රාත්‍රියේ දීප්තිය අඩු වීම"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32035"
+msgid "Dim the screen at night"
+msgstr "රාත්‍රියේදී තිරය අඳුරු කරන්න"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32036"
+msgid "Darkens the whole screensaver between the hours below."
+msgstr "පහත පැය අතර මුළු තිර සුරැකුම අඳුරු කරයි."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32037"
+msgid "Night starts at (hour)"
+msgstr "රාත්‍රී ආරම්භක වේලාව (පැය)"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32038"
+msgid "Night ends at (hour)"
+msgstr "රාත්‍රී අවසන් කාලය (පැය)"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32039"
+msgid "Dim level"
+msgstr "අඳුරු මට්ටම"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32040"
+msgid "New episodes"
+msgstr "නව කථාංග"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32041"
+msgid "The next new episodes of shows in your library (needs TMDb Helper)."
+msgstr "ඔබේ පුස්තකාලයේ සංදර්ශනවල මීළඟ නව කථාංග (TMDb Helper)."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32042"
+msgid "Night mode"
+msgstr "රාත්රී මාදිලිය"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32043"
+msgid "At night the screensaver changes to a quieter look, and a small moon badge says Night mode is on."
+msgstr "රාත්‍රියේදී තිර සුරැකුම නිශ්ශබ්ද පෙනුමකට මාරු වන අතර කුඩා සඳ නිරූපකයක් රාත්‍රී මාදිලිය ක්‍රියාත්මක බව පෙන්වයි."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32044"
+msgid "When"
+msgstr "කාල සීමාව"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32045"
+msgid "Sunset to sunrise"
+msgstr "හිරු බැස යෑමේ සිට හිරු උදාව දක්වා"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32046"
+msgid "Fixed hours"
+msgstr "ස්ථාවර වේලාවන්"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32047"
+msgid "Show the Night mode badge"
+msgstr "රාත්‍රී මාදිලියේ නිරූපකය පෙන්වන්න"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32048"
+msgid "Night look"
+msgstr "රාත්‍රී පෙනුම"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32049"
+msgid "Bedside clock"
+msgstr "ඇඳ අසල මේස ඔරලෝසුව"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32050"
+msgid "Calm"
+msgstr "සන්සුන්"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32051"
+msgid "Lights out"
+msgstr "කළු තිරය"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32052"
+msgid "Bedside clock: black, a big clock, the date and the moon. Calm: darker fanart, only the clock and weather. Lights out: black with only the moon badge."
+msgstr "ඇඳ අසල මේස ඔරලෝසුව: විශාල ඔරලෝසුවක් සහිත කළු පසුබිම, දිනය සහ සඳ. සන්සුන්: අඳුරු පසුබිම් පින්තූර, ඔරලෝසුව සහ කාලගුණය පමණි. කළු තිරය: සම්පූර්ණයෙන්ම කළු, කුඩා සඳ නිරූපකය පමණක් සමඟ."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32053"
+msgid "A small moon top right with the time Night mode ends, so a dark screen never looks broken."
+msgstr "රාත්‍රී මාදිලිය අවසන් වන වේලාව සමඟ ඉහළ දකුණේ කුඩා සඳක් පෙන්වයි, එබැවින් අඳුරු තිරය දෝෂයක් නොවන බව ඔබ දන්නවා."

@@ -1,0 +1,231 @@
+# Kodi Media Center language file
+# Addon Name: Madnox Ambient
+# Addon id: screensaver.madnox
+# Addon Provider: Kittmaster
+msgid ""
+msgstr ""
+"Project-Id-Version: screensaver.madnox\n"
+"Last-Translator: Kittmaster\n"
+"Language-Team: Amharic (Ethiopia)\n"
+"Language: am_ET\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: screensaver.madnox:/resources/lib/ambient.py script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32001"
+msgid "Unwatched"
+msgstr "ያልታየ"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32002"
+msgid "Continue watching"
+msgstr "መመልከት ቀጥል"
+
+#: screensaver.madnox:/resources/skins/default/1080i/screensaver-madnox.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32003"
+msgid "Now playing"
+msgstr "አሁን በመጫወት ላይ"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32004"
+msgid "Watched"
+msgstr "የታየ"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32010"
+msgid "General"
+msgstr "አጠቃላይ"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32011"
+msgid "Slideshow"
+msgstr "የስዕል ተንሸራታች ትዕይንት"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32012"
+msgid "Pictures from"
+msgstr "የምስሎቹ ምንጭ"
+
+msgctxt "#32013"
+msgid "Which library items the slideshow uses."
+msgstr "ተንሸራታች ትዕይንቱ የትኞቹን ቤተ-መጻሕፍት ይጠቀማል።"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32014"
+msgid "Movies and TV shows"
+msgstr "ፊልሞች እና የቲቪ ትዕይንቶች"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32015"
+msgid "Movies"
+msgstr "ፊልሞች"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32016"
+msgid "TV shows"
+msgstr "የቲቪ ትዕይንቶች"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32017"
+msgid "Unwatched only"
+msgstr "ገና ያልታዩ ርዕሶች ብቻ"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32018"
+msgid "Seconds per picture"
+msgstr "ሰከንዶች በምስል"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32019"
+msgid "How long each picture stays before the next one fades in."
+msgstr "የሚቀጥለው ከመጥፋቱ በፊት እያንዳንዱ ምስል ለምን ያህል ጊዜ ይቆያል።"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32020"
+msgid "Cards"
+msgstr "የመረጃ ፓነሎች"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32021"
+msgid "Featured title card"
+msgstr "የፊልም ወይም የቲቪ ትዕይንት የመረጃ ፓነል"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32022"
+msgid "Clock"
+msgstr "ሰዓት"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32023"
+msgid "Weather"
+msgstr "የአየር ሁኔታ"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32024"
+msgid "Now playing (music)"
+msgstr "አሁን በመጫወት ላይ (ሙዚቃ)"
+
+msgctxt "#32025"
+msgid "Shows the artist and track while music plays. Kodi only starts the screensaver during music when Settings > Interface > Screensaver > \"Disable screensaver for audio\" (or \"Use visualisation if playing audio\") is off."
+msgstr "ሙዚቃ በሚጫወትበት ጊዜ አርቲስቱን ያሳያል እና ይከታተሉ። ቅንጅቶች > በይነገጽ > ስክሪን ቆጣቢ > \"የድምጽ ስክሪን ቆጣቢን አሰናክል\" (ወይም \"ኦዲዮን ከተጫወቱ ምስላዊነትን ተጠቀም\") ሲጠፋ ኮዲ ስክሪን ቆጣቢውን የሚጀምረው በሙዚቃ ጊዜ ብቻ ነው።"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32030"
+msgid "Screen care"
+msgstr "የስክሪን መከላከያ"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32031"
+msgid "Burn-in protection"
+msgstr "የስክሪን ማቃጠል ጥበቃ"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32032"
+msgid "Move the cards slightly every few minutes"
+msgstr "በየጥቂት ደቂቃዎች የመረጃ ፓነሎችን በትንሹ ያንቀሳቅሱ"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32033"
+msgid "Shifts the cards by a few pixels every 3 minutes, so nothing stays on the same spot all night."
+msgstr "በየ 3 ደቂቃው የመረጃ ፓነሎችን በጥቂት ፒክሰሎች ያንቀሳቅሳል፣ ስለዚህ ምንም ነገር ሌሊቱን ሙሉ በተመሳሳይ ቦታ ላይ አይቆይም።"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32034"
+msgid "Night dim"
+msgstr "በሌሊት ብሩህነት ቀንሷል"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32035"
+msgid "Dim the screen at night"
+msgstr "ማታ ላይ ማያ ገጹን ደብዝዝ"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32036"
+msgid "Darkens the whole screensaver between the hours below."
+msgstr "ከታች ባሉት ሰዓቶች መካከል መላውን ስክሪንሴቨር ያጨልማል።"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32037"
+msgid "Night starts at (hour)"
+msgstr "የሌሊት መጀመሪያ ሰዓት (ሰዓት)"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32038"
+msgid "Night ends at (hour)"
+msgstr "የምሽት ማብቂያ ጊዜ (ሰዓት)"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32039"
+msgid "Dim level"
+msgstr "የማደብዘዝ ደረጃ"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32040"
+msgid "New episodes"
+msgstr "አዲስ ክፍሎች"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32041"
+msgid "The next new episodes of shows in your library (needs TMDb Helper)."
+msgstr "የሚቀጥሉት አዳዲስ የትዕይንት ክፍሎች በቤተ-መጽሐፍትዎ ውስጥ (TMDb Helper)።"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32042"
+msgid "Night mode"
+msgstr "የምሽት ሁነታ"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32043"
+msgid "At night the screensaver changes to a quieter look, and a small moon badge says Night mode is on."
+msgstr "ማታ ላይ ስክሪን ቆጣቢው ጸጥ ወዳለ መልክ ይቀየራል፣ እና ትንሽ የጨረቃ አዶ የምሽት ሁነታ እንደበራ ያሳያል።"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32044"
+msgid "When"
+msgstr "የጊዜ ወቅት"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32045"
+msgid "Sunset to sunrise"
+msgstr "ፀሐይ ከጠለቀች እስከ ፀሐይ መውጣት"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32046"
+msgid "Fixed hours"
+msgstr "ቋሚ ጊዜዎች"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32047"
+msgid "Show the Night mode badge"
+msgstr "የምሽት ሁነታ አዶን አሳይ"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32048"
+msgid "Night look"
+msgstr "የምሽት ገጽታ"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32049"
+msgid "Bedside clock"
+msgstr "የመኝታ ጠረጴዛ ሰዓት"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32050"
+msgid "Calm"
+msgstr "ጸጥ ያለ"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32051"
+msgid "Lights out"
+msgstr "ጥቁር ማያ"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32052"
+msgid "Bedside clock: black, a big clock, the date and the moon. Calm: darker fanart, only the clock and weather. Lights out: black with only the moon badge."
+msgstr "የመኝታ ጠረጴዛ ሰዓት፡ ጥቁር ዳራ በትልቅ ሰዓት፣ ቀን እና ጨረቃ። ጸጥ ያለ፡ ጥቁር የበስተጀርባ ምስሎች፣ ሰዓቱ እና የአየር ሁኔታው ብቻ። ጥቁር ማያ፡ ሙሉ በሙሉ ጥቁር፣ በትንሽ ጨረቃ አዶ ብቻ።"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32053"
+msgid "A small moon top right with the time Night mode ends, so a dark screen never looks broken."
+msgstr "የሌሊት ሁነታ የሚያልቅበት ጊዜ ጋር ትንሽ ጨረቃ ከላይ በቀኝ በኩል ያሳያል፣ ስለዚህ የጨለማው ማያ ገጽ ስህተት እንዳልሆነ ያውቃሉ።"
