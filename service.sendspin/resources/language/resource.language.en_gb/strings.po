@@ -38,6 +38,26 @@ msgctxt "#30106"
 msgid "Adds hidden previous/next entries around the live stream so the remote's skip buttons control the Music Assistant queue."
 msgstr ""
 
+msgctxt "#30009"
+msgid "Show Now Playing when music starts"
+msgstr ""
+
+msgctxt "#30109"
+msgid "Open Kodi's Now Playing screen, with its playback controls, when Music Assistant starts playing here. It never covers a video."
+msgstr ""
+
+msgctxt "#30140"
+msgid "Never"
+msgstr ""
+
+msgctxt "#30141"
+msgid "When on the home screen"
+msgstr ""
+
+msgctxt "#30142"
+msgid "Always"
+msgstr ""
+
 msgctxt "#30010"
 msgid "Sync"
 msgstr ""
@@ -99,7 +119,7 @@ msgid "Connected to %s"
 msgstr ""
 
 msgctxt "#30201"
-msgid "No Music Assistant found - set the server URL in settings"
+msgid "No Music Assistant found - set the server URL in settings (a firewall may be blocking discovery)"
 msgstr ""
 
 msgctxt "#30202"
@@ -120,4 +140,88 @@ msgstr ""
 
 msgctxt "#30206"
 msgid "Previous track"
+msgstr ""
+
+msgctxt "#30007"
+msgid "Connection"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Automatic uses the encrypted Sendspin connection and falls back to the old unencrypted one for servers that need it. Legacy only works while Music Assistant's Sendspin option \"Allow legacy clients\" is on."
+msgstr ""
+
+msgctxt "#30008"
+msgid "Allow playback without pairing"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Music Assistant can play to this player as a guest without pairing. Turn off to require pairing first."
+msgstr ""
+
+msgctxt "#30020"
+msgid "Security"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Show pairing token"
+msgstr ""
+
+msgctxt "#30121"
+msgid "Shows the token to paste in Music Assistant: player settings > Pair device > Pairing token."
+msgstr ""
+
+msgctxt "#30022"
+msgid "Forget pairings"
+msgstr ""
+
+msgctxt "#30122"
+msgid "Removes every pairing this player has made. Servers then see it as unpaired."
+msgstr ""
+
+msgctxt "#30030"
+msgid "Automatic"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Encrypted only"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Legacy (unencrypted) only"
+msgstr ""
+
+msgctxt "#30207"
+msgid "Paired with %s"
+msgstr ""
+
+msgctxt "#30208"
+msgid "%s removed its pairing"
+msgstr ""
+
+msgctxt "#30209"
+msgid "Music Assistant refused the unencrypted connection - turn on \"Allow legacy clients\" or use Automatic"
+msgstr ""
+
+msgctxt "#30210"
+msgid "Server refused the connection (%s)"
+msgstr ""
+
+msgctxt "#30211"
+msgid "Pairing token"
+msgstr ""
+
+msgctxt "#30212"
+msgid "In Music Assistant open this player's settings, choose Pair device > Pairing token and paste:[CR][CR][B]%s[/B][CR][CR]The token is also saved in %s"
+msgstr ""
+
+msgctxt "#30213"
+msgid "Forget all pairings? Servers will see this player as unpaired."
+msgstr ""
+
+msgctxt "#30214"
+msgid "Pairings removed"
+msgstr ""
+
+msgctxt "#30215"
+msgid "Now connected securely. Music Assistant lists this Kodi as a new player: add it to your groups again (the old entry can be removed)."
 msgstr ""
