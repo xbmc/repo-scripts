@@ -1,0 +1,231 @@
+# Kodi Media Center language file
+# Addon Name: Madnox Ambient
+# Addon id: screensaver.madnox
+# Addon Provider: Kittmaster
+msgid ""
+msgstr ""
+"Project-Id-Version: screensaver.madnox\n"
+"Last-Translator: Kittmaster\n"
+"Language-Team: Bulgarian (Bulgaria)\n"
+"Language: bg_BG\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: screensaver.madnox:/resources/lib/ambient.py script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32001"
+msgid "Unwatched"
+msgstr "Негледано"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32002"
+msgid "Continue watching"
+msgstr "Продължи гледането"
+
+#: screensaver.madnox:/resources/skins/default/1080i/screensaver-madnox.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32003"
+msgid "Now playing"
+msgstr "Сега се възпроизвежда"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32004"
+msgid "Watched"
+msgstr "Гледано"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32010"
+msgid "General"
+msgstr "Общи"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32011"
+msgid "Slideshow"
+msgstr "Слайдшоу с картинки"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32012"
+msgid "Pictures from"
+msgstr "Източник на снимките"
+
+msgctxt "#32013"
+msgid "Which library items the slideshow uses."
+msgstr "Кои елементи от библиотеката използва слайдшоуто."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32014"
+msgid "Movies and TV shows"
+msgstr "Филми и телевизионни предавания"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32015"
+msgid "Movies"
+msgstr "Филми"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32016"
+msgid "TV shows"
+msgstr "Телевизионни предавания"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32017"
+msgid "Unwatched only"
+msgstr "Само заглавия, които все още не са гледани"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32018"
+msgid "Seconds per picture"
+msgstr "Секунди на снимка"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32019"
+msgid "How long each picture stays before the next one fades in."
+msgstr "Колко време остава всяка снимка, преди следващата да избледнее."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32020"
+msgid "Cards"
+msgstr "Информационни панели"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32021"
+msgid "Featured title card"
+msgstr "Информационен панел за филми или телевизионни предавания"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32022"
+msgid "Clock"
+msgstr "Часовник"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32023"
+msgid "Weather"
+msgstr "Времето"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32024"
+msgid "Now playing (music)"
+msgstr "В момента се изпълнява (музика)"
+
+msgctxt "#32025"
+msgid "Shows the artist and track while music plays. Kodi only starts the screensaver during music when Settings > Interface > Screensaver > \"Disable screensaver for audio\" (or \"Use visualisation if playing audio\") is off."
+msgstr "Показва изпълнителя и песента, докато музиката се възпроизвежда. Kodi стартира скрийнсейвъра само по време на музика, когато Настройки > Интерфейс > Скрийнсейвър > „Деактивиране на скрийнсейвъра за аудио” (или „Използване на визуализация при възпроизвеждане на аудио”) е изключено."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32030"
+msgid "Screen care"
+msgstr "Защита на екрана"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32031"
+msgid "Burn-in protection"
+msgstr "Защита срещу изгаряне на екрана"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32032"
+msgid "Move the cards slightly every few minutes"
+msgstr "Премествайте леко информационните панели на всеки няколко минути"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32033"
+msgid "Shifts the cards by a few pixels every 3 minutes, so nothing stays on the same spot all night."
+msgstr "Мести информационните панели с няколко пиксела на всеки 3 минути, така че нищо да не остава на едно и също място през цялата нощ."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32034"
+msgid "Night dim"
+msgstr "Намалена яркост през нощта"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32035"
+msgid "Dim the screen at night"
+msgstr "Затъмнете екрана през нощта"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32036"
+msgid "Darkens the whole screensaver between the hours below."
+msgstr "Потъмнява целия скрийнсейвър между часовете по-долу."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32037"
+msgid "Night starts at (hour)"
+msgstr "Нощен начален час (час)"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32038"
+msgid "Night ends at (hour)"
+msgstr "Краен час на нощта (час)"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32039"
+msgid "Dim level"
+msgstr "Ниво на затъмняване"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32040"
+msgid "New episodes"
+msgstr "Нови епизоди"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32041"
+msgid "The next new episodes of shows in your library (needs TMDb Helper)."
+msgstr "Следващите нови епизоди на предавания във вашата библиотека (TMDb Helper)."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32042"
+msgid "Night mode"
+msgstr "Нощен режим"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32043"
+msgid "At night the screensaver changes to a quieter look, and a small moon badge says Night mode is on."
+msgstr "През нощта скрийнсейвърът превключва към по-тих външен вид и малка икона на луна показва, че нощният режим е включен."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32044"
+msgid "When"
+msgstr "Период от време"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32045"
+msgid "Sunset to sunrise"
+msgstr "Залез до изгрев"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32046"
+msgid "Fixed hours"
+msgstr "Фиксирани часове"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32047"
+msgid "Show the Night mode badge"
+msgstr "Показване на иконата за нощен режим"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32048"
+msgid "Night look"
+msgstr "Нощен изглед"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32049"
+msgid "Bedside clock"
+msgstr "Часовник нощно шкафче"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32050"
+msgid "Calm"
+msgstr "Спокоен"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32051"
+msgid "Lights out"
+msgstr "Черен екран"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32052"
+msgid "Bedside clock: black, a big clock, the date and the moon. Calm: darker fanart, only the clock and weather. Lights out: black with only the moon badge."
+msgstr "Часовник нощно шкафче: черен фон с голям часовник, датата и луната. Спокоен: по-тъмни фонови снимки, само часовника и времето. Черен екран: напълно черен, само с малката икона на луната."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32053"
+msgid "A small moon top right with the time Night mode ends, so a dark screen never looks broken."
+msgstr "Показва малка луна горе вдясно с времето, когато нощният режим свършва, така че да знаете, че тъмният екран не е грешка."

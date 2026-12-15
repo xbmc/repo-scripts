@@ -1,0 +1,1101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fallback for skins without their own screensaver-madnox.xml (screensaver.madnox, roadmap item 9, 2026-10-18).
+     Properties from resources/lib/ambient.py: Fanart.A / Fanart.B, Title.A / Title.B, Slot (A|B). -->
+<window>
+	<defaultcontrol>-</defaultcontrol>
+	<controls>
+		<control type="image">
+			<texture colordiffuse="FF000000">white.png</texture>
+		</control>
+		<!-- two fanart slots: the hidden one preloads, Slot flips = 2 s cross-fade; slow pan + zoom while shown -->
+		<control type="image">
+			<texture background="true">$INFO[Window.Property(Fanart.A)]</texture>
+			<aspectratio>scale</aspectratio>
+			<visible>String.IsEqual(Window.Property(Slot),A)</visible>
+			<animation effect="fade" time="2000">VisibleChange</animation>
+			<animation type="Conditional" condition="String.IsEqual(Window.Property(Slot),A)">
+				<effect type="zoom" start="100" end="112" center="960,540" time="16000" />
+				<effect type="slide" start="0,0" end="-40,-20" time="16000" />
+			</animation>
+		</control>
+		<control type="image">
+			<texture background="true">$INFO[Window.Property(Fanart.B)]</texture>
+			<aspectratio>scale</aspectratio>
+			<visible>String.IsEqual(Window.Property(Slot),B)</visible>
+			<animation effect="fade" time="2000">VisibleChange</animation>
+			<animation type="Conditional" condition="String.IsEqual(Window.Property(Slot),B)">
+				<effect type="zoom" start="100" end="112" center="960,540" time="16000" />
+				<effect type="slide" start="0,0" end="40,-20" time="16000" />
+			</animation>
+		</control>
+		<!-- Now Playing (item 9c): artist fanart over the library slideshow while music plays -->
+		<control type="image">
+			<visible>[Player.HasAudio + String.IsEmpty(Window.Property(Hide.NowPlaying))] + [!String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.Image)) | !String.IsEmpty(Player.Art(artist.fanart)) | !String.IsEmpty(Player.Art(fanart))]</visible>
+			<animation effect="fade" time="1500">VisibleChange</animation>
+			<texture background="true">$INFO[Player.Art(fanart)]</texture>
+			<aspectratio>scale</aspectratio>
+			<fadetime>1000</fadetime>
+		</control>
+		<!-- bottom shade for legibility -->
+		<control type="image">
+			<top>580</top>
+			<height>500</height>
+			<texture colordiffuse="99000000">white.png</texture>
+		</control>
+		<!-- Night mode, Calm look: darker fanart under the cards (Night from ambient.py) -->
+		<control type="image">
+			<visible>String.IsEqual(Window.Property(Night),calm)</visible>
+			<animation effect="fade" time="4000">VisibleChange</animation>
+			<texture colordiffuse="A6000000">white.png</texture>
+		</control>
+		<!-- all cards (item 9d): burn-in drift between 4 nearby positions (Drift 0-3, set every 3 min by ambient.py) -->
+		<control type="group">
+			<animation effect="slide" end="-24,-14" time="4000" tween="sine" condition="String.IsEqual(Window.Property(Drift),1)">Conditional</animation>
+			<animation effect="slide" end="18,-22" time="4000" tween="sine" condition="String.IsEqual(Window.Property(Drift),2)">Conditional</animation>
+			<animation effect="slide" end="-12,10" time="4000" tween="sine" condition="String.IsEqual(Window.Property(Drift),3)">Conditional</animation>
+		<!-- clock card (Modern glass) -->
+		<control type="group">
+			<visible>String.IsEmpty(Window.Property(Hide.Clock))</visible>
+			<left>80</left>
+			<bottom>80</bottom>
+			<width>520</width>
+			<height>190</height>
+			<control type="image">
+				<texture colordiffuse="99000000">white.png</texture>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>18</top>
+				<width>460</width>
+				<height>100</height>
+				<font>font13</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[System.Time]</label>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>118</top>
+				<width>460</width>
+				<height>44</height>
+				<font>font13</font>
+				<textcolor>FF4FC3F7</textcolor>
+				<label>$INFO[System.Date]</label>
+			</control>
+		</control>
+		<!-- New episodes card (item 6): next 3 airings of library shows from TMDb Helper (Aired.* from ambient.py) -->
+		<control type="group">
+			<visible>!String.IsEmpty(Window.Property(Aired.Count)) + String.IsEmpty(Window.Property(Hide.NextAired)) + !String.IsEqual(Window.Property(Night),calm)</visible>
+			<right>80</right>
+			<top>80</top>
+			<width>560</width>
+			<height>200</height>
+			<control type="image">
+				<texture colordiffuse="99000000">white.png</texture>
+			</control>
+			<control type="label">
+				<left>30</left>
+				<top>14</top>
+				<width>500</width>
+				<height>36</height>
+				<font>font12</font>
+				<textcolor>FF4FC3F7</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>[B]$ADDON[script.madnox.strings 32444][/B]</label>
+			</control>
+			<control type="label">
+				<left>30</left>
+				<top>58</top>
+				<width>150</width>
+				<height>40</height>
+				<font>font12</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Aired.1.Day)]</label>
+			</control>
+			<control type="label">
+				<left>180</left>
+				<top>58</top>
+				<width>250</width>
+				<height>40</height>
+				<font>font13</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Aired.1.Show)]</label>
+			</control>
+			<control type="label">
+				<left>430</left>
+				<top>58</top>
+				<width>100</width>
+				<height>40</height>
+				<align>right</align>
+				<font>font12</font>
+				<textcolor>FF4FC3F7</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Aired.1.Ep)]</label>
+			</control>
+			<control type="label">
+				<left>30</left>
+				<top>102</top>
+				<width>150</width>
+				<height>40</height>
+				<font>font12</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Aired.2.Day)]</label>
+			</control>
+			<control type="label">
+				<left>180</left>
+				<top>102</top>
+				<width>250</width>
+				<height>40</height>
+				<font>font13</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Aired.2.Show)]</label>
+			</control>
+			<control type="label">
+				<left>430</left>
+				<top>102</top>
+				<width>100</width>
+				<height>40</height>
+				<align>right</align>
+				<font>font12</font>
+				<textcolor>FF4FC3F7</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Aired.2.Ep)]</label>
+			</control>
+			<control type="label">
+				<left>30</left>
+				<top>146</top>
+				<width>150</width>
+				<height>40</height>
+				<font>font12</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Aired.3.Day)]</label>
+			</control>
+			<control type="label">
+				<left>180</left>
+				<top>146</top>
+				<width>250</width>
+				<height>40</height>
+				<font>font13</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Aired.3.Show)]</label>
+			</control>
+			<control type="label">
+				<left>430</left>
+				<top>146</top>
+				<width>100</width>
+				<height>40</height>
+				<align>right</align>
+				<font>font12</font>
+				<textcolor>FF4FC3F7</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Aired.3.Ep)]</label>
+			</control>
+		</control>
+		<!-- weather card (item 9c): next to the clock once weather.* has data -->
+		<control type="group">
+			<visible>!String.IsEmpty(Window(Weather).Property(Current.Temperature)) + String.IsEmpty(Window.Property(Hide.Weather))</visible>
+			<left>620</left>
+			<bottom>80</bottom>
+			<width>380</width>
+			<height>370</height>
+			<control type="image">
+				<texture colordiffuse="99000000">white.png</texture>
+			</control>
+			<control type="image">
+				<left>26</left>
+				<top>30</top>
+				<width>110</width>
+				<height>110</height>
+				<aspectratio>keep</aspectratio>
+				<texture>$INFO[Window(Weather).Property(Current.ConditionIcon)]</texture>
+			</control>
+			<control type="label">
+				<left>146</left>
+				<top>30</top>
+				<width>170</width>
+				<height>80</height>
+				<font>font13</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window(Weather).Property(Current.Temperature)]$INFO[System.TemperatureUnits]</label>
+			</control>
+			<control type="label">
+				<left>26</left>
+				<top>140</top>
+				<width>340</width>
+				<height>34</height>
+				<font>font13</font>
+				<textcolor>FF4FC3F7</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window(Weather).Property(Current.Condition)]</label>
+			</control>
+			<!-- moon row: today's phase + illumination + next full/new moon (Moon.* from ambient.py / moon_phase.py) -->
+			<control type="group">
+				<visible>!String.IsEmpty(Window.Property(Moon.Phase))</visible>
+				<control type="image">
+					<left>26</left>
+					<top>188</top>
+					<width>328</width>
+					<height>1</height>
+					<texture colordiffuse="33FFFFFF">white.png</texture>
+				</control>
+				<!-- moon art is 256px with the disc at ~59%: 110px shows a ~65px moon -->
+				<control type="image">
+					<left>12</left>
+					<top>172</top>
+					<width>110</width>
+					<height>110</height>
+					<aspectratio>keep</aspectratio>
+					<texture fallback="resource://resource.images.skin.madnox/weather/moon/default.png">resource://resource.images.skin.madnox/weather/moon/$INFO[Window.Property(Moon.Icon)].png</texture>
+				</control>
+				<control type="label">
+					<left>116</left>
+					<top>196</top>
+					<width>250</width>
+					<height>34</height>
+					<font>font13</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<scroll>true</scroll>
+					<label>$INFO[Window.Property(Moon.Phase)]</label>
+				</control>
+				<control type="label">
+					<left>116</left>
+					<top>228</top>
+					<width>250</width>
+					<height>30</height>
+					<font>font12</font>
+					<textcolor>FF4FC3F7</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<scroll>true</scroll>
+					<label>$INFO[Window.Property(Moon.Detail)]</label>
+				</control>
+			</control>
+			<!-- three-day forecast (Daily.2-4 = the next three days) -->
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Weather).Property(Daily.2.ShortDay))</visible>
+				<control type="image">
+					<left>26</left>
+					<top>258</top>
+					<width>328</width>
+					<height>1</height>
+					<texture colordiffuse="33FFFFFF">white.png</texture>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<top>268</top>
+					<width>112</width>
+					<height>30</height>
+					<align>center</align>
+					<font>font12</font>
+					<textcolor>B3FFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>$INFO[Window(Weather).Property(Daily.2.ShortDay)]</label>
+				</control>
+				<control type="image">
+					<left>50</left>
+					<top>300</top>
+					<width>52</width>
+					<height>40</height>
+					<aspectratio>keep</aspectratio>
+					<texture>$INFO[Window(Weather).Property(Daily.2.OutlookIcon)]</texture>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<top>340</top>
+					<width>112</width>
+					<height>26</height>
+					<align>center</align>
+					<font>font12</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>$INFO[Window(Weather).Property(Daily.2.HighTemperature)]  $INFO[Window(Weather).Property(Daily.2.LowTemperature)]</label>
+				</control>
+				<control type="label">
+					<left>135</left>
+					<top>268</top>
+					<width>112</width>
+					<height>30</height>
+					<align>center</align>
+					<font>font12</font>
+					<textcolor>B3FFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>$INFO[Window(Weather).Property(Daily.3.ShortDay)]</label>
+				</control>
+				<control type="image">
+					<left>165</left>
+					<top>300</top>
+					<width>52</width>
+					<height>40</height>
+					<aspectratio>keep</aspectratio>
+					<texture>$INFO[Window(Weather).Property(Daily.3.OutlookIcon)]</texture>
+				</control>
+				<control type="label">
+					<left>135</left>
+					<top>340</top>
+					<width>112</width>
+					<height>26</height>
+					<align>center</align>
+					<font>font12</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>$INFO[Window(Weather).Property(Daily.3.HighTemperature)]  $INFO[Window(Weather).Property(Daily.3.LowTemperature)]</label>
+				</control>
+				<control type="label">
+					<left>250</left>
+					<top>268</top>
+					<width>112</width>
+					<height>30</height>
+					<align>center</align>
+					<font>font12</font>
+					<textcolor>B3FFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>$INFO[Window(Weather).Property(Daily.4.ShortDay)]</label>
+				</control>
+				<control type="image">
+					<left>280</left>
+					<top>300</top>
+					<width>52</width>
+					<height>40</height>
+					<aspectratio>keep</aspectratio>
+					<texture>$INFO[Window(Weather).Property(Daily.4.OutlookIcon)]</texture>
+				</control>
+				<control type="label">
+					<left>250</left>
+					<top>340</top>
+					<width>112</width>
+					<height>26</height>
+					<align>center</align>
+					<font>font12</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>$INFO[Window(Weather).Property(Daily.4.HighTemperature)]  $INFO[Window(Weather).Property(Daily.4.LowTemperature)]</label>
+				</control>
+			</control>
+		</control>
+		<!-- featured-film card, slot A (item 9b): clearlogo or title, info line, tagline, chip -->
+		<control type="group">
+			<right>80</right>
+			<bottom>80</bottom>
+			<width>820</width>
+			<height>330</height>
+			<visible>String.IsEqual(Window.Property(Slot),A) + String.IsEmpty(Window.Property(Hide.Featured)) + ![Player.HasAudio + String.IsEmpty(Window.Property(Hide.NowPlaying))] + !String.IsEqual(Window.Property(Night),calm)</visible>
+			<animation effect="fade" time="1200">VisibleChange</animation>
+			<control type="image">
+				<texture colordiffuse="99000000">white.png</texture>
+			</control>
+			<control type="image">
+				<visible>!String.IsEmpty(Window.Property(Logo.A))</visible>
+				<left>40</left>
+				<top>24</top>
+				<width>740</width>
+				<height>140</height>
+				<aspectratio align="right">keep</aspectratio>
+				<texture background="true">$INFO[Window.Property(Logo.A)]</texture>
+			</control>
+			<control type="label">
+				<visible>String.IsEmpty(Window.Property(Logo.A))</visible>
+				<left>40</left>
+				<top>70</top>
+				<width>740</width>
+				<height>80</height>
+				<align>right</align>
+				<font>font13</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Title.A)]</label>
+			</control>
+			<!-- info line + rating: the star is an image (the star character is missing from Omega's font) -->
+			<control type="grouplist">
+				<left>40</left>
+				<top>176</top>
+				<width>740</width>
+				<height>40</height>
+				<orientation>horizontal</orientation>
+				<align>right</align>
+				<itemgap>0</itemgap>
+				<control type="label">
+					<width>auto</width>
+					<height>40</height>
+					<font>font13</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>$INFO[Window.Property(Info.A)]</label>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(Window.Property(Info.A)) + !String.IsEmpty(Window.Property(Rating.A))</visible>
+					<width>auto</width>
+					<height>40</height>
+					<font>font13</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>  •  </label>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(Window.Property(Rating.A))</visible>
+					<width>34</width>
+					<height>40</height>
+					<aspectratio aligny="center">keep</aspectratio>
+					<texture colordiffuse="FF4FC3F7">star.png</texture>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(Window.Property(Rating.A))</visible>
+					<width>auto</width>
+					<height>40</height>
+					<font>font13</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>$INFO[Window.Property(Rating.A), ]</label>
+				</control>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>218</top>
+				<width>740</width>
+				<height>38</height>
+				<align>right</align>
+				<font>font13</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>[I]$INFO[Window.Property(Tagline.A)][/I]</label>
+			</control>
+			<!-- kicker (e.g. "Released 40 years ago today") bottom left, opposite the chip -->
+			<control type="label">
+				<visible>!String.IsEmpty(Window.Property(Kicker.A))</visible>
+				<left>40</left>
+				<top>266</top>
+				<width>440</width>
+				<height>40</height>
+				<aligny>center</aligny>
+				<font>font12</font>
+				<textcolor>FF4FC3F7</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>[B]$INFO[Window.Property(Kicker.A)][/B]</label>
+			</control>
+			<!-- progress bar for "Continue watching" (Step 0-20 from ambient.py) -->
+			<control type="group">
+				<visible>!String.IsEmpty(Window.Property(Step.A))</visible>
+				<left>40</left>
+				<top>314</top>
+				<control type="image">
+					<width>740</width>
+					<height>6</height>
+					<texture colordiffuse="33FFFFFF">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),1)</visible>
+					<width>37</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),2)</visible>
+					<width>74</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),3)</visible>
+					<width>111</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),4)</visible>
+					<width>148</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),5)</visible>
+					<width>185</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),6)</visible>
+					<width>222</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),7)</visible>
+					<width>259</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),8)</visible>
+					<width>296</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),9)</visible>
+					<width>333</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),10)</visible>
+					<width>370</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),11)</visible>
+					<width>407</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),12)</visible>
+					<width>444</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),13)</visible>
+					<width>481</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),14)</visible>
+					<width>518</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),15)</visible>
+					<width>555</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),16)</visible>
+					<width>592</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),17)</visible>
+					<width>629</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),18)</visible>
+					<width>666</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),19)</visible>
+					<width>703</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.A),20)</visible>
+					<width>740</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+			</control>
+			<control type="grouplist">
+				<visible>!String.IsEmpty(Window.Property(Chip.A))</visible>
+				<left>40</left>
+				<top>266</top>
+				<width>740</width>
+				<height>40</height>
+				<orientation>horizontal</orientation>
+				<align>right</align>
+				<control type="button">
+					<width>auto</width>
+					<height>40</height>
+					<enable>false</enable>
+					<textoffsetx>22</textoffsetx>
+					<font>font13</font>
+					<aligny>center</aligny>
+					<disabledcolor>FFFFFFFF</disabledcolor>
+					<label>[B]$INFO[Window.Property(Chip.A)][/B]</label>
+					<texturenofocus colordiffuse="FF1E88E5">white.png</texturenofocus>
+					<texturefocus colordiffuse="FF1E88E5">white.png</texturefocus>
+				</control>
+			</control>
+		</control>
+		<!-- featured-film card, slot B (item 9b): clearlogo or title, info line, tagline, chip -->
+		<control type="group">
+			<right>80</right>
+			<bottom>80</bottom>
+			<width>820</width>
+			<height>330</height>
+			<visible>String.IsEqual(Window.Property(Slot),B) + String.IsEmpty(Window.Property(Hide.Featured)) + ![Player.HasAudio + String.IsEmpty(Window.Property(Hide.NowPlaying))] + !String.IsEqual(Window.Property(Night),calm)</visible>
+			<animation effect="fade" time="1200">VisibleChange</animation>
+			<control type="image">
+				<texture colordiffuse="99000000">white.png</texture>
+			</control>
+			<control type="image">
+				<visible>!String.IsEmpty(Window.Property(Logo.B))</visible>
+				<left>40</left>
+				<top>24</top>
+				<width>740</width>
+				<height>140</height>
+				<aspectratio align="right">keep</aspectratio>
+				<texture background="true">$INFO[Window.Property(Logo.B)]</texture>
+			</control>
+			<control type="label">
+				<visible>String.IsEmpty(Window.Property(Logo.B))</visible>
+				<left>40</left>
+				<top>70</top>
+				<width>740</width>
+				<height>80</height>
+				<align>right</align>
+				<font>font13</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[Window.Property(Title.B)]</label>
+			</control>
+			<!-- info line + rating: the star is an image (the star character is missing from Omega's font) -->
+			<control type="grouplist">
+				<left>40</left>
+				<top>176</top>
+				<width>740</width>
+				<height>40</height>
+				<orientation>horizontal</orientation>
+				<align>right</align>
+				<itemgap>0</itemgap>
+				<control type="label">
+					<width>auto</width>
+					<height>40</height>
+					<font>font13</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>$INFO[Window.Property(Info.B)]</label>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(Window.Property(Info.B)) + !String.IsEmpty(Window.Property(Rating.B))</visible>
+					<width>auto</width>
+					<height>40</height>
+					<font>font13</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>  •  </label>
+				</control>
+				<control type="image">
+					<visible>!String.IsEmpty(Window.Property(Rating.B))</visible>
+					<width>34</width>
+					<height>40</height>
+					<aspectratio aligny="center">keep</aspectratio>
+					<texture colordiffuse="FF4FC3F7">star.png</texture>
+				</control>
+				<control type="label">
+					<visible>!String.IsEmpty(Window.Property(Rating.B))</visible>
+					<width>auto</width>
+					<height>40</height>
+					<font>font13</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<shadowcolor>CC000000</shadowcolor>
+					<label>$INFO[Window.Property(Rating.B), ]</label>
+				</control>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>218</top>
+				<width>740</width>
+				<height>38</height>
+				<align>right</align>
+				<font>font13</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>[I]$INFO[Window.Property(Tagline.B)][/I]</label>
+			</control>
+			<!-- kicker (e.g. "Released 40 years ago today") bottom left, opposite the chip -->
+			<control type="label">
+				<visible>!String.IsEmpty(Window.Property(Kicker.B))</visible>
+				<left>40</left>
+				<top>266</top>
+				<width>440</width>
+				<height>40</height>
+				<aligny>center</aligny>
+				<font>font12</font>
+				<textcolor>FF4FC3F7</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>[B]$INFO[Window.Property(Kicker.B)][/B]</label>
+			</control>
+			<!-- progress bar for "Continue watching" (Step 0-20 from ambient.py) -->
+			<control type="group">
+				<visible>!String.IsEmpty(Window.Property(Step.B))</visible>
+				<left>40</left>
+				<top>314</top>
+				<control type="image">
+					<width>740</width>
+					<height>6</height>
+					<texture colordiffuse="33FFFFFF">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),1)</visible>
+					<width>37</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),2)</visible>
+					<width>74</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),3)</visible>
+					<width>111</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),4)</visible>
+					<width>148</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),5)</visible>
+					<width>185</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),6)</visible>
+					<width>222</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),7)</visible>
+					<width>259</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),8)</visible>
+					<width>296</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),9)</visible>
+					<width>333</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),10)</visible>
+					<width>370</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),11)</visible>
+					<width>407</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),12)</visible>
+					<width>444</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),13)</visible>
+					<width>481</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),14)</visible>
+					<width>518</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),15)</visible>
+					<width>555</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),16)</visible>
+					<width>592</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),17)</visible>
+					<width>629</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),18)</visible>
+					<width>666</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),19)</visible>
+					<width>703</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+				<control type="image">
+					<visible>String.IsEqual(Window.Property(Step.B),20)</visible>
+					<width>740</width>
+					<height>6</height>
+					<texture colordiffuse="FF4FC3F7">white.png</texture>
+				</control>
+			</control>
+			<control type="grouplist">
+				<visible>!String.IsEmpty(Window.Property(Chip.B))</visible>
+				<left>40</left>
+				<top>266</top>
+				<width>740</width>
+				<height>40</height>
+				<orientation>horizontal</orientation>
+				<align>right</align>
+				<control type="button">
+					<width>auto</width>
+					<height>40</height>
+					<enable>false</enable>
+					<textoffsetx>22</textoffsetx>
+					<font>font13</font>
+					<aligny>center</aligny>
+					<disabledcolor>FFFFFFFF</disabledcolor>
+					<label>[B]$INFO[Window.Property(Chip.B)][/B]</label>
+					<texturenofocus colordiffuse="FF1E88E5">white.png</texturenofocus>
+					<texturefocus colordiffuse="FF1E88E5">white.png</texturefocus>
+				</control>
+			</control>
+		</control>
+		<!-- Now Playing card (item 9c): replaces the featured card while music plays -->
+		<control type="group">
+			<visible>[Player.HasAudio + String.IsEmpty(Window.Property(Hide.NowPlaying))]</visible>
+			<animation effect="fade" time="1200">VisibleChange</animation>
+			<right>80</right>
+			<bottom>80</bottom>
+			<width>820</width>
+			<height>330</height>
+			<control type="image">
+				<texture colordiffuse="99000000">white.png</texture>
+			</control>
+			<control type="image">
+				<left>30</left>
+				<top>30</top>
+				<width>270</width>
+				<height>270</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true" fallback="DefaultAlbumCover.png">$INFO[Player.Art(thumb)]</texture>
+			</control>
+			<control type="label">
+				<left>330</left>
+				<top>34</top>
+				<width>460</width>
+				<height>34</height>
+				<font>font13</font>
+				<textcolor>FF4FC3F7</textcolor>
+				<label>[B]$ADDON[screensaver.madnox 32003][/B]</label>
+			</control>
+			<control type="label">
+				<left>330</left>
+				<top>72</top>
+				<width>460</width>
+				<height>64</height>
+				<font>font13</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<scroll>true</scroll>
+				<label>$INFO[MusicPlayer.Title]</label>
+			</control>
+			<control type="label">
+				<left>330</left>
+				<top>140</top>
+				<width>460</width>
+				<height>42</height>
+				<font>font13</font>
+				<textcolor>E6FFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[MusicPlayer.Artist]</label>
+			</control>
+			<control type="label">
+				<left>330</left>
+				<top>184</top>
+				<width>460</width>
+				<height>38</height>
+				<font>font13</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<shadowcolor>CC000000</shadowcolor>
+				<label>$INFO[MusicPlayer.Album]$INFO[MusicPlayer.Year, (,)]</label>
+			</control>
+			<control type="progress">
+				<left>330</left>
+				<top>252</top>
+				<width>460</width>
+				<height>6</height>
+				<texturebg colordiffuse="33FFFFFF">white.png</texturebg>
+				<lefttexture />
+				<midtexture colordiffuse="FF4FC3F7">white.png</midtexture>
+				<righttexture />
+				<overlaytexture />
+				<info>Player.Progress</info>
+			</control>
+			<control type="label">
+				<left>330</left>
+				<top>264</top>
+				<width>460</width>
+				<height>32</height>
+				<font>font13</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>$INFO[Player.Time]$INFO[Player.Duration, / ]</label>
+			</control>
+		</control>
+		</control>
+		<!-- preload (item 9e fix): Kodi only loads an image once its control is visible, so a hidden slot never
+		     loaded its art in advance; uncached clearlogos on a slow network share then missed their slide.
+		     These tiny, near-transparent images keep both slots' art loading (and cached) at all times. -->
+		<control type="group">
+			<left>0</left>
+			<top>0</top>
+			<animation effect="fade" start="1" end="1" time="0" condition="true">Conditional</animation>
+			<control type="image">
+				<width>4</width>
+				<height>4</height>
+				<texture background="true">$INFO[Window.Property(Logo.A)]</texture>
+			</control>
+			<control type="image">
+				<width>4</width>
+				<height>4</height>
+				<texture background="true">$INFO[Window.Property(Logo.B)]</texture>
+			</control>
+			<control type="image">
+				<width>4</width>
+				<height>4</height>
+				<texture background="true">$INFO[Window.Property(Fanart.A)]</texture>
+			</control>
+			<control type="image">
+				<width>4</width>
+				<height>4</height>
+				<texture background="true">$INFO[Window.Property(Fanart.B)]</texture>
+			</control>
+		</control>
+		<!-- Night mode (replaces Night dim): Bedside clock / Lights out = black screen with their own content; the badge says it is on.
+		     Night = bedside / calm / lights, NightBadge = "Night mode · until 6:39 AM" (ambient.py) -->
+		<control type="group">
+			<visible>String.IsEqual(Window.Property(Night),bedside) | String.IsEqual(Window.Property(Night),lights)</visible>
+			<animation effect="fade" time="4000">VisibleChange</animation>
+			<control type="image">
+				<texture colordiffuse="FF000000">white.png</texture>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Window.Property(Night),bedside)</visible>
+			<animation effect="slide" end="-24,-14" time="4000" tween="sine" condition="String.IsEqual(Window.Property(Drift),1)">Conditional</animation>
+			<animation effect="slide" end="18,-22" time="4000" tween="sine" condition="String.IsEqual(Window.Property(Drift),2)">Conditional</animation>
+			<animation effect="slide" end="-12,10" time="4000" tween="sine" condition="String.IsEqual(Window.Property(Drift),3)">Conditional</animation>
+				<control type="label">
+					<left>0</left>
+					<top>360</top>
+					<width>1920</width>
+					<height>120</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>font13</font>
+					<textcolor>FFF0B35A</textcolor>
+					
+					<label>$INFO[System.Time]</label>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>560</top>
+					<width>1920</width>
+					<height>50</height>
+					<align>center</align>
+					<font>font13</font>
+					<textcolor>CCF0B35A</textcolor>
+					<label>$INFO[System.Date]</label>
+				</control>
+				<control type="grouplist">
+					<visible>!String.IsEmpty(Window.Property(Moon.Phase))</visible>
+					<left>0</left>
+					<top>640</top>
+					<width>1920</width>
+					<height>90</height>
+					<orientation>horizontal</orientation>
+					<align>center</align>
+					<itemgap>10</itemgap>
+					<control type="image">
+						<width>130</width>
+						<height>90</height>
+						<aspectratio>keep</aspectratio>
+						<colordiffuse>FFF0C890</colordiffuse>
+						<texture fallback="resource://resource.images.skin.madnox/weather/moon/default.png">resource://resource.images.skin.madnox/weather/moon/$INFO[Window.Property(Moon.Icon)].png</texture>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>90</height>
+						<aligny>center</aligny>
+						<font>font13</font>
+						<textcolor>AAF0B35A</textcolor>
+						<label>$INFO[Window.Property(Moon.Phase)]$INFO[Window.Property(Moon.Illum),  ·  ]</label>
+					</control>
+				</control>
+			</control>
+		</control>
+		<!-- Night mode badge: top right, drifts with the cards -->
+		<control type="group">
+			<visible>!String.IsEmpty(Window.Property(NightBadge))</visible>
+			<animation effect="fade" time="4000">VisibleChange</animation>
+			<animation effect="slide" end="-24,-14" time="4000" tween="sine" condition="String.IsEqual(Window.Property(Drift),1)">Conditional</animation>
+			<animation effect="slide" end="18,-22" time="4000" tween="sine" condition="String.IsEqual(Window.Property(Drift),2)">Conditional</animation>
+			<animation effect="slide" end="-12,10" time="4000" tween="sine" condition="String.IsEqual(Window.Property(Drift),3)">Conditional</animation>
+			<control type="grouplist">
+				<right>80</right>
+				<top>40</top>
+				<width>900</width>
+				<height>50</height>
+				<orientation>horizontal</orientation>
+				<align>right</align>
+				<itemgap>8</itemgap>
+				<control type="image">
+					<width>60</width>
+					<height>50</height>
+					<aspectratio>keep</aspectratio>
+					<colordiffuse>AAF0C890</colordiffuse>
+					<texture fallback="resource://resource.images.skin.madnox/weather/moon/default.png">resource://resource.images.skin.madnox/weather/moon/$INFO[Window.Property(Moon.Icon)].png</texture>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>50</height>
+					<aligny>center</aligny>
+					<font>font12</font>
+					<textcolor>99F0B35A</textcolor>
+					<label>$INFO[Window.Property(NightBadge)]</label>
+				</control>
+			</control>
+		</control>
+		<!-- Weather fetch trigger: Kodi only fetches weather when a visible control reads a Weather.* label; every other
+		     weather control waits on Window(Weather).Property(...), which stays empty until the first fetch. Off-screen, 1px. -->
+		<control type="label">
+			<left>-100</left>
+			<top>-100</top>
+			<width>1</width>
+			<height>1</height>
+			<font>font12</font>
+			<textcolor>00FFFFFF</textcolor>
+			<label>$INFO[Weather.Temperature]</label>
+		</control>
+	</controls>
+</window>
