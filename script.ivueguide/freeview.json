@@ -1,0 +1,238 @@
+{
+    "uk channels": {
+        "3000": {
+            "name": "BBC One",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC One.png",
+            "xml_id": "BBCOne.uk",
+            "category": "Entertainment"
+        },
+        "2075": {
+            "name": "BBC Two",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC Two.png",
+            "xml_id": "BBCTwo.uk",
+            "category": "Entertainment"
+        },
+        "2080": {
+            "name": "BBC Three",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC Three.png",
+            "xml_id": "BBCThree.uk",
+            "category": "Entertainment"
+        },
+        "2086": {
+            "name": "BBC Four",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC Four.png",
+            "xml_id": "BBCFour.uk",
+            "category": "Entertainment"
+        },
+        "6504": {
+            "name": "ITV1",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/Itv1.png",
+            "xml_id": "Itv1.uk",
+            "category": "Entertainment"
+        },
+        "6532": {
+            "name": "ITV2",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/Itv2.png",
+            "xml_id": "Itv2.uk",
+            "category": "Entertainment"
+        },
+        "6533": {
+            "name": "ITV3",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/Itv3.png",
+            "xml_id": "Itv3.uk",
+            "category": "Entertainment"
+        },
+        "6534": {
+            "name": "ITV4",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/Itv4.png",
+            "xml_id": "Itv4.uk",
+            "category": "Entertainment"
+        },
+        "3026": {
+            "name": "ITV Quiz",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/ITV Quiz.png",
+            "xml_id": "ITVQuiz.uk",
+            "category": "Entertainment"
+        },
+        "4075": {
+            "name": "Channel 4",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/Channel 4.png",
+            "xml_id": "Channel4.uk",
+            "category": "Entertainment"
+        },
+        "4076": {
+            "name": "E4",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/E4.png",
+            "xml_id": "E4.uk",
+            "category": "Entertainment"
+        },
+        "4043": {
+            "name": "More4",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/More4.png",
+            "xml_id": "More4.uk",
+            "category": "Entertainment"
+        },
+        "4044": {
+            "name": "Film4",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/Film4.png",
+            "xml_id": "Film4.uk",
+            "category": "Movies"
+        },
+        "3150": {
+            "name": "4seven",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/4seven.png",
+            "xml_id": "4seven.uk",
+            "category": "Entertainment"
+        },
+        "4058": {
+            "name": "Channel 5",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/5.png",
+            "xml_id": "5.uk",
+            "category": "Entertainment"
+        },
+        "3023": {
+            "name": "5Star",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/5STAR.png",
+            "xml_id": "5STAR.uk",
+            "category": "Entertainment"
+        },
+        "3022": {
+            "name": "5 USA",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/5 USA.png",
+            "xml_id": "5USA.uk",
+            "category": "Entertainment"
+        },
+        "1036": {
+            "name": "5Action",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/5ACTION.png",
+            "xml_id": "5ACTION.uk",
+            "category": "Entertainment"
+        },
+        "1065": {
+            "name": "Blaze",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/Blaze.png",
+            "xml_id": "Blaze.uk",
+            "category": "Other"
+        },
+        "2816": {
+            "name": "RTE one",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/RTE One.png",
+            "xml_id": "RTEOne.ie",
+            "category": "Entertainment"
+        },
+        "1270": {
+            "name": "RTE Two",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/RTE2.png",
+            "xml_id": "RTE2.ie",
+            "category": "Entertainment"
+        },
+        "4034": {
+            "name": "TG4",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/TG4.png",
+            "xml_id": "TG4.ie",
+            "category": "Entertainment"
+        },
+        "2081": {
+            "name": "BBC One NI",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC One NI.png",
+            "xml_id": "BBCOneNI.uk",
+            "category": "Entertainment"
+        },
+        "3019": {
+            "name": "BBC Two NI",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC Two NI.png",
+            "xml_id": "BBCTwoNI.uk",
+            "category": "Entertainment"
+        },
+        "3021": {
+            "name": "BBC Alba",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC ALBA.png",
+            "xml_id": "BBCALBA.uk",
+            "category": "Entertainment"
+        },
+        "1170": {
+            "name": "STV",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/Stv.png",
+            "xml_id": "Stv.uk",
+            "category": "Entertainment"
+        },
+        "1138": {
+            "name": "BBC Scotland",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC Scotland.png",
+            "xml_id": "BBCScotland.uk",
+            "category": "Entertainment"
+        },
+        "2082": {
+            "name": "BBC One Scotland",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC One Scotland.png",
+            "xml_id": "BBCOneScotland.uk",
+            "category": "Entertainment"
+        },
+        "2083": {
+            "name": "BBC One Wales",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC One Wal.png",
+            "xml_id": "BBCOneWal.uk",
+            "category": "Entertainment"
+        },
+        "3015": {
+            "name": "BBC Two Wales",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC Two Wal.png",
+            "xml_id": "BBCTwoWal.uk",
+            "category": "Entertainment"
+        },
+        "2296": {
+            "name": "S4C",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/S4C.png",
+            "xml_id": "S4C.uk",
+            "category": "Entertainment"
+        },
+        "2085": {
+            "name": "BBC News",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC News.png",
+            "xml_id": "BBCNews.uk",
+            "category": "News"
+        },
+        "3020": {
+            "name": "BBC Parliament",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/BBC Parliament.png",
+            "xml_id": "BBCParliament.uk",
+            "category": "News"
+        },
+        "4050": {
+            "name": "Sky News",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/Sky News.png",
+            "xml_id": "SkyNews.uk",
+            "category": "News"
+        },
+        "2804": {
+            "name": "RTE News",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/RTE News.png",
+            "xml_id": "RTENews.ie",
+            "category": "News"
+        },
+        "2078": {
+            "name": "CBBC",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/CBBC.png",
+            "xml_id": "CBBC.uk",
+            "category": "Other"
+        },
+        "2088": {
+            "name": "CBeebies",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/CBeebies.png",
+            "xml_id": "CBeebies.uk",
+            "category": "Other"
+        },
+        "1256": {
+            "name": "RTE jr",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/RTE jr.png",
+            "xml_id": "RTEjr.ie",
+            "category": "Other"
+        },
+        "1861": {
+            "name": "Cula4",
+            "logo": "special://home/userdata/addon_data/script.ivueguide/logos/Cula4.png",
+            "xml_id": "Cula4.ie",
+            "category": "Other"
+        }
+    }
+}
