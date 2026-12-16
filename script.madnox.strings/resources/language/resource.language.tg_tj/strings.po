@@ -1,0 +1,2962 @@
+# Kodi Media Center language file
+# Addon Name: Madnox Strings
+# Addon id: script.madnox.strings
+# Addon Provider: Kittmaster
+# Ids 32000-32999, same ids as en_gb. Empty msgstr = Kodi shows the English (en_gb) text.
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Last-Translator: kittmaster\n"
+"Language-Team: Tajik (Tajikistan)\n"
+"Language: tg_TJ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32000"
+msgid "Madnox strings add-on is working"
+msgstr "Иловаи Madnox strings кор мекунад"
+
+#: /16x9/SkinSettings.xml screensaver.madnox:/resources/lib/ambient.py script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32001"
+msgid "Maintenance"
+msgstr "Нигоҳдорӣ"
+
+#: /16x9/Includes_CustomSelect.xml screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32002"
+msgid "Clean up"
+msgstr "Тоза кунед"
+
+#: /16x9/Includes_CustomSelect.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32003"
+msgid "Add-on packages"
+msgstr "Бастаҳои иловагӣ"
+
+#: /16x9/Includes_CustomSelect.xml screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32004"
+msgid "Cache and temp files"
+msgstr "Файлҳои кэш ва муваққатӣ"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32005"
+msgid "Old thumbnails"
+msgstr "Суратҳои кӯҳна"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32006"
+msgid "All thumbnails"
+msgstr "Ҳама эскизҳо"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32007"
+msgid "Clean all"
+msgstr "Ҳамаро тоза кунед"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32008"
+msgid "Automatic"
+msgstr "Автоматӣ"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32009"
+msgid "Auto-clean"
+msgstr "Автотозакунӣ"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32010"
+msgid "Off"
+msgstr "Хомӯш"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32011"
+msgid "Every 7 days"
+msgstr "Ҳар 7 рӯз"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32012"
+msgid "Every 14 days"
+msgstr "Ҳар 14 рӯз"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32013"
+msgid "Every 30 days"
+msgstr "Ҳар 30 рӯз"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32014"
+msgid "Package alert size (MB)"
+msgstr "Андозаи бастаи огоҳӣ (МБ)"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32015"
+msgid "Thumbnail alert size (MB)"
+msgstr "Андозаи огоҳии ангора (МБ)"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32016"
+msgid "Notify when over the limit"
+msgstr "Ҳангоме ки аз меъёр гузаштааст, огоҳ кунед"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32017"
+msgid "Counting..."
+msgstr "Ҳисоб кардан..."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32018"
+msgid "Over the limit"
+msgstr "Аз ҳад зиёд"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32019"
+msgid "Cleaning..."
+msgstr "Тозакунӣ..."
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32020"
+msgid "Freed %s"
+msgstr "Фазои озодшуда: %s"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32021"
+msgid "Over the limit: %s. See Skin settings > Advanced > Maintenance"
+msgstr "Зиёда аз маҳдудият: %s. Ба Madnox танзимот > Мукаммал > Нигоҳдорӣ нигаред"
+
+#: script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32022"
+msgid "Delete ALL cached thumbnails (%s)? Kodi fetches the art again as you browse, which can be slow on a big library.[CR][B]This cannot be undone.[/B]"
+msgstr "ҲАМАИ эскизҳои кэшшуда (%s) нест карда шаванд? Ҳангоми дидани шумо Kodi санъатро дубора ба даст меорад, ки ин метавонад дар китобхонаи калон суст шавад.[CR][B]Инро баргардонидан мумкин нест.[/B]"
+
+#: /16x9/Includes.xml
+msgctxt "#32023"
+msgid "Cached art Kodi has not shown for 30 days, plus leftover files no longer in the texture database. Art you use stays."
+msgstr "Санъати кэшшудаи Kodi дар тӯли 30 рӯз намоиш дода нашудааст ва инчунин файлҳои боқимонда дигар дар пойгоҳи додаҳои матн нестанд. Санъате, ки шумо истифода мебаред, боқӣ мемонад."
+
+#: /16x9/Includes.xml
+msgctxt "#32024"
+msgid "Every cached image and its database entry. Kodi fetches all art again as you browse."
+msgstr "Ҳар як тасвири кэшшуда ва вуруди махзани он. Ҳангоми дидани шумо Kodi тамоми санъатро дубора меорад."
+
+#: /16x9/Includes.xml
+msgctxt "#32025"
+msgid "Add-on packages, cache and old thumbnails in one go. Never all thumbnails."
+msgstr "Бастаҳои иловагӣ, кэш ва эскизҳои кӯҳна дар як вақт. Ҳеҷ гоҳ ҳама эскизҳо."
+
+#: /16x9/Includes.xml
+msgctxt "#32026"
+msgid "Nothing is cleaned on its own. Sizes are still checked once a day, 30 seconds after Home opens."
+msgstr "Ҳеҷ чиз ба таври худкор тоза карда намешавад. Андозаҳо то ҳол дар як рӯз як маротиба, 30 сония пас аз кушодани экрани асосӣ тафтиш карда мешаванд."
+
+#: /16x9/Includes.xml
+msgctxt "#32027"
+msgid "Runs Clean all once the last clean is older than this, 30 seconds after Home opens, never while playing."
+msgstr "Ҳама чизро ба таври худкор ҳангоми тозакунии охирин аз ин калонтар тоза мекунад, 30 сония пас аз кушодани экрани асосӣ, ҳеҷ гоҳ ҳангоми навозиш."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32028"
+msgid "Never"
+msgstr "Ҳеҷ гоҳ"
+
+#: /16x9/Includes.xml /16x9/Includes_CustomSelect.xml
+msgctxt "#32029"
+msgid "Last clean"
+msgstr "Охирин тоза"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32030"
+msgid "Free disk space: add-on packages, cache and temp files, and cached thumbnails. Sizes, alerts and auto-clean."
+msgstr "Фазои озоди диск: бастаҳои изофӣ, файлҳои кэш ва муваққатӣ ва эскизҳои кэшшуда. Андозаҳо, огоҳиҳо ва тозакунии худкор."
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32031"
+msgid "Nothing to clean"
+msgstr "Ҳеҷ чиз барои тоза кардан нест"
+
+#: script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32032"
+msgid "Not while something is playing"
+msgstr "На дар ҳоле ки чизе бозӣ мекунад"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32033"
+msgid "Thumbnails"
+msgstr "Суратҳо"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32034"
+msgid "Are you sure?"
+msgstr "Боварӣ доред?"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32035"
+msgid "Delete all add-on packages (%s)? Kodi keeps these zips so add-ons can be rolled back to an older version.[CR][B]This cannot be undone.[/B]"
+msgstr "Ҳама бастаҳои изофӣ (%s) нест карда шаванд? Kodi ин zipҳоро нигоҳ медорад, то изофаҳо метавонанд ба версияи кӯҳна баргардонида шаванд.[CR][B]Инро баргардонидан мумкин нест.[/B]"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32036"
+msgid "Delete cache and temp files (%s)?[CR][B]This cannot be undone.[/B]"
+msgstr "Нест кардани кэш ва файлҳои муваққатӣ (%s)?[CR][B]Инро баргардонидан мумкин нест.[/B]"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32037"
+msgid "Delete old thumbnails (%s)? Kodi fetches the art again if it is shown.[CR][B]This cannot be undone.[/B]"
+msgstr "Ангораи кӯҳна (%s) нест карда шавад? Агар намоиш дода шавад, Kodi санъатро дубора меорад.[CR][B]Инро баргардонидан мумкин нест.[/B]"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32038"
+msgid "Delete add-on packages, cache and old thumbnails (%s)?[CR][B]This cannot be undone.[/B]"
+msgstr "Бастаҳои изофӣ, кэш ва эскизҳои кӯҳна (%s) нест карда шаванд?[CR][B]Ин корро бозпас гирифтан мумкин нест.[/B]"
+
+#: /16x9/Includes.xml
+msgctxt "#32039"
+msgid "Zips Kodi keeps of every add-on version it installs, so an add-on can be rolled back. Safe to clean: your add-ons keep working."
+msgstr "Zips Kodi ҳар як версияи иловагии насбшударо нигоҳ медорад, бинобар ин иловаро баргардонидан мумкин аст. Тоза кардан бехатар аст: иловаҳои шумо кор мекунанд."
+
+#: /16x9/Includes.xml
+msgctxt "#32040"
+msgid "Temporary files Kodi and add-ons make again when they need them. Files in use are skipped."
+msgstr "Файлҳои муваққатии Kodi ва замимаҳо вақте ки ба онҳо ниёз доранд, дубора эҷод мекунанд. Файлҳои истифодашаванда гузаронида мешаванд."
+
+#: /16x9/Includes.xml
+msgctxt "#32041"
+msgid "When add-on packages grow past this size, the daily check shows a notification and a red badge on Maintenance (default 250 MB)."
+msgstr "Вақте ки бастаҳои изофӣ аз ин андоза зиёд мешаванд, чеки ҳаррӯза огоҳинома ва нишони сурхро оид ба Нигоҳдорӣ нишон медиҳад (пешфарз 250 МБ)."
+
+#: /16x9/Includes.xml
+msgctxt "#32042"
+msgid "When cached thumbnails grow past this size, the daily check shows a notification and a red badge on Maintenance (default 3000 MB)."
+msgstr "Вақте ки эскизҳои кэшшуда аз ин андоза калон мешаванд, чеки ҳаррӯза огоҳинома ва нишони сурхро оид ба Нигоҳдорӣ нишон медиҳад (пешфарз 3000 МБ)."
+
+#: /16x9/Includes.xml
+msgctxt "#32043"
+msgid "In theaters: trailers of films now in cinemas, from TMDb (needs TMDb Helper and YouTube). Your local Trailers folder is always used first."
+msgstr "Дар кинотеатрҳо: трейлерҳои филмҳо ҳоло дар кинотеатрҳо, аз TMDb (ба TMDb Helper ва YouTube лозим аст). Папкаи маҳаллии трейлерҳои шумо ҳамеша аввал истифода мешавад."
+
+#: /16x9/Includes.xml
+msgctxt "#32044"
+msgid "Upcoming: trailers of films coming soon, from TMDb (needs TMDb Helper and YouTube). Your local Trailers folder is always used first."
+msgstr "Дарпешистода: трейлерҳои филмҳо ба наздикӣ аз TMDb (ба TMDb Helper ва YouTube ниёз доранд). Папкаи маҳаллии трейлерҳои шумо ҳамеша аввал истифода мешавад."
+
+#: /16x9/Includes.xml
+msgctxt "#32045"
+msgid "Local: trailers of movies in your own library, topped up with films now in cinemas. Your local Trailers folder is always used first."
+msgstr "Маҳаллӣ: трейлерҳои филмҳо дар китобхонаи шахсии шумо, ки бо филмҳо ҳоло дар кинотеатрҳо пур карда шудаанд. Папкаи маҳаллии трейлерҳои шумо ҳамеша аввал истифода мешавад."
+
+#: /16x9/Includes.xml
+msgctxt "#32046"
+msgid "In Theaters (TMDb)"
+msgstr "Дар театрҳо (TMDb)"
+
+#: /16x9/Includes.xml
+msgctxt "#32047"
+msgid "On: the Play button starts the cinema show. Off: Play plays only the movie; start the show from the Cinema mode button in the info dialog."
+msgstr "Фаъол: тугмаи Бозӣ намоиши синаморо оғоз мекунад. Хомӯш: Play танҳо филмро бозӣ мекунад; намоишро аз тугмаи ҳолати синамо дар муколамаи иттилоот оғоз кунед."
+
+#: /16x9/Includes.xml
+msgctxt "#32048"
+msgid "Problems that stop the show always show one notification. On: smaller notices too (skipped stages, missing clips)."
+msgstr "Мушкилоте, ки намоишро қатъ мекунанд, ҳамеша як огоҳинома нишон медиҳанд. Даргир: огоҳиҳои хурдтар низ (марҳилаҳои гузаронидашуда, клипҳои гумшуда)."
+
+#: /16x9/Includes.xml
+msgctxt "#32049"
+msgid "Plays the film studio's logo from the Brands folder just before the movie, matched on the library studio. No match: the stage is skipped."
+msgstr "Тамғаи киностудияро аз ҷузвдони Брендҳо пеш аз филм, ки дар студияи китобхона мувофиқ аст, бозӣ мекунад. Бозӣ нест: марҳила гузаронида мешавад."
+
+#: /16x9/Includes.xml
+msgctxt "#32050"
+msgid "Uses PreShow Experience's content folder for Madnox too; PreShow itself is not changed. Not set: opens PreShow's settings."
+msgstr "Папкаи мундариҷаи PreShow Experience -ро барои Madnox низ истифода мебарад; Худи PreShow тағир намеёбад. Муқаррар карда нашудааст: танзимоти PreShow -ро мекушояд."
+
+#: /16x9/Includes.xml
+msgctxt "#32051"
+msgid "Shows a Skip intro / Skip recap button during chapters named intro, opening, recap or previously. Needs files with named chapters."
+msgstr "Дар давоми бобҳои муқаддимавӣ, кушодашавӣ, такрорӣ ё қаблӣ тугмаи Гузаронидани муқаддима / Гузаронидани такрорро нишон медиҳад. Ба файлҳо бо бобҳои номбаршуда ниёз дорад."
+
+#: /16x9/Includes.xml
+msgctxt "#32052"
+msgid "On info: shown only after you press Info while it plays."
+msgstr "Дар бораи маълумот: танҳо пас аз пахш кардани Info ҳангоми бозӣ нишон дода мешавад."
+
+#: /16x9/Includes.xml
+msgctxt "#32053"
+msgid "Persistent: shown whenever the seek bar is up (pause, seek), without pressing Info."
+msgstr "Доим: ҳар вақте ки сатри ҷустуҷӯ боло бошад (таваффақ, ҷустуҷӯ), бе пахшкунии Маълумот нишон дода мешавад."
+
+#: /16x9/Includes.xml
+msgctxt "#32054"
+msgid "Off: never shown."
+msgstr "Хомӯш: ҳеҷ гоҳ нишон дода нашудааст."
+
+#: /16x9/Includes.xml
+msgctxt "#32055"
+msgid "Description: the plot under the title."
+msgstr "Тавсифи: қитъаи зери сарлавҳа."
+
+#: /16x9/Includes.xml
+msgctxt "#32056"
+msgid "Cast: the cast instead of the plot."
+msgstr "Намояндагон: бозигарон ба ҷои сюжет."
+
+#: /16x9/Includes.xml
+msgctxt "#32057"
+msgid "None: nothing under the title."
+msgstr "Ҳеҷ: ҳеҷ чиз зери унвони."
+
+#: /16x9/Includes.xml
+msgctxt "#32058"
+msgid "Theme colour: buttons and bars use the skin's highlight colour."
+msgstr "Ранги мавзӯъ: тугмаҳо ва панҷараҳо ранги барҷастаи Madnox-ро истифода мебаранд."
+
+#: /16x9/Includes.xml
+msgctxt "#32059"
+msgid "Artwork: the colour is taken from what is playing (fanart or poster)."
+msgstr "Кори санъат: ранг аз он чизе, ки бозӣ карда мешавад, гирифта мешавад (фанарт ё плакат)."
+
+#: /16x9/Includes.xml
+msgctxt "#32060"
+msgid "Follow global: uses the Modern accent set in Skin settings > Style."
+msgstr "Глобалро пайгирӣ кунед: маҷмӯи аксенти муосирро дар танзимоти Madnox > Услуб истифода мебарад."
+
+#: /16x9/Includes.xml
+msgctxt "#32061"
+msgid "Info: the song's album, artist and year details."
+msgstr "Маълумот: албоми суруд, рассом ва тафсилоти сол."
+
+#: /16x9/Includes.xml
+msgctxt "#32062"
+msgid "Next: the song that plays next."
+msgstr "Оянда: суруде, ки дар оянда садо медиҳад."
+
+#: /16x9/Includes.xml
+msgctxt "#32063"
+msgid "Tracks: the next songs in the playlist."
+msgstr "Роҳҳо: сурудҳои навбатӣ дар рӯйхати навозиш."
+
+#: /16x9/Includes.xml
+msgctxt "#32064"
+msgid "Description: the album or artist description."
+msgstr "Тавсифи: албом ё тавсифи рассом."
+
+#: /16x9/Includes.xml
+msgctxt "#32065"
+msgid "None: no extra panel, only the song and the progress bar."
+msgstr "Ҳеҷ: панели иловагӣ нест, танҳо суруд ва сатри пешрафт."
+
+#: /16x9/Includes.xml
+msgctxt "#32066"
+msgid "Modern info dialog only: up to 6 streaming and rental service logos from TMDb Helper, above the genre chip."
+msgstr "Танҳо муколамаи иттилооти муосир: то 6 логотипи ҷараён ва хидмати иҷора аз TMDb Helper, дар болои чипи жанр."
+
+#: /16x9/Includes.xml
+msgctxt "#32067"
+msgid "Marks the actor's titles you own with an In library badge. Needs Skin settings > Furniture > Show TMDb Helper library status."
+msgstr "Унвонҳои актёреро, ки шумо соҳиби он ҳастед, бо нишони \"Дар китобхона\" қайд мекунад. Ба Madnox танзимот > Мебел > Нишон додани ҳолати китобхона TMDb Helper лозим аст."
+
+#: /16x9/Includes.xml
+msgctxt "#32068"
+msgid "Dims the actor's titles you don't own. Needs Skin settings > Furniture > Show TMDb Helper library status."
+msgstr "Унвонҳои актёриро, ки шумо соҳиби он нестед, кам мекунад. Ба Madnox танзимот > Мебел > Нишон додани ҳолати китобхона TMDb Helper лозим аст."
+
+#: /16x9/Includes.xml
+msgctxt "#32069"
+msgid "Floor: the lit floor strip under the artwork row."
+msgstr "Фарш: рахи ошёнаи даргиронда дар зери сатри асар."
+
+#: /16x9/Includes.xml
+msgctxt "#32070"
+msgid "Reflect: a mirror reflection of the artwork below it."
+msgstr "Инъикос: инъикоси оинаи асари бадеӣ дар зер."
+
+#: /16x9/Includes.xml
+msgctxt "#32071"
+msgid "Back light (Modern): a soft glow of colour behind the focused artwork."
+msgstr "Нури қафо (муосир): дурахши нарми ранг дар паси асари равонашуда."
+
+#: /16x9/Includes.xml
+msgctxt "#32072"
+msgid "Prefer banner: uses an item's banner art when it has one, instead of the poster or logo."
+msgstr "Баннерро бартарӣ диҳед: ба ҷои плакат ё логотип санъати баннерии ашёро ҳангоми мавҷуд будани он истифода мебарад."
+
+#: /16x9/Includes.xml
+msgctxt "#32073"
+msgid "Fixed list: the highlight stays in one place and the list moves under it."
+msgstr "Рӯйхати собит: равшанӣ дар як ҷо мемонад ва рӯйхат дар зери он ҳаракат мекунад."
+
+#: /16x9/Includes.xml
+msgctxt "#32074"
+msgid "Big list: bigger rows, so fewer items fit on screen."
+msgstr "Рӯйхати калон: сатрҳои калонтар, бинобар ин шумораи камтари ҷузъҳо дар экран мувофиқат мекунанд."
+
+#: /16x9/Includes.xml
+msgctxt "#32075"
+msgid "Open case: while a trailer plays, the case opens to show the disc (needs Video case)."
+msgstr "Парвандаи кушода: ҳангоми бозӣ кардани трейлер, парванда барои нишон додани диск кушода мешавад (ба парвандаи видеоӣ ниёз дорад)."
+
+#: /16x9/Includes.xml
+msgctxt "#32076"
+msgid "Video case: posters sit inside a DVD or Blu-ray style case."
+msgstr "Парвандаи видео: плакатҳо дар дохили корпуси DVD ё сабки Blu-ray нишастаанд."
+
+#: /16x9/Includes.xml
+msgctxt "#32077"
+msgid "Album case: album covers sit inside a CD case."
+msgstr "Парвандаи албом: муқоваҳои албом дар дохили корпуси CD ҷойгиранд."
+
+#: /16x9/Includes.xml
+msgctxt "#32078"
+msgid "On: while a video plays, the background shows the fanart with the video on top. Off: only the playing video."
+msgstr "Фаъол: ҳангоми навозиш видео, замина фанартро бо видео дар боло нишон медиҳад. Хомӯш: танҳо видеои навозиш."
+
+#: /16x9/Includes.xml
+msgctxt "#32079"
+msgid "Info delay: how long the info panel waits on an item. Off: right away. Manual: press Up to show it."
+msgstr "Таъхири маълумот: панели маълумот дар ашё чӣ қадар интизор мешавад. Хомӯш: фавран. Дастӣ: Барои нишон додани он Up-ро пахш кунед."
+
+#: /16x9/Includes.xml
+msgctxt "#32080"
+msgid "Small icons: smaller tiles, so more items fit on screen."
+msgstr "Нишонаҳои хурд: плиткаҳои хурдтар, то ашёҳои бештар дар экран ҷойгир шаванд."
+
+#: /16x9/Includes.xml
+msgctxt "#32081"
+msgid "Trailer preview: plays the trailer in a preview window when you rest on an item."
+msgstr "Пешнамоиши трейлер: вақте ки шумо дар болои ашё истироҳат мекунед, трейлерро дар равзанаи пешнамоиш бозӣ мекунад."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32082"
+msgid "Scale: fills the screen; the edges of the picture may be cut off."
+msgstr "Миқёс: экранро пур мекунад; кунҷҳои расмро бурида метавонанд."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32083"
+msgid "Keep: the whole picture is shown, with bars where it doesn't fill the screen."
+msgstr "Нигоҳ: тамоми расм бо сутунҳо, ки экранро пур намекунад, нишон дода мешавад."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32084"
+msgid "Stretch: fills the screen exactly; the picture may look squashed or stretched."
+msgstr "Дароз: экранро маҳз пур мекунад; тасвир метавонад танг ё дароз карда шавад."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32085"
+msgid "Center: the picture at its own size in the middle of the screen, not scaled."
+msgstr "Марказ: тасвир бо андозаи худ дар мобайни экран, миқёснашуда."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32086"
+msgid "Fanart: the artist's fanart."
+msgstr "Фанарт: мухлиси рассом."
+
+#: /16x9/Includes_CustomSelect.xml script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32087"
+msgid "Extra fanart: rotates through the artist's extra fanart pictures."
+msgstr "Фанарти иловагӣ: тавассути тасвирҳои фанарти иловагии рассом давр мезанад."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32088"
+msgid "Artist slideshow: artist pictures from the Artist Slideshow add-on (needs it installed)."
+msgstr "Намоиши слайдҳои рассом: тасвирҳои рассом аз иловаи Artist Slideshow (ба он насб кардан лозим аст)."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32089"
+msgid "Single image: one picture you pick."
+msgstr "Тасвири ягона: як тасвиреро, ки шумо интихоб мекунед."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32090"
+msgid "Multi image: a folder you pick; its pictures take turns."
+msgstr "Тасвирҳои гуногун: ҷузвдонеро, ки шумо интихоб мекунед; суратхои он навбат ме-гиранд."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32091"
+msgid "None: a plain background."
+msgstr "Ҳеҷ: заминаи оддӣ."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32092"
+msgid "Items without disc art of their own show no disc."
+msgstr "Ададҳо бидуни диски санъати худ диск надоранд."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32093"
+msgid "Items without disc art of their own show this disc instead."
+msgstr "Ба ҷои ин, ҷузъҳои бидуни санъати диски худ ин дискро нишон медиҳанд."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32094"
+msgid "An animated layer that drifts over the backgrounds, as in the picture on the right."
+msgstr "Қабати аниматсионӣ, ки дар замина, тавре ки дар расм дар тарафи рост ҷойгир аст, ҳаракат мекунад."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32095"
+msgid "No animated layer over the backgrounds."
+msgstr "Дар замина қабати аниматсионӣ нест."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32096"
+msgid "The resolution flag reads 4K."
+msgstr "Парчами қатънома 4K-ро мехонад."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32097"
+msgid "The resolution flag reads 2160p, the picture height in pixels."
+msgstr "Парчами қарор 2160p, баландии тасвир бо пикселҳо хонда мешавад."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32098"
+msgid "Nothing plays when Kodi starts."
+msgstr "Вақте ки Kodi оғоз меёбад, ҳеҷ чиз бозӣ намекунад."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32099"
+msgid "Plays the Madnox intro video when Kodi starts."
+msgstr "Вақте ки Kodi оғоз мешавад, видеои intro Madnox -ро бозӣ мекунад."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32100"
+msgid "Pick your own video (.mp4, .mkv or .avi) to play when Kodi starts."
+msgstr "Вақте ки Kodi оғоз мешавад, видеои шахсии худро (.mp4, .mkv ё .avi) интихоб кунед."
+
+#: /16x9/Includes.xml
+msgctxt "#32101"
+msgid "On: the background ignores the library's fanart and always uses the fallback below."
+msgstr "Фаъол: замина фанарти китобхонаро нодида мегирад ва ҳамеша бозгашти зерро истифода мебарад."
+
+#: /16x9/Includes.xml
+msgctxt "#32102"
+msgid "Rotates through an item's extra fanart pictures, when it has them."
+msgstr "Тасвирҳои фанарти изофии ашё, вақте ки онҳо доранд, давр мезанад."
+
+#: /16x9/Includes.xml
+msgctxt "#32103"
+msgid "The background picture slowly zooms and drifts."
+msgstr "Тасвири замина оҳиста-оҳиста калон мешавад ва ғарқ мешавад."
+
+#: /16x9/Includes.xml
+msgctxt "#32104"
+msgid "Fallback, used when there is no fanart: the Madnox default background."
+msgstr "Бозгашт, ҳангоми мавҷуд набудани фанат истифода мешавад: заминаи пешфарз Madnox."
+
+#: /16x9/Includes.xml
+msgctxt "#32105"
+msgid "Fallback, used when there is no fanart: one picture you pick."
+msgstr "Бозгашт, вақте истифода мешавад, ки фанарт вуҷуд надорад: як тасвиреро, ки шумо интихоб мекунед."
+
+#: /16x9/Includes.xml
+msgctxt "#32106"
+msgid "Fallback, used when there is no fanart: a folder you pick; its pictures take turns."
+msgstr "Бозгашт, ҳангоми мавҷуд набудани фанат истифода мешавад: ҷузвдоне, ки шумо интихоб мекунед; суратхои он навбат ме-гиранд."
+
+#: /16x9/Includes.xml
+msgctxt "#32107"
+msgid "Shows a tilted collage of the posters or covers as the background for these items."
+msgstr "Коллажи чаппашудаи плакатҳо ё муқоваҳоро ҳамчун замина барои ин ашёҳо нишон медиҳад."
+
+#: /16x9/Includes.xml
+msgctxt "#32108"
+msgid "The posters or covers in the collage sit in cases."
+msgstr "Плакатҳо ё муқоваҳо дар коллажҳо дар ҳолатҳо ҷойгиранд."
+
+#: /16x9/Includes.xml
+msgctxt "#32109"
+msgid "The item's fanart shows behind the collage instead of the plain backdrop."
+msgstr "Фанарти ашё дар паси коллаж ба ҷои заминаи оддӣ нишон дода мешавад."
+
+#: /16x9/Includes.xml
+msgctxt "#32110"
+msgid "The side blade with View mode and View options. Off hides it, so nobody else can change the views."
+msgstr "Менюи паҳлӯ бо режими Намоиш ва имконоти Намоиш. Вақте ки хомӯш карда мешавад, он пинҳон мешавад, бинобар ин ҳеҷ каси дигар наметавонад назари худро тағир диҳад."
+
+#: /16x9/Includes.xml
+msgctxt "#32111"
+msgid "On: shown. Off: hidden, so nobody else can open it (kiosk mode)."
+msgstr "Дар: нишон дода шудааст. Хомӯш: пинҳон аст, то касе онро кушояд (режими киоск)."
+
+#: /16x9/Includes.xml
+msgctxt "#32112"
+msgid "Colour media flags and studio logos instead of white ones (installs the colour pack if needed)."
+msgstr "Ба ҷои парчамҳои сафед парчамҳои медиаи ранга ва логотипи студия (агар лозим бошад, бастаи рангро насб мекунад)."
+
+#: /16x9/Includes.xml
+msgctxt "#32113"
+msgid "Shows an HDR or SDR flag for videos."
+msgstr "Барои видеоҳо парчами HDR ё SDR-ро нишон медиҳад."
+
+#: /16x9/Includes.xml
+msgctxt "#32114"
+msgid "Shows the video's bit depth (8-bit, 10-bit) as a flag."
+msgstr "Амиқии битҳои видеоро (8-бит, 10-бит) ҳамчун парчам нишон медиҳад."
+
+#: /16x9/Includes.xml
+msgctxt "#32115"
+msgid "Shows audio and subtitle languages as country flags (installs the flag pack if needed)."
+msgstr "Забонҳои аудио ва субтитрҳоро ҳамчун парчамҳои кишвар нишон медиҳад (агар лозим бошад, бастаи парчамро насб мекунад)."
+
+#: /16x9/Includes.xml
+msgctxt "#32116"
+msgid "Shows where a video came from (Blu-ray, DVD, web) as a flag, read from the file name."
+msgstr "Нишон медиҳад, ки видео аз куҷо омадааст (Blu-ray, DVD, веб) ҳамчун парчам, аз номи файл хонда мешавад."
+
+#: /16x9/Includes.xml
+msgctxt "#32117"
+msgid "Blurs the fanart behind the info dialog (needs TMDb Helper)."
+msgstr "Фанатро дар паси муколамаи иттилоот норавшан мекунад (ба Helper TMDb лозим аст)."
+
+#: /16x9/Includes.xml
+msgctxt "#32118"
+msgid "Tints the blurred background with a colour taken from the artwork."
+msgstr "Заминаи норавшанро бо ранги аз асари санъат гирифташуда ранг мекунад."
+
+#: /16x9/Includes.xml
+msgctxt "#32119"
+msgid "Pick the colour laid over the blurred background."
+msgstr "Ранги дар заминаи норавшан гузошташударо интихоб кунед."
+
+#: /16x9/Includes.xml
+msgctxt "#32120"
+msgid "Shows the character art picture when the item has one."
+msgstr "Тасвири санъати аломатро нишон медиҳад, вақте ки ашё дорои як тасвир аст."
+
+#: /16x9/Includes.xml
+msgctxt "#32121"
+msgid "Image viewer: a soft copy of the photo fills the background."
+msgstr "Намоишгари тасвир: нусхаи мулоими акс заминаро пур мекунад."
+
+#: /16x9/Includes.xml
+msgctxt "#32122"
+msgid "Image viewer: the photo sits in a frame."
+msgstr "Намоишгари тасвир: акс дар чаҳорчӯба нишастааст."
+
+#: /16x9/Includes.xml
+msgctxt "#32123"
+msgid "Image viewer: a glow in the accent colour around the photo."
+msgstr "Намоишгари тасвир: дурахши ранги аксент дар атрофи акс."
+
+#: /16x9/Includes.xml
+msgctxt "#32124"
+msgid "Image viewer: a strip of nearby photos along the bottom."
+msgstr "Намоишгари тасвир: рахи аксҳои наздик дар поён."
+
+#: /16x9/Includes.xml
+msgctxt "#32125"
+msgid "Image viewer: lets you open a grid of all the photos."
+msgstr "Намоишгари тасвир: ба шумо имкон медиҳад шабакаи ҳамаи аксҳоро кушоед."
+
+#: /16x9/Includes.xml
+msgctxt "#32126"
+msgid "Adds a TMDb info button that opens cast, crew, trailers, similar titles and recommendations from TMDb. Needs TMDb Helper."
+msgstr "Тугмаи иттилооти TMDb-ро илова мекунад, ки бозигарон, экипаж, трейлерҳо, унвонҳои шабеҳ ва тавсияҳоро аз TMDb мекушояд. Ба Helper TMDb ниёз дорад."
+
+#: /16x9/Includes.xml
+msgctxt "#32127"
+msgid "On: highlight an actor and press Up to open their TMDb page. Off: Up shows their other titles in your library."
+msgstr "Фаъол: актёрро қайд кунед ва Up-ро пахш кунед, то саҳифаи TMDb-и онҳоро кушоед. Хомӯш: Up унвонҳои дигари онҳоро дар китобхонаи шумо нишон медиҳад."
+
+#: /16x9/Includes.xml
+msgctxt "#32128"
+msgid "Scrolls the track title, artist and album in large faint text across the background."
+msgstr "Унвони трек, рассом ва албомро бо матни калонҳаҷм дар замина ҳаракат мекунад."
+
+#: /16x9/Includes.xml
+msgctxt "#32129"
+msgid "Opens the full-screen visualisation as soon as music starts playing. This is a Kodi setting."
+msgstr "Ҳамин ки навохтани мусиқӣ визуализатсияи пурраи экранро мекушояд. Ин танзимоти Kodi аст."
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32130"
+msgid "%d errors"
+msgstr "%d хато"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32131"
+msgid "1 error"
+msgstr "1 хато"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32132"
+msgid "%d warnings"
+msgstr "%d огоҳӣ"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32133"
+msgid "1 warning"
+msgstr "1 огоҳӣ"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32134"
+msgid "No errors this session"
+msgstr "Дар ин сессия ягон хатогӣ вуҷуд надорад"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32135"
+msgid "This session"
+msgstr "Ин сессия"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32136"
+msgid "Previous session"
+msgstr "Сессияи гузашта"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32137"
+msgid "%d lines"
+msgstr "%d хат"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32138"
+msgid "Debug logging"
+msgstr "Сабти хатогиҳо"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32139"
+msgid "On"
+msgstr "Фаъол"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32140"
+msgid "Off"
+msgstr "Хомӯш"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32141"
+msgid "Started"
+msgstr "Сар шуд"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32142"
+msgid "No log file found"
+msgstr "Ягон файли сабт ёфт нашуд"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32143"
+msgid "Notification logging is on. New alerts will be kept here."
+msgstr "Сабти огоҳинома фаъол аст. Огоҳиҳои нав дар ин ҷо нигоҳ дошта мешаванд."
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32144"
+msgid "Notification logging is off. Pop-ups are no longer kept here."
+msgstr "Сабти огоҳинома хомӯш аст. Поп-апҳо дигар дар ин ҷо нигоҳ дошта намешаванд."
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/settings_search.py
+msgctxt "#32145"
+msgid "Search settings"
+msgstr "Дар танзимот ҷустуҷӯ кунед"
+
+#: script.skin.madnox:/resources/lib/settings_search.py
+msgctxt "#32146"
+msgid "No settings match \"%s\""
+msgstr "Ягон танзимот ба \"%s\" мувофиқат намекунад"
+
+#: script.skin.madnox:/resources/lib/settings_search.py
+msgctxt "#32147"
+msgid "%d settings match \"%s\""
+msgstr "%d танзимот ба \"%s\" мувофиқат мекунад"
+
+#: script.skin.madnox:/resources/lib/settings_search.py
+msgctxt "#32148"
+msgid "Hidden until the setting it depends on is turned on"
+msgstr "Пинҳонӣ то он даме, ки танзимоти аз он вобаста аст, фаъол карда шавад"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32149"
+msgid "Settings history"
+msgstr "Таърихи танзимот"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32150"
+msgid "Different from default (%d)"
+msgstr "Фарқ аз пешфарз (%d)"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32151"
+msgid "Undo this change"
+msgstr "Ин тағиротро бекор кунед"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32152"
+msgid "Undo all %d changes"
+msgstr "Ҳама тағиротҳои %d-ро бекор кунед"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32153"
+msgid "Go to this setting"
+msgstr "Ба ин танзимот равед"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32154"
+msgid "Reset to default"
+msgstr "Ба ҳолати пешфарз барқарор кунед"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32155"
+msgid "Clear history"
+msgstr "Таърихро нест кунед"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32156"
+msgid "No changes recorded yet"
+msgstr "То ҳол тағирот сабт нашудааст"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32157"
+msgid "%d settings changed"
+msgstr "%d танзимот тағйир ёфт"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32158"
+msgid "(empty)"
+msgstr "(холӣ)"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32159"
+msgid "Undone"
+msgstr "Бекор карда шуд"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32160"
+msgid "Some of these settings need a skin reload. Reload now?"
+msgstr "Баъзе аз ин танзимот барои дубора бор кардан лозим аст Madnox. Ҳоло дубора бор кунед?"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32161"
+msgid "Everything matches the default settings"
+msgstr "Ҳама чиз ба танзимоти пешфарз мувофиқат мекунад"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32162"
+msgid "Today"
+msgstr "Имруз"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32163"
+msgid "Yesterday"
+msgstr "Дируз"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32164"
+msgid "Clear the whole settings history?"
+msgstr "Тамоми таърихи танзимотро тоза кунед?"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32165"
+msgid "Every skin setting you changed, with the time. Undo any change, or compare your settings with the defaults."
+msgstr "Ҳар як танзимоти Madnox, ки шумо бо мурури замон иваз кардаед. Ҳама гуна тағиротро бекор кунед ё танзимоти худро бо танзимоти пешфарз муқоиса кунед."
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32166"
+msgid "Undo"
+msgstr "Бекор кардан"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32167"
+msgid "Go to"
+msgstr "Ба"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32168"
+msgid "Reset"
+msgstr "Бозсозӣ"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32169"
+msgid "Library health"
+msgstr "Саломатии китобхона"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32170"
+msgid "Checking the library..."
+msgstr "Санҷиши китобхона..."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32171"
+msgid "No problems found"
+msgstr "Ҳеҷ мушкиле ёфт нашуд"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32172"
+msgid "Movies missing a poster"
+msgstr "Фильмхо бе плакат"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32173"
+msgid "Movies missing fanart"
+msgstr "Филмҳо бе фанат"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32174"
+msgid "Movies missing a clear logo"
+msgstr "Филмҳо бе ClearLogo"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32175"
+msgid "TV shows missing a poster"
+msgstr "Намоишхои телевизионй бе плакат"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32176"
+msgid "TV shows missing fanart"
+msgstr "Намоишҳои телевизионӣ бе фанарт"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32177"
+msgid "TV shows missing a clear logo"
+msgstr "Намоишҳои телевизионӣ бе ClearLogo"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32178"
+msgid "Stale paths"
+msgstr "Роҳҳои файлҳои кӯҳна"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32179"
+msgid "Duplicates"
+msgstr "Дубликатҳо"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32180"
+msgid "Not matched online"
+msgstr "Дар интернет мувофиқ нест"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32181"
+msgid "Movies with no trailer"
+msgstr "Филмҳо бе трейлер"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32182"
+msgid "%d items"
+msgstr "%d сабт"
+
+#: /16x9/Includes_Settings.xml script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32183"
+msgid "Scan the video library for missing artwork and trailers, stale paths, duplicates and more. Picks up art and trailers already on disk and repairs links; every fix asks first."
+msgstr "Китобхонаи видеоиро барои асарҳои нопадидшуда ва трейлерҳои филм, роҳҳои кӯҳна, нусхабардорӣ ва ғайра скан кунед. Он асарҳои санъат ва трейлерҳои филмро, ки аллакай дар диск ҳастанд, илова мекунад ва пайвандҳоро таъмир мекунад; он ҳамеша пеш аз тағир додани чизе мепурсад."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32184"
+msgid "Library folder not reachable right now"
+msgstr "Папкаи китобхона ҳоло дастрас нест"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32185"
+msgid "Artwork on a drive that is not connected"
+msgstr "Кори санъат дар диске, ки пайваст нест"
+
+#: /16x9/Includes_MediaMenu.xml
+msgctxt "#32186"
+msgid "Hub menus"
+msgstr "Менюҳои марказӣ"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32187"
+msgid "File on disk (%s): refresh the item to pick it up"
+msgstr "Файл дар диск (%s): ашёро барои гирифтани он навсозӣ кунед"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32188"
+msgid "Pick up %d artwork files from disk"
+msgstr "%d файли тасвириро аз диск гиред"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32189"
+msgid "Add %d artwork files that are already on disk to the library? Nothing else changes."
+msgstr "%d файли тасвириро, ки аллакай дар диск ҳастанд, ба китобхона илова кунед? Дигар ҳеҷ чиз тағир намеёбад."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32190"
+msgid "%d artwork files picked up"
+msgstr "Файлҳои тасвирии иловашуда: %d"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32191"
+msgid "Files are there, the library does not know them yet"
+msgstr "Файлҳо ҳастанд, китобхона ҳанӯз онҳоро намедонад"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32192"
+msgid "Files not found"
+msgstr "Файлҳо ёфт нашуд"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32193"
+msgid "Repair stale artwork links"
+msgstr "Истинодҳои кӯҳнаро ба асарҳои санъат таъмир кунед"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32194"
+msgid "Re-point %d links to files found on the NAS and remove %d links to files that no longer exist? Nothing else changes."
+msgstr "Истинодҳои %d-ро ба файлҳои дар NAS пайдошуда дубора ишора кунед ва %d истинодҳоро ба файлҳое, ки дигар вуҷуд надоранд, нест кунед? Дигар ҳеҷ чиз тағир намеёбад."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32195"
+msgid "%d artwork links repaired"
+msgstr "%d истинодҳои тасвирӣ таъмир карда шуданд"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32196"
+msgid "Finds the files where your art lives now; removes links that lead nowhere"
+msgstr "Файлҳоеро, ки ҳоло санъати шумо зиндагӣ мекунанд, пайдо мекунад; пайвандҳоеро, ки ба ҳеҷ ҷо намебаранд, нест мекунад"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32197"
+msgid "This artwork type is not in the library. If the file is on disk, use Pick up art on the right; otherwise add it (StreamWeaver). Select opens the item."
+msgstr "Ин навъи асар дар китобхона нест. Агар файл дар диск бошад, аз тарафи рости Санъатро интихоб кунед; дар акси ҳол онро илова кунед (StreamWeaver). Интихоб ашёро мекушояд."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32198"
+msgid "Kodi cannot reach this folder right now (away from home, or the NAS is asleep). Nothing to fix when you are on the other network."
+msgstr "Kodi ҳоло ба ин ҷузвдон расида наметавонад (дур аз хона ё NAS дар хоб аст). Вақте ки шумо дар шабакаи дигар ҳастед, ҳеҷ чиз ислоҳ карда намешавад."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32199"
+msgid "The library points to a file that is gone, usually a renamed folder. Update the library or remove the item. Select opens it."
+msgstr "Китобхона ба файле, ки аз байн рафтааст, одатан папкаи номаш ивазшударо нишон медиҳад. Китобхонаро навсозӣ кунед ё ашёро хориҷ кунед. Интихоб онро мекушояд."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32200"
+msgid "Artwork linked to a drive letter that is not connected. Use Repair links on the right."
+msgstr "Кори санъат ба як ҳарфи драйв пайваст карда шудааст, ки пайваст нашудааст. Истинодҳои таъмирро дар тарафи рост истифода баред."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32201"
+msgid "The same film or show is in the library twice (same online id, or same title and year). Remove the copy you do not want."
+msgstr "Як филм ё намоиш ду маротиба дар китобхона мавҷуд аст (як id онлайн ё ҳамон унвон ва сол). Нусхаеро, ки шумо намехоҳед, хориҷ кунед."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32202"
+msgid "No IMDb / TMDb id, so ratings, Where to watch and TMDb extras cannot load. Refresh the item and pick the right match."
+msgstr "Не IMDb / TMDb id, бинобар ин рейтингҳо, Дар куҷо дидан мумкин аст ва иловаҳои TMDb бор карда наметавонанд. Объектро нав кунед ва мувофиқати мувофиқро интихоб кунед."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32203"
+msgid "No trailer in the library. If a -trailer file is next to the movie now, use Add local on the right; otherwise add one or rescrape."
+msgstr "Китобхона ягон трейлери фильм надорад. Агар ҳоло дар паҳлӯи филм файли -trailer мавҷуд бошад, дар тарафи рост \"Иловаи маҳаллӣ\" -ро истифода баред; дар акси ҳол як илова кунед ё филмро дубора скан кунед."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32204"
+msgid "Writes the artwork files found on disk into the library. Asks first; nothing else changes."
+msgstr "Файлҳои асарҳои дар диск пайдошударо ба китобхона менависад. Аввал мепурсад; дигар чизе тагьир намеёбад."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32205"
+msgid "Pick up art (%d)"
+msgstr "Илова кардани асари санъат (%d)"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32206"
+msgid "Repair links"
+msgstr "Истинодҳоро таъмир кунед"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32207"
+msgid "Support pack"
+msgstr "Бастаи дастгирӣ"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32208"
+msgid "Zip the Kodi logs, skin settings, add-on versions and Kodi version into one file you can attach to a forum post. You choose where it is saved."
+msgstr "Kodi гузоришҳо, Madnox танзимот, версияҳои иловагӣ ва версияи Kodi-ро дар як файл, шумо метавонед ба паёми форум замима кунед. Шумо интихоб мекунед, ки он дар куҷо захира карда мешавад."
+
+#: script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32209"
+msgid "Choose where to save the support pack"
+msgstr "Дар куҷо захира кардани бастаи дастгирӣ интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32210"
+msgid "Support pack saved:[CR]%s"
+msgstr "Бастаи дастгирӣ захира карда шуд:[CR]%s"
+
+#: script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32211"
+msgid "Could not save the support pack."
+msgstr "Бастаи дастгирӣ захира карда нашуд."
+
+#: script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32212"
+msgid "Building the support pack..."
+msgstr "Сохтани бастаи дастгирӣ..."
+
+#: script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32213"
+msgid "Save the support pack here?[CR]%s"
+msgstr "Бастаи дастгирӣро дар ин ҷо захира кунед?[CR]%s"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32214"
+msgid "Trailer on disk (%s): pick it up with the button on the right"
+msgstr "Трейлери филм дар диск ёфт шуд (%s): онро бо тугмаи тарафи рост илова кунед"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32215"
+msgid "Add local (%d)"
+msgstr "Иловаи маҳаллӣ (%d)"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32216"
+msgid "Add %d trailer files that are already on disk to the library? Nothing else changes."
+msgstr "%d файли трейлерро, ки аллакай дар диск ҳастанд, ба китобхона илова кунед? Дигар ҳеҷ чиз тағир намеёбад."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32217"
+msgid "%d trailers picked up"
+msgstr "Трейлерҳои филми иловашуда: %d"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32218"
+msgid "Writes the trailer files found next to the movies into the library. Asks first; nothing else changes."
+msgstr "Файлҳои трейлери дар паҳлӯи филмҳо пайдошударо ба китобхона менависад. Аввал мепурсад; дигар чизе тагьир намеёбад."
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32219"
+msgid "Status & help"
+msgstr "Статус ва кӯмак"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32220"
+msgid "Settings & backup"
+msgstr "Танзимот ва нусхабардорӣ"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32221"
+msgid "Setup & repair"
+msgstr "Танзим ва таъмир"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32222"
+msgid "Versions, library and log checks, settings backups, setup re-runs and the master reset. Safest at the top, permanent at the bottom."
+msgstr "Версияҳо, санҷишҳои китобхона ва гузоришҳо, нусхаҳои эҳтиётии танзимот, дубора иҷро кардани насб ва аз нав танзимкунии асосӣ. Бехатар дар боло, доимӣ дар поён."
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32223"
+msgid "Restore Madnox skin settings to day 1 out of the box values. Only skin settings change, not scripts or add-ons. This cannot be undone: save a preset first (Manage presets) if you might want your setup back."
+msgstr "Танзимоти Madnox-ро ба арзишҳои оғози аввалин барқарор кунед. Танҳо Madnox танзимот тағир меёбанд, на скриптҳо ё иловаҳо. Инро бозпас гирифтан мумкин нест: аввал танзимоти пешакӣ захира кунед (Идораи танзимоти пешакӣ) агар шумо хоҳед, ки танзимоти худро баргардонед."
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32224"
+msgid "Surprise me"
+msgstr "Маро ҳайрон кунед"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32225"
+msgid "What"
+msgstr "Чӣ"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32226"
+msgid "Genre"
+msgstr "Жанр"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32227"
+msgid "Only unwatched"
+msgstr "Танҳо унвонҳое, ки ҳанӯз тамошо нашудаанд"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32228"
+msgid "Ends by"
+msgstr "На дертар аз он ба охир расид"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32229"
+msgid "Pick for me"
+msgstr "Барои ман чизе интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32230"
+msgid "Movies"
+msgstr "Филмҳо"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32231"
+msgid "TV shows"
+msgstr "Намоишхои телевизионй"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32232"
+msgid "Movies and TV shows"
+msgstr "Фильмхо ва намоишхои телевизионй"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32233"
+msgid "Any"
+msgstr "Афзалият нест"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32234"
+msgid "Off"
+msgstr "Хомӯш"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32235"
+msgid "On"
+msgstr "Фаъол"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32236"
+msgid "Play"
+msgstr "Пахш кардан"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32237"
+msgid "Another"
+msgstr "Як пешниҳоди дигар"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32238"
+msgid "Info"
+msgstr "Маълумот"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32239"
+msgid "Filters"
+msgstr "Филтрҳо"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32240"
+msgid "Ends at %s"
+msgstr "Ба охир мерасад: %s"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32241"
+msgid "Nothing matches these filters."
+msgstr "Ҳеҷ чиз ба ин филтрҳо мувофиқат намекунад."
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32242"
+msgid "Nothing fits %s. The shortest match is %s (%s). Show it anyway?"
+msgstr "Ҳеҷ чиз ба %s мувофиқат намекунад. Мутобиқати кӯтоҳтарин %s (%s) аст. Ба ҳар ҳол нишон диҳед?"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32243"
+msgid "Under %d min"
+msgstr "Камтар аз %d дақиқа"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32244"
+msgid "Next: S%02dE%02d %s"
+msgstr "Оянда: С%02dЭ%02d %s"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32245"
+msgid "%s left"
+msgstr "%s боқӣ мондааст"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32246"
+msgid "Random movie or show from your library. Pick what, genre, unwatched only and the time it must end by, then Pick for me."
+msgstr "Филм ё намоиши тасодуфӣ аз китобхонаи шумо. Чиро интихоб кунед, жанр, танҳо тамошонашуда ва вақти он бояд ба охир расад, пас барои ман интихоб кунед."
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32247"
+msgid "Select to change"
+msgstr "Барои тағир додан интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32248"
+msgid "Ends after %s"
+msgstr "Баъд аз %s ба охир мерасад"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32249"
+msgid "by %s"
+msgstr "на дертар аз %s"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32250"
+msgid "Runtime unknown"
+msgstr "Вақти кор маълум нест"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32251"
+msgid "Unwatched"
+msgstr "Тамошо нашуда"
+
+#: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32252"
+msgid "Pinned settings"
+msgstr "Танзимоти пайвастшуда"
+
+#: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32253"
+msgid "Edit entries"
+msgstr "Воридотҳоро таҳрир кунед"
+
+#: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32254"
+msgid "Pin limit"
+msgstr "Маҳдудияти пиндор"
+
+#: /16x9/Includes_SettingsModern.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32255"
+msgid "Nothing pinned yet. Open Search settings (Up from the category list), pick a setting and choose Pin this setting."
+msgstr "Ҳеҷ чиз то ҳол баста нашудааст. Танзимоти Ҷустуҷӯро кушоед (Аз рӯйхати категория боло), танзимотро интихоб кунед ва ин танзимотро интихоб кунед."
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32256"
+msgid "Go to setting"
+msgstr "Ба танзим равед"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32257"
+msgid "Pin this setting"
+msgstr "Ин танзимотро пайваст кунед"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32258"
+msgid "Unpin this setting"
+msgstr "Бекор кардани ин танзимот"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32259"
+msgid "All %d pins are in use. Raise the pin limit in Skin settings > Pinned."
+msgstr "Ҳама %d пинҳо истифода мешаванд. Маҳдудияти пинҳоро дар танзимоти Madnox > Пайвастшуда баланд кунед."
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32260"
+msgid "Pinned"
+msgstr "Пайваст"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32261"
+msgid "Unpinned"
+msgstr "Бекор карда шуд"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32262"
+msgid "On"
+msgstr "Фаъол"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32263"
+msgid "Off"
+msgstr "Хомӯш"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32264"
+msgid "Move up"
+msgstr "Дохилшавӣ ба боло"
+
+#: /16x9/Includes_SettingsModern.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32265"
+msgid "How many settings stay pinned, 1 to 8. A lower number hides the extra ones, it does not unpin them."
+msgstr "Чанд танзимот пинҳон карда мешаванд, аз 1 то 8. Рақами пасттар танзимоти изофиро пинҳон мекунад, онҳоро кушода наметавонист."
+
+#: /16x9/Includes_SettingsModern.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32266"
+msgid "Settings you pinned from Settings search. Select flips a switch right here, or jumps to the setting. Edit entries removes or reorders them."
+msgstr "Танзимотҳое, ки шумо аз ҷустуҷӯи Танзимот ҷойгир кардаед. Интихоб кунед, ки тугмаи ростро дар ин ҷо пахш кунед ё ба танзимот гузаред. Таҳрири вурудот онҳоро нест мекунад ё аз нав тартиб медиҳад."
+
+#: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32267"
+msgid "Nothing pinned yet"
+msgstr "Ҳеҷ чиз то ҳол баста нашудааст"
+
+#: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32268"
+msgid "Manage list"
+msgstr "Рӯйхати идоракунӣ"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32269"
+msgid "Pinned"
+msgstr "Пайваст"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32270"
+msgid "Auto Dim"
+msgstr "Автомат"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32271"
+msgid "Day"
+msgstr "рӯз"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32272"
+msgid "Evening"
+msgstr "шом"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32273"
+msgid "Night"
+msgstr "Шаб"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32274"
+msgid "starts at"
+msgstr "сар мешавад"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32275"
+msgid "dim"
+msgstr "хира шудан"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32276"
+msgid "warm tint"
+msgstr "ранги гарм"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32277"
+msgid "Transition"
+msgstr "Гузариш"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32278"
+msgid "Instant"
+msgstr "фаврӣ"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32279"
+msgid "Fade over %d min"
+msgstr "Зиёда аз %d дақиқа пажмурда мешавад"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32280"
+msgid "Low"
+msgstr "Кам"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32281"
+msgid "Medium"
+msgstr "Миёна"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32282"
+msgid "High"
+msgstr "Баланд"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32283"
+msgid "Off"
+msgstr "Хомӯш"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32284"
+msgid "Preview"
+msgstr "Пешнамоиш"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32285"
+msgid "Now"
+msgstr "Акнун"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32286"
+msgid "%s: %s dim, warm %s"
+msgstr "%s: хирашавӣ %s, гармӣ %s"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32287"
+msgid "Start time"
+msgstr "Вақти оғоз"
+
+#: /16x9/Includes_SettingsModern.xml
+msgctxt "#32288"
+msgid "Brighter by day, dimmer and warmer in the evening and at night. The skin style never changes, and playing video is never dimmed. Each period runs until the next one starts."
+msgstr "Рӯзона равшантар, бегоҳу шабона хиратар ва гармтар мешавад. Услуби Madnox ҳеҷ гоҳ тағир намеёбад ва навозиш видео ҳеҷ гоҳ хира намешавад. Ҳар як давра то оғози давраи дигар давом мекунад."
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32289"
+msgid "Save current style"
+msgstr "Услуби ҷорӣро захира кунед"
+
+msgctxt "#32290"
+msgid "Keep your current style switches as a Look you can reapply or share"
+msgstr "Танзимоти услуби ҷории худро ҳамчун услуби визуалӣ захира кунед, ки шумо метавонед онро дубора истифода баред ё мубодила кунед"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32291"
+msgid "Import a Look file..."
+msgstr "Файли услубро ворид кунед..."
+
+msgctxt "#32292"
+msgid "Load a Look .json file that someone shared with you"
+msgstr "Файли услубро (.json), ки касе бо шумо мубодила кардааст, бор кунед"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32293"
+msgid "Name your Look"
+msgstr "Номи услуби визуалии шумо"
+
+msgctxt "#32294"
+msgid "Look saved"
+msgstr "Услуби визуалӣ наҷот ёфт"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32295"
+msgid "Look imported"
+msgstr "Услуби визуалӣ ворид карда шуд"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32296"
+msgid "That file is not a Madnox Look"
+msgstr "Ин файл услуби визуалии Madnox нест"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32297"
+msgid "Apply"
+msgstr "Татбиқ кардан"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32298"
+msgid "Share (save to a file)"
+msgstr "Мубодила (захира ба файл)"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32299"
+msgid "Delete"
+msgstr "Нобуд кунед"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32300"
+msgid "Look saved to the folder"
+msgstr "Услуби визуалӣ дар папка захира карда шуд"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32301"
+msgid "Could not write the file"
+msgstr "Файлро навишта натавонистам"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32302"
+msgid "Delete the %s look?"
+msgstr "Услуби визуалии %s нест карда шавад?"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32303"
+msgid "Your look, saved %s"
+msgstr "Услуби визуалии шахсии шумо %s захира шудааст"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32304"
+msgid "Choose a folder to save the Look in"
+msgstr "Папкаеро интихоб кунед, ки дар он сабки визуалӣ захира карда шавад"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32305"
+msgid "Choose a Look file"
+msgstr "Файли услубро интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32306"
+msgid "Look saved as %s.[CR]It is kept inside Madnox and listed under Looks. Also save a copy to a folder you choose, to share it?"
+msgstr "Услуби визуалӣ ҳамчун %s захира карда шудааст.[CR]Он дар дохили Madnox нигоҳ дошта мешавад ва дар зери услубҳои худ номбар шудааст. Оё шумо инчунин мехоҳед нусхаи онро дар ҷузвдон захира кунед, то онро мубодила кунед?"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32307"
+msgid "Selected look"
+msgstr "Услуби визуалии интихобшуда"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32308"
+msgid "Rename"
+msgstr "Номи дигар"
+
+msgctxt "#32309"
+msgid "%d Madnox looks, %d of your own"
+msgstr "Услубҳои Madnox: %d, худӣ: %d"
+
+msgctxt "#32310"
+msgid "Madnox look"
+msgstr "Услуби визуалии Madnox"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32311"
+msgid "Active"
+msgstr "Фаъол"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32312"
+msgid "Active look: %s"
+msgstr "Услуби визуалии фаъол: %s"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32313"
+msgid "Pick a look to restyle the whole skin, or save your own."
+msgstr "Барои тамоми интерфейс сабки визуалиро интихоб кунед ё услуби худро захира кунед."
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32314"
+msgid "Madnox looks"
+msgstr "Услубҳои визуалии Madnox"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32315"
+msgid "Your looks"
+msgstr "Услубҳои визуалии шахсии шумо"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32316"
+msgid "Nothing saved yet. Use Save current style."
+msgstr "Ҳеҷ чиз ҳанӯз захира нашудааст. Сабти ҷорӣро истифода баред."
+
+#: /16x9/Custom_1141_FirstVisitTip.xml
+msgctxt "#32317"
+msgid "First time here"
+msgstr "Бори аввал дар ин ҷо"
+
+#: /16x9/Custom_1141_FirstVisitTip.xml
+msgctxt "#32318"
+msgid "Got it"
+msgstr "Фаҳмид"
+
+#: /16x9/Custom_1141_FirstVisitTip.xml
+msgctxt "#32319"
+msgid "Don't show tips"
+msgstr "Маслиҳатҳоро нишон надиҳед"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32320"
+msgid "First-visit tips"
+msgstr "Маслиҳатҳо дар бораи сафари аввал"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32321"
+msgid "Show all tips again"
+msgstr "Ҳама маслиҳатҳоро бори дигар нишон диҳед"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32322"
+msgid "Shows a short tip the first time you open a Madnox screen (Hub, Cinema mode, Looks, Auto Dim, Pinned, Search settings, Library health). Each tip shows once."
+msgstr "Ҳангоми бори аввал кушодани экрани Madnox нӯги кӯтоҳро нишон медиҳад (Хоб, Ҳолати кино, Намуди зоҳирӣ, Торикии худкор, Пайвастшавӣ, Танзимоти ҷустуҷӯ, Саломатии китобхона). Ҳар як маслиҳат як маротиба нишон медиҳад."
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32323"
+msgid "Clears the list of tips you have seen, so each tip shows again the next time you open its screen."
+msgstr "Рӯйхати маслиҳатҳоеро, ки шумо аллакай дидаед, нест мекунад, бинобар ин ҳар як маслиҳат ҳангоми кушодани экрани он аз нав нишон дода мешавад."
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32324"
+msgid "Tips will show again"
+msgstr "Маслиҳатҳо боз нишон дода мешаванд"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32325"
+msgid "Hub menus"
+msgstr "Менюҳои марказӣ"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32326"
+msgid "• Left and right move between hubs[CR]• Select opens the tile[CR]• Back returns to the Home item you came from"
+msgstr "• Тағйирёбии чап ва рост байни марказҳо[CR]• Барои кушодани сафҳа OK -ро пахш кунед[CR]• Бозгашт ба ашёи экрани хонагӣ, ки шумо аз он омадаед, бармегардад"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32327"
+msgid "Cinema mode"
+msgstr "Режими кино"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32328"
+msgid "• Pick a show style first[CR]• Library health shows what is missing[CR]• Seasonal bumpers switch by date"
+msgstr "• Аввалан сабки намоиши киноро интихоб кунед[CR]• Санҷиши китобхона нишон медиҳад, ки чӣ чиз намерасад[CR]• Клипҳои мавсимӣ аз рӯи сана тағйир меёбанд"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32329"
+msgid "Looks"
+msgstr "Услубҳои визуалӣ"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32330"
+msgid "• Madnox looks and your own looks[CR]• Apply changes the style and reloads the skin[CR]• Share saves a file you can give to a friend"
+msgstr "• Услубҳои Madnox ва услубҳои шахсии шумо[CR]• Apply услубро тағир медиҳад ва интерфейсро аз нав бор мекунад[CR]• Мубодила файлеро захира мекунад, ки шумо метавонед ба дӯстатон диҳед"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32331"
+msgid "Auto Dim"
+msgstr "Автомат"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32332"
+msgid "• Day, Evening and Night each set dim and warmth[CR]• Preview steps through all three[CR]• Playing video is never dimmed"
+msgstr "• Рӯзона, шом ва шаб ҳар як торикӣ ва гармиро муқаррар мекунад[CR]• Қадамҳои пешнамоиш барои ҳар сеи онҳо[CR]• Навозиши видео ҳеҷ гоҳ хира намешавад"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32333"
+msgid "Pinned settings"
+msgstr "Танзимоти пайвастшуда"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32334"
+msgid "• Pin a setting from Search settings[CR]• Pins show on the side blade too[CR]• Switches flip in place"
+msgstr "• Аз ҷустуҷӯи танзимот танзимотро пайваст кунед[CR]• Танзимоти маҳкамшуда низ дар менюи паҳлӯ нишон дода мешаванд[CR]• Гузаришҳоро худи ҳамон ҷо иваз кардан мумкин аст"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32335"
+msgid "Search settings"
+msgstr "Дар танзимот ҷустуҷӯ кунед"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32336"
+msgid "• Type a word like \"trailer\"[CR]• Select jumps to the setting[CR]• Or pin it for later"
+msgstr "• Калимаеро нависед, масалан \"трейлер\"[CR]• Барои гузаштан ба танзимот OK -ро пахш кунед[CR]• Ё онро барои дертар пайваст кунед"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32337"
+msgid "Library health"
+msgstr "Саломатии китобхона"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32338"
+msgid "• Missing art, stale paths and duplicates[CR]• Select opens the item[CR]• Nothing is changed for you"
+msgstr "• Асарҳои гумшуда, роҳҳо ва нусхаҳои кӯҳна[CR]• Барои кушодани ашё OK -ро пахш кунед[CR]• Ҳеҷ чиз ба таври худкор тағир намеёбад"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32339"
+msgid "Screens"
+msgstr "Экранҳо"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32340"
+msgid "Library views"
+msgstr "Намоиши китобхона"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32341"
+msgid "Progress bars"
+msgstr "Барҳои пешрафт"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32342"
+msgid "Info sliders"
+msgstr "Слайдерҳои иттилоотӣ"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32343"
+msgid "Playback"
+msgstr "Бозӣ"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32344"
+msgid "Pop-ups & help"
+msgstr "Поп-апҳо ва кӯмак"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32345"
+msgid "Side blade"
+msgstr "Менюи тараф"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32346"
+msgid "Power menu"
+msgstr "Менюи хомӯш"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32347"
+msgid "Troubleshooting"
+msgstr "Бартараф кардани мушкилот"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32348"
+msgid "Side blade shortcuts"
+msgstr "Миёнабурҳо дар менюи паҳлӯ"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32349"
+msgid "Edit side blade shortcuts"
+msgstr "Миёнабурҳоро дар менюи паҳлӯ таҳрир кунед"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32350"
+msgid "Media flags"
+msgstr "Парчамҳои ВАО"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32351"
+msgid "Ratings"
+msgstr "Рейтингҳо"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32352"
+msgid "Disc art"
+msgstr "Расми диск"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32353"
+msgid "Image packs"
+msgstr "Бастаҳои тасвирӣ"
+
+#: /16x9/Includes_MediaFlags.xml /16x9/Includes_ViewsModern.xml
+msgctxt "#32354"
+msgid "of"
+msgstr "аз"
+
+#: /16x9/Includes_MediaFlags.xml /16x9/Includes_ViewsModern.xml
+msgctxt "#32355"
+msgid "owned"
+msgstr "дар китобхонаи шумо"
+
+#: /16x9/Includes_MediaFlags.xml /16x9/Includes_ViewsModern.xml
+msgctxt "#32356"
+msgid "Missing:"
+msgstr "Бедарак:"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/collection_completion.py
+msgctxt "#32357"
+msgid "Collection completion"
+msgstr "Мукаммалии маҷмӯаҳои филмҳо"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32358"
+msgid "Off"
+msgstr "Хомӯш"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32359"
+msgid "Incomplete sets only"
+msgstr "Танҳо коллексияҳои нопурра"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32360"
+msgid "All sets"
+msgstr "Ҳама коллексияҳо"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32361"
+msgid "Check collections now"
+msgstr "Ҳоло коллексияи филмҳоро тафтиш кунед"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32362"
+msgid "Shows how many films of each movie set you own (2/3 pill + green bar on the poster) and lists the missing ones inside the set. Uses TMDb Helper. Incomplete sets only hides the badge on finished sets."
+msgstr "Чанд филми ҳар як маҷмӯаи филмро нишон медиҳад, ки шумо соҳиби он ҳастед (2/3 ҳаб + бари сабз дар плакат) ва дар дохили маҷмӯа гумшудаҳоро номбар мекунад. TMDb Helper-ро истифода мебарад. Маҷмӯаҳои нопурра танҳо нишонро дар маҷмӯаҳои анҷомёфта пинҳон мекунанд."
+
+#: script.skin.madnox:/resources/lib/collection_completion.py
+msgctxt "#32363"
+msgid "Checking collections..."
+msgstr "Санҷиши маҷмӯаҳои филмҳо..."
+
+#: script.skin.madnox:/resources/lib/collection_completion.py
+msgctxt "#32364"
+msgid "%d collections checked"
+msgstr "%d маҷмӯаи филмҳо тафтиш карда шуд"
+
+#: script.skin.madnox:/resources/lib/collection_completion.py
+msgctxt "#32365"
+msgid "Needs TMDb Helper"
+msgstr "Ба Helper TMDb ниёз дорад"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32366"
+msgid "Checks every movie set against TMDb again. Run it after adding films; it takes a few minutes the first time."
+msgstr "Ҳар як филми маҷмӯиро бар зидди TMDb дубора тафтиш мекунад. Онро пас аз илова кардани филмҳо иҷро кунед; бори аввал якчанд дақиқа мегирад."
+
+#: script.skin.madnox:/resources/lib/collection_completion.py
+msgctxt "#32367"
+msgid "Collection completion removed"
+msgstr "Намоиши коллексия хориҷ карда шуд"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32368"
+msgid "Movie sets with no TMDb collection"
+msgstr "Маҷмӯаҳо дар китобхона, ки TMDb намедонанд"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32369"
+msgid "TMDb does not group these films into a collection: usually an old hand-made set (Media Companion days). Select a set to open or ungroup it; the films stay in your library."
+msgstr "TMDb ин филмҳоро ба коллексия гурӯҳбандӣ намекунад: одатан коллексияи кӯҳнае, ки дастӣ сохта шудааст. Барои кушодан ё нест кардани он коллексияро интихоб кунед; Филмҳо дар китобхонаи шумо мемонанд."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32370"
+msgid "Ungroup all (%d)"
+msgstr "Ҳама коллексияҳоро пароканда кунед (%d)"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32371"
+msgid "Remove %d movie sets? The films stay in the library; only the grouping goes."
+msgstr "%d маҷмӯи филмҳоро нест кунед? Филмҳо дар китобхона мемонанд; танҳо гурӯҳбандӣ меравад."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32372"
+msgid "%d sets removed"
+msgstr "%d коллексия хориҷ карда шуд"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32373"
+msgid "Ungroup this set"
+msgstr "Ин коллексияро пароканда кунед"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32374"
+msgid "Open set"
+msgstr "Маҷмӯаро кушоед"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32375"
+msgid "%d films"
+msgstr "%d филм"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32376"
+msgid "Removes these sets. The films stay in your library. Asks first."
+msgstr "Ин маҷмӯҳоро нест мекунад. Филмҳо дар китобхонаи шумо боқӣ мемонанд. Аввал мепурсад."
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32377"
+msgid "Motion"
+msgstr "Аниматсияҳо"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32378"
+msgid "Full motion"
+msgstr "Ҳама аниматсияҳо"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32379"
+msgid "Reduced"
+msgstr "Аниматсияҳо камтар"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32380"
+msgid "Still"
+msgstr "Аниматсияҳо нест"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32381"
+msgid "Full: slides, zooms and spins as normal. Reduced: no sliding, zooming or spinning; pop-ups fade in quickly (good for slow devices). Still: nothing moves, screens change instantly."
+msgstr "Пурра: ҳамчун муқаррарӣ слайдҳо, масштабҳо ва гардишҳо. Кам карда шудааст: лағжиш, масштаб ё чархзанӣ нест; поп-апҳо зуд пажмурда мешаванд (барои дастгоҳҳои суст хуб). Ба ҳар ҳол: ҳеҷ чиз ҳаракат намекунад, экранҳо фавран тағир меёбанд."
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/spoiler_guard.py
+msgctxt "#32382"
+msgid "Spoiler guard"
+msgstr "Муҳофизати спойлер"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32383"
+msgid "Blur"
+msgstr "Норавшан"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32384"
+msgid "Hide"
+msgstr "Пинҳон кардан"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32385"
+msgid "Hide plots"
+msgstr "Хулосаи сюжетро пинҳон кунед"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32386"
+msgid "Hide episode titles"
+msgstr "Сарлавҳаҳои эпизодро пинҳон кунед"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32387"
+msgid "Hide ratings"
+msgstr "Пинҳон кардани рейтингҳо"
+
+#: /16x9/Includes_InfoDialogs.xml /16x9/Includes_ViewsVariables.xml
+msgctxt "#32388"
+msgid "Plot hidden until you have watched this episode."
+msgstr "То он даме, ки шумо ин эпизодро тамошо кунед, сюжет пинҳон шуд."
+
+#: /16x9/Includes_InfoDialogs.xml
+msgctxt "#32389"
+msgid "Show anyway"
+msgstr "Ба ҳар ҳол нишон диҳед"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32390"
+msgid "Up next"
+msgstr "Ба боло"
+
+#: script.skin.madnox:/resources/lib/spoiler_guard.py
+msgctxt "#32391"
+msgid "Guarding episodes..."
+msgstr "Муҳофизати эпизодҳо аз спойлерҳо..."
+
+#: script.skin.madnox:/resources/lib/spoiler_guard.py
+msgctxt "#32392"
+msgid "%d episodes guarded"
+msgstr "%d эпизод аз спойлерҳо муҳофизат карда шудааст"
+
+#: script.skin.madnox:/resources/lib/spoiler_guard.py
+msgctxt "#32393"
+msgid "Spoiler guard removed"
+msgstr "Муҳофизати спойлер хориҷ карда шуд"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32394"
+msgid "Off: episodes look as normal. Blur: unwatched episodes get a blurred thumbnail. Hide: they show the show's fanart instead. Episodes you have started count as seen, and the next one to watch is marked Up next."
+msgstr "Хомӯш: эпизодҳо ҳамчун муқаррарӣ ба назар мерасанд. Норавшан: эпизодҳои тамошонашуда тасвири норавшан мегиранд. Пинҳон кунед: онҳо ба ҷои он фанарти намоишро нишон медиҳанд. Эпизодҳое, ки шумо оғоз кардаед, тавре дида мешаванд, ҳисоб карда мешаванд ва эпизоди навбатии тамошои навбатӣ ба боло қайд карда мешавад."
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32395"
+msgid "Applies to unwatched episodes while Spoiler guard is on. Use Show anyway in an episode's info to reveal just that one."
+msgstr "Ҳангоми фаъол будани муҳофизати спойлер ба эпизодҳои тамошонашуда дахл дорад. Ба ҳар ҳол Show-ро дар маълумоти эпизод барои ошкор кардани он истифода баред."
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32396"
+msgid "Spoilers"
+msgstr "Спойлерҳо"
+
+#: /16x9/DialogButtonMenu.xml /16x9/Includes_Kids.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py script.skin.madnox:/resources/lib/showcase.py
+msgctxt "#32397"
+msgid "Kids mode"
+msgstr "Режими кӯдакон"
+
+#: /16x9/Includes_ViewsVariables.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32398"
+msgid "On"
+msgstr "Фаъол"
+
+msgctxt "#32399"
+msgid "Kids"
+msgstr "Кӯдакон"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32400"
+msgid "Highest film rating"
+msgstr "Баландтарин рейтинги синну сол барои филмҳо"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32401"
+msgid "Highest TV rating"
+msgstr "Баландтарин рейтинги синну сол барои намоишҳои телевизионӣ"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32402"
+msgid "Unrated items"
+msgstr "Унвонҳо бидуни рейтинги синну сол"
+
+#: /16x9/Includes_ViewsVariables.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32403"
+msgid "Hidden"
+msgstr "Пинҳон"
+
+#: /16x9/Includes_ViewsVariables.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32404"
+msgid "Shown"
+msgstr "Нишон дода шудааст"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32405"
+msgid "Change PIN"
+msgstr "ПИН-ро иваз кунед"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32406"
+msgid "Choose a 4-digit PIN for Kids mode"
+msgstr "Барои режими кӯдакон PIN-и 4-рақамаро интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32407"
+msgid "Enter the PIN again"
+msgstr "PIN-ро дубора ворид кунед"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32408"
+msgid "The PINs don't match"
+msgstr "PIN-ҳо мувофиқат намекунанд"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32409"
+msgid "Enter the Kids mode PIN"
+msgstr "PIN-и ҳолати кӯдаконро ворид кунед"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32410"
+msgid "Wrong PIN"
+msgstr "PIN нодуруст"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32411"
+msgid "PIN changed"
+msgstr "PIN иваз карда шуд"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32412"
+msgid "Shows only films and TV shows at or below the ratings you pick, a short Home menu and no settings. Leaving Kids mode, and opening settings, add-ons or files, asks for the PIN. Forgotten PIN: delete kids.json in userdata/addon_data/script.skin.madnox."
+msgstr "Танҳо филмҳо ва намоишҳои телевизиониро дар рейтинги интихобкардаи шумо ё дар поёнтар нишон медиҳад, менюи кӯтоҳи асосӣ ва танзимот нест. Тарк кардани режими кӯдакон ва кушодани танзимот, иловаҳо ё файлҳо, PIN-ро талаб мекунад. PIN-и фаромӯшшуда: тоза кардани kids.json дар userdata/addon_data/script.skin.madnox."
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32413"
+msgid "Menu items allowed"
+msgstr "Унсурҳои менюи иҷозатдодашуда"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32414"
+msgid "Movies, TV shows, Music"
+msgstr "Филмҳо, намоишҳои телевизионӣ, мусиқӣ"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32415"
+msgid "Movies, TV shows"
+msgstr "Фильмхо, намоишхои телевизионй"
+
+#: /16x9/Includes_Kids.xml script.skin.madnox:/resources/lib/kids_mode.py script.skin.madnox:/resources/lib/showcase.py
+msgctxt "#32416"
+msgid "Kids mode is on"
+msgstr "Реҷаи кӯдакон фаъол аст"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32417"
+msgid "Enter the current PIN"
+msgstr "PIN-и ҷорӣ ворид кунед"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32418"
+msgid "Films and TV shows rated above this are hidden everywhere while Kids mode is on. Unrated items (home videos, NR) are hidden unless you show them."
+msgstr "Филмҳо ва намоишҳои телевизионӣ, ки синну солашон аз ин баландтар аст, дар ҳама ҷо дар ҳолати фаъол будани режими кӯдакон пинҳон мешаванд. Унвонҳои бе рейтинги синну сол (видеоҳои хонагӣ, NR) пинҳон мешаванд, агар шумо онҳоро нишон надиҳед."
+
+msgctxt "#32419"
+msgid "Online widgets (TMDb, Trakt) are hidden while Kids mode is on because they cannot be filtered by rating."
+msgstr "Виҷетҳои онлайн (TMDb, Trakt) ҳангоми фаъол будани режими кӯдакон пинҳон мешаванд, зеро онҳоро аз рӯи рейтинг филтр кардан мумкин нест."
+
+#: /16x9/DialogButtonMenu.xml
+msgctxt "#32420"
+msgid "Leave Kids mode"
+msgstr "Режими кӯдаконро тарк кунед"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32421"
+msgid "Daily time limit"
+msgstr "Маҳдудияти вақти рӯзона"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32422"
+msgid "%s left today"
+msgstr "имрӯз %s боқӣ мондааст"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32423"
+msgid "Time's up for today"
+msgstr "Вақти имрӯза тамом шуд"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32424"
+msgid "Kids mode time limit reached. A parent can add 30 minutes with the PIN."
+msgstr "Маҳдудияти вақти режими кӯдакон ба охир расид. Волидайн метавонанд бо PIN 30 дақиқа илова кунанд."
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32425"
+msgid "Add 30 minutes"
+msgstr "Илова кардани 30 дақиқа"
+
+#: /16x9/Includes_Settings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32426"
+msgid "Watching time while Kids mode is on. When it runs out, playback stops until tomorrow (a parent can add 30 minutes with the PIN)."
+msgstr "Вақти тамошо ҳангоми фаъол будани режими кӯдакон. Вақте ки тамом мешавад, пахш то фардо қатъ мегардад (волидайн метавонанд бо PIN 30 дақиқа илова кунанд)."
+
+#: /16x9/Includes_Help.xml script.skin.madnox:/resources/lib/help.py
+msgctxt "#32427"
+msgid "Search the guide"
+msgstr "Дар дастури корбар ҷустуҷӯ кунед"
+
+#: /16x9/Custom_1142_Help.xml script.skin.madnox:/resources/lib/help.py
+msgctxt "#32428"
+msgid "Where"
+msgstr "Дар куҷо"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32429"
+msgid "Opens the Madnox user guide: every feature explained, with screenshots and search. Also in the power menu."
+msgstr "Дастури корбарии Madnox -ро мекушояд: ҳар як хусусият бо скриншотҳо ва ҷустуҷӯ шарҳ дода шудааст. Инчунин дар менюи барқ."
+
+#: script.skin.madnox:/resources/lib/setup_wizard.py
+msgctxt "#32430"
+msgid "Open the Madnox user guide now?"
+msgstr "Дастури корбари Madnox-ро ҳозир кушоед?"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32431"
+msgid "New Moon"
+msgstr "Моҳи нав"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32432"
+msgid "Waxing Crescent"
+msgstr "Ҳилоли афзоянда"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32433"
+msgid "First Quarter"
+msgstr "Чоряки аввал"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32434"
+msgid "Waxing Gibbous"
+msgstr "Моҳи афзоянда"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32435"
+msgid "Full Moon"
+msgstr "Моҳи пурра"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32436"
+msgid "Waning Gibbous"
+msgstr "Моҳи камшаванда"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32437"
+msgid "Last Quarter"
+msgstr "Чоряки охир"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32438"
+msgid "Waning Crescent"
+msgstr "Ҳилоли камшаванда"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32439"
+msgid "Full {0}"
+msgstr "Моҳи пурра: {0}"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32440"
+msgid "New {0}"
+msgstr "Моҳи нав: {0}"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32441"
+msgid "{0} min left"
+msgstr "{0} дақиқа мондааст"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32442"
+msgid "Released {0} years ago today"
+msgstr "{0} сол пеш имрӯз аз чоп баромад"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32443"
+msgid "Released one year ago today"
+msgstr "Як сол пеш имрӯз озод карда шуд"
+
+#: /16x9/screensaver-madnox.xml screensaver.madnox:/resources/skins/default/1080i/screensaver-madnox.xml
+msgctxt "#32444"
+msgid "New episodes"
+msgstr "Серияхои нав"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32445"
+msgid "Today"
+msgstr "Имруз"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32446"
+msgid "Tomorrow"
+msgstr "Пагох"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32447"
+msgid "Night mode"
+msgstr "Реҷаи шабона"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32448"
+msgid "until {0}"
+msgstr "то {0}"
+
+#: /16x9/Includes_Settings.xml  (setup wizard, Widgets step, Piers)
+msgctxt "#32449"
+msgid "Movies and TV shows: recently added and in progress, plus Music and Weather. Your current file is backed up first."
+msgstr "Филмҳо ва намоишҳои телевизионӣ: ба наздикӣ иловашуда ва идома доранд, инчунин мусиқӣ ва обу ҳаво. Файли ҷории шумо аввал нусхабардорӣ карда мешавад."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32450"
+msgid "Restore {0} menu items and {1} widgets from Omega?"
+msgstr "{0} адад меню ва {1} виджетро аз Omega барқарор кунед?"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32451"
+msgid "Your current menus are backed up, then replaced."
+msgstr "Менюҳои ҷории шумо нусхабардорӣ карда мешаванд ва сипас иваз карда мешаванд."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32452"
+msgid "You can also do this later: Skin settings > Advanced."
+msgstr "Шумо инчунин метавонед ин корро баъдтар иҷро кунед: Madnox танзимот > Мукаммал."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32453"
+msgid "Omega menus restored:"
+msgstr "Omega меню барқарор карда шуд:"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32454"
+msgid "{0} menu items and {1} widgets."
+msgstr "{0} адад меню ва {1} виджет."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32455"
+msgid "{0} items could not be restored, see {1}."
+msgstr "{0} ашё барқарор карда нашуд, нигаред ба {1}."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32456"
+msgid "No menus from Omega were found. There is nothing to restore."
+msgstr "Ягон меню аз Omega ёфт нашуд. Ҳеҷ чиз барои барқарор кардан нест."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32457"
+msgid "The Omega menus could not be read:"
+msgstr "Omega менюро хондан муяссар нашуд:"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32458"
+msgid "The current menus could not be backed up. Nothing was changed."
+msgstr "Менюҳои ҷориро нусхабардорӣ кардан мумкин набуд. Ҳеҷ чиз тағйир наёфтааст."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32459"
+msgid "The new menus could not be saved. See the Kodi log."
+msgstr "Менюҳои навро захира кардан муяссар нашуд. Ба гузориши Kodi нигаред."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32460"
+msgid "Download the optional extras?"
+msgstr "Иловаҳои ихтиёриро зеркашӣ кунед?"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32466"
+msgid "Default widgets restored"
+msgstr "Виҷетҳои пешфарз барқарор карда шуданд"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32467"
+msgid "Replace your current widgets with the Madnox default widgets? Your current file is backed up first."
+msgstr "Виҷетҳои ҷории худро бо виджетҳои пешфарз Madnox иваз кунед? Файли ҷории шумо аввал нусхабардорӣ карда мешавад."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32468"
+msgid "The default widgets could not be installed. See the Kodi log."
+msgstr "Виҷетҳои пешфарз насб карда нашуданд. Ба гузориши Kodi нигаред."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32469"
+msgid "No widgets are set up yet. Set up the home screen with the Madnox default widgets?"
+msgstr "Ҳанӯз ягон виджет насб нашудааст. Экрани хонагиро бо виджетҳои пешфарзи Madnox насб кунед?"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32470"
+msgid "Your previous widgets come from an older version. Use the Madnox default widgets now? Your previous file is kept."
+msgstr "Виҷетҳои қаблии шумо аз версияи кӯҳна омадаанд. Ҳоло виджетҳои пешфарзи Madnox -ро истифода баред? Файли қаблии шумо нигоҳ дошта мешавад."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32471"
+msgid "No movie trailer is available for this title."
+msgstr "Барои ин унвон ягон трейлери филм дастрас нест."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32472"
+msgid "File not found"
+msgstr "Файл ёфт нашуд"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32473"
+msgid "{0} is required by this skin. Please install it and switch it on in the add-on browser."
+msgstr "{0} аз ҷониби Madnox талаб карда мешавад. Лутфан онро насб кунед ва дар браузери изофӣ фаъол созед."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32474"
+msgid "A required add-on is missing"
+msgstr "Иловаи зарурӣ нест"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32475"
+msgid "Madnox default settings restored"
+msgstr "Танзимоти пешфарзи Madnox барқарор карда шуд"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32476"
+msgid "Repair complete"
+msgstr "Таъмир пурра"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32477"
+msgid "Try again"
+msgstr "Боз кӯшиш кунед"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32478"
+msgid "PreShow Experience has no content folder set."
+msgstr "PreShow Experience ягон ҷузвдони мундариҷаро танзим накардааст."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32479"
+msgid "Opening clip for the movie"
+msgstr "Кушодани клип барои филм"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32480"
+msgid "Clip before the movie trailers"
+msgstr "Клип пеш аз трейлерҳои филм"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32481"
+msgid "Clip after the movie trailers"
+msgstr "Клип пас аз трейлерҳои филм"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32482"
+msgid "Snack bar"
+msgstr "Бари газак"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32483"
+msgid "Intermission"
+msgstr "Танаффус"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32484"
+msgid "Closing clip for the movie"
+msgstr "Клипи хотимавии фильм"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32485"
+msgid "Please set the content folder for Cinema mode first."
+msgstr "Лутфан, аввал папкаи мундариҷаро барои реҷаи кино насб кунед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32486"
+msgid "The content folder is complete."
+msgstr "Папкаи мундариҷа пурра аст."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32487"
+msgid "{0} folders are missing in:"
+msgstr "{0} ҷузвдонҳо дар:"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32488"
+msgid "Create them now?"
+msgstr "Ҳоло онҳоро эҷод кунед?"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32489"
+msgid "Folders created: {0}, failed: {1}. Nothing was moved. Check whether the drive can be written to."
+msgstr "Ҷузвдонҳои сохташуда: {0}, ноком: {1}. Ҳеҷ чиз ҷунбонда нашуд. Санҷед, ки оё дискро ба он навиштан мумкин аст."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32490"
+msgid "The old folders could not be read completely. Nothing was copied or moved. See the Kodi log."
+msgstr "Папкаҳои кӯҳнаро пурра хондан мумкин набуд. Ҳеҷ чиз нусхабардорӣ ё кӯчонида нашудааст. Ба гузориши Kodi нигаред."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32491"
+msgid "Old Madnox folders were found: {0}"
+msgstr "Папкаҳои кӯҳнаи Madnox ёфт шуданд: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32492"
+msgid "{0} files will be copied and checked. The old folders are then moved to: {1}. Nothing is deleted. Continue?"
+msgstr "{0} файл нусхабардорӣ ва тафтиш карда мешавад. Пас аз он ҷузвдонҳои кӯҳна ба: {1} интиқол дода мешаванд. Ҳеҷ чиз нест карда нашудааст. Давом додан?"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32493"
+msgid "Move the content"
+msgstr "Мундариҷаро интиқол диҳед"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32494"
+msgid "Copying the content..."
+msgstr "Нусхабардории мундариҷа..."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32495"
+msgid "Copied: {0}"
+msgstr "Нусхабардорӣ: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32496"
+msgid "Already there: {0}"
+msgstr "Аллакай дар он ҷо: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32497"
+msgid "Conflicts (both files kept): {0}"
+msgstr "Ихтилофҳо (ҳарду файл нигоҳ дошта мешаванд): {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32498"
+msgid "Failed: {0}"
+msgstr "Муваффақ шуд: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32499"
+msgid "The old folders were left where they are. See the Kodi log."
+msgstr "Папкахои кухна дар чое монда буданд. Ба гузориши Kodi нигаред."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32500"
+msgid "Archived: {0}"
+msgstr "Архившуда: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32501"
+msgid "Not archived: {0}"
+msgstr "Архив карда нашудааст: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32502"
+msgid "Searching for sets of clips..."
+msgstr "Ҷустуҷӯи маҷмӯаҳои клипҳои видеоӣ..."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32503"
+msgid "All {0} parts"
+msgstr "Ҳама {0} қисм"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32504"
+msgid "{0} of {1} parts, missing: {2}"
+msgstr "{0} аз {1} қисм, нест: {2}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32505"
+msgid "No content folder is set"
+msgstr "Ягон папкаи мундариҷа танзим карда нашудааст"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32506"
+msgid "The content folder cannot be reached: {0}"
+msgstr "Ба ҷузвдони мундариҷа дастрас шудан ғайриимкон аст: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32507"
+msgid "{0} clips"
+msgstr "{0} клип"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32508"
+msgid "switched off"
+msgstr "хомӯш карда шуд"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32509"
+msgid "{0} is switched on, but the folder {1} has no clips"
+msgstr "{0} фурӯзон аст, аммо ҷузвдони {1} ягон клип надорад"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32510"
+msgid "{0}: only {1} clips, so they are repeated often"
+msgstr "{0}: танҳо {1} клип, бинобар ин онҳо зуд-зуд такрор мешаванд"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32511"
+msgid "Season"
+msgstr "Мавсими"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32512"
+msgid "The season {0} has no clips, so the normal clips are played"
+msgstr "Мавсими {0} ягон клип надорад, аз ин рӯ клипҳои муқаррарӣ навохта мешаванд"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32513"
+msgid "Age ratings"
+msgstr "Рейтинги синну сол"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32514"
+msgid "Your movies use the age rating {0}, but there is no clip for {0}"
+msgstr "Филмҳои шумо рейтинги синну соли {0}-ро истифода мебаранд, аммо барои {0} ягон клип вуҷуд надорад"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32515"
+msgid "{0} logos"
+msgstr "{0} логотип"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32516"
+msgid "The studio logo is switched on, but there are no logos"
+msgstr "Тамғаи студия фурӯзон аст, аммо логотип вуҷуд надорад"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32517"
+msgid "Sets of clips"
+msgstr "Маҷмӯаи клипҳои видеоӣ"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32518"
+msgid "{0} complete, {1} incomplete"
+msgstr "{0} пурра, {1} нопурра"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32519"
+msgid "The set of clips {0} no longer exists"
+msgstr "Маҷмӯаи клипҳои видеоӣ {0} дигар вуҷуд надорад"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32520"
+msgid "{0} per cinema show"
+msgstr "{0} дар як намоиши синамо"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32521"
+msgid "Content folder"
+msgstr "Папкаи мундариҷа"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32522"
+msgid "{0} clips, checked in {1} seconds"
+msgstr "{0} клип, дар {1} сония тафтиш карда шуд"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32523"
+msgid "Your content folder has no clips yet. Run Check / repair, then add clips."
+msgstr "Папкаи мундариҷаи шумо ҳоло ягон клип надорад. Санҷед / таъмирро иҷро кунед, пас клипҳоро илова кунед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32524"
+msgid "Checking the library..."
+msgstr "Санҷиши китобхона..."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32525"
+msgid "Press OK to switch it off"
+msgstr "Барои хомӯш кардани он OK -ро пахш кунед"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32526"
+msgid "{0} warnings"
+msgstr "{0} огоҳӣ"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32527"
+msgid "Switch this off?"
+msgstr "Инро хомӯш кунед?"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32528"
+msgid "Preparing the cinema program..."
+msgstr "Омода кардани барномаи кино..."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32529"
+msgid "Reading the running times..."
+msgstr "Давомнокии видеоҳоро ҷустуҷӯ мекунед..."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32530"
+msgid "Total running time {0}"
+msgstr "Вақти умумии кор {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32531"
+msgid "{0} unknown"
+msgstr "{0} номаълум"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32532"
+msgid "Cinema program: {0}"
+msgstr "Барномаи кино: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32533"
+msgid "Play this cinema program"
+msgstr "Ин намоиши киноро оғоз кунед"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32534"
+msgid "Choose again"
+msgstr "Боз интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32535"
+msgid "Picks new clips and movie trailers"
+msgstr "Клипҳои нав ва трейлерҳои филмро интихоб мекунад"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32536"
+msgid "Problem"
+msgstr "Мушкилот"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32537"
+msgid "No movie trailers could be played (wanted: {0})"
+msgstr "Ягон трейлери филм навохта нашуд (талаб: {0})"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32538"
+msgid "No content was found in: {0}"
+msgstr "Дар: {0} ягон мундариҷа ёфт нашуд"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32539"
+msgid "The movie itself could not be started. Nothing was played."
+msgstr "Худи филмро оғоз кардан мумкин набуд. Ҳеҷ чиз бозӣ нашуд."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32540"
+msgid "The folder is missing: {0}"
+msgstr "Папка нест: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32541"
+msgid "The folder is empty: {0}"
+msgstr "Папка холӣ аст: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32542"
+msgid "No audio information for this movie yet"
+msgstr "Ҳанӯз маълумоти аудиоӣ дар бораи ин филм нест"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32543"
+msgid "No audio clip for {0}"
+msgstr "Клипи аудиоӣ барои {0} нест"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32544"
+msgid "This movie has no usable age rating: {0}"
+msgstr "Ин филм рейтинги синну соли қобили истифода надорад: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32545"
+msgid "No age rating clip for {0}"
+msgstr "Клипи рейтинги синну сол барои {0} нест"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32546"
+msgid "The library has no film studio for this movie"
+msgstr "Китобхона барои ин фильм киностудия надорад"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32547"
+msgid "No studio logo for: {0}"
+msgstr "Барои: {0} логотипи студия вуҷуд надорад"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32548"
+msgid "{0} is switched off. Online trailers were skipped."
+msgstr "{0} хомӯш карда шудааст. Трейлерҳои онлайн гузаронида шуданд."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32549"
+msgid "{0} is not installed. Online trailers were skipped."
+msgstr "{0} насб нашудааст. Трейлерҳои онлайн гузаронида шуданд."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32550"
+msgid "Main movie"
+msgstr "Филми асосй"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32551"
+msgid "Local library"
+msgstr "Китобхонаи маҳаллӣ"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32552"
+msgid "Choose the extras you want"
+msgstr "Иловаҳоеро, ки мехоҳед, интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32553"
+msgid "All extras are already installed."
+msgstr "Ҳама ҷузъҳои иловагӣ аллакай насб карда шудаанд."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32554"
+msgid "Installed extras: {0}"
+msgstr "Иловаҳои насбшуда: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32555"
+msgid "Not installed: {0}"
+msgstr "Насб карда нашудааст: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32556"
+msgid "Newer versions of TMDb Helper and the studio icons come from two outside sources. Add them to the file manager? {0}"
+msgstr "Версияҳои навтари TMDb Helper ва нишонаҳои студия аз ду сарчашмаи беруна омадаанд. Онҳоро ба мудири файл илова кунед? {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32557"
+msgid "Kodi has to be restarted to show the new sources. After that, Madnox helps you with the last step. Close Kodi now?"
+msgstr "Барои нишон додани манбаъҳои нав Kodi бояд аз нав оғоз карда шавад. Баъд аз ин, Madnox ба шумо дар қадами охирин кӯмак мекунад. Ҳоло Kodi пӯшед?"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32558"
+msgid "Install the two outside repositories now? Kodi then keeps TMDb Helper and the studio icons up to date."
+msgstr "Ҳоло ду анбори берунаро насб кунед? Пас Kodi TMDb Helper ва нишонаҳои студияро то ба ҳол нигоҳ медорад."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32559"
+msgid "Kodi has to allow this first. On the next screen, switch on \"{0}\" and set \"{1}\" to \"{2}\". Then go back."
+msgstr "Kodi бояд аввал ба ин иҷозат диҳад. Дар экрани навбатӣ, \"{0}\" -ро фурӯзон кунед ва \"{1}\" -ро ба \"{2}\" таъин кунед. Пас баргардед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32560"
+msgid "In the next window, open {0} and choose the file {1}"
+msgstr "Дар равзанаи навбатӣ, {0}-ро кушоед ва файли {1}-ро интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32561"
+msgid "Finished. Kodi now checks the new repositories for updates."
+msgstr "Ба охир расид. Kodi ҳоло анбори навро барои навсозиҳо тафтиш мекунад."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32562"
+msgid "Not everything was installed. You can do this again later: Skin settings > Advanced > Optional extras."
+msgstr "На ҳама чиз насб карда шуд. Шумо метавонед ин корро баъдтар такрор кунед: Madnox танзимот > Мукаммал > Иловаҳои иловагӣ."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32563"
+msgid "Flags, studio icons, lyrics and more. You choose what you want, and Kodi asks before each one."
+msgstr "Парчамҳо, нишонаҳои студия, матн ва ғайра. Шумо он чизеро, ки мехоҳед, интихоб мекунед ва Kodi пеш аз ҳар яке мепурсад."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32564"
+msgid "Choose your language"
+msgstr "Забони худро интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32565"
+msgid "Madnox and Kodi both change to it. You can choose another one at any time."
+msgstr "Madnox ва Kodi ҳарду ин забонро истифода мебаранд. Шумо метавонед забони дигарро дар вақти дилхоҳ интихоб кунед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32566"
+msgid "Continue"
+msgstr "Давом додан"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32568"
+msgid "Choose from {0} languages. Kodi downloads the one you pick."
+msgstr "Яке аз {0} забонро интихоб кунед. Kodi забони интихобкардаи шуморо зеркашӣ мекунад."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32570"
+msgid "Sets how the date, the clock and the temperature are shown."
+msgstr "Чӣ тавр сана, соат ва ҳароратро нишон медиҳад."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32571"
+msgid "Comfort"
+msgstr "Бароҳат"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32572"
+msgid "Comfort options"
+msgstr "Имкониятҳои бароҳат"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32573"
+msgid "Press OK on each one you want. You can change them at any time in the skin settings."
+msgstr "Ҳар яке аз шумо мехоҳед OK -ро пахш кунед. Шумо метавонед онҳоро дар ҳар вақт дар танзимоти Madnox иваз кунед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32574"
+msgid "Hide spoilers"
+msgstr "Пинҳон кардани спойлерҳо"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32575"
+msgid "Blurs the pictures of episodes you have not watched yet and hides what they are about."
+msgstr "Тасвирҳои эпизодҳоеро, ки шумо ҳанӯз надидаед, хира мекунад ва дар бораи он чизеро пинҳон мекунад."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32576"
+msgid "Less movement"
+msgstr "Ҳаракати камтар"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32577"
+msgid "Fewer and shorter animations on the screen."
+msgstr "Аниматсияҳои камтар ва кӯтоҳтар дар экран."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32579"
+msgid "Movie trailers never start by themselves."
+msgstr "Трейлерҳои филм ҳеҷ гоҳ аз худ оғоз намекунанд."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32580"
+msgid "Choose a screensaver"
+msgstr "Муҳофизати экранро интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32581"
+msgid "It starts when nothing is playing and nobody is using Kodi."
+msgstr "Он вақте оғоз мешавад, ки ҳеҷ чиз бозӣ намекунад ва ҳеҷ кас Kodi-ро истифода намебарад."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32582"
+msgid "Pictures from your library with a clock and the weather. You choose when it starts."
+msgstr "Тасвирҳо аз китобхонаи шумо бо соат ва обу ҳаво. Вақте ки он оғоз меёбад, шумо интихоб мекунед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32584"
+msgid "No screensaver"
+msgstr "Скринсер нест"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32585"
+msgid "The picture stays on the screen."
+msgstr "Тасвир дар экран мемонад."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32586"
+msgid "Start the screensaver after"
+msgstr "Вақт пеш аз оғози экрани экран"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32587"
+msgid "First steps"
+msgstr "Қадамҳои аввалин"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32588"
+msgid "What do you want to set up next?"
+msgstr "Шумо дар оянда чӣ кор кардан мехоҳед?"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32589"
+msgid "Press OK on each one you want. Madnox opens them one by one after the setup."
+msgstr "Ҳар яке аз шумо мехоҳед OK -ро пахш кунед. Madnox пас аз насб онҳоро як ба як мекушояд."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32591"
+msgid "Show Kodi the folders with your video files, and they appear on the home screen."
+msgstr "Ба Kodi ҷузвдонҳоро бо файлҳои видеоии худ нишон диҳед ва онҳо дар экрани асосӣ пайдо мешаванд."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32593"
+msgid "Choose a weather service and your town."
+msgstr "Хадамоти обу ҳаво ва шаҳри худро интихоб кунед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32595"
+msgid "Hides movies and TV shows above an age rating. You choose your own PIN."
+msgstr "Филмҳо ва намоишҳои телевизиониро аз синну солашон боло пинҳон мекунад. Шумо PIN-и худро интихоб мекунед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32596"
+msgid "On the next screen, choose \"{0}\" and pick the folder with your video files. Press Back when you are finished."
+msgstr "Дар экрани навбатӣ, \"{0}\" -ро интихоб кунед ва ҷузвдонро бо файлҳои видеоии худ интихоб кунед. Вақте ки шумо анҷом медиҳед, Бозгаштро пахш кунед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32597"
+msgid "On the next screen, choose a weather service and your location. Press Back when you are finished."
+msgstr "Дар экрани навбатӣ хадамоти обу ҳаво ва макони худро интихоб кунед. Вақте ки шумо анҷом медиҳед, Бозгаштро пахш кунед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32598"
+msgid "Choose your region"
+msgstr "Минтақаи худро интихоб кунед"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32599"
+msgid "The language could not be installed. Please check your internet connection."
+msgstr "Забон насб карда нашуд. Лутфан пайвасти интернети худро санҷед."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32578"
+msgid "No trailers"
+msgstr "Не трейлерҳои филм"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32583"
+msgid "Keep current"
+msgstr "Муҳофизати экрани ҷорӣро нигоҳ доред"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32590"
+msgid "Add your videos"
+msgstr "Видеоҳои худро илова кунед"
