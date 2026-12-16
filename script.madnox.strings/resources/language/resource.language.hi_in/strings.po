@@ -1,0 +1,2962 @@
+# Kodi Media Center language file
+# Addon Name: Madnox Strings
+# Addon id: script.madnox.strings
+# Addon Provider: Kittmaster
+# Ids 32000-32999, same ids as en_gb. Empty msgstr = Kodi shows the English (en_gb) text.
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Last-Translator: kittmaster\n"
+"Language-Team: Hindi (India)\n"
+"Language: hi_IN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32000"
+msgid "Madnox strings add-on is working"
+msgstr "मैडनॉक्स स्ट्रिंग्स ऐड-ऑन काम कर रहा है"
+
+#: /16x9/SkinSettings.xml screensaver.madnox:/resources/lib/ambient.py script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32001"
+msgid "Maintenance"
+msgstr "रख-रखाव"
+
+#: /16x9/Includes_CustomSelect.xml screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32002"
+msgid "Clean up"
+msgstr "साफ़ करो"
+
+#: /16x9/Includes_CustomSelect.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32003"
+msgid "Add-on packages"
+msgstr "ऐड-ऑन पैकेज"
+
+#: /16x9/Includes_CustomSelect.xml screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32004"
+msgid "Cache and temp files"
+msgstr "कैश और अस्थायी फ़ाइलें"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32005"
+msgid "Old thumbnails"
+msgstr "पुराने थंबनेल"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32006"
+msgid "All thumbnails"
+msgstr "सभी थंबनेल"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32007"
+msgid "Clean all"
+msgstr "सब साफ करो"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32008"
+msgid "Automatic"
+msgstr "स्वचालित"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32009"
+msgid "Auto-clean"
+msgstr "स्वतः साफ़"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32010"
+msgid "Off"
+msgstr "बंद"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32011"
+msgid "Every 7 days"
+msgstr "हर 7 दिन में"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32012"
+msgid "Every 14 days"
+msgstr "हर 14 दिन में"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32013"
+msgid "Every 30 days"
+msgstr "हर 30 दिन में"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32014"
+msgid "Package alert size (MB)"
+msgstr "पैकेज अलर्ट का आकार (एमबी)"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32015"
+msgid "Thumbnail alert size (MB)"
+msgstr "थंबनेल अलर्ट आकार (एमबी)"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32016"
+msgid "Notify when over the limit"
+msgstr "सीमा से अधिक होने पर सूचित करें"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32017"
+msgid "Counting..."
+msgstr "गिनती..."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32018"
+msgid "Over the limit"
+msgstr "हद से ज्यादा"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32019"
+msgid "Cleaning..."
+msgstr "सफ़ाई..."
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32020"
+msgid "Freed %s"
+msgstr "मुक्त भंडारण स्थान: %s"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32021"
+msgid "Over the limit: %s. See Skin settings > Advanced > Maintenance"
+msgstr "सीमा से अधिक: %s. Madnox सेटिंग > उन्नत > रखरखाव देखें"
+
+#: script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32022"
+msgid "Delete ALL cached thumbnails (%s)? Kodi fetches the art again as you browse, which can be slow on a big library.[CR][B]This cannot be undone.[/B]"
+msgstr "सभी कैश्ड थंबनेल हटाएं (%s)? जैसे ही आप ब्राउज़ करते हैं, कोडी कला को फिर से ले आता है, जो एक बड़ी लाइब्रेरी में धीमी हो सकती है।[CR][B]इसे पूर्ववत नहीं किया जा सकता।[/B]"
+
+#: /16x9/Includes.xml
+msgctxt "#32023"
+msgid "Cached art Kodi has not shown for 30 days, plus leftover files no longer in the texture database. Art you use stays."
+msgstr "कैश्ड आर्ट कोडी ने 30 दिनों से नहीं दिखाया है, साथ ही बची हुई फ़ाइलें अब टेक्सचर डेटाबेस में नहीं हैं। आपके द्वारा उपयोग की जाने वाली कला बनी रहती है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32024"
+msgid "Every cached image and its database entry. Kodi fetches all art again as you browse."
+msgstr "प्रत्येक कैश्ड छवि और उसकी डेटाबेस प्रविष्टि। जैसे ही आप ब्राउज़ करते हैं कोडी सभी कलाएँ फिर से प्राप्त कर लेता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32025"
+msgid "Add-on packages, cache and old thumbnails in one go. Never all thumbnails."
+msgstr "ऐड-ऑन पैकेज, कैशे और पुराने थंबनेल एक ही बार में। सभी थंबनेल कभी नहीं."
+
+#: /16x9/Includes.xml
+msgctxt "#32026"
+msgid "Nothing is cleaned on its own. Sizes are still checked once a day, 30 seconds after Home opens."
+msgstr "कुछ भी स्वचालित रूप से साफ़ नहीं होता है. होम स्क्रीन खुलने के 30 सेकंड बाद भी आकार की जाँच दिन में एक बार की जाती है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32027"
+msgid "Runs Clean all once the last clean is older than this, 30 seconds after Home opens, never while playing."
+msgstr "पिछली सफाई इससे अधिक पुरानी होने पर, होम स्क्रीन खुलने के 30 सेकंड बाद, प्लेबैक के दौरान कभी नहीं, सब कुछ स्वचालित रूप से साफ़ हो जाता है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32028"
+msgid "Never"
+msgstr "कभी नहीं"
+
+#: /16x9/Includes.xml /16x9/Includes_CustomSelect.xml
+msgctxt "#32029"
+msgid "Last clean"
+msgstr "अंतिम साफ़"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32030"
+msgid "Free disk space: add-on packages, cache and temp files, and cached thumbnails. Sizes, alerts and auto-clean."
+msgstr "निःशुल्क डिस्क स्थान: ऐड-ऑन पैकेज, कैश और अस्थायी फ़ाइलें, और कैश्ड थंबनेल। आकार, अलर्ट और ऑटो-क्लीन।"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32031"
+msgid "Nothing to clean"
+msgstr "साफ़ करने के लिए कुछ भी नहीं"
+
+#: script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32032"
+msgid "Not while something is playing"
+msgstr "तब नहीं जब कुछ चल रहा हो"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32033"
+msgid "Thumbnails"
+msgstr "थंबनेल"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32034"
+msgid "Are you sure?"
+msgstr "क्या आप निश्चित हैं?"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32035"
+msgid "Delete all add-on packages (%s)? Kodi keeps these zips so add-ons can be rolled back to an older version.[CR][B]This cannot be undone.[/B]"
+msgstr "सभी ऐड-ऑन पैकेज हटाएं (%s)? कोडी इन ज़िपों को रखता है ताकि ऐड-ऑन को पुराने संस्करण में वापस लाया जा सके।[CR][B]इसे पूर्ववत नहीं किया जा सकता है।[/B]"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32036"
+msgid "Delete cache and temp files (%s)?[CR][B]This cannot be undone.[/B]"
+msgstr "कैश और अस्थायी फ़ाइलें हटाएं (%s)?[CR][B]इसे पूर्ववत नहीं किया जा सकता.[/B]"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32037"
+msgid "Delete old thumbnails (%s)? Kodi fetches the art again if it is shown.[CR][B]This cannot be undone.[/B]"
+msgstr "पुराने थंबनेल हटाएं (%s)? यदि कला दिखाई जाती है तो कोडी उसे फिर से प्राप्त कर लेता है।[CR][B]इसे पूर्ववत नहीं किया जा सकता।[/B]"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32038"
+msgid "Delete add-on packages, cache and old thumbnails (%s)?[CR][B]This cannot be undone.[/B]"
+msgstr "ऐड-ऑन पैकेज, कैश और पुराने थंबनेल हटाएं (%s)?[CR][B]इसे पूर्ववत नहीं किया जा सकता.[/B]"
+
+#: /16x9/Includes.xml
+msgctxt "#32039"
+msgid "Zips Kodi keeps of every add-on version it installs, so an add-on can be rolled back. Safe to clean: your add-ons keep working."
+msgstr "ज़िप्स कोडी अपने द्वारा इंस्टॉल किए गए प्रत्येक ऐड-ऑन संस्करण को रखता है, इसलिए ऐड-ऑन को वापस रोल किया जा सकता है। साफ करने के लिए सुरक्षित: आपके ऐड-ऑन काम करते रहते हैं।"
+
+#: /16x9/Includes.xml
+msgctxt "#32040"
+msgid "Temporary files Kodi and add-ons make again when they need them. Files in use are skipped."
+msgstr "अस्थायी फ़ाइलें कोडी और ऐड-ऑन आवश्यकता पड़ने पर फिर से बनाते हैं। उपयोग में आने वाली फ़ाइलें छोड़ दी जाती हैं."
+
+#: /16x9/Includes.xml
+msgctxt "#32041"
+msgid "When add-on packages grow past this size, the daily check shows a notification and a red badge on Maintenance (default 250 MB)."
+msgstr "जब ऐड-ऑन पैकेज इस आकार से बड़े हो जाते हैं, तो दैनिक जांच एक अधिसूचना और रखरखाव (डिफ़ॉल्ट 250 एमबी) पर एक लाल बैज दिखाती है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32042"
+msgid "When cached thumbnails grow past this size, the daily check shows a notification and a red badge on Maintenance (default 3000 MB)."
+msgstr "जब कैश्ड थंबनेल इस आकार से बड़े हो जाते हैं, तो दैनिक जांच एक अधिसूचना और रखरखाव (डिफ़ॉल्ट 3000 एमबी) पर एक लाल बैज दिखाती है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32043"
+msgid "In theaters: trailers of films now in cinemas, from TMDb (needs TMDb Helper and YouTube). Your local Trailers folder is always used first."
+msgstr "सिनेमाघरों में: फिल्मों के ट्रेलर अब सिनेमाघरों में, टीएमडीबी से (टीएमडीबी हेल्पर और यूट्यूब की जरूरत है)। आपका स्थानीय ट्रेलर फ़ोल्डर हमेशा पहले उपयोग किया जाता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32044"
+msgid "Upcoming: trailers of films coming soon, from TMDb (needs TMDb Helper and YouTube). Your local Trailers folder is always used first."
+msgstr "आगामी: फिल्मों के ट्रेलर जल्द ही आ रहे हैं, टीएमडीबी से (टीएमडीबी हेल्पर और यूट्यूब की आवश्यकता है)। आपका स्थानीय ट्रेलर फ़ोल्डर हमेशा पहले उपयोग किया जाता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32045"
+msgid "Local: trailers of movies in your own library, topped up with films now in cinemas. Your local Trailers folder is always used first."
+msgstr "स्थानीय: आपकी अपनी लाइब्रेरी में फ़िल्मों के ट्रेलर, अब सिनेमाघरों में फ़िल्मों से सुसज्जित। आपका स्थानीय ट्रेलर फ़ोल्डर हमेशा पहले उपयोग किया जाता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32046"
+msgid "In Theaters (TMDb)"
+msgstr "थिएटरों में (टीएमडीबी)"
+
+#: /16x9/Includes.xml
+msgctxt "#32047"
+msgid "On: the Play button starts the cinema show. Off: Play plays only the movie; start the show from the Cinema mode button in the info dialog."
+msgstr "चालू: प्ले बटन सिनेमा शो शुरू करता है। बंद: प्ले केवल मूवी चलाता है; सूचना संवाद में सिनेमा मोड बटन से शो प्रारंभ करें।"
+
+#: /16x9/Includes.xml
+msgctxt "#32048"
+msgid "Problems that stop the show always show one notification. On: smaller notices too (skipped stages, missing clips)."
+msgstr "शो बंद करने वाली समस्याएँ हमेशा एक अधिसूचना दिखाती हैं। चालू: छोटे नोटिस भी (छोड़ दिए गए चरण, गायब क्लिप)।"
+
+#: /16x9/Includes.xml
+msgctxt "#32049"
+msgid "Plays the film studio's logo from the Brands folder just before the movie, matched on the library studio. No match: the stage is skipped."
+msgstr "मूवी से ठीक पहले ब्रांड्स फ़ोल्डर से फिल्म स्टूडियो का लोगो चलाता है, जिसका मिलान लाइब्रेरी स्टूडियो पर किया जाता है। कोई मुकाबला नहीं: मंच छोड़ दिया गया है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32050"
+msgid "Uses PreShow Experience's content folder for Madnox too; PreShow itself is not changed. Not set: opens PreShow's settings."
+msgstr "मैडनॉक्स के लिए प्रीशो एक्सपीरियंस के कंटेंट फ़ोल्डर का भी उपयोग करता है; प्रीशो स्वयं नहीं बदला गया है। सेट नहीं: प्रीशो की सेटिंग खोलता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32051"
+msgid "Shows a Skip intro / Skip recap button during chapters named intro, opening, recap or previously. Needs files with named chapters."
+msgstr "इंट्रो, ओपनिंग, रिकैप या पहले नाम वाले अध्यायों के दौरान स्किप इंट्रो / स्किप रिकैप बटन दिखाता है। नामित अध्यायों वाली फ़ाइलों की आवश्यकता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32052"
+msgid "On info: shown only after you press Info while it plays."
+msgstr "जानकारी पर: यह आपके द्वारा चलाए जाने के दौरान जानकारी दबाने के बाद ही दिखाया जाता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32053"
+msgid "Persistent: shown whenever the seek bar is up (pause, seek), without pressing Info."
+msgstr "लगातार: जब भी खोज बार ऊपर होता है (रोकें, खोजें), बिना जानकारी दबाए दिखाया जाता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32054"
+msgid "Off: never shown."
+msgstr "बंद: कभी नहीं दिखाया गया."
+
+#: /16x9/Includes.xml
+msgctxt "#32055"
+msgid "Description: the plot under the title."
+msgstr "विवरण: शीर्षक के अंतर्गत कथानक।"
+
+#: /16x9/Includes.xml
+msgctxt "#32056"
+msgid "Cast: the cast instead of the plot."
+msgstr "कास्ट: कथानक के बजाय कास्ट।"
+
+#: /16x9/Includes.xml
+msgctxt "#32057"
+msgid "None: nothing under the title."
+msgstr "कोई नहीं: शीर्षक के अंतर्गत कुछ भी नहीं।"
+
+#: /16x9/Includes.xml
+msgctxt "#32058"
+msgid "Theme colour: buttons and bars use the skin's highlight colour."
+msgstr "थीम रंग: बटन और बार Madnox के हाइलाइट रंग का उपयोग करते हैं।"
+
+#: /16x9/Includes.xml
+msgctxt "#32059"
+msgid "Artwork: the colour is taken from what is playing (fanart or poster)."
+msgstr "कलाकृति: रंग जो चल रहा है उससे लिया जाता है (फैनार्ट या पोस्टर)।"
+
+#: /16x9/Includes.xml
+msgctxt "#32060"
+msgid "Follow global: uses the Modern accent set in Skin settings > Style."
+msgstr "वैश्विक का अनुसरण करें: Madnox सेटिंग्स > शैली में आधुनिक उच्चारण सेट का उपयोग करता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32061"
+msgid "Info: the song's album, artist and year details."
+msgstr "जानकारी: गाने का एल्बम, कलाकार और वर्ष का विवरण।"
+
+#: /16x9/Includes.xml
+msgctxt "#32062"
+msgid "Next: the song that plays next."
+msgstr "अगला: वह गाना जो आगे बजता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32063"
+msgid "Tracks: the next songs in the playlist."
+msgstr "ट्रैक: प्लेलिस्ट में अगले गाने।"
+
+#: /16x9/Includes.xml
+msgctxt "#32064"
+msgid "Description: the album or artist description."
+msgstr "विवरण: एल्बम या कलाकार का विवरण."
+
+#: /16x9/Includes.xml
+msgctxt "#32065"
+msgid "None: no extra panel, only the song and the progress bar."
+msgstr "कोई नहीं: कोई अतिरिक्त पैनल नहीं, केवल गीत और प्रगति पट्टी।"
+
+#: /16x9/Includes.xml
+msgctxt "#32066"
+msgid "Modern info dialog only: up to 6 streaming and rental service logos from TMDb Helper, above the genre chip."
+msgstr "केवल आधुनिक जानकारी संवाद: शैली चिप के ऊपर टीएमडीबी हेल्पर से 6 स्ट्रीमिंग और रेंटल सेवा लोगो तक।"
+
+#: /16x9/Includes.xml
+msgctxt "#32067"
+msgid "Marks the actor's titles you own with an In library badge. Needs Skin settings > Furniture > Show TMDb Helper library status."
+msgstr "आपके स्वामित्व वाले अभिनेता के शीर्षकों को इन लाइब्रेरी बैज के साथ चिह्नित करता है। Madnox सेटिंग्स > फ़र्निचर > लाइब्रेरी स्थिति दिखाएँ TMDb Helper की आवश्यकता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32068"
+msgid "Dims the actor's titles you don't own. Needs Skin settings > Furniture > Show TMDb Helper library status."
+msgstr "अभिनेता के उन शीर्षकों को मंद कर देता है जो आपके पास नहीं हैं। Madnox सेटिंग्स > फ़र्निचर > लाइब्रेरी स्थिति दिखाएँ TMDb Helper की आवश्यकता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32069"
+msgid "Floor: the lit floor strip under the artwork row."
+msgstr "फर्श: कलाकृति पंक्ति के नीचे जली हुई फर्श पट्टी।"
+
+#: /16x9/Includes.xml
+msgctxt "#32070"
+msgid "Reflect: a mirror reflection of the artwork below it."
+msgstr "प्रतिबिंबित करें: इसके नीचे की कलाकृति का दर्पण प्रतिबिंब।"
+
+#: /16x9/Includes.xml
+msgctxt "#32071"
+msgid "Back light (Modern): a soft glow of colour behind the focused artwork."
+msgstr "बैक लाइट (आधुनिक): केंद्रित कलाकृति के पीछे रंग की एक नरम चमक।"
+
+#: /16x9/Includes.xml
+msgctxt "#32072"
+msgid "Prefer banner: uses an item's banner art when it has one, instead of the poster or logo."
+msgstr "बैनर को प्राथमिकता दें: पोस्टर या लोगो के बजाय किसी आइटम की बैनर कला का उपयोग करता है जब उसमें एक हो।"
+
+#: /16x9/Includes.xml
+msgctxt "#32073"
+msgid "Fixed list: the highlight stays in one place and the list moves under it."
+msgstr "निश्चित सूची: हाइलाइट एक स्थान पर रहता है और सूची उसके नीचे चलती रहती है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32074"
+msgid "Big list: bigger rows, so fewer items fit on screen."
+msgstr "बड़ी सूची: बड़ी पंक्तियाँ, इसलिए कम आइटम स्क्रीन पर फिट होते हैं।"
+
+#: /16x9/Includes.xml
+msgctxt "#32075"
+msgid "Open case: while a trailer plays, the case opens to show the disc (needs Video case)."
+msgstr "खुला केस: जब ट्रेलर चलता है, तो डिस्क दिखाने के लिए केस खुलता है (वीडियो केस की आवश्यकता होती है)।"
+
+#: /16x9/Includes.xml
+msgctxt "#32076"
+msgid "Video case: posters sit inside a DVD or Blu-ray style case."
+msgstr "वीडियो केस: पोस्टर डीवीडी या ब्लू-रे स्टाइल केस के अंदर रखे जाते हैं।"
+
+#: /16x9/Includes.xml
+msgctxt "#32077"
+msgid "Album case: album covers sit inside a CD case."
+msgstr "एल्बम केस: एल्बम कवर सीडी केस के अंदर रखे जाते हैं।"
+
+#: /16x9/Includes.xml
+msgctxt "#32078"
+msgid "On: while a video plays, the background shows the fanart with the video on top. Off: only the playing video."
+msgstr "चालू: जब कोई वीडियो चलता है, तो पृष्ठभूमि शीर्ष पर वीडियो के साथ फैनआर्ट दिखाती है। बंद: केवल चल रहा वीडियो।"
+
+#: /16x9/Includes.xml
+msgctxt "#32079"
+msgid "Info delay: how long the info panel waits on an item. Off: right away. Manual: press Up to show it."
+msgstr "सूचना विलंब: सूचना पैनल किसी आइटम पर कितनी देर तक प्रतीक्षा करता है। बंद: तुरंत. मैनुअल: इसे दिखाने के लिए ऊपर दबाएँ।"
+
+#: /16x9/Includes.xml
+msgctxt "#32080"
+msgid "Small icons: smaller tiles, so more items fit on screen."
+msgstr "छोटे आइकन: छोटी टाइलें, इसलिए अधिक आइटम स्क्रीन पर फिट होते हैं।"
+
+#: /16x9/Includes.xml
+msgctxt "#32081"
+msgid "Trailer preview: plays the trailer in a preview window when you rest on an item."
+msgstr "ट्रेलर पूर्वावलोकन: जब आप किसी आइटम पर आराम करते हैं तो पूर्वावलोकन विंडो में ट्रेलर चलाता है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32082"
+msgid "Scale: fills the screen; the edges of the picture may be cut off."
+msgstr "स्केल: स्क्रीन भरता है; चित्र के किनारे काटे जा सकते हैं."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32083"
+msgid "Keep: the whole picture is shown, with bars where it doesn't fill the screen."
+msgstr "रखें: संपूर्ण चित्र दिखाया गया है, उन पट्टियों के साथ जहां यह स्क्रीन को नहीं भरता है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32084"
+msgid "Stretch: fills the screen exactly; the picture may look squashed or stretched."
+msgstr "खिंचाव: स्क्रीन को बिल्कुल भर देता है; चित्र कुचला हुआ या फैला हुआ दिख सकता है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32085"
+msgid "Center: the picture at its own size in the middle of the screen, not scaled."
+msgstr "केंद्र: चित्र स्क्रीन के मध्य में अपने आकार में है, स्केल नहीं किया गया है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32086"
+msgid "Fanart: the artist's fanart."
+msgstr "फ़ैनार्ट: कलाकार का फ़ैनार्ट."
+
+#: /16x9/Includes_CustomSelect.xml script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32087"
+msgid "Extra fanart: rotates through the artist's extra fanart pictures."
+msgstr "एक्स्ट्रा फैनआर्ट: कलाकार के अतिरिक्त फैनआर्ट चित्रों के माध्यम से घूमता है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32088"
+msgid "Artist slideshow: artist pictures from the Artist Slideshow add-on (needs it installed)."
+msgstr "कलाकार स्लाइड शो: कलाकार स्लाइड शो ऐड-ऑन से कलाकार चित्र (इसे स्थापित करने की आवश्यकता है)।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32089"
+msgid "Single image: one picture you pick."
+msgstr "एकल छवि: आपके द्वारा चुनी गई एक तस्वीर।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32090"
+msgid "Multi image: a folder you pick; its pictures take turns."
+msgstr "मल्टी इमेज: आपके द्वारा चुना गया फ़ोल्डर; इसकी तस्वीरें बारी-बारी से आती हैं।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32091"
+msgid "None: a plain background."
+msgstr "कोई नहीं: एक सादा पृष्ठभूमि."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32092"
+msgid "Items without disc art of their own show no disc."
+msgstr "अपनी स्वयं की डिस्क कला के बिना आइटम कोई डिस्क नहीं दिखाते हैं।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32093"
+msgid "Items without disc art of their own show this disc instead."
+msgstr "बिना डिस्क कला वाले आइटम इसके बजाय इस डिस्क को दिखाते हैं।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32094"
+msgid "An animated layer that drifts over the backgrounds, as in the picture on the right."
+msgstr "एक एनिमेटेड परत जो पृष्ठभूमि पर बहती है, जैसा कि दाईं ओर की तस्वीर में है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32095"
+msgid "No animated layer over the backgrounds."
+msgstr "पृष्ठभूमि पर कोई एनिमेटेड परत नहीं."
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32096"
+msgid "The resolution flag reads 4K."
+msgstr "रिज़ॉल्यूशन ध्वज 4K पढ़ता है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32097"
+msgid "The resolution flag reads 2160p, the picture height in pixels."
+msgstr "रिज़ॉल्यूशन ध्वज 2160p पढ़ता है, चित्र की ऊँचाई पिक्सेल में है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32098"
+msgid "Nothing plays when Kodi starts."
+msgstr "कोडी शुरू होने पर कुछ भी नहीं चलता है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32099"
+msgid "Plays the Madnox intro video when Kodi starts."
+msgstr "कोडी शुरू होने पर मैडनॉक्स परिचय वीडियो चलाता है।"
+
+#: /16x9/Includes_CustomSelect.xml
+msgctxt "#32100"
+msgid "Pick your own video (.mp4, .mkv or .avi) to play when Kodi starts."
+msgstr "कोडी शुरू होने पर चलाने के लिए अपना खुद का वीडियो (.mp4, .mkv या .avi) चुनें।"
+
+#: /16x9/Includes.xml
+msgctxt "#32101"
+msgid "On: the background ignores the library's fanart and always uses the fallback below."
+msgstr "चालू: पृष्ठभूमि लाइब्रेरी के फैनआर्ट को अनदेखा करती है और हमेशा नीचे दिए गए फ़ॉलबैक का उपयोग करती है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32102"
+msgid "Rotates through an item's extra fanart pictures, when it has them."
+msgstr "किसी आइटम के अतिरिक्त फैनआर्ट चित्रों के माध्यम से घूमता है, जब उसमें वे होते हैं।"
+
+#: /16x9/Includes.xml
+msgctxt "#32103"
+msgid "The background picture slowly zooms and drifts."
+msgstr "पृष्ठभूमि चित्र धीरे-धीरे ज़ूम करता है और बदलता रहता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32104"
+msgid "Fallback, used when there is no fanart: the Madnox default background."
+msgstr "फ़ॉलबैक, इसका उपयोग तब किया जाता है जब कोई फैनआर्ट न हो: मैडनॉक्स डिफ़ॉल्ट पृष्ठभूमि।"
+
+#: /16x9/Includes.xml
+msgctxt "#32105"
+msgid "Fallback, used when there is no fanart: one picture you pick."
+msgstr "फ़ॉलबैक, इसका उपयोग तब किया जाता है जब कोई फैनआर्ट न हो: आपके द्वारा चुनी गई एक तस्वीर।"
+
+#: /16x9/Includes.xml
+msgctxt "#32106"
+msgid "Fallback, used when there is no fanart: a folder you pick; its pictures take turns."
+msgstr "फ़ॉलबैक, इसका उपयोग तब किया जाता है जब कोई फ़ैनआर्ट न हो: आपके द्वारा चुना गया फ़ोल्डर; इसकी तस्वीरें बारी-बारी से आती हैं।"
+
+#: /16x9/Includes.xml
+msgctxt "#32107"
+msgid "Shows a tilted collage of the posters or covers as the background for these items."
+msgstr "इन वस्तुओं की पृष्ठभूमि के रूप में पोस्टरों या कवरों का झुका हुआ कोलाज दिखाता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32108"
+msgid "The posters or covers in the collage sit in cases."
+msgstr "कोलाज में पोस्टर या कवर केस में रखे गए हैं।"
+
+#: /16x9/Includes.xml
+msgctxt "#32109"
+msgid "The item's fanart shows behind the collage instead of the plain backdrop."
+msgstr "आइटम का फैनआर्ट सादे पृष्ठभूमि के बजाय कोलाज के पीछे दिखता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32110"
+msgid "The side blade with View mode and View options. Off hides it, so nobody else can change the views."
+msgstr "व्यू मोड और व्यू विकल्पों के साथ साइड मेनू। बंद होने पर यह छिपा रहता है, इसलिए कोई अन्य व्यक्ति दृश्य नहीं बदल सकता।"
+
+#: /16x9/Includes.xml
+msgctxt "#32111"
+msgid "On: shown. Off: hidden, so nobody else can open it (kiosk mode)."
+msgstr "चालू: दिखाया गया है. बंद: छिपा हुआ, इसलिए कोई और इसे नहीं खोल सकता (कियोस्क मोड)।"
+
+#: /16x9/Includes.xml
+msgctxt "#32112"
+msgid "Colour media flags and studio logos instead of white ones (installs the colour pack if needed)."
+msgstr "सफेद के बजाय रंगीन मीडिया झंडे और स्टूडियो लोगो (यदि आवश्यक हो तो रंग पैक स्थापित करें)।"
+
+#: /16x9/Includes.xml
+msgctxt "#32113"
+msgid "Shows an HDR or SDR flag for videos."
+msgstr "वीडियो के लिए एचडीआर या एसडीआर ध्वज दिखाता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32114"
+msgid "Shows the video's bit depth (8-bit, 10-bit) as a flag."
+msgstr "वीडियो की बिट गहराई (8-बिट, 10-बिट) को ध्वज के रूप में दिखाता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32115"
+msgid "Shows audio and subtitle languages as country flags (installs the flag pack if needed)."
+msgstr "ऑडियो और उपशीर्षक भाषाओं को देश के झंडे के रूप में दिखाता है (यदि आवश्यक हो तो ध्वज पैक स्थापित करता है)।"
+
+#: /16x9/Includes.xml
+msgctxt "#32116"
+msgid "Shows where a video came from (Blu-ray, DVD, web) as a flag, read from the file name."
+msgstr "दिखाता है कि वीडियो कहां से आया (ब्लू-रे, डीवीडी, वेब) एक ध्वज के रूप में, फ़ाइल नाम से पढ़ें।"
+
+#: /16x9/Includes.xml
+msgctxt "#32117"
+msgid "Blurs the fanart behind the info dialog (needs TMDb Helper)."
+msgstr "सूचना संवाद के पीछे के फ़ैनआर्ट को धुंधला कर देता है (TMDb हेल्पर की आवश्यकता है)।"
+
+#: /16x9/Includes.xml
+msgctxt "#32118"
+msgid "Tints the blurred background with a colour taken from the artwork."
+msgstr "धुंधली पृष्ठभूमि को कलाकृति से लिए गए रंग से रंग देता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32119"
+msgid "Pick the colour laid over the blurred background."
+msgstr "धुंधली पृष्ठभूमि पर रखा रंग चुनें."
+
+#: /16x9/Includes.xml
+msgctxt "#32120"
+msgid "Shows the character art picture when the item has one."
+msgstr "आइटम में एक होने पर चरित्र कला चित्र दिखाता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32121"
+msgid "Image viewer: a soft copy of the photo fills the background."
+msgstr "छवि दर्शक: फोटो की एक सॉफ्ट कॉपी पृष्ठभूमि में भर जाती है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32122"
+msgid "Image viewer: the photo sits in a frame."
+msgstr "छवि दर्शक: फोटो एक फ्रेम में बैठता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32123"
+msgid "Image viewer: a glow in the accent colour around the photo."
+msgstr "छवि दर्शक: फोटो के चारों ओर उच्चारण रंग में एक चमक।"
+
+#: /16x9/Includes.xml
+msgctxt "#32124"
+msgid "Image viewer: a strip of nearby photos along the bottom."
+msgstr "छवि दर्शक: नीचे की ओर पास की तस्वीरों की एक पट्टी।"
+
+#: /16x9/Includes.xml
+msgctxt "#32125"
+msgid "Image viewer: lets you open a grid of all the photos."
+msgstr "छवि दर्शक: आपको सभी फ़ोटो का ग्रिड खोलने देता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32126"
+msgid "Adds a TMDb info button that opens cast, crew, trailers, similar titles and recommendations from TMDb. Needs TMDb Helper."
+msgstr "एक TMDb जानकारी बटन जोड़ता है जो TMDb से कास्ट, क्रू, ट्रेलर, समान शीर्षक और अनुशंसाएँ खोलता है। TMDb हेल्पर की आवश्यकता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32127"
+msgid "On: highlight an actor and press Up to open their TMDb page. Off: Up shows their other titles in your library."
+msgstr "चालू: किसी अभिनेता को हाइलाइट करें और उनका टीएमडीबी पेज खोलने के लिए ऊपर दबाएं। बंद: अप आपकी लाइब्रेरी में उनके अन्य शीर्षक दिखाता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32128"
+msgid "Scrolls the track title, artist and album in large faint text across the background."
+msgstr "ट्रैक शीर्षक, कलाकार और एल्बम को पृष्ठभूमि में बड़े धुंधले पाठ में स्क्रॉल करता है।"
+
+#: /16x9/Includes.xml
+msgctxt "#32129"
+msgid "Opens the full-screen visualisation as soon as music starts playing. This is a Kodi setting."
+msgstr "जैसे ही संगीत बजना शुरू होता है, फ़ुल-स्क्रीन विज़ुअलाइज़ेशन खुल जाता है। यह एक कोडी सेटिंग है."
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32130"
+msgid "%d errors"
+msgstr "%d त्रुटियाँ"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32131"
+msgid "1 error"
+msgstr "1 त्रुटि"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32132"
+msgid "%d warnings"
+msgstr "%d चेतावनियाँ"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32133"
+msgid "1 warning"
+msgstr "1 चेतावनी"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32134"
+msgid "No errors this session"
+msgstr "इस सत्र में कोई त्रुटि नहीं"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32135"
+msgid "This session"
+msgstr "इस सत्र"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32136"
+msgid "Previous session"
+msgstr "पिछला सत्र"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32137"
+msgid "%d lines"
+msgstr "%d पंक्तियाँ"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32138"
+msgid "Debug logging"
+msgstr "डिबग लॉगिंग"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32139"
+msgid "On"
+msgstr "चालू"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32140"
+msgid "Off"
+msgstr "बंद"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32141"
+msgid "Started"
+msgstr "शुरू हुआ"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32142"
+msgid "No log file found"
+msgstr "कोई लॉग फ़ाइल नहीं मिली"
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32143"
+msgid "Notification logging is on. New alerts will be kept here."
+msgstr "अधिसूचना लॉगिंग चालू है. नए अलर्ट यहां रखे जाएंगे."
+
+#: script.skin.madnox:/resources/lib/kodi_log.py
+msgctxt "#32144"
+msgid "Notification logging is off. Pop-ups are no longer kept here."
+msgstr "अधिसूचना लॉगिंग बंद है. पॉप-अप अब यहां नहीं रखे जाते."
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/settings_search.py
+msgctxt "#32145"
+msgid "Search settings"
+msgstr "सेटिंग्स में खोजें"
+
+#: script.skin.madnox:/resources/lib/settings_search.py
+msgctxt "#32146"
+msgid "No settings match \"%s\""
+msgstr "कोई भी सेटिंग \"%s\" से मेल नहीं खाती"
+
+#: script.skin.madnox:/resources/lib/settings_search.py
+msgctxt "#32147"
+msgid "%d settings match \"%s\""
+msgstr "%d सेटिंग्स \"%s\" से मेल खाती हैं"
+
+#: script.skin.madnox:/resources/lib/settings_search.py
+msgctxt "#32148"
+msgid "Hidden until the setting it depends on is turned on"
+msgstr "यह तब तक छिपा रहता है जब तक यह जिस सेटिंग पर निर्भर करता है वह चालू न हो जाए"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32149"
+msgid "Settings history"
+msgstr "सेटिंग्स इतिहास"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32150"
+msgid "Different from default (%d)"
+msgstr "डिफ़ॉल्ट से भिन्न (%d)"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32151"
+msgid "Undo this change"
+msgstr "इस परिवर्तन को पूर्ववत करें"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32152"
+msgid "Undo all %d changes"
+msgstr "सभी %d परिवर्तन पूर्ववत करें"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32153"
+msgid "Go to this setting"
+msgstr "इस सेटिंग पर जाएं"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32154"
+msgid "Reset to default"
+msgstr "डिफ़ॉल्ट पर रीसेट करें"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32155"
+msgid "Clear history"
+msgstr "इतिहास हटाएँ"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32156"
+msgid "No changes recorded yet"
+msgstr "अभी तक कोई परिवर्तन दर्ज नहीं किया गया"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32157"
+msgid "%d settings changed"
+msgstr "%d सेटिंग बदल गई"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32158"
+msgid "(empty)"
+msgstr "(खाली)"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32159"
+msgid "Undone"
+msgstr "पूर्ववत"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32160"
+msgid "Some of these settings need a skin reload. Reload now?"
+msgstr "इनमें से कुछ सेटिंग्स को पुनः लोड करने के लिए Madnox की आवश्यकता है। अभी पुनः लोड करें?"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32161"
+msgid "Everything matches the default settings"
+msgstr "सब कुछ डिफ़ॉल्ट सेटिंग्स से मेल खाता है"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32162"
+msgid "Today"
+msgstr "आज"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32163"
+msgid "Yesterday"
+msgstr "कल"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32164"
+msgid "Clear the whole settings history?"
+msgstr "संपूर्ण सेटिंग इतिहास साफ़ करें?"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32165"
+msgid "Every skin setting you changed, with the time. Undo any change, or compare your settings with the defaults."
+msgstr "समय के साथ आपने प्रत्येक Madnox सेटिंग बदल दी। किसी भी परिवर्तन को पूर्ववत करें, या अपनी सेटिंग्स की तुलना डिफ़ॉल्ट सेटिंग्स से करें।"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32166"
+msgid "Undo"
+msgstr "पूर्ववत करें"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32167"
+msgid "Go to"
+msgstr "पर जाएँ"
+
+#: script.skin.madnox:/resources/lib/settings_history.py
+msgctxt "#32168"
+msgid "Reset"
+msgstr "रीसेट करें"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32169"
+msgid "Library health"
+msgstr "पुस्तकालय स्वास्थ्य"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32170"
+msgid "Checking the library..."
+msgstr "लाइब्रेरी की जाँच की जा रही है..."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32171"
+msgid "No problems found"
+msgstr "कोई समस्या नहीं मिली"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32172"
+msgid "Movies missing a poster"
+msgstr "पोस्टर कला के बिना फिल्में"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32173"
+msgid "Movies missing fanart"
+msgstr "फैनआर्ट के बिना फिल्में"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32174"
+msgid "Movies missing a clear logo"
+msgstr "क्लियरलोगो के बिना फिल्में"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32175"
+msgid "TV shows missing a poster"
+msgstr "बिना पोस्टर वाले टीवी शो"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32176"
+msgid "TV shows missing fanart"
+msgstr "फैनआर्ट के बिना टीवी शो"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32177"
+msgid "TV shows missing a clear logo"
+msgstr "क्लियरलोगो के बिना टीवी शो"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32178"
+msgid "Stale paths"
+msgstr "पुराने फ़ाइल पथ"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32179"
+msgid "Duplicates"
+msgstr "डुप्लिकेट"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32180"
+msgid "Not matched online"
+msgstr "ऑनलाइन मिलान नहीं हुआ"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32181"
+msgid "Movies with no trailer"
+msgstr "बिना ट्रेलर वाली फिल्में"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32182"
+msgid "%d items"
+msgstr "%d प्रविष्टियाँ"
+
+#: /16x9/Includes_Settings.xml script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32183"
+msgid "Scan the video library for missing artwork and trailers, stale paths, duplicates and more. Picks up art and trailers already on disk and repairs links; every fix asks first."
+msgstr "गुम कलाकृति और मूवी ट्रेलर, पुराने पथ, डुप्लिकेट और बहुत कुछ के लिए वीडियो लाइब्रेरी को स्कैन करें। यह कलाकृति और मूवी ट्रेलर जोड़ता है जो पहले से ही डिस्क पर हैं और लिंक की मरम्मत करता है; यह हमेशा कुछ भी बदलने से पहले पूछता है।"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32184"
+msgid "Library folder not reachable right now"
+msgstr "लाइब्रेरी फ़ोल्डर अभी पहुंच योग्य नहीं है"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32185"
+msgid "Artwork on a drive that is not connected"
+msgstr "किसी ड्राइव पर कलाकृति जो कनेक्टेड नहीं है"
+
+#: /16x9/Includes_MediaMenu.xml
+msgctxt "#32186"
+msgid "Hub menus"
+msgstr "हब मेनू"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32187"
+msgid "File on disk (%s): refresh the item to pick it up"
+msgstr "डिस्क पर फ़ाइल (%s): आइटम को लेने के लिए उसे ताज़ा करें"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32188"
+msgid "Pick up %d artwork files from disk"
+msgstr "डिस्क से %d आर्टवर्क फ़ाइलें उठाएँ"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32189"
+msgid "Add %d artwork files that are already on disk to the library? Nothing else changes."
+msgstr "लाइब्रेरी में पहले से ही डिस्क पर मौजूद %d आर्टवर्क फ़ाइलें जोड़ें? और कुछ नहीं बदलता."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32190"
+msgid "%d artwork files picked up"
+msgstr "जोड़ी गई कलाकृति फ़ाइलें: %d"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32191"
+msgid "Files are there, the library does not know them yet"
+msgstr "फ़ाइलें वहाँ हैं, पुस्तकालय अभी तक उन्हें नहीं जानता है"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32192"
+msgid "Files not found"
+msgstr "फ़ाइलें नहीं मिलीं"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32193"
+msgid "Repair stale artwork links"
+msgstr "कलाकृति के पुराने लिंक सुधारें"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32194"
+msgid "Re-point %d links to files found on the NAS and remove %d links to files that no longer exist? Nothing else changes."
+msgstr "NAS पर पाई गई फ़ाइलों के लिए %d लिंक को पुनः इंगित करें और उन फ़ाइलों के लिए %d लिंक हटा दें जो अब मौजूद नहीं हैं? और कुछ नहीं बदलता."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32195"
+msgid "%d artwork links repaired"
+msgstr "%d कलाकृति लिंक की मरम्मत की गई"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32196"
+msgid "Finds the files where your art lives now; removes links that lead nowhere"
+msgstr "वे फ़ाइलें ढूँढ़ता है जहाँ आपकी कला अब रहती है; उन लिंकों को हटा देता है जो कहीं नहीं ले जाते"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32197"
+msgid "This artwork type is not in the library. If the file is on disk, use Pick up art on the right; otherwise add it (StreamWeaver). Select opens the item."
+msgstr "यह कलाकृति प्रकार पुस्तकालय में नहीं है. यदि फ़ाइल डिस्क पर है, तो दाईं ओर पिक अप आर्ट का उपयोग करें; अन्यथा इसे जोड़ें (स्ट्रीमवीवर)। चयन करने से आइटम खुल जाता है।"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32198"
+msgid "Kodi cannot reach this folder right now (away from home, or the NAS is asleep). Nothing to fix when you are on the other network."
+msgstr "कोडी अभी इस फ़ोल्डर तक नहीं पहुंच सकता (घर से दूर, या NAS सो रहा है)। जब आप दूसरे नेटवर्क पर हों तो ठीक करने के लिए कुछ भी नहीं।"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32199"
+msgid "The library points to a file that is gone, usually a renamed folder. Update the library or remove the item. Select opens it."
+msgstr "लाइब्रेरी उस फ़ाइल की ओर इशारा करती है जो गायब हो गई है, आमतौर पर उसका बदला हुआ फ़ोल्डर होता है। लाइब्रेरी को अद्यतन करें या आइटम हटाएँ। चयन करने से यह खुल जाता है।"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32200"
+msgid "Artwork linked to a drive letter that is not connected. Use Repair links on the right."
+msgstr "कलाकृति एक ड्राइव अक्षर से जुड़ी हुई है जो कनेक्ट नहीं है। दाईं ओर मरम्मत लिंक का उपयोग करें।"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32201"
+msgid "The same film or show is in the library twice (same online id, or same title and year). Remove the copy you do not want."
+msgstr "एक ही फिल्म या शो लाइब्रेरी में दो बार है (एक ही ऑनलाइन आईडी, या एक ही शीर्षक और वर्ष)। जो प्रतिलिपि आप नहीं चाहते उसे हटा दें."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32202"
+msgid "No IMDb / TMDb id, so ratings, Where to watch and TMDb extras cannot load. Refresh the item and pick the right match."
+msgstr "कोई IMDb/TMDb आईडी नहीं है, इसलिए रेटिंग, कहां देखें और TMDb अतिरिक्त लोड नहीं हो सकते। आइटम को ताज़ा करें और सही मिलान चुनें।"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32203"
+msgid "No trailer in the library. If a -trailer file is next to the movie now, use Add local on the right; otherwise add one or rescrape."
+msgstr "लाइब्रेरी में कोई मूवी ट्रेलर नहीं है. यदि फिल्म के आगे अब कोई -trailer फ़ाइल है, तो दाईं ओर स्थानीय जोड़ें का उपयोग करें; अन्यथा एक जोड़ें या मूवी को दोबारा स्कैन करें।"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32204"
+msgid "Writes the artwork files found on disk into the library. Asks first; nothing else changes."
+msgstr "डिस्क पर पाई गई कलाकृति फ़ाइलों को लाइब्रेरी में लिखता है। पहले पूछता है; और कुछ नहीं बदलता."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32205"
+msgid "Pick up art (%d)"
+msgstr "कलाकृति जोड़ें (%d)"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32206"
+msgid "Repair links"
+msgstr "लिंक मरम्मत करें"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32207"
+msgid "Support pack"
+msgstr "समर्थन पैक"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32208"
+msgid "Zip the Kodi logs, skin settings, add-on versions and Kodi version into one file you can attach to a forum post. You choose where it is saved."
+msgstr "Kodi लॉग, Madnox सेटिंग्स, ऐड-ऑन संस्करण और Kodi संस्करण को एक फ़ाइल में ज़िप करें जिसे आप फ़ोरम पोस्ट में संलग्न कर सकते हैं। आप चुनें कि इसे कहां सहेजा गया है."
+
+#: script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32209"
+msgid "Choose where to save the support pack"
+msgstr "समर्थन पैक को सहेजने का स्थान चुनें"
+
+#: script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32210"
+msgid "Support pack saved:[CR]%s"
+msgstr "सहायता पैक सहेजा गया:[CR]%s"
+
+#: script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32211"
+msgid "Could not save the support pack."
+msgstr "समर्थन पैक सहेजा नहीं जा सका."
+
+#: script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32212"
+msgid "Building the support pack..."
+msgstr "सहायता पैक का निर्माण..."
+
+#: script.skin.madnox:/resources/lib/support_pack.py
+msgctxt "#32213"
+msgid "Save the support pack here?[CR]%s"
+msgstr "सहायता पैक यहां सहेजें?[CR]%s"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32214"
+msgid "Trailer on disk (%s): pick it up with the button on the right"
+msgstr "मूवी ट्रेलर डिस्क पर मिला (%s): इसे दाईं ओर बटन से जोड़ें"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32215"
+msgid "Add local (%d)"
+msgstr "स्थानीय जोड़ें (%d)"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32216"
+msgid "Add %d trailer files that are already on disk to the library? Nothing else changes."
+msgstr "लाइब्रेरी में पहले से ही डिस्क पर मौजूद %d ट्रेलर फ़ाइलें जोड़ें? और कुछ नहीं बदलता."
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32217"
+msgid "%d trailers picked up"
+msgstr "जोड़े गए मूवी ट्रेलर: %d"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32218"
+msgid "Writes the trailer files found next to the movies into the library. Asks first; nothing else changes."
+msgstr "मूवी के बगल में मिली ट्रेलर फ़ाइलों को लाइब्रेरी में लिखता है। पहले पूछता है; और कुछ नहीं बदलता."
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32219"
+msgid "Status & help"
+msgstr "स्थिति एवं सहायता"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32220"
+msgid "Settings & backup"
+msgstr "सेटिंग्स और बैकअप"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32221"
+msgid "Setup & repair"
+msgstr "सेटअप एवं मरम्मत"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32222"
+msgid "Versions, library and log checks, settings backups, setup re-runs and the master reset. Safest at the top, permanent at the bottom."
+msgstr "संस्करण, लाइब्रेरी और लॉग जांच, सेटिंग्स बैकअप, सेटअप री-रन और मास्टर रीसेट। शीर्ष पर सबसे सुरक्षित, सबसे नीचे स्थायी।"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32223"
+msgid "Restore Madnox skin settings to day 1 out of the box values. Only skin settings change, not scripts or add-ons. This cannot be undone: save a preset first (Manage presets) if you might want your setup back."
+msgstr "Madnox सेटिंग्स को पहली शुरुआत के मानों पर पुनर्स्थापित करें। केवल Madnox सेटिंग्स बदलती हैं, स्क्रिप्ट या ऐड-ऑन नहीं। इसे पूर्ववत नहीं किया जा सकता: यदि आप अपना सेटअप वापस चाहते हैं तो पहले एक प्रीसेट सहेजें (प्रीसेट प्रबंधित करें)।"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32224"
+msgid "Surprise me"
+msgstr "मुझे आश्चर्यचकित करो"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32225"
+msgid "What"
+msgstr "क्या"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32226"
+msgid "Genre"
+msgstr "शैली"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32227"
+msgid "Only unwatched"
+msgstr "केवल वे शीर्षक जो अभी तक नहीं देखे गए हैं"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32228"
+msgid "Ends by"
+msgstr "बाद में समाप्त नहीं हुआ"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32229"
+msgid "Pick for me"
+msgstr "मेरे लिए कुछ चुनें"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32230"
+msgid "Movies"
+msgstr "चलचित्र"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32231"
+msgid "TV shows"
+msgstr "टीवी शो"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32232"
+msgid "Movies and TV shows"
+msgstr "फिल्में और टीवी शो"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32233"
+msgid "Any"
+msgstr "कोई प्राथमिकता नहीं"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32234"
+msgid "Off"
+msgstr "बंद"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32235"
+msgid "On"
+msgstr "चालू"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32236"
+msgid "Play"
+msgstr "खेलना"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32237"
+msgid "Another"
+msgstr "एक और सुझाव"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32238"
+msgid "Info"
+msgstr "जानकारी"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32239"
+msgid "Filters"
+msgstr "फिल्टर"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32240"
+msgid "Ends at %s"
+msgstr "%s पर समाप्त होता है"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32241"
+msgid "Nothing matches these filters."
+msgstr "इन फ़िल्टर से कुछ भी मेल नहीं खाता."
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32242"
+msgid "Nothing fits %s. The shortest match is %s (%s). Show it anyway?"
+msgstr "कुछ भी फिट नहीं बैठता %s. सबसे छोटा मिलान %s (%s) है। फिर भी दिखाओ?"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32243"
+msgid "Under %d min"
+msgstr "%d मिनट से कम"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32244"
+msgid "Next: S%02dE%02d %s"
+msgstr "अगला: एस%02dई%02d %s"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32245"
+msgid "%s left"
+msgstr "%sबाएं"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32246"
+msgid "Random movie or show from your library. Pick what, genre, unwatched only and the time it must end by, then Pick for me."
+msgstr "आपकी लाइब्रेरी से रैंडम मूवी या शो। चुनें कि क्या, शैली, केवल न देखा गया और वह समय जब यह समाप्त होना चाहिए, फिर मेरे लिए चुनें।"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32247"
+msgid "Select to change"
+msgstr "बदलने के लिए चयन करें"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32248"
+msgid "Ends after %s"
+msgstr "%s के बाद समाप्त होता है"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32249"
+msgid "by %s"
+msgstr "%s से बाद में नहीं"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32250"
+msgid "Runtime unknown"
+msgstr "रनटाइम अज्ञात"
+
+#: script.skin.madnox:/resources/lib/surprise_me.py
+msgctxt "#32251"
+msgid "Unwatched"
+msgstr "नहीं देखा गया"
+
+#: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32252"
+msgid "Pinned settings"
+msgstr "पिन की गई सेटिंग्स"
+
+#: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32253"
+msgid "Edit entries"
+msgstr "प्रविष्टियाँ संपादित करें"
+
+#: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32254"
+msgid "Pin limit"
+msgstr "पिन सीमा"
+
+#: /16x9/Includes_SettingsModern.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32255"
+msgid "Nothing pinned yet. Open Search settings (Up from the category list), pick a setting and choose Pin this setting."
+msgstr "अभी तक कुछ भी पिन नहीं किया गया. खोज सेटिंग खोलें (श्रेणी सूची से ऊपर), एक सेटिंग चुनें और इस सेटिंग को पिन करें चुनें।"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32256"
+msgid "Go to setting"
+msgstr "सेटिंग पर जाएं"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32257"
+msgid "Pin this setting"
+msgstr "इस सेटिंग को पिन करें"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32258"
+msgid "Unpin this setting"
+msgstr "इस सेटिंग को अनपिन करें"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32259"
+msgid "All %d pins are in use. Raise the pin limit in Skin settings > Pinned."
+msgstr "सभी %d पिन उपयोग में हैं. स्किन सेटिंग्स > पिन्ड में पिन सीमा बढ़ाएँ।"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32260"
+msgid "Pinned"
+msgstr "पिन किया गया"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32261"
+msgid "Unpinned"
+msgstr "अनपिन किया गया"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32262"
+msgid "On"
+msgstr "चालू"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32263"
+msgid "Off"
+msgstr "बंद"
+
+#: script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32264"
+msgid "Move up"
+msgstr "प्रविष्टि को ऊपर ले जाएँ"
+
+#: /16x9/Includes_SettingsModern.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32265"
+msgid "How many settings stay pinned, 1 to 8. A lower number hides the extra ones, it does not unpin them."
+msgstr "1 से 8 तक कितनी सेटिंग्स पिन रहती हैं। कम संख्या अतिरिक्त सेटिंग्स को छुपाती है, यह उन्हें अनपिन नहीं करती है।"
+
+#: /16x9/Includes_SettingsModern.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32266"
+msgid "Settings you pinned from Settings search. Select flips a switch right here, or jumps to the setting. Edit entries removes or reorders them."
+msgstr "सेटिंग्स खोज से आपके द्वारा पिन की गई सेटिंग्स। चयन यहीं एक स्विच फ़्लिप करता है, या सेटिंग पर चला जाता है। प्रविष्टियाँ संपादित करने से उन्हें हटा दिया जाता है या पुनः व्यवस्थित कर दिया जाता है।"
+
+#: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32267"
+msgid "Nothing pinned yet"
+msgstr "अभी तक कुछ भी पिन नहीं किया गया"
+
+#: /16x9/Includes_MediaMenu.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32268"
+msgid "Manage list"
+msgstr "सूची प्रबंधित करें"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/favourites.py
+msgctxt "#32269"
+msgid "Pinned"
+msgstr "पिन किया गया"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32270"
+msgid "Auto Dim"
+msgstr "ऑटो डिम"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32271"
+msgid "Day"
+msgstr "दिन"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32272"
+msgid "Evening"
+msgstr "शाम"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32273"
+msgid "Night"
+msgstr "रात"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32274"
+msgid "starts at"
+msgstr "से शुरू होता है"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32275"
+msgid "dim"
+msgstr "मद्धिम होना"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32276"
+msgid "warm tint"
+msgstr "गर्म रंग"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32277"
+msgid "Transition"
+msgstr "संक्रमण"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32278"
+msgid "Instant"
+msgstr "तुरंत"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32279"
+msgid "Fade over %d min"
+msgstr "%d मिनट से अधिक फीका"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32280"
+msgid "Low"
+msgstr "नीचा"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32281"
+msgid "Medium"
+msgstr "मध्यम"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32282"
+msgid "High"
+msgstr "ऊँचा"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32283"
+msgid "Off"
+msgstr "बंद"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32284"
+msgid "Preview"
+msgstr "पूर्वावलोकन"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32285"
+msgid "Now"
+msgstr "अभी"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32286"
+msgid "%s: %s dim, warm %s"
+msgstr "%s: मंदता %s, गरमाहट %s"
+
+#: script.skin.madnox:/resources/lib/auto_dim.py
+msgctxt "#32287"
+msgid "Start time"
+msgstr "प्रारंभ समय"
+
+#: /16x9/Includes_SettingsModern.xml
+msgctxt "#32288"
+msgid "Brighter by day, dimmer and warmer in the evening and at night. The skin style never changes, and playing video is never dimmed. Each period runs until the next one starts."
+msgstr "दिन में तेज, शाम और रात में मंद और गर्म। Madnox शैली कभी नहीं बदलती, और वीडियो चलाना कभी मंद नहीं पड़ता। प्रत्येक अवधि अगली अवधि शुरू होने तक चलती है।"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32289"
+msgid "Save current style"
+msgstr "वर्तमान शैली सहेजें"
+
+msgctxt "#32290"
+msgid "Keep your current style switches as a Look you can reapply or share"
+msgstr "अपनी वर्तमान शैली सेटिंग्स को एक विज़ुअल शैली के रूप में सहेजें जिसे आप दोबारा उपयोग कर सकते हैं या साझा कर सकते हैं"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32291"
+msgid "Import a Look file..."
+msgstr "एक शैली फ़ाइल आयात करें..."
+
+msgctxt "#32292"
+msgid "Load a Look .json file that someone shared with you"
+msgstr "एक स्टाइल फ़ाइल (.json) लोड करें जिसे किसी ने आपके साथ साझा किया है"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32293"
+msgid "Name your Look"
+msgstr "आपकी दृश्य शैली का नाम"
+
+msgctxt "#32294"
+msgid "Look saved"
+msgstr "दृश्य शैली सहेजी गई"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32295"
+msgid "Look imported"
+msgstr "दृश्य शैली आयातित थी"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32296"
+msgid "That file is not a Madnox Look"
+msgstr "यह फ़ाइल Madnox विज़ुअल शैली नहीं है"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32297"
+msgid "Apply"
+msgstr "लागू करें"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32298"
+msgid "Share (save to a file)"
+msgstr "साझा करें (फ़ाइल में सहेजें)"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32299"
+msgid "Delete"
+msgstr "हटाएँ"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32300"
+msgid "Look saved to the folder"
+msgstr "दृश्य शैली फ़ोल्डर में सहेजी गई थी"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32301"
+msgid "Could not write the file"
+msgstr "फ़ाइल नहीं लिख सका"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32302"
+msgid "Delete the %s look?"
+msgstr "दृश्य शैली %s हटाएँ?"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32303"
+msgid "Your look, saved %s"
+msgstr "आपकी अपनी दृश्य शैली, सहेजी गई %s"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32304"
+msgid "Choose a folder to save the Look in"
+msgstr "एक फ़ोल्डर चुनें जिसमें दृश्य शैली को सहेजना है"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32305"
+msgid "Choose a Look file"
+msgstr "एक शैली फ़ाइल चुनें"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32306"
+msgid "Look saved as %s.[CR]It is kept inside Madnox and listed under Looks. Also save a copy to a folder you choose, to share it?"
+msgstr "दृश्य शैली %s के रूप में सहेजी गई.[CR]इसे Madnox के अंदर रखा गया है और आपकी अपनी शैलियों के अंतर्गत सूचीबद्ध किया गया है। क्या आप भी एक कॉपी को किसी फ़ोल्डर में सहेजना चाहते हैं ताकि आप इसे साझा कर सकें?"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32307"
+msgid "Selected look"
+msgstr "चयनित दृश्य शैली"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32308"
+msgid "Rename"
+msgstr "नाम बदलें"
+
+msgctxt "#32309"
+msgid "%d Madnox looks, %d of your own"
+msgstr "Madnox शैलियाँ: %d, आपकी अपनी: %d"
+
+msgctxt "#32310"
+msgid "Madnox look"
+msgstr "Madnox दृश्य शैली"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32311"
+msgid "Active"
+msgstr "सक्रिय"
+
+#: script.skin.madnox:/resources/lib/preset_manager.py
+msgctxt "#32312"
+msgid "Active look: %s"
+msgstr "सक्रिय दृश्य शैली: %s"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32313"
+msgid "Pick a look to restyle the whole skin, or save your own."
+msgstr "संपूर्ण इंटरफ़ेस के लिए एक विज़ुअल शैली चुनें, या अपनी स्वयं की सहेजें।"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32314"
+msgid "Madnox looks"
+msgstr "Madnox दृश्य शैलियाँ"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32315"
+msgid "Your looks"
+msgstr "आपकी अपनी दृश्य शैलियाँ"
+
+#: /16x9/Custom_1140_LookManager.xml
+msgctxt "#32316"
+msgid "Nothing saved yet. Use Save current style."
+msgstr "अभी तक कुछ भी नहीं बचाया गया. वर्तमान शैली सहेजें का उपयोग करें."
+
+#: /16x9/Custom_1141_FirstVisitTip.xml
+msgctxt "#32317"
+msgid "First time here"
+msgstr "यहाँ पहली बार"
+
+#: /16x9/Custom_1141_FirstVisitTip.xml
+msgctxt "#32318"
+msgid "Got it"
+msgstr "समझ गया"
+
+#: /16x9/Custom_1141_FirstVisitTip.xml
+msgctxt "#32319"
+msgid "Don't show tips"
+msgstr "युक्तियाँ मत दिखाओ"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32320"
+msgid "First-visit tips"
+msgstr "पहली मुलाकात पर सुझाव"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32321"
+msgid "Show all tips again"
+msgstr "सभी युक्तियाँ पुनः दिखाएँ"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32322"
+msgid "Shows a short tip the first time you open a Madnox screen (Hub, Cinema mode, Looks, Auto Dim, Pinned, Search settings, Library health). Each tip shows once."
+msgstr "जब आप पहली बार मैडनॉक्स स्क्रीन (हब, सिनेमा मोड, लुक्स, ऑटो डिम, पिन्ड, सर्च सेटिंग्स, लाइब्रेरी हेल्थ) खोलते हैं तो एक छोटी टिप दिखाता है। प्रत्येक टिप एक बार दिखाई देती है."
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32323"
+msgid "Clears the list of tips you have seen, so each tip shows again the next time you open its screen."
+msgstr "आपके द्वारा पहले ही देखी गई युक्तियों की सूची हटा देता है, ताकि अगली बार जब आप इसकी स्क्रीन खोलें तो प्रत्येक युक्ति फिर से दिखाई दे।"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32324"
+msgid "Tips will show again"
+msgstr "युक्तियाँ फिर से दिखाई जाएंगी"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32325"
+msgid "Hub menus"
+msgstr "हब मेनू"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32326"
+msgid "• Left and right move between hubs[CR]• Select opens the tile[CR]• Back returns to the Home item you came from"
+msgstr "• हब के बीच बाएँ और दाएँ परिवर्तन[CR]• टाइल खोलने के लिए ओके दबाएँ[CR]• जिस होम स्क्रीन से आप आए हैं उस आइटम पर वापस लौटें"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32327"
+msgid "Cinema mode"
+msgstr "सिनेमा विधा"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32328"
+msgid "• Pick a show style first[CR]• Library health shows what is missing[CR]• Seasonal bumpers switch by date"
+msgstr "• पहले सिनेमा शो के लिए एक शैली चुनें[CR]• लाइब्रेरी की जांच से पता चलता है कि क्या गायब है[CR]• मौसमी क्लिप तिथि के अनुसार बदलती हैं"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32329"
+msgid "Looks"
+msgstr "दृश्य शैलियाँ"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32330"
+msgid "• Madnox looks and your own looks[CR]• Apply changes the style and reloads the skin[CR]• Share saves a file you can give to a friend"
+msgstr "• Madnox शैलियाँ और आपकी अपनी शैलियाँ[CR]• लागू करने से शैली बदल जाती है और इंटरफ़ेस पुनः लोड हो जाता है[CR]• शेयर एक फ़ाइल सहेजता है जिसे आप किसी मित्र को दे सकते हैं"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32331"
+msgid "Auto Dim"
+msgstr "ऑटो डिम"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32332"
+msgid "• Day, Evening and Night each set dim and warmth[CR]• Preview steps through all three[CR]• Playing video is never dimmed"
+msgstr "• दिन, शाम और रात प्रत्येक सेट मंद और गर्म है[CR]• तीनों के माध्यम से चरणों का पूर्वावलोकन करें[CR]• वीडियो चलाना कभी भी मंद नहीं होता है"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32333"
+msgid "Pinned settings"
+msgstr "पिन की गई सेटिंग्स"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32334"
+msgid "• Pin a setting from Search settings[CR]• Pins show on the side blade too[CR]• Switches flip in place"
+msgstr "• सेटिंग्स खोज से एक सेटिंग पिन करें[CR]• पिन की गई सेटिंग्स भी साइड मेनू में दिखाई जाती हैं[CR]• स्विच वहीं बदले जा सकते हैं"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32335"
+msgid "Search settings"
+msgstr "सेटिंग्स में खोजें"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32336"
+msgid "• Type a word like \"trailer\"[CR]• Select jumps to the setting[CR]• Or pin it for later"
+msgstr "• एक शब्द टाइप करें, उदाहरण के लिए \"ट्रेलर\"[CR]• सेटिंग पर जाने के लिए ओके दबाएं[CR]• या इसे बाद के लिए पिन करें"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32337"
+msgid "Library health"
+msgstr "पुस्तकालय स्वास्थ्य"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32338"
+msgid "• Missing art, stale paths and duplicates[CR]• Select opens the item[CR]• Nothing is changed for you"
+msgstr "• गुम कलाकृति, पुराने पथ और डुप्लिकेट[CR]• आइटम खोलने के लिए ओके दबाएँ[CR]• कुछ भी स्वचालित रूप से नहीं बदला जाता है"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32339"
+msgid "Screens"
+msgstr "स्क्रीन"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32340"
+msgid "Library views"
+msgstr "पुस्तकालय दृश्य"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32341"
+msgid "Progress bars"
+msgstr "प्रगति पट्टियाँ"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32342"
+msgid "Info sliders"
+msgstr "जानकारी स्लाइडर्स"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32343"
+msgid "Playback"
+msgstr "प्लेबैक"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32344"
+msgid "Pop-ups & help"
+msgstr "पॉप-अप और सहायता"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32345"
+msgid "Side blade"
+msgstr "पार्श्व मेनू"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32346"
+msgid "Power menu"
+msgstr "शटडाउन मेनू"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32347"
+msgid "Troubleshooting"
+msgstr "समस्या निवारण"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32348"
+msgid "Side blade shortcuts"
+msgstr "साइड मेनू में शॉर्टकट"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32349"
+msgid "Edit side blade shortcuts"
+msgstr "साइड मेनू में शॉर्टकट संपादित करें"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32350"
+msgid "Media flags"
+msgstr "मीडिया झंडे"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32351"
+msgid "Ratings"
+msgstr "रेटिंग"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32352"
+msgid "Disc art"
+msgstr "डिस्क आर्ट"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32353"
+msgid "Image packs"
+msgstr "छवि पैक"
+
+#: /16x9/Includes_MediaFlags.xml /16x9/Includes_ViewsModern.xml
+msgctxt "#32354"
+msgid "of"
+msgstr "का"
+
+#: /16x9/Includes_MediaFlags.xml /16x9/Includes_ViewsModern.xml
+msgctxt "#32355"
+msgid "owned"
+msgstr "आपकी लाइब्रेरी में"
+
+#: /16x9/Includes_MediaFlags.xml /16x9/Includes_ViewsModern.xml
+msgctxt "#32356"
+msgid "Missing:"
+msgstr "गुम:"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/collection_completion.py
+msgctxt "#32357"
+msgid "Collection completion"
+msgstr "फिल्म संग्रह की पूर्णता"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32358"
+msgid "Off"
+msgstr "बंद"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32359"
+msgid "Incomplete sets only"
+msgstr "केवल अधूरा संग्रह"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32360"
+msgid "All sets"
+msgstr "सभी संग्रह"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32361"
+msgid "Check collections now"
+msgstr "अभी मूवी कलेक्शन देखें"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32362"
+msgid "Shows how many films of each movie set you own (2/3 pill + green bar on the poster) and lists the missing ones inside the set. Uses TMDb Helper. Incomplete sets only hides the badge on finished sets."
+msgstr "दिखाता है कि आपके पास प्रत्येक मूवी सेट की कितनी फ़िल्में हैं (2/3 गोली + पोस्टर पर हरी पट्टी) और सेट के अंदर गायब फ़िल्मों की सूची बनाता है। टीएमडीबी हेल्पर का उपयोग करता है। अधूरे सेट केवल तैयार सेट पर बैज छिपाते हैं।"
+
+#: script.skin.madnox:/resources/lib/collection_completion.py
+msgctxt "#32363"
+msgid "Checking collections..."
+msgstr "फ़िल्म संग्रह की जाँच की जा रही है..."
+
+#: script.skin.madnox:/resources/lib/collection_completion.py
+msgctxt "#32364"
+msgid "%d collections checked"
+msgstr "%d मूवी संग्रह की जाँच की गई"
+
+#: script.skin.madnox:/resources/lib/collection_completion.py
+msgctxt "#32365"
+msgid "Needs TMDb Helper"
+msgstr "TMDb हेल्पर की आवश्यकता है"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32366"
+msgid "Checks every movie set against TMDb again. Run it after adding films; it takes a few minutes the first time."
+msgstr "प्रत्येक मूवी सेट को TMDb से दोबारा जांचता है। फ़िल्में जोड़ने के बाद इसे चलाएँ; पहली बार में कुछ मिनट लगते हैं।"
+
+#: script.skin.madnox:/resources/lib/collection_completion.py
+msgctxt "#32367"
+msgid "Collection completion removed"
+msgstr "संग्रह प्रदर्शन हटा दिया गया था"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32368"
+msgid "Movie sets with no TMDb collection"
+msgstr "लाइब्रेरी में संग्रह जो TMDb को नहीं पता"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32369"
+msgid "TMDb does not group these films into a collection: usually an old hand-made set (Media Companion days). Select a set to open or ungroup it; the films stay in your library."
+msgstr "TMDb इन फिल्मों को एक संग्रह में समूहित नहीं करता है: आमतौर पर हाथ से बनाया गया एक पुराना संग्रह। किसी संग्रह को खोलने या हटाने के लिए उसे चुनें; फ़िल्में आपकी लाइब्रेरी में रहती हैं।"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32370"
+msgid "Ungroup all (%d)"
+msgstr "सभी संग्रह विघटित करें (%d)"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32371"
+msgid "Remove %d movie sets? The films stay in the library; only the grouping goes."
+msgstr "%d मूवी सेट हटाएं? फ़िल्में लाइब्रेरी में रहती हैं; केवल समूहीकरण चलता है।"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32372"
+msgid "%d sets removed"
+msgstr "%d संग्रह हटा दिए गए"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32373"
+msgid "Ungroup this set"
+msgstr "इस संग्रह को विघटित करें"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32374"
+msgid "Open set"
+msgstr "संग्रह खोलें"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32375"
+msgid "%d films"
+msgstr "%d फ़िल्में"
+
+#: script.skin.madnox:/resources/lib/library_health.py
+msgctxt "#32376"
+msgid "Removes these sets. The films stay in your library. Asks first."
+msgstr "इन सेटों को हटा देता है. फ़िल्में आपकी लाइब्रेरी में रहती हैं। पहले पूछता है."
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32377"
+msgid "Motion"
+msgstr "एनिमेशन"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32378"
+msgid "Full motion"
+msgstr "सभी एनिमेशन"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32379"
+msgid "Reduced"
+msgstr "कम एनिमेशन"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32380"
+msgid "Still"
+msgstr "कोई एनिमेशन नहीं"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32381"
+msgid "Full: slides, zooms and spins as normal. Reduced: no sliding, zooming or spinning; pop-ups fade in quickly (good for slow devices). Still: nothing moves, screens change instantly."
+msgstr "पूर्ण: सामान्य रूप से स्लाइड, ज़ूम और स्पिन। कम: कोई स्लाइडिंग, ज़ूमिंग या स्पिनिंग नहीं; पॉप-अप जल्दी ख़त्म हो जाते हैं (धीमे उपकरणों के लिए अच्छा)। फिर भी: कुछ भी नहीं हिलता, स्क्रीन तुरंत बदल जाती है।"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/spoiler_guard.py
+msgctxt "#32382"
+msgid "Spoiler guard"
+msgstr "बिगाड़ने वाला रक्षक"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32383"
+msgid "Blur"
+msgstr "धुंधला"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32384"
+msgid "Hide"
+msgstr "छिपाओ"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32385"
+msgid "Hide plots"
+msgstr "कथानक सारांश छिपाएँ"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32386"
+msgid "Hide episode titles"
+msgstr "एपिसोड के शीर्षक छिपाएँ"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32387"
+msgid "Hide ratings"
+msgstr "रेटिंग छिपाएँ"
+
+#: /16x9/Includes_InfoDialogs.xml /16x9/Includes_ViewsVariables.xml
+msgctxt "#32388"
+msgid "Plot hidden until you have watched this episode."
+msgstr "जब तक आपने यह एपिसोड नहीं देखा तब तक कथानक छिपा हुआ था।"
+
+#: /16x9/Includes_InfoDialogs.xml
+msgctxt "#32389"
+msgid "Show anyway"
+msgstr "फिर भी दिखाओ"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32390"
+msgid "Up next"
+msgstr "आगे"
+
+#: script.skin.madnox:/resources/lib/spoiler_guard.py
+msgctxt "#32391"
+msgid "Guarding episodes..."
+msgstr "एपिसोड को बिगाड़ने वालों से बचाना..."
+
+#: script.skin.madnox:/resources/lib/spoiler_guard.py
+msgctxt "#32392"
+msgid "%d episodes guarded"
+msgstr "%d एपिसोड्स स्पॉयलर से सुरक्षित हैं"
+
+#: script.skin.madnox:/resources/lib/spoiler_guard.py
+msgctxt "#32393"
+msgid "Spoiler guard removed"
+msgstr "स्पॉइलर गार्ड हटा दिया गया"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32394"
+msgid "Off: episodes look as normal. Blur: unwatched episodes get a blurred thumbnail. Hide: they show the show's fanart instead. Episodes you have started count as seen, and the next one to watch is marked Up next."
+msgstr "बंद: एपिसोड सामान्य दिखते हैं। धुंधला: न देखे गए एपिसोड को धुंधला थंबनेल मिलता है। छुपाएं: इसके बजाय वे शो का फैनआर्ट दिखाते हैं। आपके द्वारा शुरू किए गए एपिसोड को देखे गए के रूप में गिना जाता है, और देखने के लिए अगला एपिसोड अगले के रूप में चिह्नित किया जाता है।"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32395"
+msgid "Applies to unwatched episodes while Spoiler guard is on. Use Show anyway in an episode's info to reveal just that one."
+msgstr "स्पॉइलर गार्ड चालू होने पर न देखे गए एपिसोड पर लागू होता है। किसी एपिसोड की जानकारी में केवल उसी को प्रकट करने के लिए शो का उपयोग करें।"
+
+#: /16x9/SkinSettings.xml
+msgctxt "#32396"
+msgid "Spoilers"
+msgstr "विफल"
+
+#: /16x9/DialogButtonMenu.xml /16x9/Includes_Kids.xml /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py script.skin.madnox:/resources/lib/showcase.py
+msgctxt "#32397"
+msgid "Kids mode"
+msgstr "बच्चों का मोड"
+
+#: /16x9/Includes_ViewsVariables.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32398"
+msgid "On"
+msgstr "चालू"
+
+msgctxt "#32399"
+msgid "Kids"
+msgstr "बच्चे"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32400"
+msgid "Highest film rating"
+msgstr "फ़िल्मों के लिए उच्चतम आयु रेटिंग"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32401"
+msgid "Highest TV rating"
+msgstr "टीवी शो के लिए उच्चतम आयु रेटिंग"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32402"
+msgid "Unrated items"
+msgstr "आयु रेटिंग के बिना शीर्षक"
+
+#: /16x9/Includes_ViewsVariables.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32403"
+msgid "Hidden"
+msgstr "छिपा हुआ"
+
+#: /16x9/Includes_ViewsVariables.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32404"
+msgid "Shown"
+msgstr "दिखाया गया"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32405"
+msgid "Change PIN"
+msgstr "पिन बदलें"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32406"
+msgid "Choose a 4-digit PIN for Kids mode"
+msgstr "किड्स मोड के लिए 4 अंकों का पिन चुनें"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32407"
+msgid "Enter the PIN again"
+msgstr "पिन दोबारा दर्ज करें"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32408"
+msgid "The PINs don't match"
+msgstr "पिन मेल नहीं खाते"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32409"
+msgid "Enter the Kids mode PIN"
+msgstr "किड्स मोड पिन दर्ज करें"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32410"
+msgid "Wrong PIN"
+msgstr "ग़लत पिन"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32411"
+msgid "PIN changed"
+msgstr "पिन बदल गया"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32412"
+msgid "Shows only films and TV shows at or below the ratings you pick, a short Home menu and no settings. Leaving Kids mode, and opening settings, add-ons or files, asks for the PIN. Forgotten PIN: delete kids.json in userdata/addon_data/script.skin.madnox."
+msgstr "केवल आपके द्वारा चुनी गई रेटिंग पर या उससे नीचे की फ़िल्में और टीवी शो दिखाता है, एक छोटा होम मेनू और कोई सेटिंग नहीं। किड्स मोड छोड़कर, और सेटिंग्स, ऐड-ऑन या फ़ाइलें खोलने पर, पिन मांगा जाता है। भूला हुआ पिन: userdata/addon_data/script.skin.madnox मेंchildren.json को हटाएं।"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32413"
+msgid "Menu items allowed"
+msgstr "अनुमत मेनू आइटम"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32414"
+msgid "Movies, TV shows, Music"
+msgstr "फिल्में, टीवी शो, संगीत"
+
+#: /16x9/Includes_ViewsVariables.xml
+msgctxt "#32415"
+msgid "Movies, TV shows"
+msgstr "फिल्में, टीवी शो"
+
+#: /16x9/Includes_Kids.xml script.skin.madnox:/resources/lib/kids_mode.py script.skin.madnox:/resources/lib/showcase.py
+msgctxt "#32416"
+msgid "Kids mode is on"
+msgstr "किड्स मोड चालू है"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32417"
+msgid "Enter the current PIN"
+msgstr "वर्तमान पिन दर्ज करें"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32418"
+msgid "Films and TV shows rated above this are hidden everywhere while Kids mode is on. Unrated items (home videos, NR) are hidden unless you show them."
+msgstr "इससे अधिक आयु रेटिंग वाली फ़िल्में और टीवी शो किड्स मोड चालू होने पर हर जगह छिपे रहते हैं। आयु रेटिंग के बिना शीर्षक (होम वीडियो, एनआर) तब तक छिपे रहते हैं जब तक आप उन्हें दिखाना नहीं चुनते।"
+
+msgctxt "#32419"
+msgid "Online widgets (TMDb, Trakt) are hidden while Kids mode is on because they cannot be filtered by rating."
+msgstr "किड्स मोड चालू होने पर ऑनलाइन विजेट (टीएमडीबी, ट्रैक्ट) छिपे रहते हैं क्योंकि उन्हें रेटिंग के आधार पर फ़िल्टर नहीं किया जा सकता है।"
+
+#: /16x9/DialogButtonMenu.xml
+msgctxt "#32420"
+msgid "Leave Kids mode"
+msgstr "किड्स मोड छोड़ें"
+
+#: /16x9/SkinSettings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32421"
+msgid "Daily time limit"
+msgstr "दैनिक समय सीमा"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32422"
+msgid "%s left today"
+msgstr "%s आज शेष है"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32423"
+msgid "Time's up for today"
+msgstr "आज का समय खत्म"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32424"
+msgid "Kids mode time limit reached. A parent can add 30 minutes with the PIN."
+msgstr "बच्चों के मोड की समय सीमा पूरी हुई। माता-पिता पिन से 30 मिनट जोड़ सकते हैं।"
+
+#: script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32425"
+msgid "Add 30 minutes"
+msgstr "30 मिनट जोड़ें"
+
+#: /16x9/Includes_Settings.xml script.skin.madnox:/resources/lib/kids_mode.py
+msgctxt "#32426"
+msgid "Watching time while Kids mode is on. When it runs out, playback stops until tomorrow (a parent can add 30 minutes with the PIN)."
+msgstr "बच्चों का मोड चालू रहने पर देखने का समय। समय खत्म होने पर प्लेबैक कल तक रुक जाता है (माता-पिता पिन से 30 मिनट जोड़ सकते हैं)।"
+
+#: /16x9/Includes_Help.xml script.skin.madnox:/resources/lib/help.py
+msgctxt "#32427"
+msgid "Search the guide"
+msgstr "उपयोगकर्ता मार्गदर्शिका में खोजें"
+
+#: /16x9/Custom_1142_Help.xml script.skin.madnox:/resources/lib/help.py
+msgctxt "#32428"
+msgid "Where"
+msgstr "कहाँ"
+
+#: /16x9/Includes_Settings.xml
+msgctxt "#32429"
+msgid "Opens the Madnox user guide: every feature explained, with screenshots and search. Also in the power menu."
+msgstr "मैडनॉक्स उपयोगकर्ता गाइड खोलता है: प्रत्येक सुविधा को स्क्रीनशॉट और खोज के साथ समझाया गया है। पावर मेनू में भी."
+
+#: script.skin.madnox:/resources/lib/setup_wizard.py
+msgctxt "#32430"
+msgid "Open the Madnox user guide now?"
+msgstr "अभी मैडनॉक्स उपयोगकर्ता गाइड खोलें?"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32431"
+msgid "New Moon"
+msgstr "अमावस्या"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32432"
+msgid "Waxing Crescent"
+msgstr "बढ़ता अर्धचंद्र"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32433"
+msgid "First Quarter"
+msgstr "प्रथम चतुर्थांश"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32434"
+msgid "Waxing Gibbous"
+msgstr "बढ़ता चाँद"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32435"
+msgid "Full Moon"
+msgstr "पूर्णिमा"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32436"
+msgid "Waning Gibbous"
+msgstr "घटता चाँद"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32437"
+msgid "Last Quarter"
+msgstr "अंतिम चतुर्थांश"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32438"
+msgid "Waning Crescent"
+msgstr "घटता अर्धचंद्र"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32439"
+msgid "Full {0}"
+msgstr "पूर्णिमा: {0}"
+
+#: screensaver.madnox:/resources/lib/moon_phase.py script.skin.madnox:/resources/lib/moon_phase.py
+msgctxt "#32440"
+msgid "New {0}"
+msgstr "अमावस्या: {0}"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32441"
+msgid "{0} min left"
+msgstr "{0} मिनट शेष"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32442"
+msgid "Released {0} years ago today"
+msgstr "आज से {0} वर्ष पहले जारी किया गया"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32443"
+msgid "Released one year ago today"
+msgstr "आज ही के दिन एक साल पहले रिलीज़ हुई थी"
+
+#: /16x9/screensaver-madnox.xml screensaver.madnox:/resources/skins/default/1080i/screensaver-madnox.xml
+msgctxt "#32444"
+msgid "New episodes"
+msgstr "नए एपिसोड"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32445"
+msgid "Today"
+msgstr "आज"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32446"
+msgid "Tomorrow"
+msgstr "कल"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32447"
+msgid "Night mode"
+msgstr "रात्रि मोड"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32448"
+msgid "until {0}"
+msgstr "{0} तक"
+
+#: /16x9/Includes_Settings.xml  (setup wizard, Widgets step, Piers)
+msgctxt "#32449"
+msgid "Movies and TV shows: recently added and in progress, plus Music and Weather. Your current file is backed up first."
+msgstr "फ़िल्में और टीवी शो: हाल ही में जोड़े गए और प्रगति पर हैं, साथ ही संगीत और मौसम भी। सबसे पहले आपकी वर्तमान फ़ाइल का बैकअप लिया जाता है."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32450"
+msgid "Restore {0} menu items and {1} widgets from Omega?"
+msgstr "Omega से {0} मेनू आइटम और {1} विजेट पुनर्स्थापित करें?"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32451"
+msgid "Your current menus are backed up, then replaced."
+msgstr "आपके वर्तमान मेनू का बैकअप लिया जाता है, फिर बदल दिया जाता है।"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32452"
+msgid "You can also do this later: Skin settings > Advanced."
+msgstr "आप इसे बाद में भी कर सकते हैं: Madnox सेटिंग्स > उन्नत।"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32453"
+msgid "Omega menus restored:"
+msgstr "Omega मेनू बहाल:"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32454"
+msgid "{0} menu items and {1} widgets."
+msgstr "{0} मेनू आइटम और {1} विजेट।"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32455"
+msgid "{0} items could not be restored, see {1}."
+msgstr "{0} आइटम पुनर्स्थापित नहीं किए जा सके, {1} देखें।"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32456"
+msgid "No menus from Omega were found. There is nothing to restore."
+msgstr "Omega से कोई मेनू नहीं मिला. पुनर्स्थापित करने के लिए कुछ भी नहीं है."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32457"
+msgid "The Omega menus could not be read:"
+msgstr "Omega मेनू पढ़ा नहीं जा सका:"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32458"
+msgid "The current menus could not be backed up. Nothing was changed."
+msgstr "वर्तमान मेनू का बैकअप नहीं लिया जा सका. कुछ भी नहीं बदला गया."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32459"
+msgid "The new menus could not be saved. See the Kodi log."
+msgstr "नये मेनू सहेजे नहीं जा सके. Kodi लॉग देखें."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32460"
+msgid "Download the optional extras?"
+msgstr "वैकल्पिक अतिरिक्त डाउनलोड करें?"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32466"
+msgid "Default widgets restored"
+msgstr "डिफ़ॉल्ट विजेट पुनर्स्थापित किए गए"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32467"
+msgid "Replace your current widgets with the Madnox default widgets? Your current file is backed up first."
+msgstr "अपने वर्तमान विजेट को Madnox डिफ़ॉल्ट विजेट से बदलें? सबसे पहले आपकी वर्तमान फ़ाइल का बैकअप लिया जाता है."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32468"
+msgid "The default widgets could not be installed. See the Kodi log."
+msgstr "डिफ़ॉल्ट विजेट स्थापित नहीं किए जा सके. Kodi लॉग देखें."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32469"
+msgid "No widgets are set up yet. Set up the home screen with the Madnox default widgets?"
+msgstr "अभी तक कोई विजेट सेट नहीं किया गया है. होम स्क्रीन को Madnox डिफ़ॉल्ट विजेट के साथ सेट करें?"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32470"
+msgid "Your previous widgets come from an older version. Use the Madnox default widgets now? Your previous file is kept."
+msgstr "आपके पिछले विजेट पुराने संस्करण से आए हैं। अब Madnox डिफ़ॉल्ट विजेट का उपयोग करें? आपकी पिछली फ़ाइल रखी गई है."
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32471"
+msgid "No movie trailer is available for this title."
+msgstr "इस शीर्षक के लिए कोई फ़िल्म ट्रेलर उपलब्ध नहीं है।"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32472"
+msgid "File not found"
+msgstr "फ़ाइल नहीं मिली"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32473"
+msgid "{0} is required by this skin. Please install it and switch it on in the add-on browser."
+msgstr "Madnox द्वारा {0} आवश्यक है। कृपया इसे इंस्टॉल करें और ऐड-ऑन ब्राउज़र में इसे चालू करें।"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32474"
+msgid "A required add-on is missing"
+msgstr "एक आवश्यक ऐड-ऑन गुम है"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32475"
+msgid "Madnox default settings restored"
+msgstr "Madnox डिफ़ॉल्ट सेटिंग्स पुनर्स्थापित की गईं"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32476"
+msgid "Repair complete"
+msgstr "मरम्मत पूर्ण"
+
+#: script.skin.madnox:/resources/lib/texts.py
+msgctxt "#32477"
+msgid "Try again"
+msgstr "पुनः प्रयास करें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32478"
+msgid "PreShow Experience has no content folder set."
+msgstr "PreShow Experience में कोई सामग्री फ़ोल्डर कॉन्फ़िगर नहीं है."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32479"
+msgid "Opening clip for the movie"
+msgstr "फ़िल्म की प्रारंभिक क्लिप"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32480"
+msgid "Clip before the movie trailers"
+msgstr "फ़िल्म के ट्रेलर से पहले की क्लिप"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32481"
+msgid "Clip after the movie trailers"
+msgstr "फ़िल्म के ट्रेलर के बाद की क्लिप"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32482"
+msgid "Snack bar"
+msgstr "स्नैक बार"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32483"
+msgid "Intermission"
+msgstr "मध्यांतर"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32484"
+msgid "Closing clip for the movie"
+msgstr "फ़िल्म की समापन क्लिप"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32485"
+msgid "Please set the content folder for Cinema mode first."
+msgstr "कृपया पहले सिनेमा मोड के लिए सामग्री फ़ोल्डर सेट करें।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32486"
+msgid "The content folder is complete."
+msgstr "सामग्री फ़ोल्डर पूर्ण है."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32487"
+msgid "{0} folders are missing in:"
+msgstr "{0} फ़ोल्डर गायब हैं:"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32488"
+msgid "Create them now?"
+msgstr "उन्हें अभी बनाएं?"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32489"
+msgid "Folders created: {0}, failed: {1}. Nothing was moved. Check whether the drive can be written to."
+msgstr "फ़ोल्डर बनाए गए: {0}, विफल: {1}. कुछ भी स्थानांतरित नहीं किया गया. जांचें कि क्या ड्राइव पर लिखा जा सकता है।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32490"
+msgid "The old folders could not be read completely. Nothing was copied or moved. See the Kodi log."
+msgstr "पुराने फोल्डर को पूरा नहीं पढ़ा जा सका. कुछ भी कॉपी या स्थानांतरित नहीं किया गया. Kodi लॉग देखें."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32491"
+msgid "Old Madnox folders were found: {0}"
+msgstr "पुराने Madnox फ़ोल्डर मिले: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32492"
+msgid "{0} files will be copied and checked. The old folders are then moved to: {1}. Nothing is deleted. Continue?"
+msgstr "{0} फ़ाइलों की प्रतिलिपि बनाई जाएगी और जाँच की जाएगी. फिर पुराने फ़ोल्डरों को यहां ले जाया जाता है: {1}. कुछ भी नहीं हटाया गया है. जारी रखना?"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32493"
+msgid "Move the content"
+msgstr "सामग्री को स्थानांतरित करें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32494"
+msgid "Copying the content..."
+msgstr "सामग्री की प्रतिलिपि बनाई जा रही है..."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32495"
+msgid "Copied: {0}"
+msgstr "कॉपी किया गया: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32496"
+msgid "Already there: {0}"
+msgstr "पहले से ही वहाँ: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32497"
+msgid "Conflicts (both files kept): {0}"
+msgstr "विरोध (दोनों फ़ाइलें रखी गईं): {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32498"
+msgid "Failed: {0}"
+msgstr "विफल: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32499"
+msgid "The old folders were left where they are. See the Kodi log."
+msgstr "पुराने फ़ोल्डर जहाँ थे वहीं छोड़ दिये गये। Kodi लॉग देखें."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32500"
+msgid "Archived: {0}"
+msgstr "संग्रहीत: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32501"
+msgid "Not archived: {0}"
+msgstr "संग्रहीत नहीं: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32502"
+msgid "Searching for sets of clips..."
+msgstr "वीडियो क्लिप के संग्रह खोज रहे हैं..."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32503"
+msgid "All {0} parts"
+msgstr "सभी {0} भाग"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32504"
+msgid "{0} of {1} parts, missing: {2}"
+msgstr "{1} में से {0} भाग, गायब: {2}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32505"
+msgid "No content folder is set"
+msgstr "कोई सामग्री फ़ोल्डर कॉन्फ़िगर नहीं किया गया है"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32506"
+msgid "The content folder cannot be reached: {0}"
+msgstr "सामग्री फ़ोल्डर तक नहीं पहुंचा जा सकता: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32507"
+msgid "{0} clips"
+msgstr "{0} क्लिप"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32508"
+msgid "switched off"
+msgstr "बंद कर दिया"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32509"
+msgid "{0} is switched on, but the folder {1} has no clips"
+msgstr "{0} चालू है, लेकिन फ़ोल्डर {1} में कोई क्लिप नहीं है"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32510"
+msgid "{0}: only {1} clips, so they are repeated often"
+msgstr "{0}: केवल {1} क्लिप, इसलिए उन्हें अक्सर दोहराया जाता है"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32511"
+msgid "Season"
+msgstr "ऋतु"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32512"
+msgid "The season {0} has no clips, so the normal clips are played"
+msgstr "सीज़न {0} में कोई क्लिप नहीं है, इसलिए सामान्य क्लिप चलायी जाती हैं"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32513"
+msgid "Age ratings"
+msgstr "आयु रेटिंग"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32514"
+msgid "Your movies use the age rating {0}, but there is no clip for {0}"
+msgstr "आपकी फ़िल्में आयु रेटिंग {0} का उपयोग करती हैं, लेकिन {0} के लिए कोई क्लिप नहीं है"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32515"
+msgid "{0} logos"
+msgstr "{0} लोगो"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32516"
+msgid "The studio logo is switched on, but there are no logos"
+msgstr "स्टूडियो लोगो चालू है, लेकिन कोई लोगो नहीं है"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32517"
+msgid "Sets of clips"
+msgstr "वीडियो क्लिप का संग्रह"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32518"
+msgid "{0} complete, {1} incomplete"
+msgstr "{0} पूर्ण, {1} अपूर्ण"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32519"
+msgid "The set of clips {0} no longer exists"
+msgstr "वीडियो क्लिप का संग्रह {0} अब मौजूद नहीं है"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32520"
+msgid "{0} per cinema show"
+msgstr "{0} प्रति सिनेमा शो"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32521"
+msgid "Content folder"
+msgstr "सामग्री फ़ोल्डर"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32522"
+msgid "{0} clips, checked in {1} seconds"
+msgstr "{0} क्लिप, {1} सेकंड में चेक किया गया"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32523"
+msgid "Your content folder has no clips yet. Run Check / repair, then add clips."
+msgstr "आपके सामग्री फ़ोल्डर में अभी तक कोई क्लिप नहीं है. जाँच/मरम्मत चलाएँ, फिर क्लिप जोड़ें।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32524"
+msgid "Checking the library..."
+msgstr "लाइब्रेरी की जाँच की जा रही है..."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32525"
+msgid "Press OK to switch it off"
+msgstr "इसे बंद करने के लिए ओके दबाएं"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32526"
+msgid "{0} warnings"
+msgstr "{0} चेतावनियाँ"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32527"
+msgid "Switch this off?"
+msgstr "इसे बंद करें?"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32528"
+msgid "Preparing the cinema program..."
+msgstr "सिनेमा कार्यक्रम की तैयारी..."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32529"
+msgid "Reading the running times..."
+msgstr "वीडियो की अवधि देख रहे हैं..."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32530"
+msgid "Total running time {0}"
+msgstr "कुल चलने का समय {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32531"
+msgid "{0} unknown"
+msgstr "{0} अज्ञात"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32532"
+msgid "Cinema program: {0}"
+msgstr "सिनेमा कार्यक्रम: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32533"
+msgid "Play this cinema program"
+msgstr "इस सिनेमा शो को शुरू करें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32534"
+msgid "Choose again"
+msgstr "फिर से चुनें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32535"
+msgid "Picks new clips and movie trailers"
+msgstr "नई क्लिप और मूवी ट्रेलर चुनता है"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32536"
+msgid "Problem"
+msgstr "समस्या"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32537"
+msgid "No movie trailers could be played (wanted: {0})"
+msgstr "कोई मूवी ट्रेलर नहीं चलाया जा सका (वांछित: {0})"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32538"
+msgid "No content was found in: {0}"
+msgstr "इसमें कोई सामग्री नहीं मिली: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32539"
+msgid "The movie itself could not be started. Nothing was played."
+msgstr "फिल्म ही शुरू नहीं हो सकी. कुछ भी नहीं खेला गया."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32540"
+msgid "The folder is missing: {0}"
+msgstr "फ़ोल्डर गुम है: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32541"
+msgid "The folder is empty: {0}"
+msgstr "फ़ोल्डर खाली है: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32542"
+msgid "No audio information for this movie yet"
+msgstr "इस फ़िल्म के लिए अभी तक कोई ऑडियो जानकारी नहीं है"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32543"
+msgid "No audio clip for {0}"
+msgstr "{0} के लिए कोई ऑडियो क्लिप नहीं"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32544"
+msgid "This movie has no usable age rating: {0}"
+msgstr "इस फ़िल्म की कोई उपयोगी आयु रेटिंग नहीं है: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32545"
+msgid "No age rating clip for {0}"
+msgstr "{0} के लिए कोई आयु रेटिंग क्लिप नहीं"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32546"
+msgid "The library has no film studio for this movie"
+msgstr "इस फ़िल्म के लिए लाइब्रेरी में कोई फ़िल्म स्टूडियो नहीं है"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32547"
+msgid "No studio logo for: {0}"
+msgstr "इसके लिए कोई स्टूडियो लोगो नहीं: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32548"
+msgid "{0} is switched off. Online trailers were skipped."
+msgstr "{0} बंद है. ऑनलाइन ट्रेलरों को छोड़ दिया गया।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32549"
+msgid "{0} is not installed. Online trailers were skipped."
+msgstr "{0} स्थापित नहीं है. ऑनलाइन ट्रेलरों को छोड़ दिया गया।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32550"
+msgid "Main movie"
+msgstr "मुख्य फ़िल्म"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32551"
+msgid "Local library"
+msgstr "स्थानीय पुस्तकालय"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32552"
+msgid "Choose the extras you want"
+msgstr "जो अतिरिक्त आप चाहते हैं उसे चुनें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32553"
+msgid "All extras are already installed."
+msgstr "सभी अतिरिक्त सुविधाएं पहले से ही स्थापित हैं."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32554"
+msgid "Installed extras: {0}"
+msgstr "स्थापित अतिरिक्त: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32555"
+msgid "Not installed: {0}"
+msgstr "स्थापित नहीं: {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32556"
+msgid "Newer versions of TMDb Helper and the studio icons come from two outside sources. Add them to the file manager? {0}"
+msgstr "TMDb Helper के नए संस्करण और स्टूडियो आइकन दो बाहरी स्रोतों से आते हैं। उन्हें फ़ाइल प्रबंधक में जोड़ें? {0}"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32557"
+msgid "Kodi has to be restarted to show the new sources. After that, Madnox helps you with the last step. Close Kodi now?"
+msgstr "नए स्रोत दिखाने के लिए Kodi को पुनः आरंभ करना होगा। उसके बाद, Madnox अंतिम चरण में आपकी सहायता करता है। अब Kodi बंद करें?"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32558"
+msgid "Install the two outside repositories now? Kodi then keeps TMDb Helper and the studio icons up to date."
+msgstr "अभी दो बाहरी रिपॉजिटरी स्थापित करें? Kodi फिर TMDb Helper और स्टूडियो आइकन को अद्यतित रखता है।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32559"
+msgid "Kodi has to allow this first. On the next screen, switch on \"{0}\" and set \"{1}\" to \"{2}\". Then go back."
+msgstr "Kodi को पहले इसकी अनुमति देनी होगी। अगली स्क्रीन पर, \"{0}\" पर स्विच करें और \"{1}\" को \"{2}\" पर सेट करें। फिर वापस जाओ."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32560"
+msgid "In the next window, open {0} and choose the file {1}"
+msgstr "अगली विंडो में, {0} खोलें और फ़ाइल {1} चुनें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32561"
+msgid "Finished. Kodi now checks the new repositories for updates."
+msgstr "खत्म। Kodi अब अपडेट के लिए नई रिपॉजिटरी की जाँच करता है।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32562"
+msgid "Not everything was installed. You can do this again later: Skin settings > Advanced > Optional extras."
+msgstr "सब कुछ स्थापित नहीं किया गया था. आप इसे बाद में फिर से कर सकते हैं: Madnox सेटिंग्स > उन्नत > वैकल्पिक अतिरिक्त।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32563"
+msgid "Flags, studio icons, lyrics and more. You choose what you want, and Kodi asks before each one."
+msgstr "झंडे, स्टूडियो आइकन, गीत और बहुत कुछ। आप जो चाहते हैं उसे चुनते हैं, और प्रत्येक से पहले Kodi पूछते हैं।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32564"
+msgid "Choose your language"
+msgstr "अपनी भाषा चुनें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32565"
+msgid "Madnox and Kodi both change to it. You can choose another one at any time."
+msgstr "Madnox और Kodi दोनों इस भाषा का उपयोग करेंगे। आप किसी भी समय दूसरी भाषा चुन सकते हैं."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32566"
+msgid "Continue"
+msgstr "जारी रखें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32568"
+msgid "Choose from {0} languages. Kodi downloads the one you pick."
+msgstr "{0} भाषाओं में से एक चुनें। Kodi आपके द्वारा चुनी गई भाषा को डाउनलोड करता है।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32570"
+msgid "Sets how the date, the clock and the temperature are shown."
+msgstr "यह निर्धारित करता है कि दिनांक, घड़ी और तापमान कैसे दिखाए जाएंगे।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32571"
+msgid "Comfort"
+msgstr "आराम"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32572"
+msgid "Comfort options"
+msgstr "आरामदायक विकल्प"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32573"
+msgid "Press OK on each one you want. You can change them at any time in the skin settings."
+msgstr "आप जो भी चाहते हैं उस पर ओके दबाएं। आप उन्हें किसी भी समय Madnox सेटिंग में बदल सकते हैं।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32574"
+msgid "Hide spoilers"
+msgstr "बिगाड़ने वालों को छिपाएँ"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32575"
+msgid "Blurs the pictures of episodes you have not watched yet and hides what they are about."
+msgstr "उन एपिसोडों की तस्वीरें धुंधली कर देता है जिन्हें आपने अभी तक नहीं देखा है और वे किस बारे में हैं उसे छुपाता है।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32576"
+msgid "Less movement"
+msgstr "कम गति"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32577"
+msgid "Fewer and shorter animations on the screen."
+msgstr "स्क्रीन पर कम और छोटे एनिमेशन।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32579"
+msgid "Movie trailers never start by themselves."
+msgstr "मूवी ट्रेलर कभी भी अपने आप शुरू नहीं होते।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32580"
+msgid "Choose a screensaver"
+msgstr "एक स्क्रीनसेवर चुनें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32581"
+msgid "It starts when nothing is playing and nobody is using Kodi."
+msgstr "यह तब शुरू होता है जब कुछ भी नहीं चल रहा होता है और कोई भी Kodi का उपयोग नहीं कर रहा होता है।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32582"
+msgid "Pictures from your library with a clock and the weather. You choose when it starts."
+msgstr "आपकी लाइब्रेरी से घड़ी और मौसम के चित्र। आप चुनें कि यह कब प्रारंभ हो."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32584"
+msgid "No screensaver"
+msgstr "कोई स्क्रीनसेवर नहीं"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32585"
+msgid "The picture stays on the screen."
+msgstr "चित्र स्क्रीन पर रहता है."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32586"
+msgid "Start the screensaver after"
+msgstr "स्क्रीनसेवर प्रारंभ होने से पहले का समय"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32587"
+msgid "First steps"
+msgstr "पहला कदम"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32588"
+msgid "What do you want to set up next?"
+msgstr "आप आगे क्या स्थापित करना चाहते हैं?"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32589"
+msgid "Press OK on each one you want. Madnox opens them one by one after the setup."
+msgstr "आप जो भी चाहते हैं उस पर ओके दबाएं। Madnox सेटअप के बाद उन्हें एक-एक करके खोलता है।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32591"
+msgid "Show Kodi the folders with your video files, and they appear on the home screen."
+msgstr "अपनी वीडियो फ़ाइलों के साथ Kodi फ़ोल्डर दिखाएं, और वे होम स्क्रीन पर दिखाई देंगे।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32593"
+msgid "Choose a weather service and your town."
+msgstr "एक मौसम सेवा और अपना शहर चुनें।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32595"
+msgid "Hides movies and TV shows above an age rating. You choose your own PIN."
+msgstr "आयु रेटिंग से ऊपर की फ़िल्में और टीवी शो छुपाता है। आप अपना खुद का पिन चुनें."
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32596"
+msgid "On the next screen, choose \"{0}\" and pick the folder with your video files. Press Back when you are finished."
+msgstr "अगली स्क्रीन पर, \"{0}\" चुनें और अपनी वीडियो फ़ाइलों वाला फ़ोल्डर चुनें। जब आपका काम पूरा हो जाए तो वापस दबाएँ।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32597"
+msgid "On the next screen, choose a weather service and your location. Press Back when you are finished."
+msgstr "अगली स्क्रीन पर, मौसम सेवा और अपना स्थान चुनें। जब आपका काम पूरा हो जाए तो वापस दबाएँ।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32598"
+msgid "Choose your region"
+msgstr "अपना क्षेत्र चुनें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32599"
+msgid "The language could not be installed. Please check your internet connection."
+msgstr "भाषा स्थापित नहीं की जा सकी. कृपया अपने इंटरनेट कनेक्शन की जाँच करें।"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32578"
+msgid "No trailers"
+msgstr "कोई फ़िल्म ट्रेलर नहीं"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32583"
+msgid "Keep current"
+msgstr "वर्तमान स्क्रीनसेवर रखें"
+
+#: script.skin.madnox:/resources/lib/madnox_cinema.py
+msgctxt "#32590"
+msgid "Add your videos"
+msgstr "अपने वीडियो जोड़ें"
