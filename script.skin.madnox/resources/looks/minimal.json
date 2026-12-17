@@ -1,0 +1,333 @@
+{
+ "format": "madnox-look",
+ "version": 1,
+ "order": 4,
+ "name": 31806,
+ "description": 31807,
+ "settings": {
+  "View50Modern": [
+   "bool",
+   "true"
+  ],
+  "View51Modern": [
+   "bool",
+   "true"
+  ],
+  "View53Modern": [
+   "bool",
+   "true"
+  ],
+  "View54Modern": [
+   "bool",
+   "true"
+  ],
+  "View55Modern": [
+   "bool",
+   "true"
+  ],
+  "View56Modern": [
+   "bool",
+   "true"
+  ],
+  "View57Modern": [
+   "bool",
+   "true"
+  ],
+  "View58Modern": [
+   "bool",
+   "true"
+  ],
+  "View500Modern": [
+   "bool",
+   "true"
+  ],
+  "View501Modern": [
+   "bool",
+   "true"
+  ],
+  "View502Modern": [
+   "bool",
+   "true"
+  ],
+  "View503Modern": [
+   "bool",
+   "true"
+  ],
+  "View504Modern": [
+   "bool",
+   "true"
+  ],
+  "View505Modern": [
+   "bool",
+   "true"
+  ],
+  "View506Modern": [
+   "bool",
+   "true"
+  ],
+  "View507Modern": [
+   "bool",
+   "true"
+  ],
+  "View508Modern": [
+   "bool",
+   "true"
+  ],
+  "View509Modern": [
+   "bool",
+   "true"
+  ],
+  "View510Modern": [
+   "bool",
+   "true"
+  ],
+  "View511Modern": [
+   "bool",
+   "true"
+  ],
+  "View512Modern": [
+   "bool",
+   "true"
+  ],
+  "View520Modern": [
+   "bool",
+   "true"
+  ],
+  "View521Modern": [
+   "bool",
+   "true"
+  ],
+  "View522Modern": [
+   "bool",
+   "true"
+  ],
+  "View523Modern": [
+   "bool",
+   "true"
+  ],
+  "View524Modern": [
+   "bool",
+   "true"
+  ],
+  "View530Modern": [
+   "bool",
+   "true"
+  ],
+  "View531Modern": [
+   "bool",
+   "true"
+  ],
+  "View532Modern": [
+   "bool",
+   "true"
+  ],
+  "View533Modern": [
+   "bool",
+   "true"
+  ],
+  "View540Modern": [
+   "bool",
+   "true"
+  ],
+  "View541Modern": [
+   "bool",
+   "true"
+  ],
+  "View542Modern": [
+   "bool",
+   "true"
+  ],
+  "View543Modern": [
+   "bool",
+   "true"
+  ],
+  "InfoDialogModern": [
+   "bool",
+   "true"
+  ],
+  "ColorPickerModern": [
+   "bool",
+   "true"
+  ],
+  "VideoOSDModern": [
+   "bool",
+   "true"
+  ],
+  "SettingsModern": [
+   "bool",
+   "true"
+  ],
+  "MainMenuModern": [
+   "bool",
+   "true"
+  ],
+  "PVRModern": [
+   "bool",
+   "true"
+  ],
+  "ChromeModern": [
+   "bool",
+   "true"
+  ],
+  "ColorPickerModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "MainMenuModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View500ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View501ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View502ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View503ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View504ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View505ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View506ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View507ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View508ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View509ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View50ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View510ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View511ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View512ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View51ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View520ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View521ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View522ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View523ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View524ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View530ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View531ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View532ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View533ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View53ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View540ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View541ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View542ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View543ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View54ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View55ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View56ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View57ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "View58ModernNoBackLight": [
+   "bool",
+   "true"
+  ],
+  "BlurEnabled": [
+   "bool",
+   "false"
+  ],
+  "GalleryGlow": [
+   "bool",
+   "false"
+  ],
+  "GalleryNoFilmstrip": [
+   "bool",
+   "true"
+  ],
+  "SettingsModernNoStatus": [
+   "bool",
+   "true"
+  ]
+ }
+}
