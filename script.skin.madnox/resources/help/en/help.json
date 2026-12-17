@@ -1,0 +1,1018 @@
+{
+ "language": "en",
+ "built": "2026-12-16 07:47",
+ "chapters": [
+  {
+   "id": "welcome",
+   "title": "Welcome",
+   "number": "1",
+   "intro": "Welcome to Madnox 4, a skin for Kodi that turns your library into something that feels like a cinema. This guide explains every screen and every setting, chapter by chapter.",
+   "lanes": "both",
+   "kids": "show",
+   "stub": false,
+   "sections": [
+    {
+     "title": "What Madnox is",
+     "image": "welcome_home.jpg",
+     "where": "everywhere",
+     "text": "Madnox changes how Kodi looks and adds features Kodi does not have on its own:[CR]•  Three Home styles, 48 library views and info screens with ratings, cast and artwork[CR]•  [B]Cinema mode[/B], which plays trailers and bumpers before a film like a real cinema[CR]•  [B]Looks[/B], [B]Auto Dim[/B], fonts and colors to make the skin your own[CR]•  [B]Kids mode[/B], [B]Spoiler guard[/B] and [B]Collection completion[/B] for the whole family[CR]•  Built-in tools: [B]Library health[/B], a [B]Kodi log[/B] viewer and a [B]Support pack[/B]",
+     "plain": "What Madnox is Madnox changes how Kodi looks and adds features Kodi does not have on its own: Three Home styles, 48 library views and info screens with ratings, cast and artwork Cinema mode , which plays trailers and bumpers before a film like a real cinema Looks , Auto Dim , fonts and colors to make the skin your own Kids mode , Spoiler guard and Collection completion for the whole family Built-in tools: Library health , a Kodi log viewer and a Support pack"
+    },
+    {
+     "title": "Classic and Modern",
+     "image": "welcome_classic_modern.jpg",
+     "where": "Skin settings > Style",
+     "text": "Every screen comes in two styles. [B]Classic[/B] is the original Madnox look, kept exactly as it was. [B]Modern[/B] uses glass panels, cleaner menus, switches and more information on screen.[CR][CR]One switch, [B]Modern style: everything[/B], changes the whole skin. Below it is a switch per area (original views, Home menu, info dialogs, color picker, player OSD, system, settings and dialogs, Live TV and radio, top bar), so you can mix the two. Each library view can also be switched on its own from its View options.",
+     "plain": "Classic and Modern Every screen comes in two styles. Classic is the original Madnox look, kept exactly as it was. Modern uses glass panels, cleaner menus, switches and more information on screen. One switch, Modern style: everything , changes the whole skin. Below it is a switch per area (original views, Home menu, info dialogs, color picker, player OSD, system, settings and dialogs, Live TV and radio, top bar), so you can mix the two. Each library view can also be switched on its own from its View options."
+    },
+    {
+     "title": "Kodi 21 and Kodi 22",
+     "image": "welcome_versions.jpg",
+     "where": "Skin settings > Advanced > Madnox Addons Versions",
+     "text": "Madnox 4 comes in two versions with the same features:[CR]•  [B]Kodi 22 (Piers)[/B]: skin version 22.40.xx, uses Skin Shortcuts 3 for the menu editor[CR]•  [B]Kodi 21 (Omega)[/B]: skin version 21.40.xx, uses the classic Skin Shortcuts menu editor[CR][CR]Where the two differ, this guide says so with a \"Kodi 22 only\" or \"Kodi 21 only\" note.",
+     "plain": "Kodi 21 and Kodi 22 Madnox 4 comes in two versions with the same features: Kodi 22 (Piers) : skin version 22.40.xx, uses Skin Shortcuts 3 for the menu editor Kodi 21 (Omega) : skin version 21.40.xx, uses the classic Skin Shortcuts menu editor Where the two differ, this guide says so with a \"Kodi 22 only\" or \"Kodi 21 only\" note."
+    },
+    {
+     "title": "How to use this guide",
+     "image": "welcome_help.jpg",
+     "where": "Skin settings > Help, the power menu > Help, or Skin settings > Advanced > Help",
+     "text": "•  Each chapter has a few sections; each section shows a screenshot and the [B]Where[/B] line tells you how to get there.[CR]•  In the Help window, choose a chapter on the left to see its sections, and press [B]Right[/B] to scroll the text.[CR]•  [B]Search the guide[/B] finds any section by a word in it, for example \"trailer\" or \"PIN\".[CR]•  The same guide is available as a PDF for reading on a phone or printing.",
+     "plain": "How to use this guide Each chapter has a few sections; each section shows a screenshot and the Where line tells you how to get there. In the Help window, choose a chapter on the left to see its sections, and press Right to scroll the text. Search the guide finds any section by a word in it, for example \"trailer\" or \"PIN\". The same guide is available as a PDF for reading on a phone or printing."
+    }
+   ]
+  },
+  {
+   "id": "firstrun",
+   "title": "First run",
+   "number": "2",
+   "intro": "The first time Madnox starts, a setup wizard walks you through the important choices. Nothing changes until you press [B]Finish[/B], and you can run it again at any time.",
+   "lanes": "both",
+   "kids": "hide",
+   "stub": false,
+   "sections": [
+    {
+     "title": "The setup wizard",
+     "image": "firstrun_wizard.jpg",
+     "where": "first start, or Skin settings > Advanced > Run setup wizard",
+     "text": "The wizard has a rail of steps on the left. [B]Back[/B] and [B]Skip[/B] move between them.[CR]•  [B]Language[/B]: choose the language and region for Madnox and Kodi. Kodi downloads the language, the screen reloads and the wizard carries on.[CR]•  [B]Welcome[/B]: [B]Get started[/B] applies the recommended Madnox setup, [B]Keep my settings[/B] changes only what you pick, [B]Restore Madnox defaults[/B] resets every skin setting first.[CR]•  [B]Style[/B]: pick a Look (next section).[CR]•  [B]Home[/B]: pick a Home style.[CR]•  [B]Startup[/B]: an [B]Intro video[/B], the [B]Startup logo[/B], or [B]Straight to Home[/B].[[tools]][CR]•  [B]Menus[/B] and [B]Widgets[/B] (Kodi 22 only): bring over your old menus or start with the Madnox rows.[[/lane]][CR]•  [B]Comfort[/B]: switches for hiding spoilers, less movement and no trailers.[CR]•  [B]Screensaver[/B]: use Madnox Ambient and choose after how many minutes it starts, keep the current one, or switch it off.[[tools]][CR]•  [B]Extras[/B]: flags, studio icons, genre art, lyrics and more. Tick what you want; Kodi asks before each one.[[/lane]][CR]•  [B]First steps[/B]: tick what to set up next (add your videos, the weather, Kids mode); after Finish they open one by one.[CR]•  [B]Import[/B]: only shown when settings from another skin are found.[CR][CR]At the end, [B]Finish[/B] applies everything with one reload and offers to open this guide.",
+     "plain": "The setup wizard The wizard has a rail of steps on the left. Back and Skip move between them. Language : choose the language and region for Madnox and Kodi. Kodi downloads the language, the screen reloads and the wizard carries on. Welcome : Get started applies the recommended Madnox setup, Keep my settings changes only what you pick, Restore Madnox defaults resets every skin setting first. Style : pick a Look (next section). Home : pick a Home style. Startup : an Intro video , the Startup logo , or Straight to Home . Menus and Widgets (Kodi 22 only): bring over your old menus or start with the Madnox rows. Comfort : switches for hiding spoilers, less movement and no trailers. Screensaver : use Madnox Ambient and choose after how many minutes it starts, keep the current one, or switch it off. Extras : flags, studio icons, genre art, lyrics and more. Tick what you want; Kodi asks before each one. First steps : tick what to set up next (add your videos, the weather, Kids mode); after Finish they open one by one. Import : only shown when settings from another skin are found. At the end, Finish applies everything with one reload and offers to open this guide."
+    },
+    {
+     "title": "Picking a Look",
+     "image": "firstrun_look.jpg",
+     "where": "setup wizard > Style",
+     "text": "A Look sets colors, fonts and Classic or Modern in one go. Choose [B]Classic[/B], [B]Modern[/B], [B]Cinematic[/B] or [B]Minimal[/B], each with a preview. Change it any time in Skin settings > Style > Looks (see the Style and Looks chapter).",
+     "plain": "Picking a Look A Look sets colors, fonts and Classic or Modern in one go. Choose Classic , Modern , Cinematic or Minimal , each with a preview. Change it any time in Skin settings > Style > Looks (see the Style and Looks chapter)."
+    },
+    {
+     "title": "Picking a Home style",
+     "image": "firstrun_home.jpg",
+     "where": "setup wizard > Home",
+     "text": "•  [B]Classic[/B]: the original Madnox menu with widget rows.[CR]•  [B]Spotlight[/B]: a big title for the focused item with a rail of widgets.[CR]•  [B]Hub Home[/B]: your menu items as a grid of large tiles, submenu below.[CR][CR]Change it any time in Skin settings > Style > Home menu (see the Home chapter).",
+     "plain": "Picking a Home style Classic : the original Madnox menu with widget rows. Spotlight : a big title for the focused item with a rail of widgets. Hub Home : your menu items as a grid of large tiles, submenu below. Change it any time in Skin settings > Style > Home menu (see the Home chapter)."
+    },
+    {
+     "title": "Import from another skin",
+     "image": "firstrun_import.jpg",
+     "where": "setup wizard > Import, or Skin settings > Advanced > Import from another skin",
+     "text": "If you used [B]Arctic Fuse 3[/B], [B]Arctic Zephyr Mod[/B] or [B]Aeon Tajo[/B], Madnox can copy your highlight color and the switches that match. After Finish you pick the skin and tick each change first; your current setup is saved as the Presets auto-backup, so it can be undone.",
+     "plain": "Import from another skin If you used Arctic Fuse 3 , Arctic Zephyr Mod or Aeon Tajo , Madnox can copy your highlight color and the switches that match. After Finish you pick the skin and tick each change first; your current setup is saved as the Presets auto-backup, so it can be undone."
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": "Home",
+   "number": "3",
+   "intro": "Home is where every session starts: the main menu, the widget rows for the focused menu item, the top bar with the clock and weather, and the shortcut and power row. Madnox has three Home styles; everything else in this chapter works in all three.",
+   "lanes": "both",
+   "kids": "show",
+   "stub": false,
+   "sections": [
+    {
+     "title": "Home styles",
+     "image": "home_spotlight.jpg",
+     "where": "Skin settings > Style > Home menu",
+     "text": "Pick one of three styles. You can change it at any time; the skin reloads to switch.[CR][CR][B][COLOR {ACCENT}]Classic[/COLOR][/B][CR]The original Madnox Home: the main menu with the widget rows of the focused item above it.[CR][CR][B][COLOR {ACCENT}]Spotlight[/COLOR][/B][CR]A large section title with library counts, the submenu under the title and a slim menu rail. [B]Up[/B] from the menu opens the submenu shown above it; [B]Down[/B] goes to the shortcut and power row.[CR][CR][B][COLOR {ACCENT}]Hub Home[/COLOR][/B][CR]Your menu items as large tiles in two rows that scroll sideways, with the next column peeking in on the right. The focused tile's submenu shows as pills next to it: above the tiles for a top-row tile, below them for a bottom-row tile. [B]Back[/B] on a tile jumps to its pills; [B]Back[/B] again returns to the tile. Tiles with a playlist background show art from that playlist.[CR][CR]The same choice is a step in the setup wizard, and the side menu has a [B]Home style[/B] switch.",
+     "plain": "Home styles Pick one of three styles. You can change it at any time; the skin reloads to switch. Classic The original Madnox Home: the main menu with the widget rows of the focused item above it. Spotlight A large section title with library counts, the submenu under the title and a slim menu rail. Up from the menu opens the submenu shown above it; Down goes to the shortcut and power row. Hub Home Your menu items as large tiles in two rows that scroll sideways, with the next column peeking in on the right. The focused tile's submenu shows as pills next to it: above the tiles for a top-row tile, below them for a bottom-row tile. Back on a tile jumps to its pills; Back again returns to the tile. Tiles with a playlist background show art from that playlist. The same choice is a step in the setup wizard, and the side menu has a Home style switch."
+    },
+    {
+     "title": "Widget rows",
+     "image": "home_widgets.jpg",
+     "where": "Skin settings > General > Edit",
+     "text": "Each main menu item has its own widget rows: recently added films, in-progress shows, a playlist, an add-on list, the weather and more. Rows are added and changed in the menu editor (see the Editing the menu chapter).[CR][CR]Each row can use its own layout:[CR]•  Classic artwork: poster, [B]Landscape[/B], [B]Clear logo[/B], [B]Clear art[/B] and icon shapes, in normal or [B]Big[/B] size[CR]•  [B]Card[/B]: fanart with the clear logo[CR]•  [B]Placard[/B]: fanart and logo above a title and info plate[CR]•  [B]Circle[/B]: round art with the title under it[CR]•  [B]Banner[/B] and [B]Flyer[/B][CR][CR]Row titles sit right above each row, whatever its size. In Spotlight the title, counts and submenu move up to make room for tall rows.",
+     "plain": "Widget rows Each main menu item has its own widget rows: recently added films, in-progress shows, a playlist, an add-on list, the weather and more. Rows are added and changed in the menu editor (see the Editing the menu chapter). Each row can use its own layout: Classic artwork: poster, Landscape , Clear logo , Clear art and icon shapes, in normal or Big size Card : fanart with the clear logo Placard : fanart and logo above a title and info plate Circle : round art with the title under it Banner and Flyer Row titles sit right above each row, whatever its size. In Spotlight the title, counts and submenu move up to make room for tall rows."
+    },
+    {
+     "title": "Hub menus",
+     "image": "home_hub.jpg",
+     "where": "Skin settings > Themes > Open menu items as hubs",
+     "text": "[B][COLOR {ACCENT}]Quick start[/COLOR][/B][CR]•  Left and right move between hubs[CR]•  Select opens the tile[CR]•  Back returns to the Home item you came from[CR][CR]With hub menus on, selecting a main menu item opens its [B]hub page[/B] instead of the library: all of that item's widget rows stacked, an [B]Open library[/B] button and its submenu as pills.[CR]•  The [B]<[/B] and [B]>[/B] arrows beside the hub title jump to the previous or next hub without going back to Home.[CR]•  On Hub Home, selecting a tile opens its hub.[CR]•  [B]Back[/B] returns to the Home item the hub belongs to.",
+     "plain": "Hub menus Quick start Left and right move between hubs Select opens the tile Back returns to the Home item you came from With hub menus on, selecting a main menu item opens its hub page instead of the library: all of that item's widget rows stacked, an Open library button and its submenu as pills. The < and > arrows beside the hub title jump to the previous or next hub without going back to Home. On Hub Home, selecting a tile opens its hub. Back returns to the Home item the hub belongs to."
+    },
+    {
+     "title": "Top bar",
+     "image": "home_topbar.jpg",
+     "where": "Skin settings > Furniture > Top bar",
+     "text": "The top bar shows the clock, the weather and, while something plays, a now-playing chip with a progress line. The [B]magnifier[/B] next to the clock opens Search (see the Search and discovery chapter). The Top bar page switches each part on or off.",
+     "plain": "Top bar The top bar shows the clock, the weather and, while something plays, a now-playing chip with a progress line. The magnifier next to the clock opens Search (see the Search and discovery chapter). The Top bar page switches each part on or off."
+    },
+    {
+     "title": "Side blade and power menu",
+     "image": "home_sideblade.jpg",
+     "where": "Skin settings > Furniture > Side blade, and Furniture > Power menu",
+     "text": "[B]Side blade shortcuts[/B] - Enable the shortcut menu for instant access to specific skin areas. In the media menu click left to open or click on the shortcut icon.[CR][CR]•  The side blade holds your shortcuts, your [B]pinned settings[/B] and quick switches such as [B]Home style[/B] and [B]Hub menus[/B]. Change its shortcuts with [B]Edit side blade shortcuts[/B].[CR]•  The power menu (the power button on Home) has Exit, Favorites, Settings, Power off, Suspend, Reboot, the shutdown timer, profiles and more, plus [B]Kids mode[/B] (see the Kids mode chapter). Furniture > Power menu hides the buttons you do not use.",
+     "plain": "Side blade and power menu Side blade shortcuts - Enable the shortcut menu for instant access to specific skin areas. In the media menu click left to open or click on the shortcut icon. The side blade holds your shortcuts, your pinned settings and quick switches such as Home style and Hub menus . Change its shortcuts with Edit side blade shortcuts . The power menu (the power button on Home) has Exit, Favorites, Settings, Power off, Suspend, Reboot, the shutdown timer, profiles and more, plus Kids mode (see the Kids mode chapter). Furniture > Power menu hides the buttons you do not use."
+    },
+    {
+     "title": "Now Playing bar",
+     "image": "home_nowplaying.jpg",
+     "where": "Skin settings > Furniture > Now playing bar in library windows",
+     "text": "While something plays, library windows show a pill at the bottom with the art, the title, a progress line and previous, play/pause and next buttons. Home keeps its own now-playing panel; tall widget rows stay below it.",
+     "plain": "Now Playing bar While something plays, library windows show a pill at the bottom with the art, the title, a progress line and previous, play/pause and next buttons. Home keeps its own now-playing panel; tall widget rows stay below it."
+    },
+    {
+     "title": "What's new",
+     "image": "home_whatsnew.jpg",
+     "where": "Skin settings > Furniture > Show what's new after an update",
+     "text": "After a skin update, Home shows that release's notes once. Turn the switch off to skip them; the full list is always in the What's new chapter.",
+     "plain": "What's new After a skin update, Home shows that release's notes once. Turn the switch off to skip them; the full list is always in the What's new chapter."
+    }
+   ]
+  },
+  {
+   "id": "menuedit",
+   "title": "Editing the menu",
+   "number": "4",
+   "intro": "The Home menu, its submenus, the widget rows and the backgrounds are all yours to change. The menu editor comes from the Skin Shortcuts add-on, which Madnox installs for you.",
+   "lanes": "both",
+   "kids": "hide",
+   "stub": false,
+   "sections": [
+    {
+     "title": "The menu editor",
+     "image": "menuedit_editor.jpg",
+     "where": "Skin settings > General > Edit",
+     "text": "[B]Edit[/B] - Edit the home screen menu, widgets, backgrounds and infolines.[CR][CR]•  Add, remove, rename and reorder main menu items and their submenu items.[CR]•  [B]Change action[/B] picks what an item opens: a library node, a playlist, an add-on, a favorite and more.[CR]•  Each item can have its own icon, background and widget rows.[CR][CR][B]Reset[/B] on the same page puts the menu, widgets, backgrounds and info lines back to the Madnox defaults.",
+     "plain": "The menu editor Edit - Edit the home screen menu, widgets, backgrounds and infolines. Add, remove, rename and reorder main menu items and their submenu items. Change action picks what an item opens: a library node, a playlist, an add-on, a favorite and more. Each item can have its own icon, background and widget rows. Reset on the same page puts the menu, widgets, backgrounds and info lines back to the Madnox defaults."
+    },
+    {
+     "title": "Adding widgets",
+     "image": "menuedit_widgets.jpg",
+     "where": "Skin settings > General > Edit > a menu item > Widgets",
+     "text": "A widget is a row of items on Home: recently added films, in-progress shows, a playlist, an add-on list, PVR channels, the weather and more. Each menu item can have several. You can add several widgets in a row without leaving the editor in between.[CR][CR][B]Custom favorites[/B] and [B]Custom favorite addons[/B] (Skin settings > General) turn Kodi favorites and installed add-ons into widget rows.",
+     "plain": "Adding widgets A widget is a row of items on Home: recently added films, in-progress shows, a playlist, an add-on list, PVR channels, the weather and more. Each menu item can have several. You can add several widgets in a row without leaving the editor in between. Custom favorites and Custom favorite addons (Skin settings > General) turn Kodi favorites and installed add-ons into widget rows."
+    },
+    {
+     "title": "Row titles, sizes and layouts",
+     "image": "menuedit_layout.jpg",
+     "where": "the menu editor > a widget > Layout",
+     "text": "Each row has a title, an artwork type (poster, landscape, square, clear logo, clear art, banner) and a size. The [B]Layout[/B] choice gives the row a different shape: [B]Card[/B], [B]Placard[/B], [B]Circle[/B], [B]Banner[/B] or [B]Flyer[/B] (see the Home chapter). [B]Open as hub[/B] decides whether the menu item opens as a hub: [B]Use global[/B], [B]Always[/B] or [B]Never[/B].",
+     "plain": "Row titles, sizes and layouts Each row has a title, an artwork type (poster, landscape, square, clear logo, clear art, banner) and a size. The Layout choice gives the row a different shape: Card , Placard , Circle , Banner or Flyer (see the Home chapter). Open as hub decides whether the menu item opens as a hub: Use global , Always or Never ."
+    },
+    {
+     "title": "Backgrounds per item",
+     "image": "menuedit_backgrounds.jpg",
+     "where": "the menu editor > a menu item > Background",
+     "text": "Each menu item can show a background on Home: a single image, a folder of images, fanart from a playlist or from the library. On Hub Home, tiles with a playlist background show art from that playlist.",
+     "plain": "Backgrounds per item Each menu item can show a background on Home: a single image, a folder of images, fanart from a playlist or from the library. On Hub Home, tiles with a playlist background show art from that playlist."
+    },
+    {
+     "title": "Coming from Kodi 21",
+     "image": "menuedit_restore.jpg",
+     "where": "Skin settings > Advanced > Re-run skin shortcuts migrator",
+     "text": "[[piers]][CR]Skin Shortcuts 3 on Kodi 22 does not read the old menu files. [B]Re-run skin shortcuts migrator[/B] rebuilds your main menu, submenus, custom shortcuts, backgrounds and widgets from your Kodi 21 setup. Your current menu file is backed up first.[CR][[/lane]][CR][[omega]][CR]On Kodi 21 the menu editor is the classic Skin Shortcuts editor; nothing needs migrating.[CR][[/lane]]",
+     "plain": "Coming from Kodi 21 Skin Shortcuts 3 on Kodi 22 does not read the old menu files. Re-run skin shortcuts migrator rebuilds your main menu, submenus, custom shortcuts, backgrounds and widgets from your Kodi 21 setup. Your current menu file is backed up first. On Kodi 21 the menu editor is the classic Skin Shortcuts editor; nothing needs migrating.",
+     "needs": "script.madnox.tools"
+    }
+   ]
+  },
+  {
+   "id": "views",
+   "title": "Library views",
+   "number": "5",
+   "intro": "A view is the layout of a library screen: a list, a wall of posters, a cover flow and so on. Madnox has the 34 original views, each in Classic and Modern, plus the new 2026 pack.",
+   "lanes": "both",
+   "kids": "show",
+   "stub": false,
+   "sections": [
+    {
+     "title": "The 2026 pack",
+     "image": "views_pack.jpg",
+     "where": "any library screen > View options > View",
+     "text": "Fourteen new views: [B]Spotlight[/B], [B]Cinematic shelf[/B], [B]Editorial[/B], [B]Immersive[/B], [B]Stage[/B], [B]Bloom[/B], [B]Ledger[/B], [B]Horizon[/B], [B]Ambient[/B], [B]LeanBack[/B], [B]Index[/B], [B]Episode guide[/B], [B]Turntable[/B] and [B]Bento[/B]. All of them work for music too (square covers) and show disc art. Ledger plays trailers.",
+     "plain": "The 2026 pack Fourteen new views: Spotlight , Cinematic shelf , Editorial , Immersive , Stage , Bloom , Ledger , Horizon , Ambient , LeanBack , Index , Episode guide , Turntable and Bento . All of them work for music too (square covers) and show disc art. Ledger plays trailers."
+    },
+    {
+     "title": "Classic or Modern per view",
+     "image": "views_modern.jpg",
+     "where": "View options > Modern style, or Skin settings > Style > Original views (34)",
+     "text": "Every original view (lists, cover flows, icons, icon info and walls) has a Modern style. Switch one view in its View options, or all of them on the Style page; no reload needed. Modern library screens show genre, studio and country art instead of a blown-up folder.",
+     "plain": "Classic or Modern per view Every original view (lists, cover flows, icons, icon info and walls) has a Modern style. Switch one view in its View options, or all of them on the Style page; no reload needed. Modern library screens show genre, studio and country art instead of a blown-up folder."
+    },
+    {
+     "title": "View options",
+     "image": "views_options.jpg",
+     "where": "any library screen > side blade (Left) > View options",
+     "text": "The side blade's View options change the focused view: artwork, info lines, case style, trailer pop-ups and more. Icon-pack buttons say [B]Install[/B] or [B]Enable[/B] when a pack is missing or switched off.",
+     "plain": "View options The side blade's View options change the focused view: artwork, info lines, case style, trailer pop-ups and more. Icon-pack buttons say Install or Enable when a pack is missing or switched off."
+    },
+    {
+     "title": "Enable and disable views",
+     "image": "views_enable.jpg",
+     "where": "Skin settings > Furniture > Enable/Disable views",
+     "text": "Hide the views you never use, so the view picker only shows your favorites. A disabled view really disappears from the picker.",
+     "plain": "Enable and disable views Hide the views you never use, so the view picker only shows your favorites. A disabled view really disappears from the picker."
+    },
+    {
+     "title": "Skipping the \"..\" item",
+     "image": "views_skip.jpg",
+     "where": "every library view",
+     "text": "Views open on the first real item instead of the \"..\" (parent folder) item, also after switching view.",
+     "plain": "Skipping the \"..\" item Views open on the first real item instead of the \"..\" (parent folder) item, also after switching view."
+    },
+    {
+     "title": "Case sizes",
+     "image": "views_cases.jpg",
+     "where": "the KodiFlix view (510) > View options",
+     "text": "The KodiFlix view can draw its posters as DVD, Blu-ray or 4K cases, picked from the film's resolution or set by hand.",
+     "plain": "Case sizes The KodiFlix view can draw its posters as DVD, Blu-ray or 4K cases, picked from the film's resolution or set by hand."
+    },
+    {
+     "title": "Status icon styles",
+     "image": "views_status.jpg",
+     "where": "Skin settings > Artwork > Status icon style",
+     "text": "Watched, unwatched and in-progress badges come in several styles. [B]Watched status[/B] (Skin settings > Furniture) picks which badges show.",
+     "plain": "Status icon styles Watched, unwatched and in-progress badges come in several styles. Watched status (Skin settings > Furniture) picks which badges show."
+    },
+    {
+     "title": "Collection completion",
+     "image": "views_collection.jpg",
+     "where": "Skin settings > Furniture > Library views > Collection completion",
+     "text": "[B]Collection completion[/B] - Shows how many films of each movie set you own (2/3 pill + green bar on the poster) and lists the missing ones inside the set. Uses TMDb Helper. Incomplete sets only hides the badge on finished sets.[CR][CR]Movie sets show how many films you own (a 2/3 pill and a green bar above the watched bar), the info line lists the missing films, and opening a set shows the missing films dimmed in release order. Needs TMDb Helper.",
+     "plain": "Collection completion Collection completion - Shows how many films of each movie set you own (2/3 pill + green bar on the poster) and lists the missing ones inside the set. Uses TMDb Helper. Incomplete sets only hides the badge on finished sets. Movie sets show how many films you own (a 2/3 pill and a green bar above the watched bar), the info line lists the missing films, and opening a set shows the missing films dimmed in release order. Needs TMDb Helper."
+    },
+    {
+     "title": "Spoiler guard",
+     "image": "views_spoilers.jpg",
+     "where": "Skin settings > Furniture > Spoilers > Spoiler guard",
+     "text": "[B]Spoiler guard[/B] - Off: episodes look as normal. Blur: unwatched episodes get a blurred thumbnail. Hide: they show the show's fanart instead. Episodes you have started count as seen, and the next one to watch is marked Up next.[CR][CR]Unwatched episodes get a blurred still ([B]Blur[/B]) or the show's art ([B]Hide[/B]), and their plot, title and rating are hidden in every view, Home rows, the info dialog and the Up Next card. The next episode to watch is marked [B]Up next[/B]. [B]Show anyway[/B] in the info dialog reveals one episode until you leave the list.",
+     "plain": "Spoiler guard Spoiler guard - Off: episodes look as normal. Blur: unwatched episodes get a blurred thumbnail. Hide: they show the show's fanart instead. Episodes you have started count as seen, and the next one to watch is marked Up next. Unwatched episodes get a blurred still ( Blur ) or the show's art ( Hide ), and their plot, title and rating are hidden in every view, Home rows, the info dialog and the Up Next card. The next episode to watch is marked Up next . Show anyway in the info dialog reveals one episode until you leave the list."
+    }
+   ]
+  },
+  {
+   "id": "info",
+   "title": "Info dialogs",
+   "number": "6",
+   "intro": "Press [B]Info[/B] (or I on a keyboard) on any film, show, episode, album or person to open its info dialog: artwork, plot, ratings, cast, trailers and more. The Modern style uses fanart and poster cards, the clear logo and chips for status, genre and set.",
+   "lanes": "both",
+   "kids": "show",
+   "stub": false,
+   "sections": [
+    {
+     "title": "Movie and TV info",
+     "image": "info_movie.jpg",
+     "where": "highlight a title > Info",
+     "text": "•  The top shows the clear logo (or title), year, runtime, rating stars and the status, genre and set chips.[CR]•  The buttons play, resume, play the trailer and open more: cast, images, similar titles and the TMDb page.[CR]•  [B]Settings[/B] (the gear button) holds quick switches for this dialog and the Cinema mode switches for films.",
+     "plain": "Movie and TV info The top shows the clear logo (or title), year, runtime, rating stars and the status, genre and set chips. The buttons play, resume, play the trailer and open more: cast, images, similar titles and the TMDb page. Settings (the gear button) holds quick switches for this dialog and the Cinema mode switches for films."
+    },
+    {
+     "title": "Ratings",
+     "image": "info_ratings.jpg",
+     "where": "the info dialog, under the date and runtime",
+     "text": "Ratings have their own line so a full set never runs off the screen: TVDb, TMDb, IMDb, Rotten Tomatoes critics and audience, Metacritic, IMDb Top 250, Trakt and Letterboxd. Modern shows them as glass pills. Most of them need TMDb Helper. [B]Display ratings as 10-point numbers[/B] (Skin settings > Furniture) changes how they read.",
+     "plain": "Ratings Ratings have their own line so a full set never runs off the screen: TVDb, TMDb, IMDb, Rotten Tomatoes critics and audience, Metacritic, IMDb Top 250, Trakt and Letterboxd. Modern shows them as glass pills. Most of them need TMDb Helper. Display ratings as 10-point numbers (Skin settings > Furniture) changes how they read."
+    },
+    {
+     "title": "Where to watch",
+     "image": "info_wherewatch.jpg",
+     "where": "Skin settings > Furniture > Video info > Where to watch",
+     "text": "Up to six streaming and rental service logos from TMDb Helper, above the genre chip (Modern style).",
+     "plain": "Where to watch Up to six streaming and rental service logos from TMDb Helper, above the genre chip (Modern style)."
+    },
+    {
+     "title": "Actor page",
+     "image": "info_actor.jpg",
+     "where": "info dialog > highlight an actor > Up",
+     "text": "The actor page shows the name, age, birthday and birthplace pills, a portrait card over the actor's fanart and the biography. Their [B]Movies[/B] and [B]TV shows[/B] rows mark titles you own with an [B]In library[/B] badge and dim the rest; each row ends with a [B]More...[/B] tile that loads the next titles. Select on an actor instead lists what they are in from your own library.",
+     "plain": "Actor page The actor page shows the name, age, birthday and birthplace pills, a portrait card over the actor's fanart and the biography. Their Movies and TV shows rows mark titles you own with an In library badge and dim the rest; each row ends with a More... tile that loads the next titles. Select on an actor instead lists what they are in from your own library."
+    },
+    {
+     "title": "Image gallery",
+     "image": "info_gallery.jpg",
+     "where": "info dialog > Images > Up > Select",
+     "text": "A framed photo over a soft backdrop, a filmstrip of nearby images and a grid of all images. [B]Previous[/B] / [B]Next[/B], the arrow keys and the mouse wheel page through them; [B]Back[/B] closes the viewer. Each part can be switched off in Person info settings.",
+     "plain": "Image gallery A framed photo over a soft backdrop, a filmstrip of nearby images and a grid of all images. Previous / Next , the arrow keys and the mouse wheel page through them; Back closes the viewer. Each part can be switched off in Person info settings."
+    },
+    {
+     "title": "TMDb and Wikipedia",
+     "image": "info_tmdb.jpg",
+     "where": "info dialog > TMDb, or > Wikipedia",
+     "text": "The TMDb window shows the online details with a score ring (Modern). The Wikipedia window shows the article for the title or person in both styles.",
+     "plain": "TMDb and Wikipedia The TMDb window shows the online details with a score ring (Modern). The Wikipedia window shows the article for the title or person in both styles."
+    },
+    {
+     "title": "Not in your library",
+     "image": "info_notinlibrary.jpg",
+     "where": "Skin settings > Furniture > Library views > Show TMDb Helper library status",
+     "text": "[B]Show TMDb Helper library status[/B] - Dims TMDb Helper movies and episodes that aren't in your library and labels them \"Not in your library\". Needs TMDb Helper's \"Get additional details from the local Kodi library database\" set to Supplement. Also hides Play on those items - turn this off if you use Plex, Jellyfin, Emby or streaming-service players.[CR][CR]Titles you open from TMDb (search, actor pages, online rows) that you do not own show a [B]Not in your library[/B] pill instead of Play. Needs TMDb Helper with its local database setting on.",
+     "plain": "Not in your library Show TMDb Helper library status - Dims TMDb Helper movies and episodes that aren't in your library and labels them \"Not in your library\". Needs TMDb Helper's \"Get additional details from the local Kodi library database\" set to Supplement. Also hides Play on those items - turn this off if you use Plex, Jellyfin, Emby or streaming-service players. Titles you open from TMDb (search, actor pages, online rows) that you do not own show a Not in your library pill instead of Play. Needs TMDb Helper with its local database setting on."
+    },
+    {
+     "title": "Trailers",
+     "image": "info_trailers.jpg",
+     "where": "Skin settings > Furniture > Library views > Play trailers in views",
+     "text": "[B]Play trailers in views[/B] - Master switch for trailers in every view, Classic and Modern. Off stops all trailers. Each view keeps its own trailer setting, which applies again when this is back on.[CR][CR]Trailers can pop up in a rounded frame in the views that support them, after a short pause on a title. Moving the mouse over empty space stops the trailer. The info dialog's [B]Trailer[/B] button plays it full screen.",
+     "plain": "Trailers Play trailers in views - Master switch for trailers in every view, Classic and Modern. Off stops all trailers. Each view keeps its own trailer setting, which applies again when this is back on. Trailers can pop up in a rounded frame in the views that support them, after a short pause on a title. Moving the mouse over empty space stops the trailer. The info dialog's Trailer button plays it full screen."
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "title": "Search and discovery",
+   "number": "7",
+   "intro": "Find anything in your library, on TMDb and in your add-ons from one search, or let Madnox pick something for you.",
+   "lanes": "both",
+   "kids": "show",
+   "stub": false,
+   "sections": [
+    {
+     "title": "Global search",
+     "image": "search_global.jpg",
+     "where": "the magnifier next to the clock",
+     "text": "One search shows rows of results: your library (films, shows, episodes, music) plus [B]Movies[/B], [B]TV shows[/B] and [B]People[/B] on TMDb (with TMDb Helper), matching add-ons and YouTube (when installed). Rows with no results stay hidden. The magnifier in the top bar can be switched off in Skin settings > Furniture > Top bar.[CR][CR]In the Modern style the search pill shows the term; select it to search again.",
+     "plain": "Global search One search shows rows of results: your library (films, shows, episodes, music) plus Movies , TV shows and People on TMDb (with TMDb Helper), matching add-ons and YouTube (when installed). Rows with no results stay hidden. The magnifier in the top bar can be switched off in Skin settings > Furniture > Top bar. In the Modern style the search pill shows the term; select it to search again."
+    },
+    {
+     "title": "Recent searches",
+     "image": "search_recent.jpg",
+     "where": "the search window (Modern style)",
+     "text": "Your last five searches show as chips next to the search pill. Select one to run it again, or [B]Clear recent[/B] to forget them.",
+     "plain": "Recent searches Your last five searches show as chips next to the search pill. Select one to run it again, or Clear recent to forget them."
+    },
+    {
+     "title": "Surprise me",
+     "image": "search_surprise.jpg",
+     "where": "Home > Surprise me (a menu item or widget)",
+     "text": "Can't choose? [B]Surprise me[/B] picks a random film or show from your library (for a show, the next episode to watch). Narrow it down first by [B]What[/B], [B]Genre[/B], [B]Only unwatched[/B] and [B]Ends by[/B] (a clock time, or under a number of minutes), then [B]Pick for me[/B]. In Kids mode it only picks from the kids lists.",
+     "plain": "Surprise me Can't choose? Surprise me picks a random film or show from your library (for a show, the next episode to watch). Narrow it down first by What , Genre , Only unwatched and Ends by (a clock time, or under a number of minutes), then Pick for me . In Kids mode it only picks from the kids lists."
+    },
+    {
+     "title": "Searching settings and this guide",
+     "image": "search_settings.jpg",
+     "where": "Skin settings > Search settings, or Help > Search the guide",
+     "text": "[B][COLOR {ACCENT}]Quick start[/COLOR][/B][CR]•  Type a word like \"trailer\"[CR]•  Select jumps to the setting[CR]•  Or pin it for later[CR][CR][B]Search settings[/B] finds any skin setting by name and jumps to it (see the Skin settings tour chapter). [B]Search the guide[/B] in this window finds any section of this guide.",
+     "plain": "Searching settings and this guide Quick start Type a word like \"trailer\" Select jumps to the setting Or pin it for later Search settings finds any skin setting by name and jumps to it (see the Skin settings tour chapter). Search the guide in this window finds any section of this guide."
+    }
+   ]
+  },
+  {
+   "id": "playback",
+   "title": "Playback",
+   "number": "8",
+   "intro": "What you see while a film, episode, song or game is playing: the on-screen controls (OSD), the Up Next card, Skip intro, and the media flags that tell you the picture and sound format.",
+   "lanes": "both",
+   "kids": "show",
+   "stub": false,
+   "sections": [
+    {
+     "title": "Video player",
+     "image": "playback_video.jpg",
+     "where": "during video playback > Select (or move the mouse)",
+     "text": "The Modern OSD uses glass capsules with a caption under every button, a seek line with chapter marks and the end time, and keeps the clear art. [B]Left[/B] / [B]Right[/B] move between buttons. Files without chapters don't show a chapter count. The Classic OSD keeps its original look. Skin settings > Furniture > Fullscreen video changes what shows.",
+     "plain": "Video player The Modern OSD uses glass capsules with a caption under every button, a seek line with chapter marks and the end time, and keeps the clear art. Left / Right move between buttons. Files without chapters don't show a chapter count. The Classic OSD keeps its original look. Skin settings > Furniture > Fullscreen video changes what shows."
+    },
+    {
+     "title": "Music player",
+     "image": "playback_music.jpg",
+     "where": "during music playback > Fullscreen",
+     "text": "The Modern [B]Now playing[/B] card has a spinning disc, the artist, title, album, year and track, the format, progress and end time. [B]Switch to visualization on playback[/B] (Skin settings > Furniture) opens the visualization instead. While music plays in the library windows, the [B]Now Playing bar[/B] shows at the bottom (see the Home chapter).",
+     "plain": "Music player The Modern Now playing card has a spinning disc, the artist, title, album, year and track, the format, progress and end time. Switch to visualization on playback (Skin settings > Furniture) opens the visualization instead. While music plays in the library windows, the Now Playing bar shows at the bottom (see the Home chapter)."
+    },
+    {
+     "title": "Up Next and Still there",
+     "image": "playback_upnext.jpg",
+     "where": "near the end of an episode (needs the Up Next add-on)",
+     "text": "Up Next shows a card in the bottom-right corner with the next episode's image, an accent countdown and a bar, and [B]Watch now[/B], [B]Continue watching[/B] and [B]Close[/B]. After several episodes in a row, [B]Still there?[/B] asks before playing on. With Spoiler guard on, the card hides the next episode's plot and still.",
+     "plain": "Up Next and Still there Up Next shows a card in the bottom-right corner with the next episode's image, an accent countdown and a bar, and Watch now , Continue watching and Close . After several episodes in a row, Still there? asks before playing on. With Spoiler guard on, the card hides the next episode's plot and still."
+    },
+    {
+     "title": "Skip intro and recap",
+     "image": "playback_skip.jpg",
+     "where": "Skin settings > Furniture > Playback",
+     "text": "During a chapter named intro, opening, recap or previously, a [B]Skip intro[/B] or [B]Skip recap[/B] button appears; Select jumps to the end of that chapter. It needs files with named chapters. Both styles.",
+     "plain": "Skip intro and recap During a chapter named intro, opening, recap or previously, a Skip intro or Skip recap button appears; Select jumps to the end of that chapter. It needs files with named chapters. Both styles."
+    },
+    {
+     "title": "Media flags",
+     "image": "playback_flags.jpg",
+     "where": "Skin settings > Artwork > Media flags Settings",
+     "text": "Flags show resolution, aspect ratio, codecs and audio formats in the views and the info dialog. [B]Dolby Vision[/B], [B]HDR10+[/B] and [B]HLG[/B] are read from Kodi's own stream information first and the file name second; [B]Atmos[/B] and [B]DTS:X[/B] are recognized from Kodi's audio codec names. Colors of the resolution and aspect ratio flags can be set with the color picker.",
+     "plain": "Media flags Flags show resolution, aspect ratio, codecs and audio formats in the views and the info dialog. Dolby Vision , HDR10+ and HLG are read from Kodi's own stream information first and the file name second; Atmos and DTS:X are recognized from Kodi's audio codec names. Colors of the resolution and aspect ratio flags can be set with the color picker."
+    },
+    {
+     "title": "Trailers on or off",
+     "image": "playback_trailers.jpg",
+     "where": "Skin settings > Furniture > Library views > Play trailers in views",
+     "text": "One switch turns every trailer pop-up and preview off at once, for slow devices or a quiet library.",
+     "plain": "Trailers on or off One switch turns every trailer pop-up and preview off at once, for slow devices or a quiet library."
+    }
+   ]
+  },
+  {
+   "id": "cinema",
+   "title": "Cinema mode",
+   "number": "9",
+   "intro": "Cinema mode plays a show before your film, like a real cinema: an intro, trailers, a countdown, a rating clip, the studio logo and more. You choose which parts play.",
+   "lanes": "both",
+   "kids": "hide",
+   "stub": false,
+   "sections": [
+    {
+     "title": "What it plays",
+     "image": "cinema_page.jpg",
+     "where": "Skin settings > Furniture > Screens > Cinema mode",
+     "text": "[B][COLOR {ACCENT}]Quick start[/COLOR][/B][CR]•  Pick a show style first[CR]•  Library health shows what is missing[CR]•  Seasonal bumpers switch by date[CR][CR]A show is a line-up of [B]stages[/B]: a Theater intro, intro bumpers, a commercials block (Off / 1 / 2 / 3), trailers, a countdown, courtesy and rating clips, a short film (Off / On / only for films under 2 hours) and the studio logo just before the film, with outro clips after it. Each stage can be turned on or off. Anything that stops the show (folder missing, add-on off, no trailers) always shows one notification.",
+     "plain": "What it plays Quick start Pick a show style first Library health shows what is missing Seasonal bumpers switch by date A show is a line-up of stages : a Theater intro, intro bumpers, a commercials block (Off / 1 / 2 / 3), trailers, a countdown, courtesy and rating clips, a short film (Off / On / only for films under 2 hours) and the studio logo just before the film, with outro clips after it. Each stage can be turned on or off. Anything that stops the show (folder missing, add-on off, no trailers) always shows one notification."
+    },
+    {
+     "title": "The content folder",
+     "image": "cinema_folder.jpg",
+     "where": "Cinema mode page > Content folder",
+     "text": "The clips live in one folder with the same layout as PreShow Experience, so both can share one library. Trailers come from your local Trailers folder first, then the chosen online source (skipped when TMDb Helper or YouTube is off). [B]Check / repair[/B] copies an old Madnox folder into the new layout and checks every file; old folders are moved into an archive folder, nothing is deleted.",
+     "plain": "The content folder The clips live in one folder with the same layout as PreShow Experience, so both can share one library. Trailers come from your local Trailers folder first, then the chosen online source (skipped when TMDb Helper or YouTube is off). Check / repair copies an old Madnox folder into the new layout and checks every file; old folders are moved into an archive folder, nothing is deleted."
+    },
+    {
+     "title": "Show styles",
+     "image": "cinema_styles.jpg",
+     "where": "Cinema mode page > Show style",
+     "text": "One pick sets which stages play: [B]Quick[/B], [B]Retro drive-in[/B], [B]IMAX night[/B] or [B]Kids[/B]. [B]My settings[/B] keeps your own switches.",
+     "plain": "Show styles One pick sets which stages play: Quick , Retro drive-in , IMAX night or Kids . My settings keeps your own switches."
+    },
+    {
+     "title": "Bumper themes and seasons",
+     "image": "cinema_seasons.jpg",
+     "where": "Cinema mode page > Bumper theme, Seasonal",
+     "text": "•  [B]Bumper theme[/B]: [B]Random[/B], [B]Rotate[/B] or one fixed set, so the intro, countdown, courtesy and rating clips match.[CR]•  [B]Seasonal[/B]: Halloween, Christmas, Valentine's, Autumn and Patriotic clips play on their dates ([B]Auto[/B]), never ([B]Off[/B]), or one season all the time.",
+     "plain": "Bumper themes and seasons Bumper theme : Random , Rotate or one fixed set, so the intro, countdown, courtesy and rating clips match. Seasonal : Halloween, Christmas, Valentine's, Autumn and Patriotic clips play on their dates ( Auto ), never ( Off ), or one season all the time."
+    },
+    {
+     "title": "Smart picks",
+     "image": "cinema_smart.jpg",
+     "where": "Cinema mode page > Smart picks",
+     "text": "On by default. Horror films get spooky bumpers, older films vintage ratings and a film countdown, 4K and HDR films 4K audio bumpers, and clips played recently are skipped.",
+     "plain": "Smart picks On by default. Horror films get spooky bumpers, older films vintage ratings and a film countdown, 4K and HDR films 4K audio bumpers, and clips played recently are skipped."
+    },
+    {
+     "title": "Preview the line-up",
+     "image": "cinema_preview.jpg",
+     "where": "a film > Info > Settings > Preview the line-up",
+     "text": "Lists every clip the next show would play, with its length and the total time. [B]Play[/B] starts it, [B]Re-roll[/B] picks again. The same Settings pop-up has quick switches for this film.",
+     "plain": "Preview the line-up Lists every clip the next show would play, with its length and the total time. Play starts it, Re-roll picks again. The same Settings pop-up has quick switches for this film."
+    },
+    {
+     "title": "Library health",
+     "image": "cinema_health.jpg",
+     "where": "Cinema mode page > Library health",
+     "text": "Counts the clips per stage and warns about empty stages and missing rating bumpers. The badge on the row shows the result at a glance.",
+     "plain": "Library health Counts the clips per stage and warns about empty stages and missing rating bumpers. The badge on the row shows the result at a glance."
+    }
+   ]
+  },
+  {
+   "id": "style",
+   "title": "Style and Looks",
+   "number": "10",
+   "intro": "Make Madnox your own: Classic or Modern, a ready-made Look, your own colors and fonts, and how bright and lively the screen is.",
+   "lanes": "both",
+   "kids": "hide",
+   "stub": false,
+   "sections": [
+    {
+     "title": "The Style page",
+     "image": "style_page.jpg",
+     "where": "Skin settings > Style",
+     "text": "•  [B]Looks[/B] opens the Looks window (next section); the row shows which Look is active, or [B]Mixed[/B].[CR]•  [B]Modern style: everything[/B] and one switch per area (see the Welcome chapter).[CR]•  [B]Home menu[/B]: Classic, Spotlight or Hub Home.[CR]•  [B]Auto Dim[/B] and its periods (below).[CR]•  [B]Start showcase[/B] tours the Modern screens with a caption ([B]Right[/B] = next, [B]Back[/B] = stop), then puts your own settings back.",
+     "plain": "The Style page Looks opens the Looks window (next section); the row shows which Look is active, or Mixed . Modern style: everything and one switch per area (see the Welcome chapter). Home menu : Classic, Spotlight or Hub Home. Auto Dim and its periods (below). Start showcase tours the Modern screens with a caption ( Right = next, Back = stop), then puts your own settings back."
+    },
+    {
+     "title": "Looks",
+     "image": "style_looks.jpg",
+     "where": "Skin settings > Style > Looks",
+     "text": "[B][COLOR {ACCENT}]Quick start[/COLOR][/B][CR]•  Madnox looks and your own looks[CR]•  Apply changes the style and reloads the skin[CR]•  Share saves a file you can give to a friend[CR][CR]A Look is a whole style in one click: [B]Classic[/B], [B]Modern[/B], [B]Cinematic[/B] and [B]Minimal[/B] come with Madnox. The Look in use is marked [B]Active[/B]. Save your current style as your own Look, import a Look file someone shared, and share, rename or delete your own Looks.",
+     "plain": "Looks Quick start Madnox looks and your own looks Apply changes the style and reloads the skin Share saves a file you can give to a friend A Look is a whole style in one click: Classic , Modern , Cinematic and Minimal come with Madnox. The Look in use is marked Active . Save your current style as your own Look, import a Look file someone shared, and share, rename or delete your own Looks."
+    },
+    {
+     "title": "Presets and backups",
+     "image": "style_presets.jpg",
+     "where": "Skin settings > Advanced > Manage Presets",
+     "text": "A preset saves all your skin settings to load again later.[[tools]][CR]It can also save your Home menus and widgets.[[/lane]][CR]Before every load or Look, your current setup is saved as [B]Auto-backup before last load[/B], so one click undoes it.",
+     "plain": "Presets and backups A preset saves all your skin settings to load again later. It can also save your Home menus and widgets. Before every load or Look, your current setup is saved as Auto-backup before last load , so one click undoes it."
+    },
+    {
+     "title": "Fonts",
+     "image": "style_fonts.jpg",
+     "where": "Settings > Interface > Skin > Fonts",
+     "text": "21 font families (Roboto, Noto Sans, Inter, Lato, Montserrat, Poppins, IBM Plex Sans, Ubuntu and more, plus Arial for Asian languages), each also in a Large size. [B]Default[/B] is the original Madnox look.",
+     "plain": "Fonts 21 font families (Roboto, Noto Sans, Inter, Lato, Montserrat, Poppins, IBM Plex Sans, Ubuntu and more, plus Arial for Asian languages), each also in a Large size. Default is the original Madnox look."
+    },
+    {
+     "title": "Colors",
+     "image": "style_colours.jpg",
+     "where": "Skin settings > Colors",
+     "text": "Set the highlight color, text colors, panels and more with the color picker (Modern or Classic). Subtitle colors are on the same page under [B]Subtitles[/B].",
+     "plain": "Colors Set the highlight color, text colors, panels and more with the color picker (Modern or Classic). Subtitle colors are on the same page under Subtitles ."
+    },
+    {
+     "title": "Auto Dim",
+     "image": "style_autodim.jpg",
+     "where": "Skin settings > Style > Auto Dim",
+     "text": "[B][COLOR {ACCENT}]Quick start[/COLOR][/B][CR]•  Day, Evening and Night each set dim and warmth[CR]•  Preview steps through all three[CR]•  Playing video is never dimmed[CR][CR]Brighter by day, dimmer and warmer in the evening and at night. Each period has its own start time, dim and warm tint, with an optional fade between them. A short note pops up when a period starts. Playing video is never dimmed.",
+     "plain": "Auto Dim Quick start Day, Evening and Night each set dim and warmth Preview steps through all three Playing video is never dimmed Brighter by day, dimmer and warmer in the evening and at night. Each period has its own start time, dim and warm tint, with an optional fade between them. A short note pops up when a period starts. Playing video is never dimmed."
+    },
+    {
+     "title": "Reduced motion",
+     "image": "style_motion.jpg",
+     "where": "Skin settings > Furniture > Screens > Motion",
+     "text": "•  [B]Full motion[/B]: every animation.[CR]•  [B]Reduced[/B]: no sliding, zooming or spinning; pop-ups fade in quickly. Good for slow devices.[CR]•  [B]Still[/B]: nothing moves.",
+     "plain": "Reduced motion Full motion : every animation. Reduced : no sliding, zooming or spinning; pop-ups fade in quickly. Good for slow devices. Still : nothing moves."
+    },
+    {
+     "title": "Backgrounds",
+     "image": "style_backgrounds.jpg",
+     "where": "Skin settings > Backgrounds",
+     "text": "Each area (Videos, Music, Live TV, Games, Pictures, Add-ons, Favorites, Weather, System) can use the default background, a single image, a folder of images, fanart or an animated background.",
+     "plain": "Backgrounds Each area (Videos, Music, Live TV, Games, Pictures, Add-ons, Favorites, Weather, System) can use the default background, a single image, a folder of images, fanart or an animated background."
+    },
+    {
+     "title": "Artwork packs",
+     "image": "style_artwork.jpg",
+     "where": "Skin settings > Artwork",
+     "text": "Grouped into [B]Media flags[/B], [B]Ratings[/B], [B]Disc art[/B] and [B]Image packs[/B]: weather icons and backgrounds, studio and record label icons, genre icons, country icons and language flags. A row installs its pack, or enables it when it is installed but switched off.",
+     "plain": "Artwork packs Grouped into Media flags , Ratings , Disc art and Image packs : weather icons and backgrounds, studio and record label icons, genre icons, country icons and language flags. A row installs its pack, or enables it when it is installed but switched off."
+    }
+   ]
+  },
+  {
+   "id": "kids",
+   "title": "Kids mode",
+   "number": "11",
+   "intro": "Kids mode turns Madnox into a safe space for children. Only films and TV shows at or below the ratings you pick are shown, Home gets a short menu, and everything that changes your setup is locked behind a 4-digit PIN.",
+   "lanes": "both",
+   "kids": "show",
+   "stub": false,
+   "sections": [
+    {
+     "title": "Turning it on",
+     "image": "kids_home.jpg",
+     "where": "Skin settings > Furniture > Kids mode, or the power menu > Kids mode",
+     "text": "[B]Kids mode[/B] - Shows only films and TV shows at or below the ratings you pick, a short Home menu and no settings. Leaving Kids mode, and opening settings, add-ons or files, asks for the PIN. Forgotten PIN: delete kids.json in userdata/addon_data/script.skin.madnox.[CR][CR][B][COLOR {ACCENT}]The first time[/COLOR][/B][CR]•  Select [B]Kids mode[/B].[CR]•  Choose a [B]4-digit PIN[/B], then enter it again to confirm.[CR]•  The skin reloads and Home shows the kids menu.[CR][CR]From then on the power menu turns Kids mode on in one step. To remove that button, turn off [B]Kids mode[/B] under Skin settings > Furniture > Power menu.",
+     "plain": "Turning it on Kids mode - Shows only films and TV shows at or below the ratings you pick, a short Home menu and no settings. Leaving Kids mode, and opening settings, add-ons or files, asks for the PIN. Forgotten PIN: delete kids.json in userdata/addon_data/script.skin.madnox. The first time Select Kids mode . Choose a 4-digit PIN , then enter it again to confirm. The skin reloads and Home shows the kids menu. From then on the power menu turns Kids mode on in one step. To remove that button, turn off Kids mode under Skin settings > Furniture > Power menu."
+    },
+    {
+     "title": "What children see",
+     "image": "kids_rows.jpg",
+     "where": "Home, while Kids mode is on",
+     "text": "•  [B]Movies[/B] and [B]TV shows[/B] open lists that hold only the allowed titles.[CR]•  [B]Music[/B] is there too, unless you take it away with [B]Menu items allowed[/B].[CR]•  [B]Leave Kids mode[/B] is the last menu item. When a daily time limit is set, it also shows the time left today.[CR]•  Under Movies and TV shows a [B]recently added[/B] row shows only kids titles, in the same style as your own rows.[CR]•  Online rows (TMDb, Trakt) are hidden, because they cannot be filtered by rating.[CR][CR]The lists keep themselves up to date. After a library scan, and each time you return to Home, newly rated titles are picked up.",
+     "plain": "What children see Movies and TV shows open lists that hold only the allowed titles. Music is there too, unless you take it away with Menu items allowed . Leave Kids mode is the last menu item. When a daily time limit is set, it also shows the time left today. Under Movies and TV shows a recently added row shows only kids titles, in the same style as your own rows. Online rows (TMDb, Trakt) are hidden, because they cannot be filtered by rating. The lists keep themselves up to date. After a library scan, and each time you return to Home, newly rated titles are picked up."
+    },
+    {
+     "title": "Ratings",
+     "image": "kids_settings.jpg",
+     "where": "Skin settings > Furniture > Kids mode",
+     "text": "[B]Highest film rating[/B] - Films and TV shows rated above this are hidden everywhere while Kids mode is on. Unrated items (home videos, NR) are hidden unless you show them.[CR][CR]•  [B]Highest film rating[/B]: U / G, PG, 12 / PG-13 or 15 / R. The default is [B]PG[/B].[CR]•  [B]Highest TV rating[/B]: TV-Y, TV-Y7, TV-G or TV-PG. The default is [B]TV-G[/B].[CR]•  [B]Unrated items[/B]: [B]Hidden[/B] (the default) or [B]Shown[/B]. Home videos and anything marked NR count as unrated.[CR]•  [B]Menu items allowed[/B]: [B]Movies, TV shows, Music[/B] or [B]Movies, TV shows[/B].[CR][CR]UK and US ratings are both understood, also when the library stores them as text like \"US:PG\" or \"Rated PG\".",
+     "plain": "Ratings Highest film rating - Films and TV shows rated above this are hidden everywhere while Kids mode is on. Unrated items (home videos, NR) are hidden unless you show them. Highest film rating : U / G, PG, 12 / PG-13 or 15 / R. The default is PG . Highest TV rating : TV-Y, TV-Y7, TV-G or TV-PG. The default is TV-G . Unrated items : Hidden (the default) or Shown . Home videos and anything marked NR count as unrated. Menu items allowed : Movies, TV shows, Music or Movies, TV shows . UK and US ratings are both understood, also when the library stores them as text like \"US:PG\" or \"Rated PG\"."
+    },
+    {
+     "title": "What gets locked",
+     "image": "kids_pin.jpg",
+     "where": "anywhere, while Kids mode is on",
+     "text": "These ask for the PIN while Kids mode is on:[CR]•  Settings, Skin settings, the add-on browser, the file manager, programs, pictures and games[CR]•  The [B]Settings[/B] button in a film's info screen (Cinema mode and the other switches)[CR]•  Every power-menu button except [B]Leave Kids mode[/B] (the others are hidden)[CR][CR]The right PIN unlocks until you go back to Home. A wrong PIN takes you back to Home (or just closes the pop-up).[CR][CR]These are simply not there:[CR]•  Search, the context menu and the side blade[CR]•  Folders and add-ons outside the kids lists (Madnox sends you back to the kids list)[CR][CR][B]Surprise me[/B] still works, and picks only from the kids lists.",
+     "plain": "What gets locked These ask for the PIN while Kids mode is on: Settings, Skin settings, the add-on browser, the file manager, programs, pictures and games The Settings button in a film's info screen (Cinema mode and the other switches) Every power-menu button except Leave Kids mode (the others are hidden) The right PIN unlocks until you go back to Home. A wrong PIN takes you back to Home (or just closes the pop-up). These are simply not there: Search, the context menu and the side blade Folders and add-ons outside the kids lists (Madnox sends you back to the kids list) Surprise me still works, and picks only from the kids lists."
+    },
+    {
+     "title": "Daily time limit",
+     "image": "kids_timesup.jpg",
+     "where": "Skin settings > Furniture > Kids mode > Daily time limit",
+     "text": "[B]Daily time limit[/B] - Watching time while Kids mode is on. When it runs out, playback stops until tomorrow (a parent can add 30 minutes with the PIN).[CR][CR]•  Choose [B]Off[/B], [B]1 h[/B], [B]1 h 30 min[/B], [B]2 h[/B] or [B]3 h[/B].[CR]•  Only time spent watching counts; paused video does not.[CR]•  Five minutes before the end a notice shows how long is left.[CR]•  At zero playback stops and [B]Time's up for today[/B] shows. A parent can choose [B]Add 30 minutes[/B] and enter the PIN. Starting something else after the limit stops it again.[CR]•  The count starts again each day.",
+     "plain": "Daily time limit Daily time limit - Watching time while Kids mode is on. When it runs out, playback stops until tomorrow (a parent can add 30 minutes with the PIN). Choose Off , 1 h , 1 h 30 min , 2 h or 3 h . Only time spent watching counts; paused video does not. Five minutes before the end a notice shows how long is left. At zero playback stops and Time's up for today shows. A parent can choose Add 30 minutes and enter the PIN. Starting something else after the limit stops it again. The count starts again each day."
+    },
+    {
+     "title": "Leaving Kids mode",
+     "image": "kids_leave.jpg",
+     "where": "Home > Leave Kids mode, or the power menu > Leave Kids mode",
+     "text": "Select [B]Leave Kids mode[/B] and enter the PIN. Madnox reloads and Home lands on the menu item you had focused before Kids mode was turned on. Your own settings, Look and Cinema mode switches are never changed by Kids mode.[CR][CR]To pick a new PIN while Kids mode is off, use [B]Change PIN[/B] on the Kids mode page (it asks for the current PIN first).",
+     "plain": "Leaving Kids mode Select Leave Kids mode and enter the PIN. Madnox reloads and Home lands on the menu item you had focused before Kids mode was turned on. Your own settings, Look and Cinema mode switches are never changed by Kids mode. To pick a new PIN while Kids mode is off, use Change PIN on the Kids mode page (it asks for the current PIN first)."
+    },
+    {
+     "title": "Forgotten PIN",
+     "image": "kids_forgotten.jpg",
+     "where": "userdata/addon_data/script.skin.madnox",
+     "text": "The PIN is stored in [B]kids.json[/B] in that folder. Delete the file from a computer or a file manager outside Kodi, then select [B]Leave Kids mode[/B]: with no PIN stored it does not ask for one. The next time you turn Kids mode on, Madnox asks you to choose a new PIN.",
+     "plain": "Forgotten PIN The PIN is stored in kids.json in that folder. Delete the file from a computer or a file manager outside Kodi, then select Leave Kids mode : with no PIN stored it does not ask for one. The next time you turn Kids mode on, Madnox asks you to choose a new PIN."
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "title": "Skin settings tour",
+   "number": "12",
+   "intro": "Skin settings hold everything Madnox can change. This chapter shows how they are organized and the tools that help you find your way. Every single setting is listed in the Settings reference at the end of this guide.",
+   "lanes": "both",
+   "kids": "hide",
+   "stub": false,
+   "sections": [
+    {
+     "title": "How the pages are organized",
+     "image": "settings_pages.jpg",
+     "where": "Settings > Skin settings, or the power menu > Skin settings",
+     "text": "The categories on the left, top to bottom:[CR]•  [B]General[/B]: the Home menu editor, themes and Kiosk mode[CR]•  [B]Themes[/B], [B]Colors[/B] and [B]Backgrounds[/B]: the look of every screen[CR]•  [B]Furniture[/B]: what shows on each screen, in sections (Screens, Library views, Progress bars, Info sliders, Playback, Pop-ups and help, Side blade, Power menu, Startup, Troubleshooting) plus Spoilers and Kids mode[CR]•  [B]Artwork[/B]: media flags, ratings, disc art and image packs[CR]•  [B]Add-ons[/B]: the add-ons Madnox works with (see the Add-ons chapter)[CR]•  [B]Pinned[/B]: your pinned settings[CR]•  [B]Style[/B]: Classic and Modern, Looks, Home menu, Auto Dim[CR]•  [B]Advanced[/B]: always last, from safest to most drastic[CR][CR]The line at the bottom explains the focused setting. Settings that cycle through values show [B]< value >[/B] arrows.",
+     "plain": "How the pages are organized The categories on the left, top to bottom: General : the Home menu editor, themes and Kiosk mode Themes , Colors and Backgrounds : the look of every screen Furniture : what shows on each screen, in sections (Screens, Library views, Progress bars, Info sliders, Playback, Pop-ups and help, Side blade, Power menu, Startup, Troubleshooting) plus Spoilers and Kids mode Artwork : media flags, ratings, disc art and image packs Add-ons : the add-ons Madnox works with (see the Add-ons chapter) Pinned : your pinned settings Style : Classic and Modern, Looks, Home menu, Auto Dim Advanced : always last, from safest to most drastic The line at the bottom explains the focused setting. Settings that cycle through values show < value > arrows."
+    },
+    {
+     "title": "Search settings",
+     "image": "settings_search.jpg",
+     "where": "Skin settings > Search settings (top of the screen)",
+     "text": "[B][COLOR {ACCENT}]Quick start[/COLOR][/B][CR]•  Type a word like \"trailer\"[CR]•  Select jumps to the setting[CR]•  Or pin it for later[CR][CR]Type a word and Madnox lists every setting whose name or help line matches; [B]Select[/B] jumps straight to it, even on pages inside pop-ups. Next to it, [B]Help[/B] opens this guide.",
+     "plain": "Search settings Quick start Type a word like \"trailer\" Select jumps to the setting Or pin it for later Type a word and Madnox lists every setting whose name or help line matches; Select jumps straight to it, even on pages inside pop-ups. Next to it, Help opens this guide."
+    },
+    {
+     "title": "Pinned settings",
+     "image": "settings_pinned.jpg",
+     "where": "Skin settings > Pinned",
+     "text": "[B][COLOR {ACCENT}]Quick start[/COLOR][/B][CR]•  Pin a setting from Search settings[CR]•  Pins show on the side blade too[CR]•  Switches flip in place[CR][CR]Pin any setting from Search settings. Pins show on Skin settings > Pinned and on the side blade at Home (the pin button), and switches can be flipped right there. Keep 1 to 8 ([B]Pin limit[/B]).",
+     "plain": "Pinned settings Quick start Pin a setting from Search settings Pins show on the side blade too Switches flip in place Pin any setting from Search settings. Pins show on Skin settings > Pinned and on the side blade at Home (the pin button), and switches can be flipped right there. Keep 1 to 8 ( Pin limit )."
+    },
+    {
+     "title": "Settings history",
+     "image": "settings_history.jpg",
+     "where": "Skin settings > Advanced > Settings history",
+     "text": "Every skin-setting change with its time. [B]Undo[/B] puts one back, [B]Go to[/B] opens its page, and a list shows what differs from the defaults. Each change asks first.",
+     "plain": "Settings history Every skin-setting change with its time. Undo puts one back, Go to opens its page, and a list shows what differs from the defaults. Each change asks first."
+    },
+    {
+     "title": "Kiosk mode",
+     "image": "settings_kiosk.jpg",
+     "where": "Skin settings > General > Kiosk mode",
+     "text": "Kiosk mode locks your preferences: the view mode, the view options, the info dialog settings and the fullscreen settings can no longer be changed, so a shared Kodi stays the way you set it up. For children, Kids mode is the better choice (see the Kids mode chapter).",
+     "plain": "Kiosk mode Kiosk mode locks your preferences: the view mode, the view options, the info dialog settings and the fullscreen settings can no longer be changed, so a shared Kodi stays the way you set it up. For children, Kids mode is the better choice (see the Kids mode chapter)."
+    }
+   ]
+  },
+  {
+   "id": "troubleshoot",
+   "title": "Maintenance and troubleshooting",
+   "number": "13",
+   "intro": "Madnox has its own tools to keep your library tidy, keep Kodi fast and get help when something goes wrong. Nothing here changes anything without asking first.",
+   "lanes": "both",
+   "kids": "hide",
+   "stub": false,
+   "sections": [
+    {
+     "title": "Library health",
+     "image": "troubleshoot_health.jpg",
+     "where": "Skin settings > Advanced > Library health",
+     "text": "[B][COLOR {ACCENT}]Quick start[/COLOR][/B][CR]•  Missing art, stale paths and duplicates[CR]•  Select opens the item[CR]•  Nothing is changed for you[CR][CR]Lists films and shows missing a poster, fanart or clear logo, files that are no longer found, artwork on a drive that is not connected, duplicates, items not matched online and films with no trailer. [B]Select[/B] opens the item. Fixes, each asking first:[CR]•  [B]Pick up art[/B] adds artwork files that are already on disk[CR]•  [B]Add local[/B] adds -trailer files that are already next to the film[CR]•  [B]Repair links[/B] points artwork links to where the files are now",
+     "plain": "Library health Quick start Missing art, stale paths and duplicates Select opens the item Nothing is changed for you Lists films and shows missing a poster, fanart or clear logo, files that are no longer found, artwork on a drive that is not connected, duplicates, items not matched online and films with no trailer. Select opens the item. Fixes, each asking first: Pick up art adds artwork files that are already on disk Add local adds -trailer files that are already next to the film Repair links points artwork links to where the files are now"
+    },
+    {
+     "title": "Maintenance",
+     "image": "troubleshoot_maintenance.jpg",
+     "where": "Skin settings > Advanced > Maintenance",
+     "text": "Shows the size of add-on packages, cache and temp files, old thumbnails and all thumbnails, and cleans each one. It always asks first, and a clean cannot be undone. Optional [B]Auto-clean[/B] every 7, 14 or 30 days, alert sizes, and a badge when a folder gets too big. Nothing runs during start-up.",
+     "plain": "Maintenance Shows the size of add-on packages, cache and temp files, old thumbnails and all thumbnails, and cleans each one. It always asks first, and a clean cannot be undone. Optional Auto-clean every 7, 14 or 30 days, alert sizes, and a badge when a folder gets too big. Nothing runs during start-up.",
+     "needs": "script.madnox.tools"
+    },
+    {
+     "title": "Kodi log viewer",
+     "image": "troubleshoot_log.jpg",
+     "where": "Settings > Event log > Kodi log",
+     "text": "Shows this session's or the previous session's Kodi log with repeated messages grouped and filters for errors and warnings. The log is only read when you open the viewer; after that, the Event log tile shows how many errors it found.",
+     "plain": "Kodi log viewer Shows this session's or the previous session's Kodi log with repeated messages grouped and filters for errors and warnings. The log is only read when you open the viewer; after that, the Event log tile shows how many errors it found."
+    },
+    {
+     "title": "Support pack",
+     "image": "troubleshoot_support.jpg",
+     "where": "Skin settings > Advanced > Support pack",
+     "text": "[B]Support pack[/B] - Zip the Kodi logs, skin settings, add-on versions and Kodi version into one file you can attach to a forum post. You choose where it is saved.[CR][CR]Saves one zip with the Kodi logs, your skin settings, add-on versions and the Kodi version, ready to attach to a forum post. You pick the folder once; it is remembered.",
+     "plain": "Support pack Support pack - Zip the Kodi logs, skin settings, add-on versions and Kodi version into one file you can attach to a forum post. You choose where it is saved. Saves one zip with the Kodi logs, your skin settings, add-on versions and the Kodi version, ready to attach to a forum post. You pick the folder once; it is remembered."
+    },
+    {
+     "title": "Resetting settings",
+     "image": "troubleshoot_reset.jpg",
+     "where": "Skin settings > Advanced > Reset All Skin Settings",
+     "text": "Puts every skin setting back to its default in one go, also settings added after your install. Kids mode, Looks and your presets are kept. Save a preset first if you might want your setup back.",
+     "plain": "Resetting settings Puts every skin setting back to its default in one go, also settings added after your install. Kids mode, Looks and your presets are kept. Save a preset first if you might want your setup back."
+    },
+    {
+     "title": "Tips again",
+     "image": "troubleshoot_tips.jpg",
+     "where": "Skin settings > Furniture > Pop-ups and help",
+     "text": "[B]First-visit tips[/B] - Shows a short tip the first time you open a Madnox screen (Hub, Cinema mode, Looks, Auto Dim, Pinned, Search settings, Library health). Each tip shows once.[CR][CR][B]Show all tips again[/B] clears the list of tips you have seen.",
+     "plain": "Tips again First-visit tips - Shows a short tip the first time you open a Madnox screen (Hub, Cinema mode, Looks, Auto Dim, Pinned, Search settings, Library health). Each tip shows once. Show all tips again clears the list of tips you have seen."
+    },
+    {
+     "title": "Common problems",
+     "image": "troubleshoot_common.jpg",
+     "where": "wherever it happens",
+     "text": "•  [B]Blank labels after an update[/B]: new texts load when Kodi starts. Restart Kodi (a skin reload is not enough).[CR]•  [B]No ratings, Where to watch or TMDb rows[/B]: TMDb Helper is missing, switched off or still updating. Check Skin settings > Add-ons > TMDb helper.[CR]•  [B]Missing set or library artwork[/B]: the artwork may point to a drive or share that has moved. Run Library health and [B]Repair links[/B].[CR]•  [B]Start-up stays on the logo[/B]: an add-on is asking a question behind the logo. Answer it; Madnox moves on to Home by itself after a few seconds.[CR]•  [B]Something else[/B]: make a [B]Support pack[/B] and post it with a short description.",
+     "plain": "Common problems Blank labels after an update : new texts load when Kodi starts. Restart Kodi (a skin reload is not enough). No ratings, Where to watch or TMDb rows : TMDb Helper is missing, switched off or still updating. Check Skin settings > Add-ons > TMDb helper. Missing set or library artwork : the artwork may point to a drive or share that has moved. Run Library health and Repair links . Start-up stays on the logo : an add-on is asking a question behind the logo. Answer it; Madnox moves on to Home by itself after a few seconds. Something else : make a Support pack and post it with a short description."
+    }
+   ]
+  },
+  {
+   "id": "addons",
+   "title": "Add-ons",
+   "number": "14",
+   "intro": "Madnox works on its own, but a few add-ons unlock its best features. The Add-ons page lists them all.",
+   "lanes": "both",
+   "kids": "hide",
+   "stub": false,
+   "sections": [
+    {
+     "title": "The Add-ons page",
+     "image": "addons_page.jpg",
+     "where": "Skin settings > Add-ons",
+     "text": "Each row installs, enables or opens its add-on in one click. [B]Configurable[/B] and [B]Editor[/B] badges show which ones have settings. Add-ons installed with the skin (image resources, script helper, strings, screensaver) are listed first.",
+     "plain": "The Add-ons page Each row installs, enables or opens its add-on in one click. Configurable and Editor badges show which ones have settings. Add-ons installed with the skin (image resources, script helper, strings, screensaver) are listed first."
+    },
+    {
+     "title": "TMDb Helper",
+     "image": "addons_tmdb.jpg",
+     "where": "Skin settings > Add-ons > TMDb helper",
+     "text": "[B]TMDb helper[/B] - TMDbHelper provides several tools to assist skinners with retrieving information from TMDb, OMDb and Trakt APIs.[CR][CR]Needed for online ratings, Where to watch, TMDb search and rows, the actor page filmography, Collection completion and \"Not in your library\". Turn on its local database setting for the library badges.",
+     "plain": "TMDb Helper TMDb helper - TMDbHelper provides several tools to assist skinners with retrieving information from TMDb, OMDb and Trakt APIs. Needed for online ratings, Where to watch, TMDb search and rows, the actor page filmography, Collection completion and \"Not in your library\". Turn on its local database setting for the library badges."
+    },
+    {
+     "title": "Skin Shortcuts",
+     "image": "addons_shortcuts.jpg",
+     "where": "Skin settings > Add-ons > Skin Shortcuts",
+     "text": "[B]Skin Shortcuts[/B] - Customization of the home screen, widgets and shortcuts menu.[CR][CR]The Home menu and widget editor (see the Editing the menu chapter).[CR][CR][[piers]][CR]Kodi 22 uses Skin Shortcuts 3.[CR][[/lane]]",
+     "plain": "Skin Shortcuts Skin Shortcuts - Customization of the home screen, widgets and shortcuts menu. The Home menu and widget editor (see the Editing the menu chapter). Kodi 22 uses Skin Shortcuts 3."
+    },
+    {
+     "title": "Up Next",
+     "image": "addons_upnext.jpg",
+     "where": "Skin settings > Add-ons > Up Next",
+     "text": "Shows the next episode near the end of the current one (see the Playback chapter).",
+     "plain": "Up Next Shows the next episode near the end of the current one (see the Playback chapter)."
+    },
+    {
+     "title": "Madnox Ambient screensaver",
+     "image": "addons_screensaver.jpg",
+     "where": "Settings > Interface > Screensaver > Madnox Ambient",
+     "text": "Your library's fanart with a slow pan and zoom, a featured title card, the clock, weather and Now Playing, with burn-in protection and a night dim. It follows the skin's Classic or Modern style.",
+     "plain": "Madnox Ambient screensaver Your library's fanart with a slow pan and zoom, a featured title card, the clock, weather and Now Playing, with burn-in protection and a night dim. It follows the skin's Classic or Modern style."
+    },
+    {
+     "title": "Other useful add-ons",
+     "image": "addons_more.jpg",
+     "where": "Skin settings > Add-ons",
+     "text": "•  [B]PreShow Experience[/B]: can share its content folder with Cinema mode[CR]•  [B]Trakt.TV[/B]: watched sync and Trakt ratings[CR]•  [B]Wikipedia[/B], [B]Artist Slideshow[/B], [B]CU LRC Lyrics[/B], [B]TvTunes[/B], [B]Library Node Editor[/B], [B]RSS Editor[/B][CR]•  [B]Kittmaster's Add-on repository[/B]: keeps the Madnox add-ons up to date",
+     "plain": "Other useful add-ons PreShow Experience : can share its content folder with Cinema mode Trakt.TV : watched sync and Trakt ratings Wikipedia , Artist Slideshow , CU LRC Lyrics , TvTunes , Library Node Editor , RSS Editor Kittmaster's Add-on repository : keeps the Madnox add-ons up to date"
+    }
+   ]
+  },
+  {
+   "id": "whatsnew",
+   "title": "What's new",
+   "number": "15",
+   "intro": "Generated from the skin at build time.",
+   "lanes": "both",
+   "kids": "hide",
+   "stub": false,
+   "sections": [
+    {
+     "title": "Madnox 4",
+     "image": "whatsnew_madnox_4.jpg",
+     "where": "Generated from changelog.txt",
+     "text": "•  Madnox 4: every screen now comes in two styles, Classic (the original Madnox look, kept exactly as it was) and Modern (glass panels, cleaner menus, switches and more information on screen)[CR]•  New: Skin settings > Style page. One master switch, plus a switch per area (original views, Home menu, info dialogs, color picker, player OSD, system, settings and dialogs, Live TV & radio)[CR]•  New: Modern style can also be switched from each area's View options and from Settings > Enable/Disable views[CR]•  Views: New \"2026 pack\" - Spotlight, Cinematic shelf, Editorial, Immersive, Stage, Bloom, Ledger, Horizon, Ambient, LeanBack, Index, Episode guide, Turntable and Bento, all with music (square covers) and disc art support[CR]•  Views: Modern style for all 34 original views (lists, cover flows, icons, icon info and walls), switchable per view without a reload[CR]•  Views: Modern library views show genre, studio and country art (genre icon packs, studio logos, country flags) instead of a blown-up folder, with a clean background[CR]•  Views: Modern list rows center the title when there is no info line, and get a slim scroll track[CR]•  Views: Skip parent item - views open on the first real item instead of \"..\", also after switching view[CR]•  Views: Showcase hero (52) gains the info line, genres, an optional tagline and disc art; square covers for music[CR]•  Trailers: pop-ups and preview windows reworked (more reliable start/stop, rounded frame). Ledger now plays trailers[CR]•  Trailers: moving the mouse over empty space stops the trailer again (the check was broken under Kodi 22)[CR]•  Favorites: Modern info card (what selecting does, rating, runtime, progress, a menu hint) and a \"No favorites yet\" screen[CR]•  Home: Modern \"Spotlight\" Home menu - large section title with library counts, submenu under the title and a slim menu rail[CR]•  Home: Modern vertical menu labels no longer run into the submenu arrow (e.g. Music videos)[CR]•  Home: Weather widget day/hour names, temperatures and icons fit medium and small cards[CR]•  Info dialogs: Modern info dialog for movies, TV shows, music, music videos and people - fanart and poster cards, clearlogo, status/genre/set chips[CR]•  Info dialogs: Modern TMDb window with a score ring, and a rebuilt Wikipedia window (both styles)[CR]•  Info dialogs: Music info fixed sibling albums, track counts and the album row (Classic and Modern)[CR]•  Info dialogs: Ratings get their own line under the date, runtime and stars, so a full set (TVDb, TMDb, IMDb, Rotten Tomatoes critics and audience, Metacritic, IMDb Top 250, and new Trakt and Letterboxd) never runs off the screen. Modern shows them as glass pills. TVDb and Top 250 scores from TMDb Helper now show[CR]•  Info dialogs: Modern actor page - mixed-case name, age / birthday / birthplace pills, a portrait card over the actor's fanart with the name and a Deceased chip, and a Classic / Modern switch in Person info settings. Fixed the Biography list sitting too low[CR]•  Info dialogs: New actor image viewer (Modern) - framed photo over a soft backdrop of the same image, optional accent glow, a filmstrip of nearby images, a grid of all images, clickable Previous / Next and mouse wheel paging; each part can be switched in Person info settings. Clicks no longer close the viewer by accident (Classic too); Back closes it[CR]•  New: Looks - one-click Classic, Modern, Cinematic and Minimal styles in Skin settings > Style > Looks, and as the style step of the setup wizard, with a preview of each[CR]•  Preset manager: presets now load reliably, and your current setup is saved as \"Auto-backup before last load\" before every load or Look. Older presets still load. Fixed the Load / Rename / Delete buttons not reacting to the mouse[CR]•  Media flags: Dolby Vision, HDR10+ and HLG badges, read from Kodi's own stream info first and the file name second (they never showed before); Atmos and DTS:X are now also recognized from Kodi's audio codec names, so they no longer need \"atmos\" or \"dtsx\" in the file name[CR]•  Info dialogs (Modern): \"Where to watch\" - up to 6 streaming / rental service logos from TMDb Helper above the genre chip, with a switch in Video info settings[CR]•  Player (Modern): Up Next and \"Still there?\" are now a card in the bottom-right corner with the episode image, an accent countdown and bar, and Watch now / Continue watching / Close[CR]•  New: \"Skip intro\" / \"Skip recap\" button during chapters named intro, opening, recap or previously (both styles; needs named chapters), with a switch in Skin settings > Player OSD[CR]•  Player: Modern video, music and game OSDs - glass capsules, captions for every button, seek line with chapters and end time, clear art kept[CR]•  Player: Modern music \"Now playing\" card with spinning disc, artist, title, album/year/track, format, progress and end time[CR]•  Player: Left/Right moves between OSD buttons again (video, music and game). Fixed a second seek nib stuck at zero in the Classic seek bar[CR]•  System: Modern System hub with tile descriptions and a status line (device, Kodi version, IP address, uptime, CPU)[CR]•  System: Modern settings pages - pill rows, on/off switches, rounded color swatches, sliders and arrows, an \"About this setting\" card and a Settings level chip[CR]•  System: Modern Skin settings, System info, Profiles, File manager, Event log, side menus, View options, login screen and all dialogs (select, keyboard, number pad, context and power menus, confirm, add-on settings, sources, file browser, subtitles, playlists, PVR, dashboards, presets, Up Next, RSS editor, weather, game controllers)[CR]•  System: Settings window tiles no longer bleed art into the right frame edge[CR]•  Live TV & radio: Modern channel views (cover list, simple list, info list, wall) and TV guide with rounded program blocks and a genre color stripe[CR]•  Color picker: Modern color picker for skin and subtitle colors. Subtitle colors can now be set from Skin settings > Colors > Subtitles[CR]•  Skin settings: Add-ons page shows \"Configurable\" / \"Editor\" badges. A row now installs, enables or opens its add-on in one click, and add-ons without settings no longer show \"This add-on can't be configured\"[CR]•  Skin settings: Artwork dump row works again. Artwork and icon packs that are installed but disabled can be enabled from their rows[CR]•  Skin settings: View options icon-pack buttons say Install or Enable as needed, and work for disabled packs (genre, country, studio and language flag packs)[CR]•  Skin settings: Advanced is always the last section; Style sits above it[CR]•  Skin settings: Modern side-blade, context menu and power menu rows realigned with a proper rounded highlight[CR]•  Skin Shortcuts 3: full v2 picker tree, icons for every submenu item, working \"Change action\", PVR widget choice and \"None\" Info line restored[[tools]][CR]•  Skin Shortcuts 3: Skin settings > Advanced > \"Restore Omega menus and widgets\" rebuilds your old Omega menus, shortcuts, backgrounds and widgets (offered once on first run)[[/lane]][CR]•  Skin Shortcuts 3: adding several widgets in a row no longer needs one Back per widget to leave the editor[CR]•  Fixed: disabling a view in Settings now really hides it from the view picker[CR]•  Fixed: watched/resume badges show for videos played from Files, not only library items[CR]•  Fixed: dialog scrollbars that sat on the left edge now run along the list[CR]•  Fixed: text that turned invisible on the highlight bar (ticked multi-select items, the playing channel)[CR]•  Fixed: rows cut off in the smart playlist rule dialog; Skin settings help text printing over the Skin Shortcuts editor[CR]•  Fixed: the Modern top bar's item/page count sits at the top center (like Classic), so it no longer covers the top-right item and its watched badge[CR]•  Fixed: the Modern video OSD no longer shows \"Chapter 00 / 00\" for files without chapters[CR]•  Fixed: color studio logos now load on Linux and Android (logo file names matched to the icon pack)[CR]•  New: Global search - library results plus Movies, TV shows and People on TMDb (with TMDb Helper), matching add-ons and YouTube (when installed); rows with no results stay hidden[CR]•  New: search button (magnifier) in the top bar next to the clock, both styles, with a switch in Skin settings > Furniture[CR]•  New: Modern style for the search window (View options): a search pill showing the term (select it to search again), Modern row headings and cards[CR]•  New: recent searches - your last 5 searches as chips next to the search pill (Modern), with a Clear recent chip[CR]•  Fixed: clearing the term from the search pill closes the empty search window[CR]•  Changed: the Modern pop-up timer line now fills left to right[CR]•  New: actor page filmography marks titles you own with an \"In library\" badge and dims the rest (needs the TMDb library status switch; each can be turned off in the info dialog settings)[CR]•  New: actor page Movies / TV shows rows end with a More... tile that loads the next titles in the row[CR]•  New: What's new - after a skin update, Home shows that release's notes once (Modern or Classic look; switch in Skin settings > Furniture)[CR]•  New: Madnox Ambient screensaver (separate add-on screensaver.madnox) - your library's fanart with a slow pan and zoom, a featured title card, clock, weather and Now Playing, with burn-in protection and night dim; styled by the skin (Classic and Modern)[CR]•  New: Now Playing bar - while something plays, the library windows show a pill at the bottom with the art, title, progress and previous / play-pause / next / stop / fullscreen buttons (both styles; switch in Skin settings > Furniture)[CR]•  New: Font choice - 21 font families (Roboto, Noto Sans, Inter, Lato, Montserrat, Poppins, IBM Plex Sans, Ubuntu and more, plus Arial for Asian languages), each also in a Large size; pick one in Settings > Interface > Skin > Fonts. Default stays the original Madnox look[CR]•  New: Home widget layouts - each widget row can use Card (fanart + logo), Placard (fanart + logo above a title/info plate), Circle (round art with the name under it), Banner (wide banner art) or Flyer (tall poster with an Unwatched chip, resume line and title); pick one in the Home widget settings > Layout[CR]•  New: Banner is also an artwork choice for widget rows (falls back to fanart with the logo when an item has no banner)[CR]•  New: Hub menus - a Home menu item can open a hub page that stacks all its widget rows, with an Open library button and its submenu as pills; the header shrinks as you scroll. Turn it on in Skin settings > Main menu, or per item in the menu editor (Open as hub: Use global / Always / Never)[CR]•  New: Hub arrows - < > beside the hub title jump to the previous / next hub without going back to Home[CR]•  New: Home grid tiles open the hub on that row when the menu item opens as a hub[CR]•  New: Showcase - Skin settings > Style > Start showcase tours the Modern screens with a caption (Right = next, Back = stop), then puts your own settings back[CR]•  Changed: hub pills use the squared Classic shape in the Classic style[CR]•  New: Import from another skin - Skin settings > Advanced (and a setup wizard step) copies your highlight color and matching switches from Arctic Fuse 3, Arctic Zephyr Mod or Aeon Tajo; you tick each change first and your setup is saved as the Presets auto-backup[CR]•  Changed: pick-several lists show a check or cross on every row[CR]•  Fixed: Modern (Spotlight) Home - with a big or tall widget row the row title no longer runs into the submenu; the title, counts and submenu move up just enough, only when the row needs it (also in widget grid mode)[CR]•  Fixed: Modern (Spotlight) Home with the info bar set to the bottom - the bar now sits at the top like the rest of Spotlight, so nothing overlaps the rows[CR]•  Fixed: Home while something plays - tall widget rows stay below the top bar's now-playing chip and step the now-playing panel down when needed (Classic and Modern)[CR]•  Fixed: Home widget row titles now sit right above Card, Placard, Circle, Banner and Flyer rows, weather rows and album rows (they used the poster height before)[CR]•  Changed: Modern (Spotlight) Home navigation - Up from the menu opens the submenu shown above it, Down goes to the shortcut / power row and then the Edit menu; Up from the submenu goes to the widgets[CR]•  New: Hub Home - a third Home style that shows your Home menu items as a grid of large tiles, with the focused item's submenu below[CR]•  Changed: Skin settings > Style > Home menu is now one choice of Classic, Spotlight or Hub Home, also offered as a Home step in the setup wizard[[tools]][CR]•  New: Maintenance - Skin settings > Advanced > Maintenance shows the size of add-on packages, cache and temp files, old thumbnails and all thumbnails, and cleans each one (always asks first, nothing can be undone); optional auto-clean every 7 / 14 / 30 days, alert sizes and a badge when a folder gets too big. Nothing runs during startup, so it replaces EZ Maintenance+[[/lane]][CR]•  Fixed: Back from a hub you reached with the < > arrows now returns to that hub's item on Home[CR]•  Fixed: start-up no longer sits on the logo when an add-on takes the focus while Kodi starts; after 4 seconds the skin moves on to Home by itself (a question box from an add-on still has to be answered first)[CR]•  New: Hub Home shows a peek of the next row of tiles, fading out at the bottom[CR]•  Fixed: Hub Home submenu pills no longer disappear after moving over a tile without a submenu[CR]•  New: Hub Home tiles with a playlist background show art from that playlist: an item's fanart, or a small poster collage for cover backgrounds, matching the full-screen background[CR]•  Fixed: Modern (Spotlight) vertical menu - its edge shadow no longer dims the big title, the library counts and the first widget poster[CR]•  Fixed: Modern (Spotlight) Home - the Now playing album cover no longer touches the top bar's progress line[CR]•  Cinema mode: uses the same content folder layout as PreShow Experience, so both can share one library. Check / repair copies an old Madnox folder into the new layout, checks every file, then moves the old folders into an archive folder (nothing is deleted)[CR]•  Cinema mode: new settings page in Skin settings > General > Cinema mode (content folder, PreShow folder, trailers, stages, notifications); the movie info dialog keeps the quick tweaks[CR]•  Cinema mode: the full content folder path shows under its row (long paths were cut off)[CR]•  Cinema mode: studio logo stage just before the movie, picked from the Brands folder by the film's studio[CR]•  Cinema mode: trailers come from your local Trailers folder first, then the chosen source; online trailers are skipped when TMDb Helper or YouTube is off[CR]•  Cinema mode: anything that stops the show (folder missing, add-on off, no trailers) always shows one notification; everything else only with notifications on[CR]•  Cinema mode: seasonal bumpers - Halloween, Christmas, Valentine's, Autumn and Patriotic clips play on their dates (Auto), never (Off), or one season all the time[CR]•  Cinema mode: show styles - Quick, Retro drive-in, IMAX night and Kids, one pick that sets which stages play (My settings keeps your own switches)[CR]•  Cinema mode: bumper theme - Random, Rotate or one fixed set, so the intro, countdown, courtesy and rating clips match each other[CR]•  Cinema mode: smart picks (on by default) - horror films get spooky bumpers, older films vintage ratings and a film countdown, 4K / HDR films 4K audio bumpers, and recently played clips are skipped[CR]•  Cinema mode: new optional stages - Theater intro, a commercials block (Off / 1 / 2 / 3) and a short film before the feature (Off / On / only for films under 2 hours)[CR]•  Cinema mode: Preview the line-up (movie info dialog > Settings) lists every clip with its length and the total time, with Play and Re-roll[CR]•  Cinema mode: Library health on the Cinema mode page counts the clips per stage and warns about empty stages and missing rating bumpers, with a badge showing the result[CR]•  Fixed: Cinema mode outro clips played before the movie instead of after it[CR]•  New: a hint line in settings pop-ups explains what the focused setting's current value means[CR]•  Changed: every setting you cycle through shows < value > arrows; Trailer source no longer says (Modify)[CR]•  Fixed: the mouse wheel scrolls anywhere over the list in Skin settings and the settings pop-ups[CR]•  New: Madnox Strings add-on (installed with the skin) holds the skin's new texts[CR]•  Changed: Reset all skin settings now puts every skin setting back to its default in one go, also settings added after your install[CR]•  Changed: Hub Home tiles are now two rows that scroll sideways, with the next column peeking in on the right, so every tile can reach its submenu with the remote however many menu items you have[CR]•  New: Hub Home submenu pills appear next to the focused tile - above the tiles for a top-row tile, below them for a bottom-row tile - so Up / Down or the mouse goes straight to them[CR]•  New: Back on a Hub Home tile jumps to its submenu pills; Back again returns to the same tile[CR]•  New: Kodi log viewer - Event log > Kodi log shows this session's or the previous session's log with repeated messages grouped, filters for errors and warnings, and the error count on the Event log tile[CR]•  New: Settings search - the Search settings pill at the top of Skin settings finds any skin setting by name and opens its page[CR]•  New: Settings history - Skin settings > Advanced > Settings history lists every skin-setting change with its time, with Undo, Go to, and a list of what differs from the defaults (each change asks first)[CR]•  New: the side menu has a Home style switch (Classic / Spotlight / Hub Home) and a Hub menus switch[CR]•  New: Library health - Skin settings > Advanced > Library health lists movies and shows missing a poster, fanart or clear logo, files that are no longer found, artwork on a drive that is not connected, duplicates, items not matched online and movies with no trailer; Select opens the item[CR]•  New: Library health fixes (each asks first) - Pick up art adds artwork files already on disk, Add local adds -trailer files already next to the movie, and Repair links re-points artwork links to where the files are now[CR]•  New: Support pack - Skin settings > Advanced > Support pack saves one zip with the Kodi logs, skin settings, add-on versions and Kodi version for a forum post; you pick the folder, it is remembered, and the file name says the Kodi version (v21 / v22)[CR]•  Changed: Skin settings > Advanced is grouped from safest to most drastic: Status & help, Settings & backup, Setup & repair, then Master reset on its own[CR]•  New: the Looks row on Skin settings > Style now shows which Look is active, and Start showcase has its own hint and shows its first pill straight away[CR]•  New: Pinned settings - pin any setting from Search settings; your pins show on the side blade (Home > pin button) and on Skin settings > Pinned, where switches can be flipped in place; keep 1 to 8[CR]•  New: Auto Dim - Skin settings > Style > Auto Dim makes the skin brighter by day and dimmer and warmer in the evening and at night (three periods with their own start time, dim and warm tint, optional fade); a short note pops up when a period starts, and playing video is never dimmed[CR]•  New: Looks window - Skin settings > Style > Looks now opens a Looks window: the Look in use is marked Active, save your current style as your own Look, import a Look file someone shared, and share, rename or delete your own Looks; the Looks row on the Style page now shows Mixed when no Look matches[CR]•  New: First-visit tips - the first time you open Hub, Cinema mode, Looks, Auto Dim, Pinned, Search settings or Library health, a short card explains it once; turn them off or show them all again in Skin settings > Furniture[CR]•  Changed: Skin settings > Furniture is regrouped into clear sections - Screens (incl. Cinema mode), Library views, Progress bars, Info sliders, Playback, Pop-ups & help, Side blade, Power menu, Startup and Troubleshooting; every setting keeps its value[CR]•  Changed: Skin settings > Artwork is regrouped into Media flags, Ratings, Disc art and Image packs (packs ordered by topic); every setting keeps its value[CR]•  New: Collection completion - movie sets show how many films you own (2/3 pill + green bar above the watched bar), the info line lists missing films, and opening a set shows the missing films dimmed in release order (needs TMDb Helper; Skin settings > Furniture > Library views)[CR]•  New: Reduced motion - Skin settings > Furniture > Screens > Motion: Full motion, Reduced (no sliding, zooming or spinning; pop-ups fade in quickly - good for slow devices) or Still (nothing moves)[CR]•  New: Spoiler guard - Skin settings > Furniture > Spoilers: unwatched episodes get a blurred still (Blur) or the show's art (Hide), and their plot, title and rating are hidden in every view, Home widgets, the info dialog and the Up Next card; the next episode to watch is marked Up next, and Show anyway in the info dialog reveals one episode until you leave the list[CR]•  New: Kids mode (Skin settings > Furniture > Kids mode) - only films and TV shows at or below the ratings you pick, a short Home menu, and a PIN to open settings or leave[CR]•  Kids mode also hides search, keeps the context menu and side blade closed, and Surprise me picks only from the kids lists[CR]•  Kids mode Home: a recently added row under Movies and under TV shows, in the same style as your own rows, showing only kids titles[CR]•  Kids mode keeps its lists up to date after a library scan and on returning Home (new ratings are picked up)[CR]•  Kids mode in the power menu: turn it on in one step; while it is on, the power menu shows only Leave Kids mode (asks the PIN). Hide the button in Skin settings > Furniture > Power menu[CR]•  Kids mode daily time limit (Off / 1 h / 1 h 30 min / 2 h / 3 h): watching time is counted while Kids mode is on; when it runs out playback stops, and a parent can add 30 minutes with the PIN[CR]•  Kids mode: the Settings button in a film's info (Cinema mode and other switches) now asks for the PIN[CR]•  Kids mode: Showcase does not start while Kids mode is on; the Kids mode texts are translated into every language[CR]•  New: Help - the Madnox user guide inside the skin: chapters on the left, screenshot and text on the right, and search (Skin settings > Help, the power menu > Help, or at the end of the setup wizard)[CR]•  Fixed: Weather - long forecast conditions (e.g. Light shower rain) wrap onto two lines inside the day card instead of running past its edge[CR]•  New: Weather - the moon card shows today's illumination to one decimal and the next full or new moon (e.g. 62.0% · Full Nov 24), worked out by the skin, no extra add-on or key; it refreshes at midnight while Weather stays open[CR]•  Fixed: Weather - the moon picture now matches the phase (it showed a waning moon for every phase), and a gray \"?\" moon marks a missing phase[CR]•  Changed: Weather - Sunrise and Sunset line up with Dew point and Visibility, with a larger moon above them[CR]•  New: Madnox Ambient screensaver - one weather card with the moon and a three-day forecast; Continue watching and On this day slides in the featured rotation; a New episodes card (TMDb Helper)[CR]•  New: Madnox Ambient screensaver - Night mode replaces Night dim: Bedside clock, Calm or Lights out from sunset to sunrise (or fixed hours), with a Night mode badge so a dark screen never looks broken[CR]•  Fixed: weather now loads by itself at start-up (it only loaded after opening the Weather window)[CR]•  New: setup wizard steps for language and region (Madnox and Kodi switch together, the Kodi language pack is downloaded), comfort options (hide spoilers, less motion, no movie trailers), screensaver and first steps (add your videos, weather, Kids mode)[CR]•  New: every language shows its own letters - Madnox uses the \"Noto Sans World\" font set for languages the chosen font cannot show (Arabic, Hebrew, Hindi, Thai, Japanese, Chinese, Korean and more)[CR]•  Changed: all 74 translations corrected - clearer wording, names such as Madnox, Kodi and TMDb Helper kept as they are, \"skin\" no longer translated as the body word, and Kodi's own terms used where they exist",
+     "plain": "Madnox 4 Madnox 4: every screen now comes in two styles, Classic (the original Madnox look, kept exactly as it was) and Modern (glass panels, cleaner menus, switches and more information on screen) New: Skin settings > Style page. One master switch, plus a switch per area (original views, Home menu, info dialogs, color picker, player OSD, system, settings and dialogs, Live TV & radio) New: Modern style can also be switched from each area's View options and from Settings > Enable/Disable views Views: New \"2026 pack\" - Spotlight, Cinematic shelf, Editorial, Immersive, Stage, Bloom, Ledger, Horizon, Ambient, LeanBack, Index, Episode guide, Turntable and Bento, all with music (square covers) and disc art support Views: Modern style for all 34 original views (lists, cover flows, icons, icon info and walls), switchable per view without a reload Views: Modern library views show genre, studio and country art (genre icon packs, studio logos, country flags) instead of a blown-up folder, with a clean background Views: Modern list rows center the title when there is no info line, and get a slim scroll track Views: Skip parent item - views open on the first real item instead of \"..\", also after switching view Views: Showcase hero (52) gains the info line, genres, an optional tagline and disc art; square covers for music Trailers: pop-ups and preview windows reworked (more reliable start/stop, rounded frame). Ledger now plays trailers Trailers: moving the mouse over empty space stops the trailer again (the check was broken under Kodi 22) Favorites: Modern info card (what selecting does, rating, runtime, progress, a menu hint) and a \"No favorites yet\" screen Home: Modern \"Spotlight\" Home menu - large section title with library counts, submenu under the title and a slim menu rail Home: Modern vertical menu labels no longer run into the submenu arrow (e.g. Music videos) Home: Weather widget day/hour names, temperatures and icons fit medium and small cards Info dialogs: Modern info dialog for movies, TV shows, music, music videos and people - fanart and poster cards, clearlogo, status/genre/set chips Info dialogs: Modern TMDb window with a score ring, and a rebuilt Wikipedia window (both styles) Info dialogs: Music info fixed sibling albums, track counts and the album row (Classic and Modern) Info dialogs: Ratings get their own line under the date, runtime and stars, so a full set (TVDb, TMDb, IMDb, Rotten Tomatoes critics and audience, Metacritic, IMDb Top 250, and new Trakt and Letterboxd) never runs off the screen. Modern shows them as glass pills. TVDb and Top 250 scores from TMDb Helper now show Info dialogs: Modern actor page - mixed-case name, age / birthday / birthplace pills, a portrait card over the actor's fanart with the name and a Deceased chip, and a Classic / Modern switch in Person info settings. Fixed the Biography list sitting too low Info dialogs: New actor image viewer (Modern) - framed photo over a soft backdrop of the same image, optional accent glow, a filmstrip of nearby images, a grid of all images, clickable Previous / Next and mouse wheel paging; each part can be switched in Person info settings. Clicks no longer close the viewer by accident (Classic too); Back closes it New: Looks - one-click Classic, Modern, Cinematic and Minimal styles in Skin settings > Style > Looks, and as the style step of the setup wizard, with a preview of each Preset manager: presets now load reliably, and your current setup is saved as \"Auto-backup before last load\" before every load or Look. Older presets still load. Fixed the Load / Rename / Delete buttons not reacting to the mouse Media flags: Dolby Vision, HDR10+ and HLG badges, read from Kodi's own stream info first and the file name second (they never showed before); Atmos and DTS:X are now also recognized from Kodi's audio codec names, so they no longer need \"atmos\" or \"dtsx\" in the file name Info dialogs (Modern): \"Where to watch\" - up to 6 streaming / rental service logos from TMDb Helper above the genre chip, with a switch in Video info settings Player (Modern): Up Next and \"Still there?\" are now a card in the bottom-right corner with the episode image, an accent countdown and bar, and Watch now / Continue watching / Close New: \"Skip intro\" / \"Skip recap\" button during chapters named intro, opening, recap or previously (both styles; needs named chapters), with a switch in Skin settings > Player OSD Player: Modern video, music and game OSDs - glass capsules, captions for every button, seek line with chapters and end time, clear art kept Player: Modern music \"Now playing\" card with spinning disc, artist, title, album/year/track, format, progress and end time Player: Left/Right moves between OSD buttons again (video, music and game). Fixed a second seek nib stuck at zero in the Classic seek bar System: Modern System hub with tile descriptions and a status line (device, Kodi version, IP address, uptime, CPU) System: Modern settings pages - pill rows, on/off switches, rounded color swatches, sliders and arrows, an \"About this setting\" card and a Settings level chip System: Modern Skin settings, System info, Profiles, File manager, Event log, side menus, View options, login screen and all dialogs (select, keyboard, number pad, context and power menus, confirm, add-on settings, sources, file browser, subtitles, playlists, PVR, dashboards, presets, Up Next, RSS editor, weather, game controllers) System: Settings window tiles no longer bleed art into the right frame edge Live TV & radio: Modern channel views (cover list, simple list, info list, wall) and TV guide with rounded program blocks and a genre color stripe Color picker: Modern color picker for skin and subtitle colors. Subtitle colors can now be set from Skin settings > Colors > Subtitles Skin settings: Add-ons page shows \"Configurable\" / \"Editor\" badges. A row now installs, enables or opens its add-on in one click, and add-ons without settings no longer show \"This add-on can't be configured\" Skin settings: Artwork dump row works again. Artwork and icon packs that are installed but disabled can be enabled from their rows Skin settings: View options icon-pack buttons say Install or Enable as needed, and work for disabled packs (genre, country, studio and language flag packs) Skin settings: Advanced is always the last section; Style sits above it Skin settings: Modern side-blade, context menu and power menu rows realigned with a proper rounded highlight Skin Shortcuts 3: full v2 picker tree, icons for every submenu item, working \"Change action\", PVR widget choice and \"None\" Info line restored Skin Shortcuts 3: Skin settings > Advanced > \"Restore Omega menus and widgets\" rebuilds your old Omega menus, shortcuts, backgrounds and widgets (offered once on first run) Skin Shortcuts 3: adding several widgets in a row no longer needs one Back per widget to leave the editor Fixed: disabling a view in Settings now really hides it from the view picker Fixed: watched/resume badges show for videos played from Files, not only library items Fixed: dialog scrollbars that sat on the left edge now run along the list Fixed: text that turned invisible on the highlight bar (ticked multi-select items, the playing channel) Fixed: rows cut off in the smart playlist rule dialog; Skin settings help text printing over the Skin Shortcuts editor Fixed: the Modern top bar's item/page count sits at the top center (like Classic), so it no longer covers the top-right item and its watched badge Fixed: the Modern video OSD no longer shows \"Chapter 00 / 00\" for files without chapters Fixed: color studio logos now load on Linux and Android (logo file names matched to the icon pack) New: Global search - library results plus Movies, TV shows and People on TMDb (with TMDb Helper), matching add-ons and YouTube (when installed); rows with no results stay hidden New: search button (magnifier) in the top bar next to the clock, both styles, with a switch in Skin settings > Furniture New: Modern style for the search window (View options): a search pill showing the term (select it to search again), Modern row headings and cards New: recent searches - your last 5 searches as chips next to the search pill (Modern), with a Clear recent chip Fixed: clearing the term from the search pill closes the empty search window Changed: the Modern pop-up timer line now fills left to right New: actor page filmography marks titles you own with an \"In library\" badge and dims the rest (needs the TMDb library status switch; each can be turned off in the info dialog settings) New: actor page Movies / TV shows rows end with a More... tile that loads the next titles in the row New: What's new - after a skin update, Home shows that release's notes once (Modern or Classic look; switch in Skin settings > Furniture) New: Madnox Ambient screensaver (separate add-on screensaver.madnox) - your library's fanart with a slow pan and zoom, a featured title card, clock, weather and Now Playing, with burn-in protection and night dim; styled by the skin (Classic and Modern) New: Now Playing bar - while something plays, the library windows show a pill at the bottom with the art, title, progress and previous / play-pause / next / stop / fullscreen buttons (both styles; switch in Skin settings > Furniture) New: Font choice - 21 font families (Roboto, Noto Sans, Inter, Lato, Montserrat, Poppins, IBM Plex Sans, Ubuntu and more, plus Arial for Asian languages), each also in a Large size; pick one in Settings > Interface > Skin > Fonts. Default stays the original Madnox look New: Home widget layouts - each widget row can use Card (fanart + logo), Placard (fanart + logo above a title/info plate), Circle (round art with the name under it), Banner (wide banner art) or Flyer (tall poster with an Unwatched chip, resume line and title); pick one in the Home widget settings > Layout New: Banner is also an artwork choice for widget rows (falls back to fanart with the logo when an item has no banner) New: Hub menus - a Home menu item can open a hub page that stacks all its widget rows, with an Open library button and its submenu as pills; the header shrinks as you scroll. Turn it on in Skin settings > Main menu, or per item in the menu editor (Open as hub: Use global / Always / Never) New: Hub arrows - < > beside the hub title jump to the previous / next hub without going back to Home New: Home grid tiles open the hub on that row when the menu item opens as a hub New: Showcase - Skin settings > Style > Start showcase tours the Modern screens with a caption (Right = next, Back = stop), then puts your own settings back Changed: hub pills use the squared Classic shape in the Classic style New: Import from another skin - Skin settings > Advanced (and a setup wizard step) copies your highlight color and matching switches from Arctic Fuse 3, Arctic Zephyr Mod or Aeon Tajo; you tick each change first and your setup is saved as the Presets auto-backup Changed: pick-several lists show a check or cross on every row Fixed: Modern (Spotlight) Home - with a big or tall widget row the row title no longer runs into the submenu; the title, counts and submenu move up just enough, only when the row needs it (also in widget grid mode) Fixed: Modern (Spotlight) Home with the info bar set to the bottom - the bar now sits at the top like the rest of Spotlight, so nothing overlaps the rows Fixed: Home while something plays - tall widget rows stay below the top bar's now-playing chip and step the now-playing panel down when needed (Classic and Modern) Fixed: Home widget row titles now sit right above Card, Placard, Circle, Banner and Flyer rows, weather rows and album rows (they used the poster height before) Changed: Modern (Spotlight) Home navigation - Up from the menu opens the submenu shown above it, Down goes to the shortcut / power row and then the Edit menu; Up from the submenu goes to the widgets New: Hub Home - a third Home style that shows your Home menu items as a grid of large tiles, with the focused item's submenu below Changed: Skin settings > Style > Home menu is now one choice of Classic, Spotlight or Hub Home, also offered as a Home step in the setup wizard New: Maintenance - Skin settings > Advanced > Maintenance shows the size of add-on packages, cache and temp files, old thumbnails and all thumbnails, and cleans each one (always asks first, nothing can be undone); optional auto-clean every 7 / 14 / 30 days, alert sizes and a badge when a folder gets too big. Nothing runs during startup, so it replaces EZ Maintenance+ Fixed: Back from a hub you reached with the < > arrows now returns to that hub's item on Home Fixed: start-up no longer sits on the logo when an add-on takes the focus while Kodi starts; after 4 seconds the skin moves on to Home by itself (a question box from an add-on still has to be answered first) New: Hub Home shows a peek of the next row of tiles, fading out at the bottom Fixed: Hub Home submenu pills no longer disappear after moving over a tile without a submenu New: Hub Home tiles with a playlist background show art from that playlist: an item's fanart, or a small poster collage for cover backgrounds, matching the full-screen background Fixed: Modern (Spotlight) vertical menu - its edge shadow no longer dims the big title, the library counts and the first widget poster Fixed: Modern (Spotlight) Home - the Now playing album cover no longer touches the top bar's progress line Cinema mode: uses the same content folder layout as PreShow Experience, so both can share one library. Check / repair copies an old Madnox folder into the new layout, checks every file, then moves the old folders into an archive folder (nothing is deleted) Cinema mode: new settings page in Skin settings > General > Cinema mode (content folder, PreShow folder, trailers, stages, notifications); the movie info dialog keeps the quick tweaks Cinema mode: the full content folder path shows under its row (long paths were cut off) Cinema mode: studio logo stage just before the movie, picked from the Brands folder by the film's studio Cinema mode: trailers come from your local Trailers folder first, then the chosen source; online trailers are skipped when TMDb Helper or YouTube is off Cinema mode: anything that stops the show (folder missing, add-on off, no trailers) always shows one notification; everything else only with notifications on Cinema mode: seasonal bumpers - Halloween, Christmas, Valentine's, Autumn and Patriotic clips play on their dates (Auto), never (Off), or one season all the time Cinema mode: show styles - Quick, Retro drive-in, IMAX night and Kids, one pick that sets which stages play (My settings keeps your own switches) Cinema mode: bumper theme - Random, Rotate or one fixed set, so the intro, countdown, courtesy and rating clips match each other Cinema mode: smart picks (on by default) - horror films get spooky bumpers, older films vintage ratings and a film countdown, 4K / HDR films 4K audio bumpers, and recently played clips are skipped Cinema mode: new optional stages - Theater intro, a commercials block (Off / 1 / 2 / 3) and a short film before the feature (Off / On / only for films under 2 hours) Cinema mode: Preview the line-up (movie info dialog > Settings) lists every clip with its length and the total time, with Play and Re-roll Cinema mode: Library health on the Cinema mode page counts the clips per stage and warns about empty stages and missing rating bumpers, with a badge showing the result Fixed: Cinema mode outro clips played before the movie instead of after it New: a hint line in settings pop-ups explains what the focused setting's current value means Changed: every setting you cycle through shows < value > arrows; Trailer source no longer says (Modify) Fixed: the mouse wheel scrolls anywhere over the list in Skin settings and the settings pop-ups New: Madnox Strings add-on (installed with the skin) holds the skin's new texts Changed: Reset all skin settings now puts every skin setting back to its default in one go, also settings added after your install Changed: Hub Home tiles are now two rows that scroll sideways, with the next column peeking in on the right, so every tile can reach its submenu with the remote however many menu items you have New: Hub Home submenu pills appear next to the focused tile - above the tiles for a top-row tile, below them for a bottom-row tile - so Up / Down or the mouse goes straight to them New: Back on a Hub Home tile jumps to its submenu pills; Back again returns to the same tile New: Kodi log viewer - Event log > Kodi log shows this session's or the previous session's log with repeated messages grouped, filters for errors and warnings, and the error count on the Event log tile New: Settings search - the Search settings pill at the top of Skin settings finds any skin setting by name and opens its page New: Settings history - Skin settings > Advanced > Settings history lists every skin-setting change with its time, with Undo, Go to, and a list of what differs from the defaults (each change asks first) New: the side menu has a Home style switch (Classic / Spotlight / Hub Home) and a Hub menus switch New: Library health - Skin settings > Advanced > Library health lists movies and shows missing a poster, fanart or clear logo, files that are no longer found, artwork on a drive that is not connected, duplicates, items not matched online and movies with no trailer; Select opens the item New: Library health fixes (each asks first) - Pick up art adds artwork files already on disk, Add local adds -trailer files already next to the movie, and Repair links re-points artwork links to where the files are now New: Support pack - Skin settings > Advanced > Support pack saves one zip with the Kodi logs, skin settings, add-on versions and Kodi version for a forum post; you pick the folder, it is remembered, and the file name says the Kodi version (v21 / v22) Changed: Skin settings > Advanced is grouped from safest to most drastic: Status & help, Settings & backup, Setup & repair, then Master reset on its own New: the Looks row on Skin settings > Style now shows which Look is active, and Start showcase has its own hint and shows its first pill straight away New: Pinned settings - pin any setting from Search settings; your pins show on the side blade (Home > pin button) and on Skin settings > Pinned, where switches can be flipped in place; keep 1 to 8 New: Auto Dim - Skin settings > Style > Auto Dim makes the skin brighter by day and dimmer and warmer in the evening and at night (three periods with their own start time, dim and warm tint, optional fade); a short note pops up when a period starts, and playing video is never dimmed New: Looks window - Skin settings > Style > Looks now opens a Looks window: the Look in use is marked Active, save your current style as your own Look, import a Look file someone shared, and share, rename or delete your own Looks; the Looks row on the Style page now shows Mixed when no Look matches New: First-visit tips - the first time you open Hub, Cinema mode, Looks, Auto Dim, Pinned, Search settings or Library health, a short card explains it once; turn them off or show them all again in Skin settings > Furniture Changed: Skin settings > Furniture is regrouped into clear sections - Screens (incl. Cinema mode), Library views, Progress bars, Info sliders, Playback, Pop-ups & help, Side blade, Power menu, Startup and Troubleshooting; every setting keeps its value Changed: Skin settings > Artwork is regrouped into Media flags, Ratings, Disc art and Image packs (packs ordered by topic); every setting keeps its value New: Collection completion - movie sets show how many films you own (2/3 pill + green bar above the watched bar), the info line lists missing films, and opening a set shows the missing films dimmed in release order (needs TMDb Helper; Skin settings > Furniture > Library views) New: Reduced motion - Skin settings > Furniture > Screens > Motion: Full motion, Reduced (no sliding, zooming or spinning; pop-ups fade in quickly - good for slow devices) or Still (nothing moves) New: Spoiler guard - Skin settings > Furniture > Spoilers: unwatched episodes get a blurred still (Blur) or the show's art (Hide), and their plot, title and rating are hidden in every view, Home widgets, the info dialog and the Up Next card; the next episode to watch is marked Up next, and Show anyway in the info dialog reveals one episode until you leave the list New: Kids mode (Skin settings > Furniture > Kids mode) - only films and TV shows at or below the ratings you pick, a short Home menu, and a PIN to open settings or leave Kids mode also hides search, keeps the context menu and side blade closed, and Surprise me picks only from the kids lists Kids mode Home: a recently added row under Movies and under TV shows, in the same style as your own rows, showing only kids titles Kids mode keeps its lists up to date after a library scan and on returning Home (new ratings are picked up) Kids mode in the power menu: turn it on in one step; while it is on, the power menu shows only Leave Kids mode (asks the PIN). Hide the button in Skin settings > Furniture > Power menu Kids mode daily time limit (Off / 1 h / 1 h 30 min / 2 h / 3 h): watching time is counted while Kids mode is on; when it runs out playback stops, and a parent can add 30 minutes with the PIN Kids mode: the Settings button in a film's info (Cinema mode and other switches) now asks for the PIN Kids mode: Showcase does not start while Kids mode is on; the Kids mode texts are translated into every language New: Help - the Madnox user guide inside the skin: chapters on the left, screenshot and text on the right, and search (Skin settings > Help, the power menu > Help, or at the end of the setup wizard) Fixed: Weather - long forecast conditions (e.g. Light shower rain) wrap onto two lines inside the day card instead of running past its edge New: Weather - the moon card shows today's illumination to one decimal and the next full or new moon (e.g. 62.0% · Full Nov 24), worked out by the skin, no extra add-on or key; it refreshes at midnight while Weather stays open Fixed: Weather - the moon picture now matches the phase (it showed a waning moon for every phase), and a gray \"?\" moon marks a missing phase Changed: Weather - Sunrise and Sunset line up with Dew point and Visibility, with a larger moon above them New: Madnox Ambient screensaver - one weather card with the moon and a three-day forecast; Continue watching and On this day slides in the featured rotation; a New episodes card (TMDb Helper) New: Madnox Ambient screensaver - Night mode replaces Night dim: Bedside clock, Calm or Lights out from sunset to sunrise (or fixed hours), with a Night mode badge so a dark screen never looks broken Fixed: weather now loads by itself at start-up (it only loaded after opening the Weather window) New: setup wizard steps for language and region (Madnox and Kodi switch together, the Kodi language pack is downloaded), comfort options (hide spoilers, less motion, no movie trailers), screensaver and first steps (add your videos, weather, Kids mode) New: every language shows its own letters - Madnox uses the \"Noto Sans World\" font set for languages the chosen font cannot show (Arabic, Hebrew, Hindi, Thai, Japanese, Chinese, Korean and more) Changed: all 74 translations corrected - clearer wording, names such as Madnox, Kodi and TMDb Helper kept as they are, \"skin\" no longer translated as the body word, and Kodi's own terms used where they exist"
+    }
+   ]
+  },
+  {
+   "id": "reference",
+   "title": "Settings reference",
+   "number": "A",
+   "intro": "Generated from the skin at build time.",
+   "lanes": "both",
+   "kids": "hide",
+   "stub": false,
+   "sections": [
+    {
+     "title": "General",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > General",
+     "text": "[B]Edit[/B] - Edit the home screen menu, widgets, backgrounds and infolines.[CR][B]Reset[/B] - Reset the home screen menu, widgets, backgrounds and infolines to default.[CR][B]Custom favorites[/B] - Create a custom favorite from selected kodi favorites. For use in main menu widgets. Requires script favorites to be installed.[CR][B]Custom favorite addons[/B] - Create a custom addon favorite from installed addons. For use in main menu widgets.[CR][B]Reset[/B] - Reset the skin theme and colors to default.[CR][B]Select theme[/B] - Select from a list of pre-defined themes.[CR][B]Kiosk mode[/B] - Lock preferences to disable view mode, view options, info dialog and fullscreen settings.",
+     "plain": "General Edit - Edit the home screen menu, widgets, backgrounds and infolines. Reset - Reset the home screen menu, widgets, backgrounds and infolines to default. Custom favorites - Create a custom favorite from selected kodi favorites. For use in main menu widgets. Requires script favorites to be installed. Custom favorite addons - Create a custom addon favorite from installed addons. For use in main menu widgets. Reset - Reset the skin theme and colors to default. Select theme - Select from a list of pre-defined themes. Kiosk mode - Lock preferences to disable view mode, view options, info dialog and fullscreen settings."
+    },
+    {
+     "title": "Themes",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Themes",
+     "text": "[B]Style[/B][CR][B]Texture[/B][CR][B]Square[/B][CR][B]Emboss[/B][CR][B]Texture[/B][CR][B]Texture[/B][CR][B]Shadow[/B][CR][B]Vertical Menu[/B][CR][B]Open menu items as hubs[/B][CR][B]Style[/B][CR][B]Texture[/B][CR][B]System bar[/B][CR][B]Submenu bar[/B][CR][B]RSS bar[/B]",
+     "plain": "Themes Style Texture Square Emboss Texture Texture Shadow Vertical Menu Open menu items as hubs Style Texture System bar Submenu bar RSS bar"
+    },
+    {
+     "title": "Colors",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Colors",
+     "text": "[B]Accent[/B] - Where the Modern accent comes from: the artwork's color, your Highlight color, or a color you pick. Home and the Player OSD have their own override.[CR][B]Accent color[/B] - The accent color used when Accent is set to Custom.[CR][B]Glass tint[/B] - The color of the dark glass behind Modern panels, cards, capsules and pop-ups. Default keeps the original slate.[CR][B]Glass opacity[/B] - How solid the Modern glass is. Medium is the original look; Solid hides what is behind it completely.[CR][B]Style[/B][CR][B]Texture[/B][CR][B]Emboss[/B][CR][B]Shadow[/B][CR][B]Highlight[/B][CR][B]Text[/B][CR][B]Subtext[/B][CR][B]Focus text[/B][CR][B]Disabled text[/B][CR][B]List separator[/B][CR][B]Style[/B][CR][B]Texture[/B][CR][B]Gradient[/B][CR][B]Widgets[/B][CR][B]Texture[/B][CR][B]Shadow[/B][CR][B]Default texture[/B][CR][B]Shadow texture[/B][CR][B]Style[/B][CR][B]Highlight[/B][CR][B]TV shows season & returning text[/B][CR][B]Movie & TV shows meta countdown timer text[/B][CR][B]Style[/B][CR][B]Background[/B][CR][B]Color[/B] - Kodi's subtitle colors, saved straight to Kodi's settings. Every palette, the sliders and your own hex value work here; Kodi's own subtitle page keeps its fixed palette.[CR][B]Border color[/B] - Kodi's subtitle colors, saved straight to Kodi's settings. Every palette, the sliders and your own hex value work here; Kodi's own subtitle page keeps its fixed palette.[CR][B]Shadow color[/B] - Kodi's subtitle colors, saved straight to Kodi's settings. Every palette, the sliders and your own hex value work here; Kodi's own subtitle page keeps its fixed palette.[CR][B]Background color[/B] - Kodi's subtitle colors, saved straight to Kodi's settings. Every palette, the sliders and your own hex value work here; Kodi's own subtitle page keeps its fixed palette.",
+     "plain": "Colors Accent - Where the Modern accent comes from: the artwork's color, your Highlight color, or a color you pick. Home and the Player OSD have their own override. Accent color - The accent color used when Accent is set to Custom. Glass tint - The color of the dark glass behind Modern panels, cards, capsules and pop-ups. Default keeps the original slate. Glass opacity - How solid the Modern glass is. Medium is the original look; Solid hides what is behind it completely. Style Texture Emboss Shadow Highlight Text Subtext Focus text Disabled text List separator Style Texture Gradient Widgets Texture Shadow Default texture Shadow texture Style Highlight TV shows season & returning text Movie & TV shows meta countdown timer text Style Background Color - Kodi's subtitle colors, saved straight to Kodi's settings. Every palette, the sliders and your own hex value work here; Kodi's own subtitle page keeps its fixed palette. Border color - Kodi's subtitle colors, saved straight to Kodi's settings. Every palette, the sliders and your own hex value work here; Kodi's own subtitle page keeps its fixed palette. Shadow color - Kodi's subtitle colors, saved straight to Kodi's settings. Every palette, the sliders and your own hex value work here; Kodi's own subtitle page keeps its fixed palette. Background color - Kodi's subtitle colors, saved straight to Kodi's settings. Every palette, the sliders and your own hex value work here; Kodi's own subtitle page keeps its fixed palette."
+    },
+    {
+     "title": "Backgrounds",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Backgrounds",
+     "text": "[B]Fanart rotation speed[/B] - Set the delay between fanart transitions skin wide.[CR][B]Fanart background size ratio[/B] - Sets the size ratio of the fanart background. Scale/Keep/Center: Aspect ratio is kept. Stretch: Aspect ratio is not kept.[CR][B]Effects[/B] - Falling background effects. Snow, Leaves etc.[CR][B]Music background[/B] - Show music fanart of currently playing item skin wide. Overrides library fanart.[CR][B]Artist slideshow settings[/B] - Artist slideshow script settings.[CR][B]Visualization[/B] - Enables music visualization in background while playing music. Requires visualization to be enabled in settings - Player settings/Music.[CR][B]Video background[/B] - Show now playing video in background while browsing library. Overrides library fanart.[CR][B]Videos[/B][CR][B]Music[/B][CR][B]PVR & Live TV[/B][CR][B]Games[/B][CR][B]Pictures[/B][CR][B]Add-ons[/B][CR][B]Favorites[/B][CR][B]Weather[/B][CR][B]System[/B]",
+     "plain": "Backgrounds Fanart rotation speed - Set the delay between fanart transitions skin wide. Fanart background size ratio - Sets the size ratio of the fanart background. Scale/Keep/Center: Aspect ratio is kept. Stretch: Aspect ratio is not kept. Effects - Falling background effects. Snow, Leaves etc. Music background - Show music fanart of currently playing item skin wide. Overrides library fanart. Artist slideshow settings - Artist slideshow script settings. Visualization - Enables music visualization in background while playing music. Requires visualization to be enabled in settings - Player settings/Music. Video background - Show now playing video in background while browsing library. Overrides library fanart. Videos Music PVR & Live TV Games Pictures Add-ons Favorites Weather System"
+    },
+    {
+     "title": "Furniture",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Furniture",
+     "text": "[B]Top bar[/B] - Enable and disable the topbar elements.[CR][B]Video info[/B] - Change video info settings.[CR][B]Music info[/B] - Change music info settings.[CR][B]Fullscreen video[/B] - Change fullscreen video settings.[CR][B]Fullscreen audio[/B] - Change fullscreen audio settings.[CR][B]Cinema mode[/B] - Cinema mode: one content library shared with PreShow Experience (its folder layout), two independent engines. Madnox never changes PreShow settings.[CR][B]Motion[/B] - Full: slides, zooms and spins as normal. Reduced: no sliding, zooming or spinning; pop-ups fade in quickly (good for slow devices). Still: nothing moves, screens change instantly.[CR][B]Enable/Disable views[/B] - Enable and disable library views. Disabling library views on low spec systems may improve performance.[CR][B]Watched status[/B] - Show overlay marker information for watched, unwatched, and in progress media items.[CR][B]Show scroll letter[/B] - Shows scroll letter when scrolling in library views.[CR][B]Jump to letter[/B] - Shows the alphabet to jump to a position of the container. Will only work for default sorting methods (A-Z).[CR][B]Plot outline[/B] - Shows plot outline for tv shows and movies if available, otherwise will display the default plot.[CR][B]Context menu Default[/B] - When enabled, Kodi will remember the last context menu position. Example: TV Shows seasons || \"Marked as watched\": Will remain highlighted as each season is marked as watched.[CR][B]Display ratings as 10-point numbers[/B] - Allows changes to the ratings to convert between floating numbers or as a percentage. Affects TMDb & IMDb, all others remain as their default display.[CR][B]Play trailers in views[/B] - Master switch for trailers in every view, Classic and Modern. Off stops all trailers. Each view keeps its own trailer setting, which applies again when this is back on.[CR][B]Show TMDb Helper library status[/B] - Dims TMDb Helper movies and episodes that aren't in your library and labels them \"Not in your library\". Needs TMDb Helper's \"Get additional details from the local Kodi library database\" set to Supplement. Also hides Play on those items - turn this off if you use Plex, Jellyfin, Emby or streaming-service players.[CR][B]Collection completion[/B] - Shows how many films of each movie set you own (2/3 pill + green bar on the poster) and lists the missing ones inside the set. Uses TMDb Helper. Incomplete sets only hides the badge on finished sets.[CR][B]Check collections now[/B] - Checks every movie set against TMDb again. Run it after adding films; it takes a few minutes the first time.[CR][B]Spoiler guard[/B] - Off: episodes look as normal. Blur: unwatched episodes get a blurred thumbnail. Hide: they show the show's fanart instead. Episodes you have started count as seen, and the next one to watch is marked Up next.[CR][B]Hide plots[/B] - Applies to unwatched episodes while Spoiler guard is on. Use Show anyway in an episode's info to reveal just that one.[CR][B]Hide episode titles[/B] - Applies to unwatched episodes while Spoiler guard is on. Use Show anyway in an episode's info to reveal just that one.[CR][B]Hide ratings[/B] - Applies to unwatched episodes while Spoiler guard is on. Use Show anyway in an episode's info to reveal just that one.[CR][B]Kids mode[/B] - Shows only films and TV shows at or below the ratings you pick, a short Home menu and no settings. Leaving Kids mode, and opening settings, add-ons or files, asks for the PIN. Forgotten PIN: delete kids.json in userdata/addon_data/script.skin.madnox.[CR][B]Highest film rating[/B] - Films and TV shows rated above this are hidden everywhere while Kids mode is on. Unrated items (home videos, NR) are hidden unless you show them.[CR][B]Highest TV rating[/B] - Films and TV shows rated above this are hidden everywhere while Kids mode is on. Unrated items (home videos, NR) are hidden unless you show them.[CR][B]Unrated items[/B] - Films and TV shows rated above this are hidden everywhere while Kids mode is on. Unrated items (home videos, NR) are hidden unless you show them.[CR][B]Menu items allowed[/B] - Shows only films and TV shows at or below the ratings you pick, a short Home menu and no settings. Leaving Kids mode, and opening settings, add-ons or files, asks for the PIN. Forgotten PIN: delete kids.json in userdata/addon_data/script.skin.madnox.[CR][B]Change PIN[/B] - Shows only films and TV shows at or below the ratings you pick, a short Home menu and no settings. Leaving Kids mode, and opening settings, add-ons or files, asks for the PIN. Forgotten PIN: delete kids.json in userdata/addon_data/script.skin.madnox.[CR][B]Daily time limit[/B] - Watching time while Kids mode is on. When it runs out, playback stops until tomorrow (a parent can add 30 minutes with the PIN).[CR][B]\"in-Progress bar\" Color selection[/B] - Enables setting of the color of \"In-Progress\" bar feature.[CR][B]\"in-Progress bar\" Color selection[/B] - Sets of the color of \"In-Progress\" bar feature globally when enabled.[CR][B]Widget Dialog \"in-Progress bar\"[/B] - Enables widgets \"In-Progress\" bar feature in the popup dialog.[CR][B]Display Metadata Icons in Rows[/B] - Displays icons in each row when the metadata is shown in Movies, TVShows, Biographies, & TMDb display modes.[CR][B]Enable auto scrolling for plot & review[/B] - Auto scroll the plot if it does not fit the control dimensions.[CR][B]Enable auto scrolling for movie's meta data[/B] - Automatically scroll movie's metadata when there are greater than 8 items visible. Scrolls all data based on visibility of data that is available.[CR][B]Movie meta rotation delay time[/B] - Select how long, in seconds, before the movie rows metadata grid slides left or right (If greater than 8 items).[CR][B]Enable auto scrolling for person's meta data[/B] - Automatically scroll person's metadata when there are greater than 8 items visible. Scrolls all data based on visibility of data that is available.[CR][B]Person meta rotation delay time[/B] - Select how long, in seconds, before the persons row metadata grid slides left or right (If greater than 8 items).[CR][B]Movie & TV shows slider countdown enable[/B] - Turns the digital countdown timer on/off under the info meta arrow sliders. Enable to display when the slider will shift left/right when it hits 0. Autoscrolling for Movies or Person must be enabled to activate this feature.[CR][B]Now playing bar in library windows[/B][CR][B]Switch to visualization on playback[/B] - Automatically go to the visualization window when audio playback starts[CR][B]Smaller pop-up notifications[/B] - Reduce the size of pop up notifications.[CR][B]Dim screen on dialog popup[/B] - Darkens the screen behind dialog popups. Not applicable for fullscreen video or audio.[CR][B]Show what's new after an update[/B][CR][B]First-visit tips[/B] - Shows a short tip the first time you open a Madnox screen (Hub, Cinema mode, Looks, Auto Dim, Pinned, Search settings, Library health). Each tip shows once.[CR][B]Show all tips again[/B] - Clears the list of tips you have seen, so each tip shows again the next time you open its screen.[CR][B]Side blade shortcuts[/B] - Enable the shortcut menu for instant access to specific skin areas. In the media menu click left to open or click on the shortcut icon.[CR][B]Edit side blade shortcuts[/B] - Edit the shortcut menu.[CR][B]Video playlist[/B] - A shortcut to the video playlist if not empty.[CR][B]Music playlist[/B] - A shortcut to the music playlist if not empty.[CR][B]Fullscreen[/B] - Shortcut to fullscreen when media is playing.[CR][B]Shortcuts[/B] - Click to open shortcut menu.[CR][B]Player controls[/B] - Player controls when media is playing.[CR][B]Exit[/B] - Displays or hides the menu item in the main context menu (S on the keyboard).[CR][B]Favorites[/B] - Displays or hides the menu item in the main context menu (S on the keyboard).[CR][B]Skin Settings[/B] - Displays or hides the menu item in the main context menu (S on the keyboard).[CR][B]Settings[/B] - Displays or hides the menu item in the main context menu (S on the keyboard).[CR][B]Power off system[/B] - Displays or hides the menu item in the main context menu (S on the keyboard).[CR][B]Custom shutdown timer[/B] - Displays or hides the menu item in the main context menu (S on the keyboard).[CR][B]Suspend[/B] - Displays or hides the menu item in the main context menu (S on the keyboard).[CR][B]Hibernate[/B] - Displays or hides the menu item in the main context menu (S on the keyboard).[CR][B]Reboot[/B] - Displays or hides the menu item in the main context menu (S on the keyboard).[CR][B]Kids mode[/B][CR][B]Edit main menu[/B] - Displays or hides the menu item in the main context menu (S on the keyboard). NOTE: This menu item is visible ONLY on the home screen only regardless of this setting.[CR][B]Show Madnox logo at startup[/B] - Select this option if you want to disable showing the Madnox logo when Kodi is loading the skin on startup. You will still see the spinning blue circle to show loading progress.[CR][B]Large splash screen Madnox logo on startup[/B] - Display larger DPI scaled logo when Kodi first loads. Large logo: 1600x520px, Small logo: 800x260px. Kodi will auto-scale in windowed view.[CR][B]Turn on skin debugging to log[/B] - Off by default, leave this setting off unless troubleshooting is needed. This will cause your debug log and device cache to increase rapidly and could cause instability if left unchecked. You have been notified.[CR][B]Turn on trailer debugging to log[/B] - Off by default, leave this setting off unless troubleshooting auto preview trailer rolling is needed.",
+     "plain": "Furniture Top bar - Enable and disable the topbar elements. Video info - Change video info settings. Music info - Change music info settings. Fullscreen video - Change fullscreen video settings. Fullscreen audio - Change fullscreen audio settings. Cinema mode - Cinema mode: one content library shared with PreShow Experience (its folder layout), two independent engines. Madnox never changes PreShow settings. Motion - Full: slides, zooms and spins as normal. Reduced: no sliding, zooming or spinning; pop-ups fade in quickly (good for slow devices). Still: nothing moves, screens change instantly. Enable/Disable views - Enable and disable library views. Disabling library views on low spec systems may improve performance. Watched status - Show overlay marker information for watched, unwatched, and in progress media items. Show scroll letter - Shows scroll letter when scrolling in library views. Jump to letter - Shows the alphabet to jump to a position of the container. Will only work for default sorting methods (A-Z). Plot outline - Shows plot outline for tv shows and movies if available, otherwise will display the default plot. Context menu Default - When enabled, Kodi will remember the last context menu position. Example: TV Shows seasons || \"Marked as watched\": Will remain highlighted as each season is marked as watched. Display ratings as 10-point numbers - Allows changes to the ratings to convert between floating numbers or as a percentage. Affects TMDb & IMDb, all others remain as their default display. Play trailers in views - Master switch for trailers in every view, Classic and Modern. Off stops all trailers. Each view keeps its own trailer setting, which applies again when this is back on. Show TMDb Helper library status - Dims TMDb Helper movies and episodes that aren't in your library and labels them \"Not in your library\". Needs TMDb Helper's \"Get additional details from the local Kodi library database\" set to Supplement. Also hides Play on those items - turn this off if you use Plex, Jellyfin, Emby or streaming-service players. Collection completion - Shows how many films of each movie set you own (2/3 pill + green bar on the poster) and lists the missing ones inside the set. Uses TMDb Helper. Incomplete sets only hides the badge on finished sets. Check collections now - Checks every movie set against TMDb again. Run it after adding films; it takes a few minutes the first time. Spoiler guard - Off: episodes look as normal. Blur: unwatched episodes get a blurred thumbnail. Hide: they show the show's fanart instead. Episodes you have started count as seen, and the next one to watch is marked Up next. Hide plots - Applies to unwatched episodes while Spoiler guard is on. Use Show anyway in an episode's info to reveal just that one. Hide episode titles - Applies to unwatched episodes while Spoiler guard is on. Use Show anyway in an episode's info to reveal just that one. Hide ratings - Applies to unwatched episodes while Spoiler guard is on. Use Show anyway in an episode's info to reveal just that one. Kids mode - Shows only films and TV shows at or below the ratings you pick, a short Home menu and no settings. Leaving Kids mode, and opening settings, add-ons or files, asks for the PIN. Forgotten PIN: delete kids.json in userdata/addon_data/script.skin.madnox. Highest film rating - Films and TV shows rated above this are hidden everywhere while Kids mode is on. Unrated items (home videos, NR) are hidden unless you show them. Highest TV rating - Films and TV shows rated above this are hidden everywhere while Kids mode is on. Unrated items (home videos, NR) are hidden unless you show them. Unrated items - Films and TV shows rated above this are hidden everywhere while Kids mode is on. Unrated items (home videos, NR) are hidden unless you show them. Menu items allowed - Shows only films and TV shows at or below the ratings you pick, a short Home menu and no settings. Leaving Kids mode, and opening settings, add-ons or files, asks for the PIN. Forgotten PIN: delete kids.json in userdata/addon_data/script.skin.madnox. Change PIN - Shows only films and TV shows at or below the ratings you pick, a short Home menu and no settings. Leaving Kids mode, and opening settings, add-ons or files, asks for the PIN. Forgotten PIN: delete kids.json in userdata/addon_data/script.skin.madnox. Daily time limit - Watching time while Kids mode is on. When it runs out, playback stops until tomorrow (a parent can add 30 minutes with the PIN). \"in-Progress bar\" Color selection - Enables setting of the color of \"In-Progress\" bar feature. \"in-Progress bar\" Color selection - Sets of the color of \"In-Progress\" bar feature globally when enabled. Widget Dialog \"in-Progress bar\" - Enables widgets \"In-Progress\" bar feature in the popup dialog. Display Metadata Icons in Rows - Displays icons in each row when the metadata is shown in Movies, TVShows, Biographies, & TMDb display modes. Enable auto scrolling for plot & review - Auto scroll the plot if it does not fit the control dimensions. Enable auto scrolling for movie's meta data - Automatically scroll movie's metadata when there are greater than 8 items visible. Scrolls all data based on visibility of data that is available. Movie meta rotation delay time - Select how long, in seconds, before the movie rows metadata grid slides left or right (If greater than 8 items). Enable auto scrolling for person's meta data - Automatically scroll person's metadata when there are greater than 8 items visible. Scrolls all data based on visibility of data that is available. Person meta rotation delay time - Select how long, in seconds, before the persons row metadata grid slides left or right (If greater than 8 items). Movie & TV shows slider countdown enable - Turns the digital countdown timer on/off under the info meta arrow sliders. Enable to display when the slider will shift left/right when it hits 0. Autoscrolling for Movies or Person must be enabled to activate this feature. Now playing bar in library windows Switch to visualization on playback - Automatically go to the visualization window when audio playback starts Smaller pop-up notifications - Reduce the size of pop up notifications. Dim screen on dialog popup - Darkens the screen behind dialog popups. Not applicable for fullscreen video or audio. Show what's new after an update First-visit tips - Shows a short tip the first time you open a Madnox screen (Hub, Cinema mode, Looks, Auto Dim, Pinned, Search settings, Library health). Each tip shows once. Show all tips again - Clears the list of tips you have seen, so each tip shows again the next time you open its screen. Side blade shortcuts - Enable the shortcut menu for instant access to specific skin areas. In the media menu click left to open or click on the shortcut icon. Edit side blade shortcuts - Edit the shortcut menu. Video playlist - A shortcut to the video playlist if not empty. Music playlist - A shortcut to the music playlist if not empty. Fullscreen - Shortcut to fullscreen when media is playing. Shortcuts - Click to open shortcut menu. Player controls - Player controls when media is playing. Exit - Displays or hides the menu item in the main context menu (S on the keyboard). Favorites - Displays or hides the menu item in the main context menu (S on the keyboard). Skin Settings - Displays or hides the menu item in the main context menu (S on the keyboard). Settings - Displays or hides the menu item in the main context menu (S on the keyboard). Power off system - Displays or hides the menu item in the main context menu (S on the keyboard). Custom shutdown timer - Displays or hides the menu item in the main context menu (S on the keyboard). Suspend - Displays or hides the menu item in the main context menu (S on the keyboard). Hibernate - Displays or hides the menu item in the main context menu (S on the keyboard). Reboot - Displays or hides the menu item in the main context menu (S on the keyboard). Kids mode Edit main menu - Displays or hides the menu item in the main context menu (S on the keyboard). NOTE: This menu item is visible ONLY on the home screen only regardless of this setting. Show Madnox logo at startup - Select this option if you want to disable showing the Madnox logo when Kodi is loading the skin on startup. You will still see the spinning blue circle to show loading progress. Large splash screen Madnox logo on startup - Display larger DPI scaled logo when Kodi first loads. Large logo: 1600x520px, Small logo: 800x260px. Kodi will auto-scale in windowed view. Turn on skin debugging to log - Off by default, leave this setting off unless troubleshooting is needed. This will cause your debug log and device cache to increase rapidly and could cause instability if left unchecked. You have been notified. Turn on trailer debugging to log - Off by default, leave this setting off unless troubleshooting auto preview trailer rolling is needed."
+    },
+    {
+     "title": "Artwork",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Artwork",
+     "text": "[B]Media flags Settings[/B] - Enable colored, HDR, bit depth and language media flags.[CR][B]Media flags data style[/B] - This setting forces the media flag to resolution flag as 4K or 2160p providing user icon control without skin modifcations.[CR][B]Status icon style[/B][CR][B]Custom Video Codec Flags[/B] - Allows customization of default media flags without requiring outside hacks to the skin. This allows you to custom select which video container icons will be displayed for WebDL, 1080p, 720p etc. This can be reset at any time.[CR][B]Custom Color icons[/B] - Enable colored icons for the topbar, media information and library views.[CR][B]Resolution icon color[/B] - Sets the color for the resolution flags.[CR][B]Aspect ratio icon color[/B] - Sets the color for the aspect ratio flags.[CR][B]Star rating Style[/B] - Change the stars color displayed in the video info line. Click to cycle through fixed colors or select a custom color.[CR][B]Star rating Custom Color selection[/B] - Allows star ratings style to use a custom color when it is set to \"Custom\".[CR][B]Music discart fallback[/B] - Audio cd art fallback skin wide.[CR][B]Video discart fallback[/B] - Video cd art fallback skin wide.[CR][B]Weather icons[/B] - Select and install a weather icon pack for the topbar, widgets and weather.[CR][B]Weather background[/B] - Select and install a weather fanart pack for the backgrounds, widgets and weather.[CR][B]White Studio Icons[/B] - Install white studio icons for use throughout the skin.[CR][B]Lynxstrike's Colored Studio Icons[/B] - Install colored studio icons for use throughout the skin.[CR][B]White Record Label Icons[/B] - Install record label icons for use throughout the skin.[CR][B]Color Movie Genre Icons[/B] - Install colored movie genre icons for movies and tv shows.[CR][B]Black & White Movie Genre Icons[/B] - Install black and white movie genre icons for movies and tv shows.[CR][B]Music Genre Icons[/B] - Install music genre icons for music and music videos.[CR][B]Movie Country Icons[/B] - Install country icons for movies country node.[CR][B]Language flags[/B] - Install language flags for library views and subtitle selection.",
+     "plain": "Artwork Media flags Settings - Enable colored, HDR, bit depth and language media flags. Media flags data style - This setting forces the media flag to resolution flag as 4K or 2160p providing user icon control without skin modifcations. Status icon style Custom Video Codec Flags - Allows customization of default media flags without requiring outside hacks to the skin. This allows you to custom select which video container icons will be displayed for WebDL, 1080p, 720p etc. This can be reset at any time. Custom Color icons - Enable colored icons for the topbar, media information and library views. Resolution icon color - Sets the color for the resolution flags. Aspect ratio icon color - Sets the color for the aspect ratio flags. Star rating Style - Change the stars color displayed in the video info line. Click to cycle through fixed colors or select a custom color. Star rating Custom Color selection - Allows star ratings style to use a custom color when it is set to \"Custom\". Music discart fallback - Audio cd art fallback skin wide. Video discart fallback - Video cd art fallback skin wide. Weather icons - Select and install a weather icon pack for the topbar, widgets and weather. Weather background - Select and install a weather fanart pack for the backgrounds, widgets and weather. White Studio Icons - Install white studio icons for use throughout the skin. Lynxstrike's Colored Studio Icons - Install colored studio icons for use throughout the skin. White Record Label Icons - Install record label icons for use throughout the skin. Color Movie Genre Icons - Install colored movie genre icons for movies and tv shows. Black & White Movie Genre Icons - Install black and white movie genre icons for movies and tv shows. Music Genre Icons - Install music genre icons for music and music videos. Movie Country Icons - Install country icons for movies country node. Language flags - Install language flags for library views and subtitle selection."
+    },
+    {
+     "title": "Add-ons",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Add-ons",
+     "text": "[B]Madnox image resource addon[/B] - Dedicated addon for Madnox required for Piers+. Moves skin images into a dedicated addon for security purposes.[CR][B]Madnox script skin helper addon[/B] - Dedicated addon for Madnox required for Piers+. Moves all free running scripts to a dedicated addon for security purposes.[CR][B]Madnox screensaver addon[/B] - The Madnox screensaver. Required, installed with the skin; enable it here if it shows as disabled.[CR][B]Madnox strings addon[/B] - Shared Madnox text strings used by the skin and its helper add-ons. Required.[CR][B]Favorites script[/B] - Create a custom favorite from selected kodi favorites.[CR][B]Image Resource Select Addon[/B] - Script for skinners to let users select an image resource addon.[CR][B]Skin Shortcuts[/B] - Customization of the home screen, widgets and shortcuts menu.[CR][B]Skin variables[/B] - Skin Variables helps skinners to construct variables and expressions for multiple containers and listitems using a template.[CR][B]TMDb helper[/B] - TMDbHelper provides several tools to assist skinners with retrieving information from TMDb, OMDb and Trakt APIs.[CR][B]Artwork dump[/B] - Automatically adds extra artwork for media in your media libraries.[CR][B]CU LRC Lyrics[/B] - Lyrics for music. Required to enable animated lyrics.[CR][B]Kittmaster's Add-on repository[/B][CR][B]Movie Genre Icons Color[/B] - Install colored movie genre icons for movies and tv shows.[CR][B]Wikipedia[/B] - Wikipedia addon for Kodi.[CR][B]Artist Slideshow[/B] - Download images and additional information from fanart.tv and theaudiodb.com of the currently playing artist. For fullscreen music, internet streams and radio.[CR][B]Library Node Editor[/B] - The Library Node Editor allows you to create and customize custom video nodes and music nodes within Kodi.[CR][B]Movie Genre Icons Black & white[/B] - Install black and white movie genre icons for movies and tv shows.[CR][B]PreShow Experience[/B] - Advanced CinemaVision replacement that can be enabled to replace Madnox's built in simpler CinemaMode. Allows the ultimate CinemaMode experience and customization.[CR][B]RSS Editor[/B] - A script for editing Kodi's built in RSS Ticker.[CR][B]Trakt.TV[/B] - Sync your collection and watched status with trakt.tv.[CR][B]TvTunes[/B] - Play themes while navigating TV Shows, Movies and Music Videos.[CR][B]Up Next[/B] - Play the next TV show episode automatically.",
+     "plain": "Add-ons Madnox image resource addon - Dedicated addon for Madnox required for Piers+. Moves skin images into a dedicated addon for security purposes. Madnox script skin helper addon - Dedicated addon for Madnox required for Piers+. Moves all free running scripts to a dedicated addon for security purposes. Madnox screensaver addon - The Madnox screensaver. Required, installed with the skin; enable it here if it shows as disabled. Madnox strings addon - Shared Madnox text strings used by the skin and its helper add-ons. Required. Favorites script - Create a custom favorite from selected kodi favorites. Image Resource Select Addon - Script for skinners to let users select an image resource addon. Skin Shortcuts - Customization of the home screen, widgets and shortcuts menu. Skin variables - Skin Variables helps skinners to construct variables and expressions for multiple containers and listitems using a template. TMDb helper - TMDbHelper provides several tools to assist skinners with retrieving information from TMDb, OMDb and Trakt APIs. Artwork dump - Automatically adds extra artwork for media in your media libraries. CU LRC Lyrics - Lyrics for music. Required to enable animated lyrics. Kittmaster's Add-on repository Movie Genre Icons Color - Install colored movie genre icons for movies and tv shows. Wikipedia - Wikipedia addon for Kodi. Artist Slideshow - Download images and additional information from fanart.tv and theaudiodb.com of the currently playing artist. For fullscreen music, internet streams and radio. Library Node Editor - The Library Node Editor allows you to create and customize custom video nodes and music nodes within Kodi. Movie Genre Icons Black & white - Install black and white movie genre icons for movies and tv shows. PreShow Experience - Advanced CinemaVision replacement that can be enabled to replace Madnox's built in simpler CinemaMode. Allows the ultimate CinemaMode experience and customization. RSS Editor - A script for editing Kodi's built in RSS Ticker. Trakt.TV - Sync your collection and watched status with trakt.tv. TvTunes - Play themes while navigating TV Shows, Movies and Music Videos. Up Next - Play the next TV show episode automatically."
+    },
+    {
+     "title": "Advanced",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Advanced",
+     "text": "[B]Madnox Addons Versions[/B] - Skin v | Script | Images | Strings | Screensaver Current built-in revision level of the default Madnox values to reset / initialize the skin.[CR][B]Library health[/B] - Scan the video library for missing artwork and trailers, stale paths, duplicates and more. Picks up art and trailers already on disk and repairs links; every fix asks first.[CR][B]Support pack[/B] - Zip the Kodi logs, skin settings, add-on versions and Kodi version into one file you can attach to a forum post. You choose where it is saved.[CR][B]Help[/B] - Opens the Madnox user guide: every feature explained, with screenshots and search. Also in the power menu.[CR][B]Settings history[/B] - Every skin setting you changed, with the time. Undo any change, or compare your settings with the defaults.[CR][B]Manage Presets[/B] - Save Madnox current settings to the preset folder.[CR][B]Import from another skin[/B] - Copy your highlight color and matching switches from another installed skin (Arctic Fuse 3 for now). You see every change before it is applied; your current setup is saved first.[CR][B]Run setup wizard[/B] - Opens the setup wizard again: defaults, style, startup[[tools]], widgets and extras[[/lane]]. Nothing changes until you press Finish.[[tools]][CR][B]Re-run optional extras installer[/B] - This will reactivate the addons installer. Only run if addons were not installed when skin was first installed.[[/lane]][[tools]][CR][B]Re-run skin shortcuts migrator[/B] - Coming from Kodi Omega? Skin Shortcuts 3 does not carry over your old menus. This rebuilds your main menu, submenus, custom shortcuts, backgrounds and widgets from the Omega files still on this device. Your current setup is backed up first.[[/lane]][[tools]][CR][B]Maintenance[/B] - Free disk space: add-on packages, cache and temp files, and cached thumbnails. Sizes, alerts and auto-clean.[[/lane]][CR][B]Reset All Skin Settings[/B] - Restore Madnox skin settings to day 1 out of the box values. Only skin settings change, not scripts or add-ons. This cannot be undone: save a preset first (Manage presets) if you might want your setup back.[[tools]][CR][B]Take snapshot[/B] - Dev: save skin settings, menus, widgets and the add-on list.[[/lane]][[tools]][CR][B]Restore snapshot[/B] - Dev: put a snapshot back (skin settings, menus and widgets), then reload. Any wizard run in dev mode also offers this when it finishes.[[/lane]][[tools]][CR][B]Test first run[/B] - Dev: take a snapshot, then run the setup wizard as a first run. Its changes are real; afterwards you choose Keep or Restore. Extras are a dry run.[[/lane]][[tools]][CR][B]Delete snapshots[/B] - Dev: remove old snapshots.[[/lane]]",
+     "plain": "Advanced Madnox Addons Versions - Skin v | Script | Images | Strings | Screensaver Current built-in revision level of the default Madnox values to reset / initialize the skin. Library health - Scan the video library for missing artwork and trailers, stale paths, duplicates and more. Picks up art and trailers already on disk and repairs links; every fix asks first. Support pack - Zip the Kodi logs, skin settings, add-on versions and Kodi version into one file you can attach to a forum post. You choose where it is saved. Help - Opens the Madnox user guide: every feature explained, with screenshots and search. Also in the power menu. Settings history - Every skin setting you changed, with the time. Undo any change, or compare your settings with the defaults. Manage Presets - Save Madnox current settings to the preset folder. Import from another skin - Copy your highlight color and matching switches from another installed skin (Arctic Fuse 3 for now). You see every change before it is applied; your current setup is saved first. Run setup wizard - Opens the setup wizard again: defaults, style, startup, widgets and extras. Nothing changes until you press Finish. Re-run optional extras installer - This will reactivate the addons installer. Only run if addons were not installed when skin was first installed. Re-run skin shortcuts migrator - Coming from Kodi Omega? Skin Shortcuts 3 does not carry over your old menus. This rebuilds your main menu, submenus, custom shortcuts, backgrounds and widgets from the Omega files still on this device. Your current setup is backed up first. Maintenance - Free disk space: add-on packages, cache and temp files, and cached thumbnails. Sizes, alerts and auto-clean. Reset All Skin Settings - Restore Madnox skin settings to day 1 out of the box values. Only skin settings change, not scripts or add-ons. This cannot be undone: save a preset first (Manage presets) if you might want your setup back. Take snapshot - Dev: save skin settings, menus, widgets and the add-on list. Restore snapshot - Dev: put a snapshot back (skin settings, menus and widgets), then reload. Any wizard run in dev mode also offers this when it finishes. Test first run - Dev: take a snapshot, then run the setup wizard as a first run. Its changes are real; afterwards you choose Keep or Restore. Extras are a dry run. Delete snapshots - Dev: remove old snapshots."
+    },
+    {
+     "title": "Style",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Style",
+     "text": "[B]Looks[/B][CR][B]Start showcase[/B][CR][B]Modern style: everything[/B][CR][B]Original views (34)[/B][CR][B]Home menu[/B][CR][B]Info dialogs[/B][CR][B]Color picker[/B][CR][B]Player OSD[/B][CR][B]System, settings and dialogs[/B][CR][B]Live TV & radio[/B][CR][B]Top bar[/B][CR][B]Auto Dim[/B][CR][B]Day starts at[/B][CR][B]Day dim[/B][CR][B]Day warm tint[/B][CR][B]Evening starts at[/B][CR][B]Evening dim[/B][CR][B]Evening warm tint[/B][CR][B]Night starts at[/B][CR][B]Night dim[/B][CR][B]Night warm tint[/B][CR][B]Transition[/B][CR][B]Now[/B][CR][B]Preview[/B]",
+     "plain": "Style Looks Start showcase Modern style: everything Original views (34) Home menu Info dialogs Color picker Player OSD System, settings and dialogs Live TV & radio Top bar Auto Dim Day starts at Day dim Day warm tint Evening starts at Evening dim Evening warm tint Night starts at Night dim Night warm tint Transition Now Preview"
+    },
+    {
+     "title": "Pinned",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Pinned",
+     "text": "[B]Nothing pinned yet[/B][CR][B]Edit entries[/B][CR][B]Pin limit[/B]",
+     "plain": "Pinned Nothing pinned yet Edit entries Pin limit"
+    },
+    {
+     "title": "General > Kiosk mode",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > General > Kiosk mode",
+     "text": "[B]Enabled[/B][CR][B]View mode[/B][CR][B]View options[/B][CR][B]Settings menu[/B][CR][B]Video settings[/B][CR][B]Music settings[/B][CR][B]Video settings[/B][CR][B]Audio settings[/B]",
+     "plain": "General > Kiosk mode Enabled View mode View options Settings menu Video settings Music settings Video settings Audio settings"
+    },
+    {
+     "title": "Backgrounds > Videos",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Backgrounds > Videos",
+     "text": "[B]Disable library fanart[/B][CR][B]Extra fanart[/B][CR][B]Animated background[/B][CR][B]Default[/B][CR][B]Single image[/B][CR][B]Multi image[/B][CR][B]Music[/B][CR][B]Artist slideshow settings[/B][CR][B]Visualization[/B][CR][B]Video background[/B][CR][B]Enable[/B][CR][B]Case[/B][CR][B]Fanart[/B][CR][B]Enable[/B][CR][B]Case[/B][CR][B]Fanart[/B][CR][B]Enable[/B][CR][B]Case[/B][CR][B]Fanart[/B]",
+     "plain": "Backgrounds > Videos Disable library fanart Extra fanart Animated background Default Single image Multi image Music Artist slideshow settings Visualization Video background Enable Case Fanart Enable Case Fanart Enable Case Fanart"
+    },
+    {
+     "title": "Backgrounds > Music",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Backgrounds > Music",
+     "text": "[B]Disable library fanart[/B][CR][B]Extra fanart[/B][CR][B]Animated background[/B][CR][B]Default[/B][CR][B]Single image[/B][CR][B]Multi image[/B][CR][B]Music[/B][CR][B]Artist slideshow settings[/B][CR][B]Visualization[/B][CR][B]Video background[/B][CR][B]Enable[/B][CR][B]Case[/B][CR][B]Fanart[/B][CR][B]Enable[/B][CR][B]Fanart[/B]",
+     "plain": "Backgrounds > Music Disable library fanart Extra fanart Animated background Default Single image Multi image Music Artist slideshow settings Visualization Video background Enable Case Fanart Enable Fanart"
+    },
+    {
+     "title": "Backgrounds > PVR & Live TV",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Backgrounds > PVR & Live TV",
+     "text": "[B]Animated background[/B][CR][B]Default[/B][CR][B]Single image[/B][CR][B]Multi image[/B][CR][B]Music[/B][CR][B]Artist slideshow settings[/B][CR][B]Visualization[/B][CR][B]Video background[/B]",
+     "plain": "Backgrounds > PVR & Live TV Animated background Default Single image Multi image Music Artist slideshow settings Visualization Video background"
+    },
+    {
+     "title": "Backgrounds > Games",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Backgrounds > Games",
+     "text": "[B]Animated background[/B][CR][B]Default[/B][CR][B]Single image[/B][CR][B]Multi image[/B][CR][B]Music[/B][CR][B]Artist slideshow settings[/B][CR][B]Visualization[/B][CR][B]Video background[/B]",
+     "plain": "Backgrounds > Games Animated background Default Single image Multi image Music Artist slideshow settings Visualization Video background"
+    },
+    {
+     "title": "Backgrounds > Pictures",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Backgrounds > Pictures",
+     "text": "[B]Animated background[/B][CR][B]Default[/B][CR][B]Single image[/B][CR][B]Multi image[/B][CR][B]Music[/B][CR][B]Artist slideshow settings[/B][CR][B]Visualization[/B][CR][B]Video background[/B]",
+     "plain": "Backgrounds > Pictures Animated background Default Single image Multi image Music Artist slideshow settings Visualization Video background"
+    },
+    {
+     "title": "Backgrounds > Add-ons",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Backgrounds > Add-ons",
+     "text": "[B]Disable library fanart[/B][CR][B]Animated background[/B][CR][B]Default[/B][CR][B]Single image[/B][CR][B]Multi image[/B][CR][B]Music[/B][CR][B]Artist slideshow settings[/B][CR][B]Visualization[/B][CR][B]Video background[/B]",
+     "plain": "Backgrounds > Add-ons Disable library fanart Animated background Default Single image Multi image Music Artist slideshow settings Visualization Video background"
+    },
+    {
+     "title": "Backgrounds > Favorites",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Backgrounds > Favorites",
+     "text": "[B]Animated background[/B][CR][B]Default[/B][CR][B]Single image[/B][CR][B]Multi image[/B][CR][B]Music[/B][CR][B]Artist slideshow settings[/B][CR][B]Visualization[/B][CR][B]Video background[/B]",
+     "plain": "Backgrounds > Favorites Animated background Default Single image Multi image Music Artist slideshow settings Visualization Video background"
+    },
+    {
+     "title": "Backgrounds > Weather",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Backgrounds > Weather",
+     "text": "[B]Animated background[/B][CR][B]Default[/B][CR][B]Fanart[/B][CR][B]Single image[/B][CR][B]Multi image[/B][CR][B]Music[/B][CR][B]Artist slideshow settings[/B][CR][B]Visualization[/B][CR][B]Video background[/B]",
+     "plain": "Backgrounds > Weather Animated background Default Fanart Single image Multi image Music Artist slideshow settings Visualization Video background"
+    },
+    {
+     "title": "Backgrounds > System",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Backgrounds > System",
+     "text": "[B]Animated background[/B][CR][B]Default[/B][CR][B]Single image[/B][CR][B]Multi image[/B][CR][B]Music[/B][CR][B]Artist slideshow settings[/B][CR][B]Visualization[/B][CR][B]Video background[/B]",
+     "plain": "Backgrounds > System Animated background Default Single image Multi image Music Artist slideshow settings Visualization Video background"
+    },
+    {
+     "title": "Furniture > Top bar",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Furniture > Top bar",
+     "text": "[B]Now playing progress[/B][CR][B]Now playing[/B][CR][B]Item Count[/B][CR][B]Weather[/B][CR][B]Date[/B][CR][B]Time[/B][CR][B]Search[/B]",
+     "plain": "Furniture > Top bar Now playing progress Now playing Item Count Weather Date Time Search"
+    },
+    {
+     "title": "Furniture > Video info",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Furniture > Video info",
+     "text": "[B]Modern style: info dialog[/B][CR][B]Clearlogo[/B][CR][B]Where to watch[/B][CR][B]Plot outline[/B][CR][B]TMDb actor info[/B][CR][B]Actor page: \"In library\" badge[/B][CR][B]Actor page: dim titles not in library[/B][CR][B]Blur background[/B][CR][B]Blur with color[/B][CR][B]Blur Accent color[/B][CR][B]Fanart overlay dimming[/B][CR][B]Case[/B][CR][B]Disc art[/B][CR][B]Character art[/B][CR][B]Enable[/B][CR][B]Trailer count[/B][CR][B]Trailer Source[/B][CR][B]Check / repair content folders[/B][CR][B]Replace play with cinema mode[/B][CR][B]Enable Feature Intro[/B][CR][B]Enable Trailer Intro[/B][CR][B]Enable Trailer Outro[/B][CR][B]Enable Audio Bumpers[/B][CR][B]Enable Courtesy Bumpers[/B][CR][B]Enable Rating Bumpers[/B][CR][B]Enable Countdown[/B][CR][B]Enable Studio logo[/B][CR][B]Enable Feature Outro[/B][CR][B]Show style[/B][CR][B]Preview the line-up[/B][CR][B]More cinema settings...[/B][CR][B]Trailer[/B][CR][B]TMDb info[/B][CR][B]Sets[/B][CR][B]Next[/B][CR][B]Seasons[/B][CR][B]Director[/B][CR][B]Writer[/B][CR][B]Similar[/B][CR][B]Wiki[/B][CR][B]Rating[/B][CR][B]Refresh[/B][CR][B]Artwork[/B]",
+     "plain": "Furniture > Video info Modern style: info dialog Clearlogo Where to watch Plot outline TMDb actor info Actor page: \"In library\" badge Actor page: dim titles not in library Blur background Blur with color Blur Accent color Fanart overlay dimming Case Disc art Character art Enable Trailer count Trailer Source Check / repair content folders Replace play with cinema mode Enable Feature Intro Enable Trailer Intro Enable Trailer Outro Enable Audio Bumpers Enable Courtesy Bumpers Enable Rating Bumpers Enable Countdown Enable Studio logo Enable Feature Outro Show style Preview the line-up More cinema settings... Trailer TMDb info Sets Next Seasons Director Writer Similar Wiki Rating Refresh Artwork"
+    },
+    {
+     "title": "Furniture > Music info",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Furniture > Music info",
+     "text": "[B]Modern style: info dialog[/B][CR][B]Blur background[/B][CR][B]Blur with color[/B][CR][B]Blur Accent color[/B][CR][B]Fanart overlay dimming[/B][CR][B]Music case[/B][CR][B]Clearlogo[/B][CR][B]Contributors[/B][CR][B]Music videos[/B][CR][B]Albums[/B][CR][B]Rating[/B][CR][B]Refresh[/B][CR][B]Artwork[/B]",
+     "plain": "Furniture > Music info Modern style: info dialog Blur background Blur with color Blur Accent color Fanart overlay dimming Music case Clearlogo Contributors Music videos Albums Rating Refresh Artwork"
+    },
+    {
+     "title": "Furniture > Fullscreen video",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Furniture > Fullscreen video",
+     "text": "[B]Modern style[/B][CR][B]Texture[/B][CR][B]Accent[/B][CR][B]Icon color[/B][CR][B]Show information[/B][CR][B]Show media flags[/B][CR][B]Show all OSD Tooltips[/B][CR][B]Show Player OSD Transport Tooltips[/B][CR][B]Movie/TV show info[/B][CR][B]Video info[/B][CR][B]Seek icon[/B][CR][B]Time remaining[/B][CR][B]Skip intro / recap button[/B][CR][B]Show Media Category[/B][CR][B]Movie/TV show case[/B][CR][B]Music video case[/B][CR][B]Clearlogo[/B][CR][B]Clear art[/B][CR][B]Disc art[/B][CR][B]Music discart fallback[/B][CR][B]Video discart fallback[/B][CR][B]Info[/B][CR][B]Bookmarks[/B][CR][B]Audio language[/B][CR][B]Subtitle stream[/B][CR][B]Channels[/B][CR][B]Guide[/B][CR][B]Teletext[/B]",
+     "plain": "Furniture > Fullscreen video Modern style Texture Accent Icon color Show information Show media flags Show all OSD Tooltips Show Player OSD Transport Tooltips Movie/TV show info Video info Seek icon Time remaining Skip intro / recap button Show Media Category Movie/TV show case Music video case Clearlogo Clear art Disc art Music discart fallback Video discart fallback Info Bookmarks Audio language Subtitle stream Channels Guide Teletext"
+    },
+    {
+     "title": "Furniture > Fullscreen audio",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Furniture > Fullscreen audio",
+     "text": "[B]Modern style[/B][CR][B]Show information[/B][CR][B]Music info[/B][CR][B]Audio info[/B][CR][B]Background now playing info[/B][CR][B]Show all OSD Tooltips[/B][CR][B]Show Player OSD Transport Tooltips[/B][CR][B]Background[/B][CR][B]Artist slideshow settings[/B][CR][B]Animated background[/B][CR][B]Dim background[/B][CR][B]Background texture[/B][CR][B]Shadow[/B][CR][B]Case[/B][CR][B]Clearlogo[/B][CR][B]Disc art[/B][CR][B]Music discart fallback[/B][CR][B]Lyrics add-on settings[/B][CR][B]Animated[/B][CR][B]Visualization presets[/B][CR][B]Visualization options[/B][CR][B]Playlist[/B][CR][B]Repeat[/B][CR][B]Random[/B][CR][B]Rating[/B][CR][B]Lyrics[/B][CR][B]Channels[/B][CR][B]Guide[/B][CR][B]Switch to visualization on playback[/B]",
+     "plain": "Furniture > Fullscreen audio Modern style Show information Music info Audio info Background now playing info Show all OSD Tooltips Show Player OSD Transport Tooltips Background Artist slideshow settings Animated background Dim background Background texture Shadow Case Clearlogo Disc art Music discart fallback Lyrics add-on settings Animated Visualization presets Visualization options Playlist Repeat Random Rating Lyrics Channels Guide Switch to visualization on playback"
+    },
+    {
+     "title": "Furniture > Cinema mode",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Furniture > Cinema mode",
+     "text": "[B]Enable[/B][CR][B]Replace play with cinema mode[/B][CR][B]Cinema content folder[/B][CR][B]Check / repair content folders[/B][CR][B]Library health[/B][CR][B]PreShow Experience folder[/B][CR][B]PreShow Experience settings[/B][CR][B]Trailer count[/B][CR][B]Trailer Source[/B][CR][B]Seasonal bumpers[/B][CR][B]Show style[/B][CR][B]Bumper theme[/B][CR][B]Smart picks[/B][CR][B]Theater intro[/B][CR][B]Commercials[/B][CR][B]Short film[/B][CR][B]Enable Feature Intro[/B][CR][B]Enable Trailer Intro[/B][CR][B]Enable Trailer Outro[/B][CR][B]Enable Audio Bumpers[/B][CR][B]Enable Courtesy Bumpers[/B][CR][B]Enable Rating Bumpers[/B][CR][B]Enable Countdown[/B][CR][B]Enable Studio logo[/B][CR][B]Enable Feature Outro[/B][CR][B]Show Error Notifications[/B]",
+     "plain": "Furniture > Cinema mode Enable Replace play with cinema mode Cinema content folder Check / repair content folders Library health PreShow Experience folder PreShow Experience settings Trailer count Trailer Source Seasonal bumpers Show style Bumper theme Smart picks Theater intro Commercials Short film Enable Feature Intro Enable Trailer Intro Enable Trailer Outro Enable Audio Bumpers Enable Courtesy Bumpers Enable Rating Bumpers Enable Countdown Enable Studio logo Enable Feature Outro Show Error Notifications"
+    },
+    {
+     "title": "Furniture > Enable/Disable views",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Furniture > Enable/Disable views",
+     "text": "[B]Showcase hero[/B][CR][B]Info 1[/B][CR][B]Info 2[/B][CR][B]Low[/B][CR][B]3 panel[/B][CR][B]3 panel square[/B][CR][B]Right list[/B][CR][B]Spotlight[/B][CR][B]Cinematic shelf[/B][CR][B]Editorial[/B][CR][B]Immersive[/B][CR][B]Stage[/B][CR][B]Bloom[/B][CR][B]Ledger[/B][CR][B]Horizon[/B][CR][B]Ambient[/B][CR][B]Lean-back[/B][CR][B]Index[/B][CR][B]Episode guide[/B][CR][B]Turntable[/B][CR][B]Bento[/B][CR][B]Portrait[/B][CR][B]Square[/B][CR][B]Banner[/B][CR][B]Landscape[/B][CR][B]Focus[/B][CR][B]Focus square[/B][CR][B]Cascade[/B][CR][B]Cascade square[/B][CR][B]Showcase[/B][CR][B]Showcase square[/B][CR][B]Kodiflix[/B][CR][B]Kodiflix square[/B][CR][B]Kodiflix landscape[/B][CR][B]Portrait[/B][CR][B]Square[/B][CR][B]Banner[/B][CR][B]Landscape[/B][CR][B]Portrait[/B][CR][B]Square[/B][CR][B]Banner[/B][CR][B]Landscape[/B][CR][B]Portrait[/B][CR][B]Square[/B][CR][B]Banner[/B][CR][B]Landscape[/B]",
+     "plain": "Furniture > Enable/Disable views Showcase hero Info 1 Info 2 Low 3 panel 3 panel square Right list Spotlight Cinematic shelf Editorial Immersive Stage Bloom Ledger Horizon Ambient Lean-back Index Episode guide Turntable Bento Portrait Square Banner Landscape Focus Focus square Cascade Cascade square Showcase Showcase square Kodiflix Kodiflix square Kodiflix landscape Portrait Square Banner Landscape Portrait Square Banner Landscape Portrait Square Banner Landscape"
+    },
+    {
+     "title": "Furniture > Watched status",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Furniture > Watched status",
+     "text": "[B]Watched[/B][CR][B]Unwatched[/B][CR][B]Resume[/B][CR][B]Unwatched episode count[/B]",
+     "plain": "Furniture > Watched status Watched Unwatched Resume Unwatched episode count"
+    },
+    {
+     "title": "Artwork > Media flags Settings",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Artwork > Media flags Settings",
+     "text": "[B]Colored[/B][CR][B]HDR/SDR[/B][CR][B]Bit depth[/B][CR][B]Language flags[/B][CR][B]Source flags[/B]",
+     "plain": "Artwork > Media flags Settings Colored HDR/SDR Bit depth Language flags Source flags"
+    },
+    {
+     "title": "Advanced > Maintenance",
+     "image": "reference_every_setting_page_by_page.jpg",
+     "where": "Skin settings > Advanced > Maintenance",
+     "text": "[B]Add-on packages[/B][CR][B]Cache and temp files[/B][CR][B]Old thumbnails[/B][CR][B]All thumbnails[/B][CR][B]Clean all[/B][CR][B]Auto-clean[/B][CR][B]Package alert size (MB)[/B][CR][B]Thumbnail alert size (MB)[/B][CR][B]Notify when over the limit[/B]",
+     "plain": "Advanced > Maintenance Add-on packages Cache and temp files Old thumbnails All thumbnails Clean all Auto-clean Package alert size (MB) Thumbnail alert size (MB) Notify when over the limit",
+     "needs": "script.madnox.tools"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "format": "madnox-look",
+ "version": 1,
+ "order": 1,
+ "name": 31670,
+ "description": 31801,
+ "settings": {
+  "View50Modern": [
+   "bool",
+   "false"
+  ],
+  "View51Modern": [
+   "bool",
+   "false"
+  ],
+  "View53Modern": [
+   "bool",
+   "false"
+  ],
+  "View54Modern": [
+   "bool",
+   "false"
+  ],
+  "View55Modern": [
+   "bool",
+   "false"
+  ],
+  "View56Modern": [
+   "bool",
+   "false"
+  ],
+  "View57Modern": [
+   "bool",
+   "false"
+  ],
+  "View58Modern": [
+   "bool",
+   "false"
+  ],
+  "View500Modern": [
+   "bool",
+   "false"
+  ],
+  "View501Modern": [
+   "bool",
+   "false"
+  ],
+  "View502Modern": [
+   "bool",
+   "false"
+  ],
+  "View503Modern": [
+   "bool",
+   "false"
+  ],
+  "View504Modern": [
+   "bool",
+   "false"
+  ],
+  "View505Modern": [
+   "bool",
+   "false"
+  ],
+  "View506Modern": [
+   "bool",
+   "false"
+  ],
+  "View507Modern": [
+   "bool",
+   "false"
+  ],
+  "View508Modern": [
+   "bool",
+   "false"
+  ],
+  "View509Modern": [
+   "bool",
+   "false"
+  ],
+  "View510Modern": [
+   "bool",
+   "false"
+  ],
+  "View511Modern": [
+   "bool",
+   "false"
+  ],
+  "View512Modern": [
+   "bool",
+   "false"
+  ],
+  "View520Modern": [
+   "bool",
+   "false"
+  ],
+  "View521Modern": [
+   "bool",
+   "false"
+  ],
+  "View522Modern": [
+   "bool",
+   "false"
+  ],
+  "View523Modern": [
+   "bool",
+   "false"
+  ],
+  "View524Modern": [
+   "bool",
+   "false"
+  ],
+  "View530Modern": [
+   "bool",
+   "false"
+  ],
+  "View531Modern": [
+   "bool",
+   "false"
+  ],
+  "View532Modern": [
+   "bool",
+   "false"
+  ],
+  "View533Modern": [
+   "bool",
+   "false"
+  ],
+  "View540Modern": [
+   "bool",
+   "false"
+  ],
+  "View541Modern": [
+   "bool",
+   "false"
+  ],
+  "View542Modern": [
+   "bool",
+   "false"
+  ],
+  "View543Modern": [
+   "bool",
+   "false"
+  ],
+  "InfoDialogModern": [
+   "bool",
+   "false"
+  ],
+  "ColorPickerModern": [
+   "bool",
+   "false"
+  ],
+  "VideoOSDModern": [
+   "bool",
+   "false"
+  ],
+  "SettingsModern": [
+   "bool",
+   "false"
+  ],
+  "MainMenuModern": [
+   "bool",
+   "false"
+  ],
+  "PVRModern": [
+   "bool",
+   "false"
+  ],
+  "ChromeModern": [
+   "bool",
+   "false"
+  ],
+  "ModernAccent.color": [
+   "string",
+   ""
+  ],
+  "ModernGlass.color": [
+   "string",
+   ""
+  ],
+  "ModernGlass.rgb": [
+   "string",
+   ""
+  ]
+ }
+}

@@ -1,0 +1,955 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+	<setting id="addonanimatedfanart" type="bool">false</setting>
+	<setting id="addonbackground" type="string" />
+	<setting id="addondisablefanart" type="bool">false</setting>
+	<setting id="addonshidetopbar" type="bool">false</setting>
+	<setting id="autolibrarytags" type="bool">false</setting>
+	<setting id="autoscroll" type="bool">false</setting>
+	<setting id="Background_Interval" type="string" />
+	<setting id="Background_Slideshow_Custom_Path" type="string" />
+	<setting id="backgroundeffect.texture" type="string" />
+	<setting id="BackgroundInterval" type="string" />
+	<setting id="backgroundshadow" type="bool">false</setting>
+	<setting id="backgroundshadow.color" type="string" />
+	<setting id="backgroundtexture.color" type="string" />
+	<setting id="BackgroundTexture.texture" type="string" />
+	<setting id="bitdepthflag" type="bool">true</setting>
+	<setting id="bkgcolor" type="string" />
+	<setting id="blur_listitem_art_overlay.color" type="string" />
+	<setting id="BlurContainer" type="string" />
+	<setting id="blurenabled" type="bool">true</setting>
+	<setting id="blurplayericon" type="bool">false</setting>
+	<setting id="BlurRadius" type="string" />
+	<setting id="BlurSaturation" type="string" />
+	<setting id="bwgenreicons" type="bool">false</setting>
+	<setting id="chromemodern" type="bool">false</setting>
+	<setting id="cinemaassetsstatus" type="string">Valid</setting>
+	<setting id="cinemadisableaudio" type="bool">false</setting>
+	<setting id="cinemadisablecountdown" type="bool">false</setting>
+	<setting id="cinemadisablecourtesy" type="bool">false</setting>
+	<setting id="cinemadisablefeatureintro" type="bool">false</setting>
+	<setting id="cinemadisablefeatureoutro" type="bool">false</setting>
+	<setting id="cinemadisableratings" type="bool">false</setting>
+	<setting id="cinemadisablestudio" type="bool">false</setting>
+	<setting id="cinemadisabletrailerintro" type="bool">false</setting>
+	<setting id="cinemadisabletraileroutro" type="bool">false</setting>
+	<setting id="cinemamode" type="bool">false</setting>
+	<setting id="cinemamodeplay" type="bool">false</setting>
+	<setting id="cinemanotifications" type="bool">false</setting>
+	<setting id="clearplaylist" type="bool">false</setting>
+	<setting id="colorpickermodern" type="bool">false</setting>
+	<setting id="colorpickermodernnobacklight" type="bool">false</setting>
+	<setting id="countdowntimer.color" type="string" />
+	<setting id="CustomFavourite.1.Label" type="string" />
+	<setting id="CustomFavourite.10.Label" type="string" />
+	<setting id="CustomFavourite.11.Label" type="string" />
+	<setting id="CustomFavourite.12.Label" type="string" />
+	<setting id="CustomFavourite.13.Label" type="string" />
+	<setting id="CustomFavourite.14.Label" type="string" />
+	<setting id="CustomFavourite.15.Label" type="string" />
+	<setting id="CustomFavourite.16.Label" type="string" />
+	<setting id="CustomFavourite.17.Label" type="string" />
+	<setting id="CustomFavourite.18.Label" type="string" />
+	<setting id="CustomFavourite.19.Label" type="string" />
+	<setting id="CustomFavourite.2.Label" type="string" />
+	<setting id="CustomFavourite.20.Label" type="string" />
+	<setting id="CustomFavourite.3.Label" type="string" />
+	<setting id="CustomFavourite.4.Label" type="string" />
+	<setting id="CustomFavourite.5.Label" type="string" />
+	<setting id="CustomFavourite.6.Label" type="string" />
+	<setting id="CustomFavourite.7.Label" type="string" />
+	<setting id="CustomFavourite.8.Label" type="string" />
+	<setting id="CustomFavourite.9.Label" type="string" />
+	<setting id="debuggrid" type="bool">false</setting>
+	<setting id="debuginfo" type="bool">false</setting>
+	<setting id="dialogsquare.texture" type="bool">false</setting>
+	<setting id="disableautoopenmusicvizvar" type="bool">false</setting>
+	<setting id="disableautoscroll" type="bool">false</setting>
+	<setting id="disableautoscrollmoviemetadata" type="bool">true</setting>
+	<setting id="disableautoscrollpersonmetadata" type="bool">true</setting>
+	<setting id="disableautoscrollplot" type="bool">false</setting>
+	<setting id="disablecounterscriptloggingall" type="bool">true</setting>
+	<setting id="disabledialogbackground" type="bool">false</setting>
+	<setting id="disableeditmainmenubutton" type="bool">false</setting>
+	<setting id="disableexitbutton" type="bool">false</setting>
+	<setting id="disablefavoritesbutton" type="bool">false</setting>
+	<setting id="disablehibernatebutton" type="bool">false</setting>
+	<setting id="disablejumptoletter" type="bool">false</setting>
+	<setting id="disablemusicextrafanart" type="bool">false</setting>
+	<setting id="disablemusicplaylistbutton" type="bool">false</setting>
+	<setting id="disablenowplayingminibar" type="bool">false</setting>
+	<setting id="disableplayercontrolbutton" type="bool">false</setting>
+	<setting id="disableplotoutline" type="bool">false</setting>
+	<setting id="disablepowerdownbutton" type="bool">false</setting>
+	<setting id="disableprogressbarusercolorselect" type="bool">false</setting>
+	<setting id="DisableProgressBarUserColorSelectVar.color" type="string">FF00BFFF</setting>
+	<setting id="disablerebootbutton" type="bool">false</setting>
+	<setting id="disableresumestatus" type="bool">false</setting>
+	<setting id="disablescrollletter" type="bool">false</setting>
+	<setting id="disablesettingsbutton" type="bool">false</setting>
+	<setting id="disableshortcuts" type="bool">false</setting>
+	<setting id="disableshortcutsbutton" type="bool">false</setting>
+	<setting id="disableshowiconsinmetadataslider" type="bool">false</setting>
+	<setting id="disableshutdowntimerbutton" type="bool">false</setting>
+	<setting id="disableskinfavoritesbutton" type="bool">false</setting>
+	<setting id="disablesuspendbutton" type="bool">false</setting>
+	<setting id="disabletopbar" type="bool">false</setting>
+	<setting id="disabletopbardate" type="bool">false</setting>
+	<setting id="disabletopbaritemcount" type="bool">false</setting>
+	<setting id="disabletopbarnowplaying" type="bool">false</setting>
+	<setting id="disabletopbarnowplayingprogress" type="bool">false</setting>
+	<setting id="disabletopbarsearch" type="bool">false</setting>
+	<setting id="disabletopbartime" type="bool">false</setting>
+	<setting id="disabletopbarweather" type="bool">false</setting>
+	<setting id="disablevideoextrafanart" type="bool">false</setting>
+	<setting id="disablevideoplaylistbutton" type="bool">false</setting>
+	<setting id="disableview3panel" type="bool">false</setting>
+	<setting id="disableview3panelsquare" type="bool">false</setting>
+	<setting id="disableview513episodeguide" type="bool">false</setting>
+	<setting id="disableview514turntable" type="bool">false</setting>
+	<setting id="disableview515bento" type="bool">false</setting>
+	<setting id="disableview52showcasehero" type="bool">false</setting>
+	<setting id="disableview59spotlight" type="bool">false</setting>
+	<setting id="disableview60cinematicshelf" type="bool">false</setting>
+	<setting id="disableview61editorial" type="bool">false</setting>
+	<setting id="disableview62immersive" type="bool">false</setting>
+	<setting id="disableview63stage" type="bool">false</setting>
+	<setting id="disableview64bloom" type="bool">false</setting>
+	<setting id="disableview65ledger" type="bool">false</setting>
+	<setting id="disableview66horizon" type="bool">false</setting>
+	<setting id="disableview67ambient" type="bool">false</setting>
+	<setting id="disableview68leanback" type="bool">false</setting>
+	<setting id="disableview69index" type="bool">false</setting>
+	<setting id="disableviewbanner" type="bool">false</setting>
+	<setting id="disableviewbannericon" type="bool">false</setting>
+	<setting id="disableviewbannericoninfo" type="bool">false</setting>
+	<setting id="disableviewbannerwall" type="bool">false</setting>
+	<setting id="disableviewcascade" type="bool">false</setting>
+	<setting id="disableviewcascadesquare" type="bool">false</setting>
+	<setting id="disableviewcinematicshelf" type="bool">false</setting>
+	<setting id="disablevieweditorial" type="bool">false</setting>
+	<setting id="disableviewfocus" type="bool">false</setting>
+	<setting id="disableviewfocussquare" type="bool">false</setting>
+	<setting id="disableviewimmersive" type="bool">false</setting>
+	<setting id="disableviewinfo1" type="bool">false</setting>
+	<setting id="disableviewinfo2" type="bool">false</setting>
+	<setting id="disableviewkodiflix" type="bool">false</setting>
+	<setting id="disableviewkodiflixlandscape" type="bool">false</setting>
+	<setting id="disableviewkodiflixsquare" type="bool">false</setting>
+	<setting id="disableviewlandscape" type="bool">false</setting>
+	<setting id="disableviewlandscapeicon" type="bool">false</setting>
+	<setting id="disableviewlandscapeiconinfo" type="bool">false</setting>
+	<setting id="disableviewlandscapewall" type="bool">false</setting>
+	<setting id="disableviewlow" type="bool">false</setting>
+	<setting id="disableviewportrait" type="bool">false</setting>
+	<setting id="disableviewportraiticon" type="bool">false</setting>
+	<setting id="disableviewportraiticoninfo" type="bool">false</setting>
+	<setting id="disableviewportraitwall" type="bool">false</setting>
+	<setting id="disableviewrightlist" type="bool">false</setting>
+	<setting id="disableviewshowcase" type="bool">false</setting>
+	<setting id="disableviewshowcasehero" type="bool">false</setting>
+	<setting id="disableviewshowcasesquare" type="bool">false</setting>
+	<setting id="disableviewspotlight" type="bool">false</setting>
+	<setting id="disableviewsquare" type="bool">false</setting>
+	<setting id="disableviewsquareicon" type="bool">false</setting>
+	<setting id="disableviewsquareiconinfo" type="bool">false</setting>
+	<setting id="disableviewsquarewall" type="bool">false</setting>
+	<setting id="disableviewstage" type="bool">false</setting>
+	<setting id="disablewatchedstatus" type="bool">false</setting>
+	<setting id="disablewidgetfanart" type="bool">false</setting>
+	<setting id="disablewidgetresumestatus" type="bool">false</setting>
+	<setting id="disablewidgetwatchedstatus" type="bool">false</setting>
+	<setting id="enablecontext:script.artwork.dump" type="bool">false</setting>
+	<setting id="enableepisodecountstatus" type="bool">false</setting>
+	<setting id="enablefullscreenbutton" type="bool">false</setting>
+	<setting id="enablemovietvshowslidercountdowntimer" type="bool">false</setting>
+	<setting id="enableunwatchedstatus" type="bool">false</setting>
+	<setting id="enablewidgetepisodecountstatus" type="bool">false</setting>
+	<setting id="enablewidgetunwatchedstatus" type="bool">false</setting>
+	<setting id="fanartblackalpha" type="string">8</setting>
+	<setting id="fanarttimeperimage" type="string">8</setting>
+	<setting id="favouritesanimatedfanart" type="bool">false</setting>
+	<setting id="favouritesbackground" type="string" />
+	<setting id="floorhighlight.color" type="string" />
+	<setting id="floorstyle.color" type="string" />
+	<setting id="force_context_996" type="bool">false</setting>
+	<setting id="galleryglow" type="bool">false</setting>
+	<setting id="gallerynoambient" type="bool">false</setting>
+	<setting id="gallerynofilmstrip" type="bool">false</setting>
+	<setting id="gallerynoframe" type="bool">false</setting>
+	<setting id="gallerynogrid" type="bool">false</setting>
+	<setting id="gamesanimatedfanart" type="bool">false</setting>
+	<setting id="gamesbackground" type="string" />
+	<setting id="gameshidetopbar" type="bool">false</setting>
+	<setting id="GlobalSetView" type="string" />
+	<setting id="hdrsdrflag" type="bool">true</setting>
+	<setting id="hideinfoline" type="bool">false</setting>
+	<setting id="homeanimatedfanart" type="bool">false</setting>
+	<setting id="homemenumodern" type="bool">false</setting>
+	<setting id="HubMenus" type="bool">true</setting>
+	<setting id="iconscolored" type="bool">true</setting>
+	<setting id="infobartop" type="bool">false</setting>
+	<setting id="InfoDialogModern" type="bool">false</setting>
+	<setting id="infodialogmodernhidelogo" type="bool">false</setting>
+	<setting id="infodialognoproviders" type="bool">false</setting>
+	<setting id="InfoFilmNoDim" type="bool">false</setting>
+	<setting id="infofilmnolibrarychip" type="bool">false</setting>
+	<setting id="IntroPath" type="string" />
+	<setting id="introvideoselectstartupvalue" type="string" />
+	<setting id="ItemListCountDownNextX" type="string">9</setting>
+	<setting id="ItemListCountDownTimer" type="string">10</setting>
+	<setting id="ItemListCountDownTimerX" type="string">10</setting>
+	<setting id="ItemsSliderMyTimerSetting" type="string">4</setting>
+	<setting id="ItemsSliderMyTimerSetting1" type="string">7</setting>
+	<setting id="ItemsSliderMyTimerSetting2" type="string">7</setting>
+	<setting id="itemsslidermytimersettings" type="string" />
+	<setting id="kioskdisablefullscreenaudio" type="bool">false</setting>
+	<setting id="kioskdisablefullscreenaudiosettings" type="bool">false</setting>
+	<setting id="kioskdisablefullscreenvideo" type="bool">false</setting>
+	<setting id="kioskdisablefullscreenvideosettings" type="bool">false</setting>
+	<setting id="kioskdisablehomesettings" type="bool">false</setting>
+	<setting id="kioskdisableinfomusicsettings" type="bool">false</setting>
+	<setting id="kioskdisableinfovideosettings" type="bool">false</setting>
+	<setting id="kioskdisablemediamenu" type="bool">false</setting>
+	<setting id="kioskdisableviewmode" type="bool">false</setting>
+	<setting id="kioskdisableviewoptions" type="bool">false</setting>
+	<setting id="librarymusicdiscartfallback" type="string" />
+	<setting id="libraryvideodiscartfallback" type="string" />
+	<setting id="madnox.introactive" type="bool">false</setting>
+	<setting id="madnox.presets.use12hour" type="bool">false</setting>
+	<setting id="madnox.settings.reloaded" type="bool">false</setting>
+	<setting id="madnox_backup_file_version" type="string">v1.0.1</setting>
+	<setting id="mainmenufixedlist" type="bool">false</setting>
+	<setting id="mainmenugradient.color" type="string" />
+	<setting id="mainmenulayout" type="string">icons</setting>
+	<setting id="MainMenuModern" type="bool">false</setting>
+	<setting id="mainmenumodern.color" type="string" />
+	<setting id="mainmenumodernaccent" type="string" />
+	<setting id="mainmenumodernnobacklight" type="bool">false</setting>
+	<setting id="mainmenurssbar.texture" type="string" />
+	<setting id="mainmenushadow.color" type="string" />
+	<setting id="mainmenustyle.color" type="string" />
+	<setting id="MainMenuStyle.texture" type="string" />
+	<setting id="mainmenusubmenubar.texture" type="string" />
+	<setting id="mainmenusystembar.texture" type="string" />
+	<setting id="mainmenutexture.color" type="string" />
+	<setting id="MainMenuTexture.texture" type="string" />
+	<setting id="mainmenuvertical" type="bool">false</setting>
+	<setting id="mainmenuwidget.color" type="string" />
+	<setting id="mediaflagaspectratiocolor.rgb" type="string">FF00FF</setting>
+	<setting id="mediaflagaspectratiocolorsettingsvalue" type="string">FFFF00FF</setting>
+	<setting id="mediaflagdatastylevalue" type="string">4K</setting>
+	<setting id="MediaFlagResolutionColor.rgb" type="string">00FFFF</setting>
+	<setting id="mediaflagresolutioncolorsettingsvalue" type="string">FF00FFFF</setting>
+	<setting id="mediaflagscolored" type="bool">true</setting>
+	<setting id="mediaflagsvideocodeccolored" type="bool">false</setting>
+	<setting id="metadataalarmtrigger" type="string" />
+	<setting id="modernaccent.color" type="string" />
+	<setting id="modernaccent.source" type="string" />
+	<setting id="modernglass.color" type="string" />
+	<setting id="modernglass.opacity" type="string" />
+	<setting id="modernglass.rgb" type="string" />
+	<setting id="modernnone" type="bool">false</setting>
+	<setting id="moviemetascrollingdelayvaluevara" type="string">7</setting>
+	<setting id="moviemetascrollingdelayvaluevarb" type="string">7</setting>
+	<setting id="moviemetascrollingdelayvara" type="bool">false</setting>
+	<setting id="musicalbumcover" type="bool">false</setting>
+	<setting id="musicalbumcovercase" type="bool">false</setting>
+	<setting id="musicalbumcoverfanart" type="bool">false</setting>
+	<setting id="musicanimatedfanart" type="bool">false</setting>
+	<setting id="musicblurenabled" type="bool">false</setting>
+	<setting id="musicblurwithcolor" type="bool">false</setting>
+	<setting id="musicdisablefanart" type="bool">false</setting>
+	<setting id="musicfallbackbackground" type="string" />
+	<setting id="musicfanartbackgroundgroupvarvalue" type="string">scale</setting>
+	<setting id="musicgenrecover" type="bool">false</setting>
+	<setting id="musicgenrecoverfanart" type="bool">false</setting>
+	<setting id="musichidetopbar" type="bool">false</setting>
+	<setting id="musicinfodisablealbums" type="bool">false</setting>
+	<setting id="musicinfodisableartwork" type="bool">false</setting>
+	<setting id="musicinfodisablecontributors" type="bool">false</setting>
+	<setting id="musicinfodisablelogo" type="bool">false</setting>
+	<setting id="musicinfodisablemusicvideos" type="bool">false</setting>
+	<setting id="musicinfodisablerate" type="bool">false</setting>
+	<setting id="musicinfodisablerefresh" type="bool">false</setting>
+	<setting id="MusicOSD.dim" type="string" />
+	<setting id="musicosdanimatedbackground" type="bool">false</setting>
+	<setting id="musicosdaudioinfo" type="string" />
+	<setting id="musicosdbackground" type="string" />
+	<setting id="musicosdbackgroundinfo" type="bool">true</setting>
+	<setting id="musicosdcase" type="bool">false</setting>
+	<setting id="musicosddisableanimatedlyrics" type="bool">false</setting>
+	<setting id="musicosddisablebackgroundshadow" type="bool">false</setting>
+	<setting id="musicosddisablebackgroundtexture" type="bool">false</setting>
+	<setting id="musicosddisablechannelsbutton" type="bool">false</setting>
+	<setting id="musicosddisablediscart" type="bool">false</setting>
+	<setting id="musicosddisableguidebutton" type="bool">false</setting>
+	<setting id="musicosddisableinfobutton" type="bool">false</setting>
+	<setting id="musicosddisablelogo" type="bool">false</setting>
+	<setting id="musicosddisablelyricsbutton" type="bool">false</setting>
+	<setting id="musicosddisableplaylistbutton" type="bool">false</setting>
+	<setting id="musicosddisablerandombutton" type="bool">false</setting>
+	<setting id="musicosddisableratingbutton" type="bool">false</setting>
+	<setting id="musicosddisablerepeatbutton" type="bool">false</setting>
+	<setting id="musicosddisablevizbutton" type="bool">false</setting>
+	<setting id="musicosddisablevizoptionsbutton" type="bool">false</setting>
+	<setting id="musicosddisablevizpresetsbutton" type="bool">false</setting>
+	<setting id="musicosdinfo" type="string">persistant</setting>
+	<setting id="musicosdmusicinfo" type="string" />
+	<setting id="mycolorfile" type="string">special://home/addons/resource.images.skin.madnox/resources/colors/madnox-(24-colors).xml</setting>
+	<setting id="mytimersetting" type="string" />
+	<setting id="nowplayinghomeaudioinfo" type="string" />
+	<setting id="nowplayinghomedisable" type="bool">false</setting>
+	<setting id="nowplayinghomedisablediscart" type="bool">false</setting>
+	<setting id="nowplayinghomedisablelogo" type="bool">false</setting>
+	<setting id="nowplayinghomemovieinfo" type="string" />
+	<setting id="nowplayinghomemusiccase" type="bool">false</setting>
+	<setting id="nowplayinghomemusicinfo" type="string" />
+	<setting id="nowplayinghomevideocase" type="bool">false</setting>
+	<setting id="nowplayinghomevideoinfo" type="string" />
+	<setting id="nowplayingmusicbackground" type="string" />
+	<setting id="nowplayingmusicdiscartfallback" type="string" />
+	<setting id="nowplayingsystembar" type="bool">true</setting>
+	<setting id="nowplayingvideobackground" type="bool">false</setting>
+	<setting id="nowplayingvideodiscartfallback" type="string" />
+	<setting id="nowplayingvizbackground" type="bool">false</setting>
+	<setting id="opacityslidervalue" type="string">100</setting>
+	<setting id="panel.texture" type="string" />
+	<setting id="paneldisabledtext.color" type="string" />
+	<setting id="panelemboss.color" type="string" />
+	<setting id="panelemboss.texture" type="bool">false</setting>
+	<setting id="panelfocustext.color" type="string" />
+	<setting id="PanelFocusText.color.name" type="string" />
+	<setting id="panelhighlight.color" type="string" />
+	<setting id="PanelHighlight.color.name" type="string" />
+	<setting id="panellistseparator.color" type="string" />
+	<setting id="panelshadow.color" type="string" />
+	<setting id="panelsquare.texture" type="bool">false</setting>
+	<setting id="panelstyle.color" type="string" />
+	<setting id="panelsubtext.color" type="string" />
+	<setting id="PanelSubText.color.name" type="string" />
+	<setting id="paneltext.color" type="string" />
+	<setting id="PanelText.color.name" type="string" />
+	<setting id="paneltextplayerosd.color" type="string" />
+	<setting id="paneltexttvshows.color" type="string" />
+	<setting id="paneltexture.color" type="string" />
+	<setting id="PanelTexture.texture" type="string" />
+	<setting id="personmetascrollingdelayvaluevara" type="string">7</setting>
+	<setting id="personmetascrollingdelayvaluevarb" type="string">7</setting>
+	<setting id="personmetascrollingdelayvara" type="string" />
+	<setting id="picturesanimatedfanart" type="bool">false</setting>
+	<setting id="picturesbackground" type="string" />
+	<setting id="pictureshidetopbar" type="bool">false</setting>
+	<setting id="previousblurcolorbackup" type="string" />
+	<setting id="pvranimatedfanart" type="bool">false</setting>
+	<setting id="pvrbackground" type="string" />
+	<setting id="pvrhidefloor" type="bool">false</setting>
+	<setting id="pvrhidereflect" type="bool">false</setting>
+	<setting id="pvrhidetopbar" type="bool">false</setting>
+	<setting id="PVRModern" type="bool">false</setting>
+	<setting id="ratingsasnumbers" type="bool">true</setting>
+	<setting id="searchanimatedfanart" type="bool">false</setting>
+	<setting id="searchbackground" type="string" />
+	<setting id="searchhidetopbar" type="bool">false</setting>
+	<setting id="SelectedColor" type="string" />
+	<setting id="ServiceInterval" type="string" />
+	<setting id="settingshidefloor" type="bool">false</setting>
+	<setting id="settingshidereflect" type="bool">false</setting>
+	<setting id="settingshidetopbar" type="bool">false</setting>
+	<setting id="settingsmodern" type="bool">false</setting>
+	<setting id="settingsmodernnodesc" type="bool">false</setting>
+	<setting id="settingsmodernnostatus" type="bool">false</setting>
+	<setting id="settingsmoderntexture" type="bool">false</setting>
+	<setting id="shortcutdisabledisc" type="bool">false</setting>
+	<setting id="shortcutdisableeject" type="bool">false</setting>
+	<setting id="shortcutdisablefav" type="bool">false</setting>
+	<setting id="shortcutdisablepower" type="bool">false</setting>
+	<setting id="shortcutdisablesearch" type="bool">false</setting>
+	<setting id="shortcutdisableupdate" type="bool">false</setting>
+	<setting id="shortcutenabledisc" type="bool">false</setting>
+	<setting id="shortcutenableeject" type="bool">false</setting>
+	<setting id="shortcutenablesystem" type="bool">false</setting>
+	<setting id="shortcutenablevideos" type="bool">false</setting>
+	<setting id="showiconsinmetadataslider" type="bool">true</setting>
+	<setting id="showlanguageflags" type="bool">true</setting>
+	<setting id="skininfo.autoclosemusicosd" type="string" />
+	<setting id="skininfo.autoclosevideoosd" type="string" />
+	<setting id="SkinShortcuts-FullMenu" type="bool">true</setting>
+	<setting id="skinshortcuts-sharedmenu" type="string">true</setting>
+	<setting id="skipintrodisabled" type="bool">false</setting>
+	<setting id="smallernotifications" type="bool">false</setting>
+	<setting id="smartshortcuts.playlists" type="bool">true</setting>
+	<setting id="sourceflags" type="bool">true</setting>
+	<setting id="starrating.style" type="string">0</setting>
+	<setting id="stars.custom.color.value" type="string" />
+	<setting id="startcountdown" type="bool">false</setting>
+	<setting id="startuplogolargesizeonstart" type="bool">true</setting>
+	<setting id="startuplogoshowonstart" type="bool">true</setting>
+	<setting id="submenuhide" type="bool">false</setting>
+	<setting id="systemanimatedfanart" type="bool">false</setting>
+	<setting id="systembackground" type="string" />
+	<setting id="systemwidget.gridmode" type="bool">false</setting>
+	<setting id="tmdblibrarystatus" type="bool">false</setting>
+	<setting id="topbarshadowtexture.color" type="string" />
+	<setting id="topbartexture.color" type="string" />
+	<setting id="topbartexture.texture" type="string">shadow</setting>
+	<setting id="trailer_rolling_debug" type="bool">false</setting>
+	<setting id="TrailerCount" type="string">3</setting>
+	<setting id="trailersdisabled" type="bool">false</setting>
+	<setting id="trailersource" type="string" />
+	<setting id="UserSel_Flag_1080p" type="string" />
+	<setting id="UserSel_Flag_4K" type="string" />
+	<setting id="UserSel_Flag_720p" type="string" />
+	<setting id="UserSel_Flag_DVD" type="string" />
+	<setting id="UserSel_Flag_General" type="string" />
+	<setting id="UserSel_Flag_WebDL" type="string" />
+	<setting id="videoanimatedfanart" type="bool">false</setting>
+	<setting id="videoblurenabled" type="bool">false</setting>
+	<setting id="videoblurwithcolor" type="bool">false</setting>
+	<setting id="videodisablefanart" type="bool">false</setting>
+	<setting id="videofallbackbackground" type="string" />
+	<setting id="videogenrecover" type="bool">false</setting>
+	<setting id="videogenrecovercase" type="bool">false</setting>
+	<setting id="videogenrecoverfanart" type="bool">false</setting>
+	<setting id="videoinfocase" type="bool">false</setting>
+	<setting id="videoinfodisableartwork" type="bool">false</setting>
+	<setting id="videoinfodisablecharacterart" type="bool">false</setting>
+	<setting id="videoinfodisableclearlogo" type="bool">false</setting>
+	<setting id="videoinfodisabledirector" type="bool">false</setting>
+	<setting id="videoinfodisablediscart" type="bool">false</setting>
+	<setting id="videoinfodisablenext" type="bool">false</setting>
+	<setting id="videoinfodisablerate" type="bool">false</setting>
+	<setting id="videoinfodisablerefresh" type="bool">false</setting>
+	<setting id="videoinfodisableseasons" type="bool">false</setting>
+	<setting id="videoinfodisablesets" type="bool">false</setting>
+	<setting id="videoinfodisablesimilar" type="bool">false</setting>
+	<setting id="videoinfodisabletrailer" type="bool">false</setting>
+	<setting id="videoinfodisablewriter" type="bool">false</setting>
+	<setting id="videoinfomusiccase" type="bool">false</setting>
+	<setting id="videoinfoplotoutline" type="bool">false</setting>
+	<setting id="videoinfotmdb" type="bool">true</setting>
+	<setting id="videoinfotmdbactor" type="bool">true</setting>
+	<setting id="videoosdcase" type="bool">false</setting>
+	<setting id="videoosddisableaudiobutton" type="bool">false</setting>
+	<setting id="videoosddisablebookmarkbutton" type="bool">false</setting>
+	<setting id="videoosddisablechannelsbutton" type="bool">false</setting>
+	<setting id="videoosddisableclearart" type="bool">false</setting>
+	<setting id="videoosddisablediscart" type="bool">false</setting>
+	<setting id="videoosddisablegenreinfo" type="bool">false</setting>
+	<setting id="videoosddisableguidebutton" type="bool">false</setting>
+	<setting id="videoosddisableinfobutton" type="bool">false</setting>
+	<setting id="videoosddisablelogo" type="bool">false</setting>
+	<setting id="videoosddisablerandombutton" type="bool">false</setting>
+	<setting id="videoosddisablerepeatbutton" type="bool">false</setting>
+	<setting id="videoosddisableseekicon" type="bool">false</setting>
+	<setting id="videoosddisablesubtitlebutton" type="bool">false</setting>
+	<setting id="videoosddisableteletextbutton" type="bool">false</setting>
+	<setting id="videoosdinfo" type="string" />
+	<setting id="videoosdmediaflags" type="string" />
+	<setting id="videoosdmodern" type="bool">false</setting>
+	<setting id="videoosdmodernaccent" type="string" />
+	<setting id="videoosdmoderniconaccent" type="bool">false</setting>
+	<setting id="videoosdmodernnobacklight" type="bool">false</setting>
+	<setting id="videoosdmoderntexture" type="bool">false</setting>
+	<setting id="videoosdmovieinfo" type="string" />
+	<setting id="videoosdmusicvideocase" type="bool">false</setting>
+	<setting id="videoosdtimeremaining" type="bool">false</setting>
+	<setting id="videoosdtooltipsmaster" type="bool">true</setting>
+	<setting id="videoosdtooltipsmasterplayeroff" type="bool">true</setting>
+	<setting id="videoosdvideoinfo" type="string" />
+	<setting id="videoseasoncover" type="bool">false</setting>
+	<setting id="videoseasoncovercase" type="bool">false</setting>
+	<setting id="videoseasoncoverfanart" type="bool">false</setting>
+	<setting id="videosetcover" type="bool">false</setting>
+	<setting id="videosetcovercase" type="bool">false</setting>
+	<setting id="videosetcoverfanart" type="bool">false</setting>
+	<setting id="videoshidetopbar" type="bool">false</setting>
+	<setting id="View1112Modern" type="bool">false</setting>
+	<setting id="view1112modernnobacklight" type="bool">false</setting>
+	<setting id="view500disablewatchedstatus" type="bool">false</setting>
+	<setting id="view500fixedlist" type="bool">false</setting>
+	<setting id="view500hidediscart" type="bool">false</setting>
+	<setting id="view500hidefloor" type="bool">false</setting>
+	<setting id="view500hidepanel" type="bool">false</setting>
+	<setting id="view500hidereflect" type="bool">false</setting>
+	<setting id="view500info" type="string">4thumbs</setting>
+	<setting id="view500infodelay" type="string" />
+	<setting id="view500logo" type="bool">true</setting>
+	<setting id="view500modern" type="bool">false</setting>
+	<setting id="view500modernnobacklight" type="bool">false</setting>
+	<setting id="view500opencase" type="bool">false</setting>
+	<setting id="view500usebanner" type="bool">true</setting>
+	<setting id="view500videocase" type="bool">false</setting>
+	<setting id="view500videopreviewwindow" type="bool">false</setting>
+	<setting id="view501albumcase" type="bool">false</setting>
+	<setting id="view501disablewatchedstatus" type="bool">false</setting>
+	<setting id="view501fixedlist" type="bool">false</setting>
+	<setting id="view501hidediscart" type="bool">false</setting>
+	<setting id="view501hidefloor" type="bool">false</setting>
+	<setting id="view501hidepanel" type="bool">false</setting>
+	<setting id="view501hidereflect" type="bool">false</setting>
+	<setting id="view501info" type="string" />
+	<setting id="view501infodelay" type="string" />
+	<setting id="view501logo" type="bool">false</setting>
+	<setting id="view501modern" type="bool">false</setting>
+	<setting id="view501modernnobacklight" type="bool">false</setting>
+	<setting id="view501usebanner" type="bool">false</setting>
+	<setting id="view501videopreviewwindow" type="bool">false</setting>
+	<setting id="view502disablewatchedstatus" type="bool">false</setting>
+	<setting id="view502hidediscart" type="bool">false</setting>
+	<setting id="view502hidefloor" type="bool">true</setting>
+	<setting id="view502hidepanel" type="bool">false</setting>
+	<setting id="view502hidereflect" type="bool">true</setting>
+	<setting id="view502info" type="string">4thumbs</setting>
+	<setting id="view502infodelay" type="string" />
+	<setting id="view502logo" type="bool">true</setting>
+	<setting id="view502modern" type="bool">false</setting>
+	<setting id="view502modernnobacklight" type="bool">false</setting>
+	<setting id="view502usebanner" type="bool">false</setting>
+	<setting id="view502videopreviewwindow" type="bool">false</setting>
+	<setting id="view503art" type="string" />
+	<setting id="view503disablewatchedstatus" type="bool">false</setting>
+	<setting id="view503fixedlist" type="bool">true</setting>
+	<setting id="view503hidediscart" type="bool">false</setting>
+	<setting id="view503hidefloor" type="bool">false</setting>
+	<setting id="view503hidepanel" type="bool">false</setting>
+	<setting id="view503hidereflect" type="bool">false</setting>
+	<setting id="view503info" type="string" />
+	<setting id="view503infodelay" type="string" />
+	<setting id="view503logo" type="bool">true</setting>
+	<setting id="view503modern" type="bool">false</setting>
+	<setting id="view503modernnobacklight" type="bool">false</setting>
+	<setting id="view503usebanner" type="bool">false</setting>
+	<setting id="view503videopreviewwindow" type="bool">false</setting>
+	<setting id="view504disablewatchedstatus" type="bool">false</setting>
+	<setting id="view504discart" type="bool">true</setting>
+	<setting id="view504fixedlist" type="bool">true</setting>
+	<setting id="view504hidefloor" type="bool">false</setting>
+	<setting id="view504hidereflect" type="bool">false</setting>
+	<setting id="view504logo" type="bool">true</setting>
+	<setting id="view504modern" type="bool">false</setting>
+	<setting id="view504modernnobacklight" type="bool">false</setting>
+	<setting id="view504usebanner" type="bool">false</setting>
+	<setting id="view504videocase" type="bool">false</setting>
+	<setting id="view504videopreviewwindow" type="bool">false</setting>
+	<setting id="view505albumcase" type="bool">false</setting>
+	<setting id="view505disablewatchedstatus" type="bool">false</setting>
+	<setting id="view505discart" type="bool">false</setting>
+	<setting id="view505fixedlist" type="bool">false</setting>
+	<setting id="view505hidefloor" type="bool">false</setting>
+	<setting id="view505hidereflect" type="bool">false</setting>
+	<setting id="view505logo" type="bool">false</setting>
+	<setting id="view505modern" type="bool">false</setting>
+	<setting id="view505modernnobacklight" type="bool">false</setting>
+	<setting id="view505usebanner" type="bool">false</setting>
+	<setting id="view505videopreviewwindow" type="bool">false</setting>
+	<setting id="view506disablewatchedstatus" type="bool">false</setting>
+	<setting id="view506fixedlist" type="bool">true</setting>
+	<setting id="view506hidefloor" type="bool">false</setting>
+	<setting id="view506hidereflect" type="bool">false</setting>
+	<setting id="view506logo" type="bool">false</setting>
+	<setting id="view506modern" type="bool">false</setting>
+	<setting id="view506modernnobacklight" type="bool">false</setting>
+	<setting id="view506usebanner" type="bool">false</setting>
+	<setting id="view506videocase" type="bool">false</setting>
+	<setting id="view506videopreviewwindow" type="bool">false</setting>
+	<setting id="view507albumcase" type="bool">false</setting>
+	<setting id="view507fixedlist" type="bool">false</setting>
+	<setting id="view507hidefloor" type="bool">false</setting>
+	<setting id="view507hidereflect" type="bool">false</setting>
+	<setting id="view507logo" type="bool">false</setting>
+	<setting id="view507modern" type="bool">false</setting>
+	<setting id="view507modernnobacklight" type="bool">false</setting>
+	<setting id="view507usebanner" type="bool">false</setting>
+	<setting id="view507videopreviewwindow" type="bool">false</setting>
+	<setting id="view508disablewatchedstatus" type="bool">false</setting>
+	<setting id="view508fixedlist" type="bool">false</setting>
+	<setting id="view508hidediscart" type="bool">false</setting>
+	<setting id="view508hidefloor" type="bool">false</setting>
+	<setting id="view508hidepanel" type="bool">false</setting>
+	<setting id="view508hidereflect" type="bool">false</setting>
+	<setting id="view508info" type="string">4thumbs</setting>
+	<setting id="view508infodelay" type="string" />
+	<setting id="view508logo" type="bool">true</setting>
+	<setting id="view508modern" type="bool">false</setting>
+	<setting id="view508modernnobacklight" type="bool">false</setting>
+	<setting id="view508opencase" type="bool">false</setting>
+	<setting id="view508usebanner" type="bool">false</setting>
+	<setting id="view508videocase" type="bool">false</setting>
+	<setting id="view508videopreviewwindow" type="bool">false</setting>
+	<setting id="view509albumcase" type="bool">false</setting>
+	<setting id="view509fixedlist" type="bool">false</setting>
+	<setting id="view509hidediscart" type="bool">false</setting>
+	<setting id="view509hidefloor" type="bool">false</setting>
+	<setting id="view509hidepanel" type="bool">false</setting>
+	<setting id="view509hidereflect" type="bool">false</setting>
+	<setting id="view509info" type="string" />
+	<setting id="view509infodelay" type="string" />
+	<setting id="view509logo" type="bool">false</setting>
+	<setting id="view509modern" type="bool">false</setting>
+	<setting id="view509modernnobacklight" type="bool">false</setting>
+	<setting id="view509opencase" type="bool">false</setting>
+	<setting id="view509usebanner" type="bool">false</setting>
+	<setting id="view509videopreviewwindow" type="bool">false</setting>
+	<setting id="view50albumcase" type="bool">false</setting>
+	<setting id="view50animatedfanart" type="bool">false</setting>
+	<setting id="view50biglist" type="bool">false</setting>
+	<setting id="view50epgchannelnumber" type="bool">false</setting>
+	<setting id="view50epgdisableicons" type="bool">false</setting>
+	<setting id="view50hidediscart" type="bool">false</setting>
+	<setting id="view50hidefloor" type="bool">false</setting>
+	<setting id="view50hidelogo" type="bool">false</setting>
+	<setting id="view50hidereflect" type="bool">false</setting>
+	<setting id="view50modern" type="bool">false</setting>
+	<setting id="view50modernnobacklight" type="bool">false</setting>
+	<setting id="view50opencase" type="bool">false</setting>
+	<setting id="view50pvrbiglist" type="bool">false</setting>
+	<setting id="view50pvrchannelname" type="bool">false</setting>
+	<setting id="view50pvrchannelnumber" type="bool">false</setting>
+	<setting id="view50usebanner" type="bool">false</setting>
+	<setting id="view50videocase" type="bool">false</setting>
+	<setting id="view50videopreviewwindow" type="bool">false</setting>
+	<setting id="view510disablewatchedstatus" type="bool">false</setting>
+	<setting id="view510fixedlist" type="bool">false</setting>
+	<setting id="view510hidefloor" type="bool">false</setting>
+	<setting id="view510hidereflect" type="bool">false</setting>
+	<setting id="view510logo" type="bool">true</setting>
+	<setting id="view510modern" type="bool">false</setting>
+	<setting id="view510modernnobacklight" type="bool">false</setting>
+	<setting id="view510usebanner" type="bool">false</setting>
+	<setting id="view510videocase" type="bool">false</setting>
+	<setting id="view510videopreviewwindow" type="bool">false</setting>
+	<setting id="view511albumcase" type="bool">false</setting>
+	<setting id="view511disablewatchedstatus" type="bool">false</setting>
+	<setting id="view511fixedlist" type="bool">false</setting>
+	<setting id="view511hidefloor" type="bool">false</setting>
+	<setting id="view511hidereflect" type="bool">false</setting>
+	<setting id="view511logo" type="bool">false</setting>
+	<setting id="view511modern" type="bool">false</setting>
+	<setting id="view511modernnobacklight" type="bool">false</setting>
+	<setting id="view511usebanner" type="bool">false</setting>
+	<setting id="view511videopreviewwindow" type="bool">false</setting>
+	<setting id="view512disablewatchedstatus" type="bool">false</setting>
+	<setting id="view512fixedlist" type="bool">false</setting>
+	<setting id="view512hidefloor" type="bool">false</setting>
+	<setting id="view512hidereflect" type="bool">false</setting>
+	<setting id="view512logo" type="bool">true</setting>
+	<setting id="view512modern" type="bool">false</setting>
+	<setting id="view512modernnobacklight" type="bool">false</setting>
+	<setting id="view512usebanner" type="bool">false</setting>
+	<setting id="view512videopreviewwindow" type="bool">false</setting>
+	<setting id="view513disablewatchedstatus" type="bool">false</setting>
+	<setting id="view513hidefloor" type="bool">false</setting>
+	<setting id="view513hideseasons" type="bool">false</setting>
+	<setting id="view514hidefloor" type="bool">false</setting>
+	<setting id="view514hidetracklist" type="bool">false</setting>
+	<setting id="view514nospin" type="bool">false</setting>
+	<setting id="view515disablewatchedstatus" type="bool">false</setting>
+	<setting id="view515hidediscart" type="bool">false</setting>
+	<setting id="view515hidefanart" type="bool">false</setting>
+	<setting id="view515hidefloor" type="bool">false</setting>
+	<setting id="view515videopreviewwindow" type="bool">false</setting>
+	<setting id="view51animatedfanart" type="bool">true</setting>
+	<setting id="view51biglist" type="bool">false</setting>
+	<setting id="view51hidefloor" type="bool">false</setting>
+	<setting id="view51hidereflect" type="bool">false</setting>
+	<setting id="view51modern" type="bool">false</setting>
+	<setting id="view51modernbiglist" type="bool">false</setting>
+	<setting id="view51modernnobacklight" type="bool">false</setting>
+	<setting id="view51pvrbiglist" type="bool">false</setting>
+	<setting id="view51pvrchannelname" type="bool">false</setting>
+	<setting id="view51pvrchannelnumber" type="bool">false</setting>
+	<setting id="view51videopreviewwindow" type="bool">false</setting>
+	<setting id="view520animatedfanart" type="bool">true</setting>
+	<setting id="view520disablewatchedstatus" type="bool">false</setting>
+	<setting id="view520hidefloor" type="bool">false</setting>
+	<setting id="view520hidereflect" type="bool">false</setting>
+	<setting id="view520logo" type="bool">true</setting>
+	<setting id="view520modern" type="bool">false</setting>
+	<setting id="view520modernnobacklight" type="bool">false</setting>
+	<setting id="view520opencase" type="bool">false</setting>
+	<setting id="view520smallicons" type="bool">false</setting>
+	<setting id="view520usebanner" type="bool">false</setting>
+	<setting id="view520videocase" type="bool">false</setting>
+	<setting id="view520videopreviewwindow" type="bool">false</setting>
+	<setting id="view521albumcase" type="bool">false</setting>
+	<setting id="view521disableartistlabel" type="bool">false</setting>
+	<setting id="view521disablewatchedstatus" type="bool">false</setting>
+	<setting id="view521hidefloor" type="bool">false</setting>
+	<setting id="view521hidereflect" type="bool">false</setting>
+	<setting id="view521logo" type="bool">false</setting>
+	<setting id="view521modern" type="bool">false</setting>
+	<setting id="view521modernnobacklight" type="bool">false</setting>
+	<setting id="view521smallicons" type="bool">false</setting>
+	<setting id="view521usebanner" type="bool">false</setting>
+	<setting id="view522animatedfanart" type="bool">true</setting>
+	<setting id="view522disablewatchedstatus" type="bool">false</setting>
+	<setting id="view522hidefloor" type="bool">false</setting>
+	<setting id="view522hidereflect" type="bool">false</setting>
+	<setting id="view522logo" type="bool">true</setting>
+	<setting id="view522modern" type="bool">false</setting>
+	<setting id="view522modernnobacklight" type="bool">false</setting>
+	<setting id="view522usebanner" type="bool">false</setting>
+	<setting id="view522videopreviewwindow" type="bool">false</setting>
+	<setting id="view523animatedfanart" type="bool">true</setting>
+	<setting id="view523art" type="string" />
+	<setting id="view523disableepisodelabel" type="bool">false</setting>
+	<setting id="view523disablewatchedstatus" type="bool">false</setting>
+	<setting id="view523hidefloor" type="bool">false</setting>
+	<setting id="view523hidereflect" type="bool">false</setting>
+	<setting id="view523logo" type="bool">true</setting>
+	<setting id="view523modern" type="bool">false</setting>
+	<setting id="view523modernnobacklight" type="bool">false</setting>
+	<setting id="view523smallicons" type="bool">false</setting>
+	<setting id="view523usebanner" type="bool">false</setting>
+	<setting id="view523videopreviewwindow" type="bool">false</setting>
+	<setting id="view524disablewatchedstatus" type="bool">false</setting>
+	<setting id="view524hidefloor" type="bool">false</setting>
+	<setting id="view524modern" type="bool">false</setting>
+	<setting id="view524modernnobacklight" type="bool">false</setting>
+	<setting id="view524usebanner" type="bool">false</setting>
+	<setting id="view52animatedfanart" type="bool">false</setting>
+	<setting id="view52disablewatchedstatus" type="bool">false</setting>
+	<setting id="view52hidediscart" type="bool">false</setting>
+	<setting id="view52hidefloor" type="bool">false</setting>
+	<setting id="view52hidetagline" type="bool">false</setting>
+	<setting id="view52pvrbiglist" type="bool">false</setting>
+	<setting id="view52pvrchannelname" type="bool">false</setting>
+	<setting id="view52pvrchannelnumber" type="bool">false</setting>
+	<setting id="view52pvrvideopreviewwindow" type="bool">false</setting>
+	<setting id="view52usebanner" type="bool">false</setting>
+	<setting id="view52videocase" type="bool">false</setting>
+	<setting id="view52videopreviewwindow" type="bool">false</setting>
+	<setting id="view530disablewatchedstatus" type="bool">false</setting>
+	<setting id="view530hidefloor" type="bool">false</setting>
+	<setting id="view530hidelogo" type="bool">false</setting>
+	<setting id="view530hidereflect" type="bool">false</setting>
+	<setting id="view530modern" type="bool">false</setting>
+	<setting id="view530modernnobacklight" type="bool">false</setting>
+	<setting id="view530opencase" type="bool">false</setting>
+	<setting id="view530smallicons" type="bool">false</setting>
+	<setting id="view530usebanner" type="bool">false</setting>
+	<setting id="view530videocase" type="bool">false</setting>
+	<setting id="view530videopreviewwindow" type="bool">false</setting>
+	<setting id="view531albumcase" type="bool">false</setting>
+	<setting id="view531disableartistlabel" type="bool">false</setting>
+	<setting id="view531disablewatchedstatus" type="bool">false</setting>
+	<setting id="view531hidefloor" type="bool">false</setting>
+	<setting id="view531hidelogo" type="bool">false</setting>
+	<setting id="view531hidereflect" type="bool">false</setting>
+	<setting id="view531modern" type="bool">false</setting>
+	<setting id="view531modernnobacklight" type="bool">false</setting>
+	<setting id="view531usebanner" type="bool">false</setting>
+	<setting id="view531videopreviewwindow" type="bool">false</setting>
+	<setting id="view532bigicons" type="bool">false</setting>
+	<setting id="view532disablewatchedstatus" type="bool">false</setting>
+	<setting id="view532hidefloor" type="bool">false</setting>
+	<setting id="view532hidelogo" type="bool">false</setting>
+	<setting id="view532hidereflect" type="bool">false</setting>
+	<setting id="view532modern" type="bool">false</setting>
+	<setting id="view532modernnobacklight" type="bool">false</setting>
+	<setting id="view532usebanner" type="bool">false</setting>
+	<setting id="view532videopreviewwindow" type="bool">false</setting>
+	<setting id="view533art" type="string">clearlogo</setting>
+	<setting id="view533disableepisodelabel" type="bool">false</setting>
+	<setting id="view533disablewatchedstatus" type="bool">false</setting>
+	<setting id="view533hidefloor" type="bool">false</setting>
+	<setting id="view533hidelogo" type="bool">false</setting>
+	<setting id="view533hidereflect" type="bool">false</setting>
+	<setting id="view533modern" type="bool">false</setting>
+	<setting id="view533modernnobacklight" type="bool">false</setting>
+	<setting id="view533smallicons" type="bool">true</setting>
+	<setting id="view533usebanner" type="bool">false</setting>
+	<setting id="view533videopreviewwindow" type="bool">false</setting>
+	<setting id="view53biglist" type="bool">false</setting>
+	<setting id="view53hidefloor" type="bool">false</setting>
+	<setting id="view53hidelogo" type="bool">false</setting>
+	<setting id="view53hidereflect" type="bool">false</setting>
+	<setting id="view53modern" type="bool">false</setting>
+	<setting id="view53modernnobacklight" type="bool">false</setting>
+	<setting id="view53pvrchannelnumber" type="bool">false</setting>
+	<setting id="view53usebanner" type="bool">false</setting>
+	<setting id="view53videopreviewwindow" type="bool">false</setting>
+	<setting id="view540disablewatchedstatus" type="bool">false</setting>
+	<setting id="view540iconsize" type="string">1</setting>
+	<setting id="view540logo" type="bool">true</setting>
+	<setting id="view540modern" type="bool">false</setting>
+	<setting id="view540modernnobacklight" type="bool">false</setting>
+	<setting id="view540opencase" type="bool">false</setting>
+	<setting id="view540usebanner" type="bool">false</setting>
+	<setting id="view540videocase" type="bool">false</setting>
+	<setting id="view540videopreviewwindow" type="bool">false</setting>
+	<setting id="view541albumcase" type="bool">false</setting>
+	<setting id="view541disableartistlabel" type="bool">false</setting>
+	<setting id="view541disablewatchedstatus" type="bool">false</setting>
+	<setting id="view541logo" type="bool">false</setting>
+	<setting id="view541modern" type="bool">false</setting>
+	<setting id="view541modernnobacklight" type="bool">false</setting>
+	<setting id="view541smallicons" type="bool">false</setting>
+	<setting id="view541usebanner" type="bool">false</setting>
+	<setting id="view542disablewatchedstatus" type="bool">false</setting>
+	<setting id="view542logo" type="bool">true</setting>
+	<setting id="view542modern" type="bool">false</setting>
+	<setting id="view542modernnobacklight" type="bool">false</setting>
+	<setting id="view542smallicons" type="bool">true</setting>
+	<setting id="view542usebanner" type="bool">false</setting>
+	<setting id="view542videopreviewwindow" type="bool">false</setting>
+	<setting id="view543animatedfanart" type="bool">false</setting>
+	<setting id="view543art" type="string" />
+	<setting id="view543disableepisodelabel" type="bool">false</setting>
+	<setting id="view543disablewatchedstatus" type="bool">false</setting>
+	<setting id="view543logo" type="bool">true</setting>
+	<setting id="view543modern" type="bool">false</setting>
+	<setting id="view543modernnobacklight" type="bool">false</setting>
+	<setting id="view543smallicons" type="bool">true</setting>
+	<setting id="view543usebanner" type="bool">false</setting>
+	<setting id="view543videopreviewwindow" type="bool">false</setting>
+	<setting id="view54albumcase" type="bool">false</setting>
+	<setting id="view54biglist" type="bool">false</setting>
+	<setting id="view54hidediscart" type="bool">false</setting>
+	<setting id="view54hidefloor" type="bool">false</setting>
+	<setting id="view54hidelogo" type="bool">false</setting>
+	<setting id="view54hidereflect" type="bool">false</setting>
+	<setting id="view54modern" type="bool">false</setting>
+	<setting id="view54modernnobacklight" type="bool">false</setting>
+	<setting id="view54usebanner" type="bool">false</setting>
+	<setting id="view54videocase" type="bool">false</setting>
+	<setting id="view54videopreviewwindow" type="bool">false</setting>
+	<setting id="view55albumcase" type="bool">false</setting>
+	<setting id="view55biglist" type="bool">false</setting>
+	<setting id="view55hidediscart" type="bool">false</setting>
+	<setting id="view55hidelogo" type="bool">false</setting>
+	<setting id="view55modern" type="bool">false</setting>
+	<setting id="view55modernnobacklight" type="bool">false</setting>
+	<setting id="view55usebanner" type="bool">false</setting>
+	<setting id="view55videocase" type="bool">false</setting>
+	<setting id="view55videopreviewwindow" type="bool">false</setting>
+	<setting id="view56animatedfanart" type="bool">false</setting>
+	<setting id="view56bannerlist" type="bool">false</setting>
+	<setting id="view56biglist" type="bool">false</setting>
+	<setting id="view56disablewatchedstatus" type="bool">false</setting>
+	<setting id="view56hidefloor" type="bool">false</setting>
+	<setting id="view56hidelogo" type="bool">false</setting>
+	<setting id="view56hidereflect" type="bool">false</setting>
+	<setting id="view56modern" type="bool">false</setting>
+	<setting id="view56modernnobacklight" type="bool">false</setting>
+	<setting id="view56usebanner" type="bool">false</setting>
+	<setting id="view56videocase" type="bool">false</setting>
+	<setting id="view56videopreviewwindow" type="bool">false</setting>
+	<setting id="view57albumcase" type="bool">false</setting>
+	<setting id="view57biglist" type="bool">false</setting>
+	<setting id="view57hidediscart" type="bool">false</setting>
+	<setting id="view57hidefloor" type="bool">false</setting>
+	<setting id="view57hidelogo" type="bool">false</setting>
+	<setting id="view57hidereflect" type="bool">false</setting>
+	<setting id="view57modern" type="bool">false</setting>
+	<setting id="view57modernnobacklight" type="bool">false</setting>
+	<setting id="view57usebanner" type="bool">false</setting>
+	<setting id="View57VideoPreviewWindow" type="bool">false</setting>
+	<setting id="view58albumcase" type="bool">false</setting>
+	<setting id="view58animatedfanart" type="bool">true</setting>
+	<setting id="view58hidecover" type="bool">false</setting>
+	<setting id="view58hidediscart" type="bool">false</setting>
+	<setting id="view58hidefloor" type="bool">false</setting>
+	<setting id="view58hidelogo" type="bool">false</setting>
+	<setting id="view58modern" type="bool">false</setting>
+	<setting id="view58modernnobacklight" type="bool">false</setting>
+	<setting id="view58usebanner" type="bool">false</setting>
+	<setting id="view58videocase" type="bool">false</setting>
+	<setting id="view58videopreviewwindow" type="bool">false</setting>
+	<setting id="view59animatedfanart" type="bool">false</setting>
+	<setting id="view59disablewatchedstatus" type="bool">false</setting>
+	<setting id="view59hidefloor" type="bool">false</setting>
+	<setting id="view59usebanner" type="bool">false</setting>
+	<setting id="view59usecases" type="bool">false</setting>
+	<setting id="view59videocase" type="bool">false</setting>
+	<setting id="view59videopreviewwindow" type="bool">false</setting>
+	<setting id="view60animatedfanart" type="bool">false</setting>
+	<setting id="view60disablewatchedstatus" type="bool">false</setting>
+	<setting id="view60hidefloor" type="bool">false</setting>
+	<setting id="view60usebanner" type="bool">false</setting>
+	<setting id="view60videocase" type="bool">false</setting>
+	<setting id="view60videopreviewwindow" type="bool">false</setting>
+	<setting id="view61animatedfanart" type="bool">false</setting>
+	<setting id="view61disablewatchedstatus" type="bool">false</setting>
+	<setting id="view61hidefloor" type="bool">false</setting>
+	<setting id="view61usebanner" type="bool">false</setting>
+	<setting id="view61videopreviewwindow" type="bool">false</setting>
+	<setting id="view62animatedfanart" type="bool">false</setting>
+	<setting id="view62disablewatchedstatus" type="bool">false</setting>
+	<setting id="view62hidefloor" type="bool">false</setting>
+	<setting id="view62usebanner" type="bool">false</setting>
+	<setting id="view62videopreviewwindow" type="bool">false</setting>
+	<setting id="view63animatedfanart" type="bool">false</setting>
+	<setting id="view63disablewatchedstatus" type="bool">false</setting>
+	<setting id="view63hidefloor" type="bool">false</setting>
+	<setting id="view63usebanner" type="bool">false</setting>
+	<setting id="view63videopreviewwindow" type="bool">false</setting>
+	<setting id="view64cardlandscape" type="bool">false</setting>
+	<setting id="view64disablewatchedstatus" type="bool">false</setting>
+	<setting id="view64hidediscart" type="bool">false</setting>
+	<setting id="view64hidefloor" type="bool">false</setting>
+	<setting id="view64hidetagline" type="bool">false</setting>
+	<setting id="view64videopreviewwindow" type="bool">false</setting>
+	<setting id="view65disablestripes" type="bool">false</setting>
+	<setting id="view65hidediscart" type="bool">false</setting>
+	<setting id="view65hidefiledetails" type="bool">false</setting>
+	<setting id="view65hidefloor" type="bool">false</setting>
+	<setting id="View65VideoPreviewWindow" type="bool">false</setting>
+	<setting id="view66disablewatchedstatus" type="bool">false</setting>
+	<setting id="view66hidediscart" type="bool">false</setting>
+	<setting id="view66hidefloor" type="bool">false</setting>
+	<setting id="view66lockhero" type="bool">false</setting>
+	<setting id="view66videopreviewwindow" type="bool">false</setting>
+	<setting id="view67disablewatchedstatus" type="bool">false</setting>
+	<setting id="view67hidediscart" type="bool">false</setting>
+	<setting id="view67hidefanart" type="bool">false</setting>
+	<setting id="view67hidefloor" type="bool">false</setting>
+	<setting id="view67videopreviewwindow" type="bool">false</setting>
+	<setting id="view68disableidle" type="bool">false</setting>
+	<setting id="view68disablewatchedstatus" type="bool">false</setting>
+	<setting id="view68hidediscart" type="bool">false</setting>
+	<setting id="view68hidefloor" type="bool">false</setting>
+	<setting id="view68videopreviewwindow" type="bool">false</setting>
+	<setting id="view69hidediscart" type="bool">false</setting>
+	<setting id="view69hidefanart" type="bool">false</setting>
+	<setting id="view69hidefloor" type="bool">false</setting>
+	<setting id="view69hiderail" type="bool">false</setting>
+	<setting id="view69videopreviewwindow" type="bool">false</setting>
+	<setting id="viewcustom1102hidefloor" type="bool">false</setting>
+	<setting id="viewcustom1102hidereflect" type="bool">false</setting>
+	<setting id="viewcustom1102logo" type="bool">false</setting>
+	<setting id="viewcustom1102videocase" type="bool">false</setting>
+	<setting id="viewcustom1102videopreviewwindow" type="bool">false</setting>
+	<setting id="viewcustom1114hidefloor" type="bool">false</setting>
+	<setting id="viewcustom1114hidereflect" type="bool">false</setting>
+	<setting id="viewinfodialoghidelogo" type="bool">false</setting>
+	<setting id="viewinfodialogusebanner" type="bool">false</setting>
+	<setting id="viewmusicplaylisteditorhidefloor" type="bool">false</setting>
+	<setting id="viewmusicplaylisteditorhidereflect" type="bool">false</setting>
+	<setting id="weatheranimatedfanart" type="bool">false</setting>
+	<setting id="weatherbackground" type="string" />
+	<setting id="WeatherFanart.ext" type="string" />
+	<setting id="WeatherFanart.multi" type="bool">true</setting>
+	<setting id="weatherfanart.name" type="string">Weather Fanart - Multi</setting>
+	<setting id="WeatherFanart.path" type="string">resource://resource.images.weatherfanart.multi/</setting>
+	<setting id="weatherhidefloor" type="bool">false</setting>
+	<setting id="weatherhidereflect" type="bool">false</setting>
+	<setting id="weatherhidetopbar" type="bool">false</setting>
+	<setting id="WeatherIcons.ext" type="string">.png</setting>
+	<setting id="WeatherIcons.multi" type="bool">false</setting>
+	<setting id="weathericons.name" type="string">Weather Icons - Default</setting>
+	<setting id="WeatherIcons.path" type="string">resource://resource.images.weathericons.default/</setting>
+	<setting id="weathermapsclassic" type="bool">false</setting>
+	<setting id="whatsnewdisabled" type="bool">false</setting>
+	<setting id="widgethide" type="bool">false</setting>
+	<setting id="widgetnextbutton" type="bool">true</setting>
+	<setting id="widgetplot" type="bool">true</setting>
+	<setting id="widgetshowprogress" type="bool">true</setting>
+	<setting id="Wikipedia.Format.Bold" type="string" />
+	<setting id="Wikipedia.Format.Emphasis" type="string" />
+	<setting id="Wikipedia.Format.Link" type="string" />
+	<setting id="Wikipedia.Format.Superscript" type="string" />
+	<setting id="wikisection.color" type="string" />
+</settings>
