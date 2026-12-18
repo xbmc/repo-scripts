@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol always="true">101</defaultcontrol>
+    <controls>
+        <control type="image">
+            <posx>-10000</posx><posy>-10000</posy><width>1</width><height>1</height>
+            <texture>key_focus.png</texture>
+        </control>
+        <control type="image">
+            <posx>-10000</posx><posy>-10000</posy><width>1</width><height>1</height>
+            <texture>key_nofocus.png</texture>
+        </control>
+        <control type="image">
+            <posx>0</posx><posy>0</posy><width>1280</width><height>720</height>
+            <texture colordiffuse="BB000000">white.png</texture>
+        </control>
+        <control type="image">
+            <posx>190</posx><posy>100</posy><width>900</width><height>520</height>
+            <texture border="36">panel-glass-hd.png</texture>
+        </control>
+        <control type="label" id="1">
+            <posx>280</posx><posy>132</posy><width>720</width><height>34</height>
+            <font>font16</font><textcolor>ffff7e14</textcolor>
+            <align>center</align><aligny>center</aligny>
+        </control>
+        <control type="image">
+            <posx>340</posx><posy>196</posy><width>600</width><height>44</height>
+            <texture>select_focus.png</texture>
+        </control>
+        <control type="label" id="10">
+            <posx>360</posx><posy>196</posy><width>560</width><height>44</height>
+            <font>font14</font><textcolor>FFFFFFFF</textcolor>
+            <align>center</align><aligny>center</aligny>
+        </control>
+        <control type="button" id="101">
+            <posx>445</posx><posy>534</posy><width>180</width><height>54</height>
+            <label>[B]OK[/B]</label><font>font14</font>
+            <textcolor>CCFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus border="14">key_focus.png</texturefocus>
+            <texturenofocus border="14">key_nofocus.png</texturenofocus>
+            <onleft>102</onleft><onright>102</onright>
+        </control>
+        <control type="button" id="102">
+            <posx>655</posx><posy>534</posy><width>180</width><height>54</height>
+            <label>[B]Cancel[/B]</label><font>font14</font>
+            <textcolor>CCFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus border="14">key_focus.png</texturefocus>
+            <texturenofocus border="14">key_nofocus.png</texturenofocus>
+            <onleft>101</onleft><onright>101</onright>
+        </control>
+    </controls>
+</window>
