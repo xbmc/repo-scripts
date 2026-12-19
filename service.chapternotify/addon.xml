@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="service.chapternotify" name="Chapter Notify" version="0.8.3" provider-name="Rouzax">
+<addon id="service.chapternotify" name="Chapter Notify" version="0.8.4" provider-name="Rouzax">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -14,7 +14,11 @@
     <license>GPL-3.0-only</license>
     <forum>https://forum.kodi.tv/showthread.php?tid=385354</forum>
     <source>https://github.com/Rouzax/service.chapternotify</source>
-    <news>v0.8.3 (2026-12-13)
+    <news>v0.8.4 (2026-12-19)
+- The words Track, Artist and Label in the overlay are now smaller and fainter, so the title and artist stand out
+- Fixed the three bottom positions, including the default bottom center, showing the overlay at the top of the screen
+
+v0.8.3 (2026-12-13)
 - Prepared for Kodi's official add-on repository; Chapter Notify works as before
 - The messages from the Remove keymap binding button can now be translated
 
@@ -28,10 +32,6 @@ v0.8.1 (2026-12-11)
 v0.8.0 (2026-12-07)
 - The overlay now uses fonts from your skin, so the track, artist and label lines keep three distinct sizes on skins such as Arctic Zephyr Mod and Martian
 - Fixed the overlay's coloured border and background briefly disappearing when Kodi refreshed the screen behind it, for example during a library update
-
-v0.7.4 (2026-05-26)
-- MKV tag reader now uses the new CrateDigger track title tag, fixing VLC/MediaInfo showing the wrong title for the last chapter
-- Older CrateDigger files with the legacy tag name still work automatically
 
     </news>
     <assets>
