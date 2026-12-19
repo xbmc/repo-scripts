@@ -1,0 +1,649 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XBMC Addons\n"
+"Report-Msgid-Bugs-To: emailhere@xbmc.org\n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: XBMC Translation Team\n"
+"Language-Team: English (http://transifex.com)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30000"
+msgid "No description"
+msgstr ""
+
+msgctxt "#30001"
+msgid "[B]Loading data from external source...[/B]"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Calculating remaining time..."
+msgstr ""
+
+msgctxt "#30003"
+msgid "Approximately %d seconds left..."
+msgstr ""
+
+msgctxt "#30004"
+msgid "Loading of data already in progress..."
+msgstr ""
+
+msgctxt "#30005"
+msgid "Please restart for the changes to take effect. [COLOR yellow]Thank you for using Soft Reset[/COLOR]"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Please restart for the changes to take effect. [COLOR yellow]Thank you for using Hard Reset[/COLOR]"
+msgstr ""
+
+msgctxt "#30007"
+msgid "Please restart for the changes to take effect. [COLOR yellow]Thank you for using iVue Reset[/COLOR]"
+msgstr ""
+
+msgctxt "#30008"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#30009"
+msgid "No program available"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Media Codec:  [COLOR red]Disabled[/COLOR]"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Media Codec:  [COLOR lime]Enabled[/COLOR]"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Media Codec Surface:  [COLOR red]Disabled[/COLOR]"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Media Codec Surface:  [COLOR lime]Enabled[/COLOR]"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Media Codec Enabled, Please restart ivue for changes to take affect"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Media Codec Disabled, Please restart ivue for changes to take affect"
+msgstr ""
+
+msgctxt "#30016"
+msgid "Media Codec (Surface) Enabled, Please restart ivue for changes to take affect"
+msgstr ""
+
+msgctxt "#30017"
+msgid "Media Codec (Surface) Disabled, Please restart ivue for changes to take affect"
+msgstr ""
+
+msgctxt "#30018"
+msgid "Direct channel number entry (skip keypad dialog)"
+msgstr ""
+
+msgctxt "#30019"
+msgid "Sorry there is no information available"
+msgstr ""
+
+msgctxt "#30100"
+msgid "Oops, sorry about that!"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Source"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Show channels from category"
+msgstr ""
+
+msgctxt "#30103"
+msgid "iVue Logos"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Clear cache..."
+msgstr ""
+
+msgctxt "#30105"
+msgid "Done!"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Show notification before selected programs start"
+msgstr ""
+
+msgctxt "#30107"
+msgid "TV Guide"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Clear all reminders..."
+msgstr ""
+
+msgctxt "#30109"
+msgid "Failed to remove some files. [COLOR yellow]Please try again[/COLOR]"
+msgstr ""
+
+msgctxt "#30110"
+msgid "Error Removing Logos. [COLOR yellow]Thank you for using iVue Reset[/COLOR]"
+msgstr ""
+
+msgctxt "#30111"
+msgid "KEYMAP SUCCESSFUL, Please run iVue and check its working"
+msgstr ""
+
+msgctxt "#30112"
+msgid "Error Removing %s"
+msgstr ""
+
+msgctxt "#30113"
+msgid "Building %d logos..."
+msgstr ""
+
+msgctxt "#30114"
+msgid "Built %d / %d logos..."
+msgstr ""
+
+msgctxt "#30115"
+msgid "Fetching HD logo list..."
+msgstr ""
+
+msgctxt "#30116"
+msgid "Writing XML\nPlease Wait"
+msgstr ""
+
+msgctxt "#30117"
+msgid "Show Channel Logos"
+msgstr ""
+
+msgctxt "#30118"
+msgid "Enable OSD menu"
+msgstr ""
+
+msgctxt "#30119"
+msgid "Disabling the OSD menu may fix video stuttering."
+msgstr ""
+
+msgctxt "#30120"
+msgid "Use alternate streaming method (required for some addons)"
+msgstr ""
+
+msgctxt "#30121"
+msgid "Grabbing EPG\nPlease Wait"
+msgstr ""
+
+msgctxt "#30122"
+msgid "%d channels updated."
+msgstr ""
+
+msgctxt "#30123"
+msgid "XMLTV type"
+msgstr ""
+
+msgctxt "#30124"
+msgid "Dismiss"
+msgstr ""
+
+msgctxt "#30125"
+msgid "Watch"
+msgstr ""
+
+msgctxt "#30126"
+msgid "%s %s Would you like to watch it?"
+msgstr ""
+
+msgctxt "#30127"
+msgid "Sorry there is no program information available at the moment"
+msgstr ""
+
+
+msgctxt "#30128"
+msgid "File download interval"
+msgstr ""
+
+msgctxt "#30129"
+msgid "Every Startup"
+msgstr ""
+
+msgctxt "#30130"
+msgid "Connection problem"
+msgstr ""
+
+msgctxt "#30131"
+msgid "It was not possible to update from the server."
+msgstr ""
+
+msgctxt "#30132"
+msgid "Current local data will be kept for now..."
+msgstr ""
+
+msgctxt "#30133"
+msgid "12 Hours"
+msgstr ""
+
+msgctxt "#30134"
+msgid "Daily"
+msgstr ""
+
+msgctxt "#30135"
+msgid "Every 48 Hours"
+msgstr ""
+
+msgctxt "#30136"
+msgid "Every 72 Hours"
+msgstr ""
+
+msgctxt "#30137"
+msgid "Every 96 Hours"
+msgstr ""
+
+msgctxt "#30138"
+msgid "Every 120 Hours"
+msgstr ""
+
+msgctxt "#30139"
+msgid "Every 144 Hours"
+msgstr ""
+
+msgctxt "#30140"
+msgid "iVue Tools"
+msgstr ""
+
+msgctxt "#30141"
+msgid "Guide Theme"
+msgstr ""
+
+msgctxt "#30148"
+msgid "Appearance"
+msgstr ""
+
+msgctxt "#30149"
+msgid "Schedule Reminder Notifications On Kodi Launch"
+msgstr ""
+
+msgctxt "#30150"
+msgid "Oops, sorry about that!"
+msgstr ""
+
+msgctxt "#30151"
+msgid "It was not possible to load program data."
+msgstr ""
+
+msgctxt "#30152"
+msgid "No %s"
+msgstr ""
+
+msgctxt "#30153"
+msgid "Disclaimer"
+msgstr ""
+
+msgctxt "#30154"
+msgid "File Download Disclaimer Excepted"
+msgstr ""
+
+msgctxt "#30157"
+msgid "It looks like the IVUE TV Guide database is broken."
+msgstr ""
+
+msgctxt "#30158"
+msgid "The database will be deleted and recreated."
+msgstr ""
+
+msgctxt "#30159"
+msgid "Channel configuration, etc. is unfortunately lost."
+msgstr ""
+
+msgctxt "#30200"
+msgid "[B]%s[/B] Starting in 5 minutes"
+msgstr ""
+
+msgctxt "#30201"
+msgid "[B]%s[/B] is starting now..."
+msgstr ""
+
+
+
+
+msgctxt "#32000"
+msgid "iVue XML Types:"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Interval Settings:"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Number Of Days To Grab"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Programme Offset Time"
+msgstr ""
+
+msgctxt "#32007"
+msgid "Skins:"
+msgstr ""
+
+msgctxt "#32008"
+msgid "Channel Appearance:"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Programme Grid Font Size"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Small"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Medium"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Normal (Default)"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Large"
+msgstr ""
+
+msgctxt "#32014"
+msgid "Extra Large"
+msgstr ""
+
+msgctxt "#32015"
+msgid "Show Channel Numbers"
+msgstr ""
+
+msgctxt "#32016"
+msgid "Stream Settings"
+msgstr ""
+
+msgctxt "#32017"
+msgid "Program Reminders"
+msgstr ""
+
+msgctxt "#32019"
+msgid "Display osd epg (seconds)"
+msgstr ""
+
+msgctxt "#32024"
+msgid "Stop stream on exit"
+msgstr ""
+
+msgctxt "#32028"
+msgid "Keymaps"
+msgstr ""
+
+msgctxt "#32029"
+msgid "Keymap Button For Channel Categories"
+msgstr ""
+
+msgctxt "#32030"
+msgid "Keymap Button For Programme Categories"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Reset Options"
+msgstr ""
+
+msgctxt "#32032"
+msgid "Do a Soft Reset  (Delete xmls and ivue addons ini)"
+msgstr ""
+
+msgctxt "#32033"
+msgid "Do a Hard Reset  (Start Fresh)"
+msgstr ""
+
+msgctxt "#32034"
+msgid "Delete Files"
+msgstr ""
+
+msgctxt "#32036"
+msgid "Delete database"
+msgstr ""
+
+msgctxt "#32037"
+msgid "Delete Logos"
+msgstr ""
+
+msgctxt "#32038"
+msgid "xmltv.type"
+msgstr ""
+
+msgctxt "#32039"
+msgid "logo"
+msgstr ""
+
+msgctxt "#32040"
+msgid "Keymap Button For Search Options"
+msgstr ""
+
+msgctxt "#32041"
+msgid "Keymap Button For iPlayer add-on"
+msgstr ""
+
+msgctxt "#32042"
+msgid "Keymap Button For ITV add-on"
+msgstr ""
+
+msgctxt "#32043"
+msgid "Keymap Button For Catch-up & More add-on"
+msgstr ""
+
+msgctxt "#32044"
+msgid "Search Options"
+msgstr ""
+
+msgctxt "#32045"
+msgid "Category Options"
+msgstr ""
+
+msgctxt "#32046"
+msgid "Add-on Options"
+msgstr ""
+
+msgctxt "#32047"
+msgid "Auto Start"
+msgstr ""
+
+msgctxt "#32048"
+msgid "Run iVue On Kodi Launch"
+msgstr ""
+
+msgctxt "#32070"
+msgid "-12:00"
+msgstr ""
+
+msgctxt "#32071"
+msgid "-11:00"
+msgstr ""
+
+msgctxt "#32072"
+msgid "-10:00"
+msgstr ""
+
+msgctxt "#32073"
+msgid "-09:30"
+msgstr ""
+
+msgctxt "#32074"
+msgid "-09:00"
+msgstr ""
+
+msgctxt "#32075"
+msgid "-08:00"
+msgstr ""
+
+msgctxt "#32076"
+msgid "-07:00"
+msgstr ""
+
+msgctxt "#32077"
+msgid "-06:00"
+msgstr ""
+
+msgctxt "#32078"
+msgid "-05:00"
+msgstr ""
+
+msgctxt "#32079"
+msgid "-04:30"
+msgstr ""
+
+msgctxt "#32080"
+msgid "-04:00"
+msgstr ""
+
+msgctxt "#32081"
+msgid "-03:30"
+msgstr ""
+
+msgctxt "#32082"
+msgid "-03:00"
+msgstr ""
+
+msgctxt "#32083"
+msgid "-02:00"
+msgstr ""
+
+msgctxt "#32084"
+msgid "-01:00"
+msgstr ""
+
+msgctxt "#32085"
+msgid "+00:00"
+msgstr ""
+
+msgctxt "#32086"
+msgid "+01:00"
+msgstr ""
+
+msgctxt "#32087"
+msgid "+02:00"
+msgstr ""
+
+msgctxt "#32088"
+msgid "+03:00"
+msgstr ""
+
+msgctxt "#32089"
+msgid "+03:30"
+msgstr ""
+
+msgctxt "#32090"
+msgid "+04:00"
+msgstr ""
+
+msgctxt "#32091"
+msgid "+04:30"
+msgstr ""
+
+msgctxt "#32092"
+msgid "+05:00"
+msgstr ""
+
+msgctxt "#32093"
+msgid "+05:30"
+msgstr ""
+
+msgctxt "#32094"
+msgid "+05:45"
+msgstr ""
+
+msgctxt "#32095"
+msgid "+06:00"
+msgstr ""
+
+msgctxt "#32096"
+msgid "+06:30"
+msgstr ""
+
+msgctxt "#32097"
+msgid "+07:00"
+msgstr ""
+
+msgctxt "#32098"
+msgid "+08:00"
+msgstr ""
+
+msgctxt "#32099"
+msgid "+09:00"
+msgstr ""
+
+msgctxt "#32100"
+msgid "+09:30"
+msgstr ""
+
+msgctxt "#32101"
+msgid "+10:00"
+msgstr ""
+
+msgctxt "#32102"
+msgid "+10:30"
+msgstr ""
+
+msgctxt "#32103"
+msgid "+11:00"
+msgstr ""
+
+msgctxt "#32104"
+msgid "+11:30"
+msgstr ""
+
+msgctxt "#32105"
+msgid "+12:00"
+msgstr ""
+
+msgctxt "#32106"
+msgid "+12:45"
+msgstr ""
+
+msgctxt "#32107"
+msgid "+13:00"
+msgstr ""
+
+msgctxt "#32108"
+msgid "+14:00"
+msgstr ""
+
+msgctxt "#32109"
+msgid "3"
+msgstr ""
+
+msgctxt "#32110"
+msgid "5"
+msgstr ""
+
+msgctxt "#32111"
+msgid "8"
+msgstr ""
+
+msgctxt "#32112"
+msgid "10"
+msgstr ""
+
+msgctxt "#32113"
+msgid "15"
+msgstr ""
+
+msgctxt "#32114"
+msgid "20"
+msgstr ""
+
+msgctxt "#32115"
+msgid "30"
+msgstr ""
+
+msgctxt "#32116"
+msgid "Grid Font Size"
+msgstr ""

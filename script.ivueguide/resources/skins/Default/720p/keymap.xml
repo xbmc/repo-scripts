@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+    <allowoverlay>no</allowoverlay>
+    <coordinates>
+        <system>1</system>
+        <posx>0</posx>
+        <posy>0</posy>
+    </coordinates>
+    <controls>
+        <control type="image">
+            <posx>0</posx><posy>0</posy><width>1280</width><height>720</height>
+            <texture colordiffuse="BB000000">white.png</texture>
+        </control>
+        <control type="image">
+            <posx>260</posx><posy>150</posy><width>760</width><height>420</height>
+            <texture border="36">panel-glass-hd.png</texture>
+        </control>
+        <control type="image">
+            <posx>550</posx><posy>168</posy><width>180</width><height>50</height>
+            <aspectratio align="center" aligny="center">keep</aspectratio>
+            <texture>ivue_orange_logo.png</texture>
+        </control>
+        <control type="image">
+            <posx>330</posx><posy>226</posy><width>620</width><height>2</height>
+            <texture colordiffuse="4400BFFF">whiteDialog.png</texture>
+        </control>
+        <control type="label" id="1">
+            <posx>290</posx><posy>240</posy><width>700</width><height>36</height>
+            <font>font16</font><textcolor>ffff7e14</textcolor>
+            <align>center</align><aligny>center</aligny>
+        </control>
+        <control type="textbox" id="402">
+            <posx>310</posx><posy>286</posy><width>660</width><height>130</height>
+            <font>font14</font><textcolor>FFE2E8F0</textcolor>
+            <align>center</align><aligny>center</aligny>
+            <wrapmultiline>true</wrapmultiline>
+        </control>
+        <control type="image">
+            <posx>485</posx><posy>472</posy><width>310</width><height>52</height>
+            <texture>dialog_nofocus.png</texture>
+        </control>
+        <control type="label">
+            <posx>495</posx><posy>472</posy><width>290</width><height>52</height>
+            <label>[B]Press back to cancel[/B]</label>
+            <font>font13</font>
+            <textcolor>CCFFFFFF</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+        </control>
+    </controls>
+</window>

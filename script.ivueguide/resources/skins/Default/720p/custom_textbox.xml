@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol always="true">103</defaultcontrol>
+    <controls>
+        <control type="image">
+            <posx>0</posx><posy>0</posy><width>1280</width><height>720</height>
+            <texture colordiffuse="BB000000">white.png</texture>
+        </control>
+        <control type="image">
+            <posx>180</posx><posy>50</posy><width>920</width><height>620</height>
+            <texture border="36">panel-glass-hd.png</texture>
+        </control>
+        <control type="image">
+            <posx>560</posx><posy>66</posy><width>160</width><height>44</height>
+            <aspectratio align="center" aligny="center">keep</aspectratio>
+            <texture>ivue_orange_logo.png</texture>
+        </control>
+        <control type="image">
+            <posx>260</posx><posy>116</posy><width>760</width><height>2</height>
+            <texture colordiffuse="4400BFFF">whiteDialog.png</texture>
+        </control>
+        <control type="label" id="1">
+            <posx>260</posx><posy>124</posy><width>760</width><height>32</height>
+            <font>font16</font><textcolor>ffff7e14</textcolor>
+            <align>center</align><aligny>center</aligny>
+        </control>
+        <control type="button" id="105">
+            <posx>622</posx><posy>156</posy><width>36</width><height>22</height>
+            <label></label>
+            <texturefocus colordiffuse="FFFFFFFF">osd_btn_up.png</texturefocus>
+            <texturenofocus colordiffuse="FF00BFFF">osd_btn_up.png</texturenofocus>
+            <onup>103</onup><ondown>106</ondown>
+            <onleft>104</onleft><onright>102</onright>
+        </control>
+        <control type="textbox" id="5">
+            <posx>265</posx><posy>182</posy><width>750</width><height>364</height>
+            <font>font12</font><textcolor>FFE2E8F0</textcolor>
+            <align>left</align>
+        </control>
+        <control type="button" id="106">
+            <posx>622</posx><posy>550</posy><width>36</width><height>22</height>
+            <label></label>
+            <texturefocus colordiffuse="FFFFFFFF">osd_btn_down.png</texturefocus>
+            <texturenofocus colordiffuse="FF00BFFF">osd_btn_down.png</texturenofocus>
+            <onup>105</onup><ondown>103</ondown>
+            <onleft>104</onleft><onright>102</onright>
+        </control>
+        <control type="button" id="104">
+            <posx>340</posx><posy>582</posy><width>180</width><height>46</height>
+            <label>[B]Top[/B]</label><font>font13</font>
+            <textcolor>CCFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>dialog_focus.png</texturefocus>
+            <texturenofocus>dialog_nofocus.png</texturenofocus>
+            <onleft>102</onleft><onright>103</onright>
+            <onup>106</onup><ondown>105</ondown>
+        </control>
+        <control type="button" id="103">
+            <posx>550</posx><posy>582</posy><width>180</width><height>46</height>
+            <label>[B]Bottom[/B]</label><font>font13</font>
+            <textcolor>CCFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>dialog_focus.png</texturefocus>
+            <texturenofocus>dialog_nofocus.png</texturenofocus>
+            <onleft>104</onleft><onright>102</onright>
+            <onup>106</onup><ondown>105</ondown>
+        </control>
+        <control type="button" id="102">
+            <posx>760</posx><posy>582</posy><width>180</width><height>46</height>
+            <label>[B]Close[/B]</label><font>font13</font>
+            <textcolor>CCFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>dialog_focus.png</texturefocus>
+            <texturenofocus>dialog_nofocus.png</texturenofocus>
+            <onleft>103</onleft><onright>104</onright>
+            <onup>106</onup><ondown>105</ondown>
+        </control>
+    </controls>
+</window>
