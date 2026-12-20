@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.splitflap.source.recentlyadded" name="Split-Flap — Recently Added" version="0.1.4" provider-name="asm0dey">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+  </requires>
+  <!-- A script, so Kodi's add-on browser shows it. The screensaver finds it
+       by id and loads source.py itself; running it just says what it is for. -->
+  <extension point="xbmc.python.script" library="default.py" name="Split-Flap — Recently Added">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Latest library additions for the Split-Flap Board</summary>
+    <description lang="en_GB">Supplies the Split-Flap Board screensaver with the newest additions to Kodi's video library — movies and episodes merged newest-first, one per board. Set the screensaver's Show setting to Add-on to use it.</description>
+    <license>GPL-2.0-or-later</license>
+    <platform>all</platform>
+    <source>https://github.com/asm0dey/kodi-splitflap</source>
+    <website>https://asm0dey.github.io/kodi-splitflap/</website>
+    <news>v0.1.4: Adds fanart. Works on Python 3.8.</news>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>
