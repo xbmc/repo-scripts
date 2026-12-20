@@ -21,6 +21,8 @@ WATCHED_CHECK_DELAY = 10
 WATCHED_SWITCH_TIMEOUT = 60
 # Don't seek when the next episode already started this close to its resume point (seconds)
 RESUME_MARGIN = 10
+# How often an open popup checks whether the playlist's next item changed (seconds)
+PLAYLIST_CHECK_INTERVAL = 1
 # The popup style setting (simpleMode) and the end of its windows' file names; Fancy is also the fallback
 POPUP_STYLES = {0: '-simple', 1: '', 2: '-classic'}
 
@@ -41,6 +43,8 @@ def popup_pages(style):
 class PlaybackManager:
     _shared_state = {}
     popup_shown = False  # whether the last launch_up_next() actually showed a popup
+    # When the open popup next checks the playlist's next item, which is what plays; None: it doesn't
+    _playlist_check_at = None
 
     def __init__(self):
         self.__dict__ = self._shared_state
@@ -119,7 +123,8 @@ class PlaybackManager:
         episode_id = episode.get('episodeid')
         no_play_count = episode.get('playcount') is None or episode.get('playcount') == 0
         include_play_count = True if self.state.include_watched else no_play_count
-        if not include_play_count or self.state.current_episode_id == episode_id:
+        # A playlist item's ID is Kodi's, not from the same source as the playing episode's ID
+        if not include_play_count or (not episode.get('from_playlist') and self.state.current_episode_id == episode_id):
             # play_next = False
             # keep_playing = True
             # return play_next, keep_playing
@@ -135,7 +140,11 @@ class PlaybackManager:
         # We have a next up episode choose mode
         next_up_page, still_watching_page = popup_pages(get_setting_int('simpleMode'))
 
-        showing_next_up_page, showing_still_watching_page = self._show_popup(episode, next_up_page, still_watching_page)
+        self._playlist_check_at = monotonic() + PLAYLIST_CHECK_INTERVAL if source == 'playlist' else None
+        try:
+            showing_next_up_page, showing_still_watching_page = self._show_popup(episode, next_up_page, still_watching_page)
+        finally:
+            self._playlist_check_at = None
         should_play_default, should_play_non_default = self.extract_play_info(next_up_page,
                                                                               showing_next_up_page,
                                                                               showing_still_watching_page,
@@ -278,6 +287,7 @@ class PlaybackManager:
             play_time, total_time = position
             self.state.watch_timer.observe(playing_file, play_time, self.state.pause)
             self.restore_popup_after_wake(next_up_page if showing_next_up_page else still_watching_page)
+            episode = self._follow_playlist(episode, next_up_page, still_watching_page)
 
             remaining = total_time - play_time
             showing_next_up_page, showing_still_watching_page, credits_deadline = self.check_late_watch_limit(
@@ -300,6 +310,21 @@ class PlaybackManager:
                     next_up_page if showing_next_up_page else still_watching_page if showing_still_watching_page else None)
                 break
         return showing_next_up_page, showing_still_watching_page
+
+    def _follow_playlist(self, episode, next_up_page, still_watching_page):
+        """Show the playlist's new next item when the user changes it while the popup is open, as
+        that is what plays"""
+        if self._playlist_check_at is None or monotonic() < self._playlist_check_at:
+            return episode
+        self._playlist_check_at = monotonic() + PLAYLIST_CHECK_INTERVAL
+        updated = self.play_item.updated_playlist_episode()
+        if not updated:
+            return episode
+        for page in (next_up_page, still_watching_page):
+            page.set_item(updated)
+            page.set_info()
+            page.set_end_time(updated.get('runtime'))
+        return updated
 
     @staticmethod
     def _close_popup(page):
