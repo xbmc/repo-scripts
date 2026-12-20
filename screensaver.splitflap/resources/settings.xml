@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="1">
+  <section id="screensaver.splitflap">
+    <category id="board" label="30001">
+      <group id="1">
+        <setting id="rows" type="integer" label="30010">
+          <level>0</level>
+          <default>6</default>
+          <constraints><minimum>2</minimum><step>1</step><maximum>14</maximum></constraints>
+          <control type="slider" format="integer"/>
+        </setting>
+        <setting id="hold_seconds" type="integer" label="30011">
+          <level>0</level>
+          <default>15</default>
+          <constraints><minimum>3</minimum><step>1</step><maximum>120</maximum></constraints>
+          <control type="slider" format="integer"/>
+        </setting>
+        <setting id="max_steps" type="integer" label="30012">
+          <level>1</level>
+          <default>12</default>
+          <constraints><minimum>1</minimum><step>1</step><maximum>40</maximum></constraints>
+          <control type="slider" format="integer"/>
+        </setting>
+        <setting id="letter_colour" type="string" label="30013">
+          <level>1</level><default>E8E8E8</default><control type="edit" format="string"/>
+        </setting>
+        <setting id="accent_colour" type="string" label="30014">
+          <level>1</level><default>2B5CE6</default><control type="edit" format="string"/>
+        </setting>
+        <setting id="animate_flaps" type="boolean" label="30015">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+    <category id="content" label="30002">
+      <group id="1">
+        <setting id="source" type="string" label="30020">
+          <level>0</level>
+          <default>liveinfo</default>
+          <constraints>
+            <options>
+              <option label="30021">liveinfo</option>
+              <option label="30022">phrases</option>
+              <option label="30023">contributor</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="source_addon_id" type="string" label="30025">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty></constraints>
+          <dependencies>
+            <dependency type="visible">
+              <condition operator="is" setting="source">contributor</condition>
+            </dependency>
+          </dependencies>
+          <control type="button" format="action">
+            <data>RunScript(screensaver.splitflap,pick)</data>
+          </control>
+        </setting>
+        <setting id="configure_source" type="action" label="30026">
+          <level>0</level>
+          <dependencies>
+            <dependency type="visible">
+              <condition operator="is" setting="source">contributor</condition>
+            </dependency>
+          </dependencies>
+          <control type="button" format="action">
+            <data>RunScript(screensaver.splitflap,configure)</data>
+            <close>true</close>
+          </control>
+        </setting>
+        <setting id="info_time" type="boolean" label="30030">
+          <level>0</level><default>true</default>
+          <dependencies>
+            <dependency type="visible">
+              <condition operator="is" setting="source">liveinfo</condition>
+            </dependency>
+          </dependencies>
+          <control type="toggle"/>
+        </setting>
+        <setting id="info_date" type="boolean" label="30031">
+          <level>0</level><default>true</default>
+          <dependencies>
+            <dependency type="visible">
+              <condition operator="is" setting="source">liveinfo</condition>
+            </dependency>
+          </dependencies>
+          <control type="toggle"/>
+        </setting>
+        <setting id="info_weather" type="boolean" label="30032">
+          <level>0</level><default>true</default>
+          <dependencies>
+            <dependency type="visible">
+              <condition operator="is" setting="source">liveinfo</condition>
+            </dependency>
+          </dependencies>
+          <control type="toggle"/>
+        </setting>
+        <setting id="info_nowplaying" type="boolean" label="30033">
+          <level>0</level><default>false</default>
+          <dependencies>
+            <dependency type="visible">
+              <condition operator="is" setting="source">liveinfo</condition>
+            </dependency>
+          </dependencies>
+          <control type="toggle"/>
+        </setting>
+        <setting id="info_combine" type="boolean" label="30034">
+          <level>0</level><default>true</default>
+          <dependencies>
+            <dependency type="visible">
+              <condition operator="is" setting="source">liveinfo</condition>
+            </dependency>
+          </dependencies>
+          <control type="toggle"/>
+        </setting>
+        <setting id="phrases_file" type="path" label="30040">
+          <level>0</level><default/>
+          <constraints>
+            <writable>false</writable>
+            <allowempty>true</allowempty>
+          </constraints>
+          <dependencies>
+            <dependency type="visible">
+              <condition operator="is" setting="source">phrases</condition>
+            </dependency>
+          </dependencies>
+          <control type="button" format="file"/>
+        </setting>
+        <setting id="phrases_url" type="string" label="30041">
+          <level>1</level><default/>
+          <constraints><allowempty>true</allowempty></constraints>
+          <dependencies>
+            <dependency type="visible">
+              <condition operator="is" setting="source">phrases</condition>
+            </dependency>
+          </dependencies>
+          <control type="edit" format="string"/>
+        </setting>
+      </group>
+    </category>
+    <category id="glyphs" label="30003">
+      <group id="1">
+        <setting id="glyph_pack" type="string" label="30050">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty></constraints>
+          <control type="edit" format="string"/>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>
