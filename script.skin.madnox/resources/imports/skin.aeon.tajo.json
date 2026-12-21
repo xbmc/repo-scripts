@@ -1,0 +1,12 @@
+{
+ "format": "madnox-import",
+ "version": 1,
+ "skin": "skin.aeon.tajo",
+ "name": "Aeon Tajo",
+ "map": [
+  {"from": "theme_text", "to": "PanelHighlight.color", "type": "color", "label": "Highlight colour"},
+  {"from": "blurenabled", "to": "BlurEnabled", "type": "bool", "label": "Background blur"},
+  {"from": "tmdbhelper.enablecolors", "to": "TMDbHelper.EnableColors", "type": "bool", "label": "TMDb Helper artwork colours"},
+  {"from": "tmdbhelper.enableblur", "to": "TMDbHelper.EnableBlur", "type": "bool", "label": "TMDb Helper blur"}
+ ]
+}

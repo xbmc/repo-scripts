@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.skin.madnox"
+       name="Madnox Skin Helper"
+       version="1.1.11"
+       provider-name="Kittmaster">
+
+    <requires>
+        <import addon="xbmc.python" version="3.1.1"/>
+        <import addon="resource.images.madnox.strings" version="1.0.0"/>
+    </requires>
+    <extension point="xbmc.python.script" library="default.py" />
+    <extension point="xbmc.python.pluginsource" library="plugin.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+
+        <!-- English (Primary) -->
+        <summary lang="en_GB">Helper script for the Madnox skin providing extended logic and features.</summary>
+        <description lang="en_GB">Provides background logic, script routing, and enhanced functionality required by the Madnox skin.</description>
+
+        <!-- English (US) -->
+        <summary lang="en_US">Helper script for the Madnox skin providing extended logic and features.</summary>
+        <description lang="en_US">Provides background logic, script routing, and enhanced functionality required by the Madnox skin.</description>
+
+        <!-- Arabic -->
+        <summary lang="ar_SA">برنامج مساعد لواجهة Madnox يوفر وظائف إضافية للجلد.</summary>
+        <description lang="ar_SA">يوفر منطقًا ووظائف خلفية ضرورية لعمل واجهة Madnox بشكل كامل.</description>
+
+        <!-- German -->
+        <summary lang="de_DE">Hilfsskript für den Madnox‑Skin, das zusätzliche Logik und Funktionen bereitstellt.</summary>
+        <description lang="de_DE">Stellt Hintergrundlogik, Skriptrouting und erweiterte Funktionen für den Madnox‑Skin bereit.</description>
+
+        <!-- Spanish -->
+        <summary lang="es_ES">Script auxiliar para el skin Madnox que ofrece funciones y lógica adicionales.</summary>
+        <description lang="es_ES">Proporciona lógica interna, enrutamiento de scripts y funciones avanzadas necesarias para el skin Madnox.</description>
+
+        <!-- French -->
+        <summary lang="fr_FR">Script d’assistance pour le skin Madnox, ajoutant des fonctions et une logique étendue.</summary>
+        <description lang="fr_FR">Fournit la logique interne, le routage des scripts et les fonctionnalités avancées nécessaires au skin Madnox.</description>
+
+        <!-- Norwegian -->
+        <summary lang="no_NO">Hjelpeskript for Madnox‑skallet som gir ekstra funksjoner og logikk.</summary>
+        <description lang="no_NO">Gir bakgrunnslogikk, skriptruting og utvidede funksjoner som Madnox‑skallet krever.</description>
+
+        <!-- Portuguese (Brazil) -->
+        <summary lang="pt_BR">Script auxiliar para o tema Madnox, oferecendo lógica e recursos adicionais.</summary>
+        <description lang="pt_BR">Fornece lógica interna, roteamento de scripts e funcionalidades avançadas necessárias para o tema Madnox.</description>
+
+        <!-- Swedish -->
+        <summary lang="sv_SE">Hjälpskript för Madnox‑skalet som tillhandahåller extra funktioner och logik.</summary>
+        <description lang="sv_SE">Ger bakgrundslogik, skriptrouting och avancerade funktioner som behövs för Madnox‑skalet.</description>
+
+        <!-- Ukrainian -->
+        <summary lang="uk_UA">Допоміжний скрипт для оформлення Madnox, що забезпечує додаткову логіку та функції.</summary>
+        <description lang="uk_UA">Надає внутрішню логіку, маршрутизацію скриптів та розширені можливості, необхідні для оформлення Madnox.</description>
+
+        <!-- Metadata -->
+        <license>GPL-2.0-only</license>
+        <source>https://github.com/kittmaster/KittmasterRepo</source>
+        <website>https://github.com/kittmaster/KittmasterRepo</website>
+
+        <platform>all</platform>
+		<news>v1.1.11 - Texts come from the new Madnox Strings add-on; Back from a set's list reaches the Sets wall after a long film too; the guide's wizard row says widgets are Kodi 22 only
+v1.1.10 - Review fixes: Back from a set's list goes to the Sets wall again after a detour to another screen, and the guide's Run setup wizard row mentions widgets and extras only with Madnox Tools
+v1.1.9 - Review fixes: the guide's What's new hides the menu tools without Madnox Tools, Info comes back after a trailer for films outside the library, the intro preview no longer plays on when you pass back over its row, a set opens normally after leaving its list another way, and the info screen auto-scroll reads its lists safely
+v1.1.8 - The user guide shows the Skin Shortcuts menu features (preset menus, wizard Menus and Widgets steps, menu restore, dev snapshots) only when Madnox Tools is installed
+v1.1.7 - The Skin Shortcuts menu tools (Omega menu restore, default widgets, menus in presets, old menu backgrounds, dev snapshots) moved to Madnox Tools: this add-on no longer reads or writes Skin Shortcuts' files; presets keep skin settings
+v1.1.6 - Search, info screens and Favourites find titles, artists and albums with &amp; and other special characters: the skin gets them URL-encoded for its library filters and add-on links
+v1.1.0 - First release in the Kodi repository: the background scripts of the Madnox skin - setup wizard, looks and presets, widget tools, cinema mode, trailers and collection tools</news>
+		<assets>
+			<icon>icon.png</icon>
+			<fanart>fanart.jpg</fanart>
+		</assets>
+    </extension>
+</addon>
