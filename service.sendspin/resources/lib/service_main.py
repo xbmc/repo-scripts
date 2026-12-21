@@ -1,5 +1,7 @@
 """Kodi-Sendspin service loop."""
 
+import threading
+
 import xbmc
 import xbmcaddon
 
@@ -13,6 +15,14 @@ class Monitor(xbmc.Monitor):
 
     def onSettingsChanged(self):  # noqa: N802
         self.settings_changed = True
+
+    def onNotification(self, sender, method, data):  # noqa: N802
+        # Settings buttons send NotifyAll(service.sendspin,<action>) -> "Other.<action>"
+        if sender != "service.sendspin" or not method.startswith("Other."):
+            return
+        action = kodi_bridge.SETTINGS_ACTIONS.get(method[len("Other."):])
+        if action:  # dialogs block: never on Kodi's callback thread
+            threading.Thread(target=action, name="sendspin-settings-action", daemon=True).start()
 
 
 REDISCOVER_AFTER_S = 120  # a discovered server unreachable this long: look for it again
