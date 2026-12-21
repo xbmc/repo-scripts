@@ -1,6 +1,25 @@
 Chapter Notify Changelog
 ========================
 
+v0.8.4 (2026-12-19)
+--------------------------
+Bug Fixes:
+  - Fixed: the bottom left, bottom center (default) and bottom right
+    positions drew the overlay at the top edge of the screen. Their groups
+    had <bottom> but no <height>, so Kodi stretched them to the top. Every
+    layout now ends 120 px above the bottom edge.
+
+Improvements:
+  - The "Track:", "Artist:" and "Label:" captions use font10 at 50% white
+    in every position and layout, so the values stand out. Caption and
+    value state aligny=center, so they share a baseline in every skin.
+
+Internal:
+  - New tests for the captions, the shared baseline and the bottom
+    positions.
+  - The README screenshot, banner, fanart and social preview show the new
+    captions.
+
 v0.8.3 (2026-12-13)
 --------------------------
 Improvements:

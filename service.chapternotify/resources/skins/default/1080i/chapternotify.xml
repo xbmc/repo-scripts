@@ -16,16 +16,21 @@
     <animation effect="slide" start="0,0" end="0,-80" time="400" tween="sine" easing="in" condition="String.IsEqual(Window.Property(animation),slide_down) + !String.IsEqual(Window.Property(quickclose),true)">WindowClose</animation>
 
     <controls>
+        <!-- Captions use a smaller font than their values. Both are centred explicitly, because a
+             label without aligny takes the active skin's default, and the caption sits a few
+             pixels lower so that the two share a baseline. -->
         <!-- Bottom Center -->
         <control type="group">
             <visible>String.IsEqual(Window.Property(position),bottom_center)</visible>
             <centerleft>50%</centerleft>
             <bottom>120</bottom>
+            <height>150</height>
             <width>700</width>
 
             <!-- Full layout: track + accent + artist + record label (150px) -->
             <control type="group">
                 <visible>String.IsEqual(Window.Property(layout),full)</visible>
+                <bottom>0</bottom>
                 <height>150</height>
                 <control type="image">
                     <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
@@ -45,11 +50,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -57,7 +63,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -73,11 +80,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -85,7 +93,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -98,7 +107,7 @@
                     <width>100</width>
                     <height>30</height>
                     <font>font10</font>
-                    <textcolor>99FFFFFF</textcolor>
+                    <textcolor>80FFFFFF</textcolor>
                     <label>$INFO[Window.Property(prefix_label)]</label>
                 </control>
                 <control type="label">
@@ -116,6 +125,7 @@
             <!-- Medium layout: track + accent + artist (120px, no label row) -->
             <control type="group">
                 <visible>String.IsEqual(Window.Property(layout),medium)</visible>
+                <bottom>0</bottom>
                 <height>120</height>
                 <control type="image">
                     <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
@@ -135,11 +145,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -147,7 +158,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -163,11 +175,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -175,7 +188,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -187,6 +201,7 @@
             <!-- Single layout: one centered line, no accent (80px) -->
             <control type="group">
                 <visible>String.IsEqual(Window.Property(layout),single)</visible>
+                <bottom>0</bottom>
                 <height>80</height>
                 <control type="image">
                     <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
@@ -224,11 +239,13 @@
             <visible>String.IsEqual(Window.Property(position),bottom_left)</visible>
             <left>60</left>
             <bottom>120</bottom>
+            <height>150</height>
             <width>700</width>
 
             <!-- Full layout: track + accent + artist + record label (150px) -->
             <control type="group">
                 <visible>String.IsEqual(Window.Property(layout),full)</visible>
+                <bottom>0</bottom>
                 <height>150</height>
                 <control type="image">
                     <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
@@ -248,11 +265,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -260,7 +278,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -276,11 +295,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -288,7 +308,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -301,7 +322,7 @@
                     <width>100</width>
                     <height>30</height>
                     <font>font10</font>
-                    <textcolor>99FFFFFF</textcolor>
+                    <textcolor>80FFFFFF</textcolor>
                     <label>$INFO[Window.Property(prefix_label)]</label>
                 </control>
                 <control type="label">
@@ -319,6 +340,7 @@
             <!-- Medium layout: track + accent + artist (120px, no label row) -->
             <control type="group">
                 <visible>String.IsEqual(Window.Property(layout),medium)</visible>
+                <bottom>0</bottom>
                 <height>120</height>
                 <control type="image">
                     <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
@@ -338,11 +360,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -350,7 +373,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -366,11 +390,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -378,7 +403,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -390,6 +416,7 @@
             <!-- Single layout: one centered line, no accent (80px) -->
             <control type="group">
                 <visible>String.IsEqual(Window.Property(layout),single)</visible>
+                <bottom>0</bottom>
                 <height>80</height>
                 <control type="image">
                     <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
@@ -427,11 +454,13 @@
             <visible>String.IsEqual(Window.Property(position),bottom_right)</visible>
             <right>60</right>
             <bottom>120</bottom>
+            <height>150</height>
             <width>700</width>
 
             <!-- Full layout: track + accent + artist + record label (150px) -->
             <control type="group">
                 <visible>String.IsEqual(Window.Property(layout),full)</visible>
+                <bottom>0</bottom>
                 <height>150</height>
                 <control type="image">
                     <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
@@ -451,11 +480,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -463,7 +493,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -479,11 +510,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -491,7 +523,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -504,7 +537,7 @@
                     <width>100</width>
                     <height>30</height>
                     <font>font10</font>
-                    <textcolor>99FFFFFF</textcolor>
+                    <textcolor>80FFFFFF</textcolor>
                     <label>$INFO[Window.Property(prefix_label)]</label>
                 </control>
                 <control type="label">
@@ -522,6 +555,7 @@
             <!-- Medium layout: track + accent + artist (120px, no label row) -->
             <control type="group">
                 <visible>String.IsEqual(Window.Property(layout),medium)</visible>
+                <bottom>0</bottom>
                 <height>120</height>
                 <control type="image">
                     <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
@@ -541,11 +575,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -553,7 +588,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -569,11 +605,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -581,7 +618,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -593,6 +631,7 @@
             <!-- Single layout: one centered line, no accent (80px) -->
             <control type="group">
                 <visible>String.IsEqual(Window.Property(layout),single)</visible>
+                <bottom>0</bottom>
                 <height>80</height>
                 <control type="image">
                     <visible>String.IsEqual(Window.Property(bgvisible),true)</visible>
@@ -654,11 +693,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -666,7 +706,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -682,11 +723,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -694,7 +736,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -707,7 +750,7 @@
                     <width>100</width>
                     <height>30</height>
                     <font>font10</font>
-                    <textcolor>99FFFFFF</textcolor>
+                    <textcolor>80FFFFFF</textcolor>
                     <label>$INFO[Window.Property(prefix_label)]</label>
                 </control>
                 <control type="label">
@@ -744,11 +787,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -756,7 +800,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -772,11 +817,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -784,7 +830,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -857,11 +904,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -869,7 +917,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -885,11 +934,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -897,7 +947,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -910,7 +961,7 @@
                     <width>100</width>
                     <height>30</height>
                     <font>font10</font>
-                    <textcolor>99FFFFFF</textcolor>
+                    <textcolor>80FFFFFF</textcolor>
                     <label>$INFO[Window.Property(prefix_label)]</label>
                 </control>
                 <control type="label">
@@ -947,11 +998,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -959,7 +1011,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -975,11 +1028,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -987,7 +1041,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -1060,11 +1115,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -1072,7 +1128,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -1088,11 +1145,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -1100,7 +1158,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -1113,7 +1172,7 @@
                     <width>100</width>
                     <height>30</height>
                     <font>font10</font>
-                    <textcolor>99FFFFFF</textcolor>
+                    <textcolor>80FFFFFF</textcolor>
                     <label>$INFO[Window.Property(prefix_label)]</label>
                 </control>
                 <control type="label">
@@ -1150,11 +1209,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>14</top>
+                    <top>17</top>
                     <width>100</width>
-                    <height>40</height>
-                    <font>font14</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>45</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_track)]</label>
                 </control>
@@ -1162,7 +1222,8 @@
                     <left>130</left>
                     <top>14</top>
                     <width>540</width>
-                    <height>40</height>
+                    <height>45</height>
+                    <aligny>center</aligny>
                     <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
@@ -1178,11 +1239,12 @@
                 </control>
                 <control type="label">
                     <left>30</left>
-                    <top>70</top>
+                    <top>72</top>
                     <width>100</width>
-                    <height>35</height>
-                    <font>font13</font>
-                    <textcolor>FFFFFFFF</textcolor>
+                    <height>41</height>
+                    <aligny>center</aligny>
+                    <font>font10</font>
+                    <textcolor>80FFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
                     <label>$INFO[Window.Property(prefix_artist)]</label>
                 </control>
@@ -1190,7 +1252,8 @@
                     <left>130</left>
                     <top>70</top>
                     <width>540</width>
-                    <height>35</height>
+                    <height>41</height>
+                    <aligny>center</aligny>
                     <font>font13</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>AA000000</shadowcolor>
