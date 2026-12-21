@@ -1,0 +1,158 @@
+# Kodi Media Center language file
+msgid ""
+msgstr ""
+"Language: en_GB\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#32000"
+msgid "Lists"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Cache own lists"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Cache items from your custom Trakt lists."
+msgstr ""
+
+msgctxt "#32003"
+msgid "Genre icon folder"
+msgstr ""
+
+msgctxt "#32004"
+msgid "Choose the folder containing custom icons for Trakt genres."
+msgstr ""
+
+msgctxt "#32005"
+msgid "Next episodes"
+msgstr ""
+
+msgctxt "#32006"
+msgid "Check calendar"
+msgstr ""
+
+msgctxt "#32007"
+msgid "Check the calendar for next episodes. Slower, but more accurate."
+msgstr ""
+
+msgctxt "#32008"
+msgid "Legacy preferences migrated"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Account"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Store the Trakt account authentication token used by TMDbHelper."
+msgstr ""
+
+msgctxt "#32011"
+msgid "Sign in"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Connect your Trakt account to TMDbHelper."
+msgstr ""
+
+msgctxt "#32013"
+msgid "Sign out"
+msgstr ""
+
+msgctxt "#32014"
+msgid "Disconnect your Trakt account from TMDbHelper."
+msgstr ""
+
+msgctxt "#32015"
+msgid "Legacy credentials migrated"
+msgstr ""
+
+msgctxt "#32016"
+msgid "Use episode air times"
+msgstr ""
+
+msgctxt "#32017"
+msgid "Use Trakt's broadcast date and time to determine when next episodes have aired. Also checks the calendar for newly aired episodes and refreshes next-episode calculations every ten minutes. Uses the existing date rules when no air time is available."
+msgstr ""
+
+msgctxt "#32100"
+msgid "Unauthorised 401 Error"
+msgstr ""
+
+msgctxt "#32101"
+msgid "Token"
+msgstr ""
+
+msgctxt "#32102"
+msgid "You must authenticate your Trakt account to use this feature."
+msgstr ""
+
+msgctxt "#32103"
+msgid "Trakt Authentication"
+msgstr ""
+
+msgctxt "#32104"
+msgid "Go to [B]{}[/B]"
+msgstr ""
+
+msgctxt "#32105"
+msgid "Enter the code"
+msgstr ""
+
+msgctxt "#32106"
+msgid "Trakt user account logout"
+msgstr ""
+
+msgctxt "#32107"
+msgid "Do you wish to logout of your Trakt account?"
+msgstr ""
+
+msgctxt "#32108"
+msgid "Trakt access token not found"
+msgstr ""
+
+msgctxt "#32109"
+msgid "Logout failed!"
+msgstr ""
+
+msgctxt "#32110"
+msgid "Successfully logged out of Trakt user account"
+msgstr ""
+
+msgctxt "#32111"
+msgid "Trakt authorization could not be completed. Automatic authorization attempts are paused for five minutes. You can try signing in again from the Trakt account settings."
+msgstr ""
+
+msgctxt "#32112"
+msgid "Your Trakt sign-in has expired and was removed. Sign in again from the Trakt account settings."
+msgstr ""
+
+msgctxt "#32200"
+msgid "Diagnostics"
+msgstr ""
+
+msgctxt "#32201"
+msgid "Log Trakt request"
+msgstr ""
+
+msgctxt "#32202"
+msgid "Request a Trakt API path and save the response in this module's profile folder."
+msgstr ""
+
+msgctxt "#32203"
+msgid "Authorization status"
+msgstr ""
+
+msgctxt "#32204"
+msgid "Show account authorization and token expiry without displaying token values."
+msgstr ""
+
+msgctxt "#32205"
+msgid "No response"
+msgstr ""
+
+msgctxt "#32206"
+msgid "URL"
+msgstr ""
