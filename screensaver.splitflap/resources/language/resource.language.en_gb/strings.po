@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30001"
+msgid "Board"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Content"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Glyphs"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Rows (columns are derived)"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Seconds per board"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Maximum flap steps"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Letter colour (RRGGBB)"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Accent colour (RRGGBB)"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Animate the falling card"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Show"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Live info"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Phrases"
+msgstr ""
+
+msgctxt "#30023"
+msgid "Add-on"
+msgstr ""
+
+msgctxt "#30024"
+msgid "Source add-on id"
+msgstr ""
+
+msgctxt "#30030"
+msgid "Time"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Date"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Weather"
+msgstr ""
+
+msgctxt "#30033"
+msgid "Now playing"
+msgstr ""
+
+msgctxt "#30034"
+msgid "Combine onto one board"
+msgstr ""
+
+msgctxt "#30040"
+msgid "Phrase file"
+msgstr ""
+
+msgctxt "#30041"
+msgid "Phrase URL"
+msgstr ""
+
+msgctxt "#30050"
+msgid "Glyph pack add-on id (blank for bundled)"
+msgstr ""
+
+msgctxt "#30025"
+msgid "Source add-on"
+msgstr ""
+
+msgctxt "#30026"
+msgid "Configure source add-on"
+msgstr ""
+
+msgctxt "#30027"
+msgid "No source add-ons installed"
+msgstr ""
+
+msgctxt "#30028"
+msgid "Pick a source add-on first"
+msgstr ""
