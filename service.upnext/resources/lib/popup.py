@@ -99,7 +99,11 @@ class Popup(WindowXMLDialog):
         if remaining is not None:
             self.set_remaining(remaining)
         if runtime:
-            self.setProperty('endtime', localize_time(datetime.now() + timedelta(seconds=runtime)))
+            self.set_end_time(runtime)
+
+    def set_end_time(self, runtime):
+        """Show when the next item ends if it starts now, or no end time when its runtime isn't known"""
+        self.setProperty('endtime', localize_time(datetime.now() + timedelta(seconds=runtime)) if runtime else '')
 
     def set_remaining(self, remaining):
         """Show the time left before the popup acts, in seconds and as m:ss for popups opened earlier"""

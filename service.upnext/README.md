@@ -29,9 +29,14 @@ The add-on has various settings to fine-tune the experience, however the default
 
 Credits autoplay uses the provider's absolute `notification_offset`; it does not detect credits from the video. Enable it only when those timestamps match the stream, as an early transition can skip post-credits scenes. Leave the delay at 0 to keep normal episode-end playback and use Next Episode to advance manually.
 
+When the video plays from a Kodi playlist with a next item, Up Next plays that item, so the popup shows an add-on's `next_episode` only when it is that item: the same file as `play_url`, else the same season and episode (and show), else the same title. Otherwise, for example when the user changed the playlist after the add-on sent its data, the popup shows the playlist's next item, and an open popup follows changes to it.
+
 For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integration) and [Skinners](https://github.com/im85288/service.upnext/wiki/Skinners) see the [wiki](https://github.com/im85288/service.upnext/wiki)
 
 ## Releases
+
+### v1.5.1 (2026-12-20)
+- Show the playlist's next item in the popup when it isn't the add-on's next episode, for example after the playlist changed since the add-on sent its data, and update an open popup when the playlist's next item changes. Reported by @Serph91P in #409 (@im85288)
 
 ### v1.5.0 (2026-12-03)
 - Bring back the popup from before 1.4.0 as a third popup style, Classic: a bar across the top of the screen with the next episode's still, details and end time, which leaves the end of the episode in view. Requested by @level0dev in #404 (@im85288)

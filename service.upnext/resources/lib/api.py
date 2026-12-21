@@ -76,6 +76,35 @@ def play_queued_item():
     return True
 
 
+def playlist_item(position):
+    """Return the video playlist's item at a 0-based position as Kodi lists it, or None"""
+    result = jsonrpc(method='Playlist.GetItems', params={
+        'playlistid': Api.get_playlistid(),
+        'limits': {'start': position, 'end': position + 1},
+        'properties': EPISODE_PROPERTIES,
+    })
+    items = (result.get('result') or {}).get('items')
+    return items[0] if items else None
+
+
+def playlist_item_as_episode(item):
+    """Return a copy of a playlist item with what the popup needs, for items without video details"""
+    item = dict(item)
+    if not item.get('title'):
+        item['title'] = item.get('label', '')
+    item['episodeid'] = get_int(item, 'id')
+    item['tvshowid'] = get_int(item, 'tvshowid')
+    # If missing season/episode, change to empty string to avoid episode
+    # formatting issues ("S-1E-1") in UpNext popup
+    if get_int(item, 'season') == -1:
+        item['season'] = ''
+    if get_int(item, 'episode') == -1:
+        item['episode'] = ''
+    # Its ID is Kodi's, which can't be compared with an add-on's ID for the playing episode
+    item['from_playlist'] = True
+    return item
+
+
 def mark_watched(episodeid, playcount):
     """Set a library episode's play count and clear its resume point"""
     jsonrpc(method='VideoLibrary.SetEpisodeDetails', params={
@@ -205,38 +234,6 @@ class Api:
                 'position': 0
             }
         )
-
-    def get_next_in_playlist(self, position):
-        result = jsonrpc(method='Playlist.GetItems', params={
-            'playlistid': Api.get_playlistid(),
-            # limits are zero indexed, position is one indexed
-            'limits': {'start': position, 'end': position + 1},
-            'properties': EPISODE_PROPERTIES,
-        })
-
-        item = result.get('result', {}).get('items')
-
-        # Don't check if next item is an episode, just use it if it is there
-        if not item:  # item.get('type') != 'episode':
-            self.log('Error: no next item found in playlist', 1)
-            return None
-        item = item[0]
-
-        # Playlist item may not have had video info details set
-        # Try and populate required details if missing
-        if not item.get('title'):
-            item['title'] = item.get('label', '')
-        item['episodeid'] = get_int(item, 'id')
-        item['tvshowid'] = get_int(item, 'tvshowid')
-        # If missing season/episode, change to empty string to avoid episode
-        # formatting issues ("S-1E-1") in UpNext popup
-        if get_int(item, 'season') == -1:
-            item['season'] = ''
-        if get_int(item, 'episode') == -1:
-            item['episode'] = ''
-
-        self.log('Next item in playlist: %s' % item, 2)
-        return item
 
     def play_addon_item(self):
         if self.data.get('play_url'):
