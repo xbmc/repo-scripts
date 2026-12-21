@@ -1,0 +1,19 @@
+{
+ "format": "madnox-import",
+ "version": 1,
+ "skin": "skin.arctic.fuse.3",
+ "name": "Arctic Fuse 3",
+ "map": [
+  {"from": "focuscolor.name", "to": "PanelHighlight.color", "type": "color", "label": "Highlight colour"},
+  {"from": "watchedprogresscolor.name", "to": "DisableProgressBarUserColorSelectVar.color", "type": "color", "label": "Progress bar colour"},
+  {"from": "blurenabled", "to": "BlurEnabled", "type": "bool", "label": "Background blur"},
+  {"from": "header.disableweather", "to": "DisableTopBarWeather", "type": "bool", "label": "Hide weather in the top bar"},
+  {"from": "footer.disablenowplaying", "to": "DisableTopBarNowPlaying", "type": "bool", "label": "Hide Now Playing in the top bar"},
+  {"from": "textboxes.disableautoscroll", "to": "DisableAutoScroll", "type": "bool", "label": "Disable text auto-scroll"},
+  {"from": "indicator.disablewatched", "to": "DisableWatchedStatus", "type": "bool", "label": "Hide watched status"},
+  {"from": "indicator.enableunwatchedcount", "to": "EnableUnwatchedStatus", "type": "bool", "label": "Show unwatched count"},
+  {"from": "tmdbhelper.enablecolors", "to": "TMDbHelper.EnableColors", "type": "bool", "label": "TMDb Helper artwork colours"},
+  {"from": "tmdbhelper.enableblur", "to": "TMDbHelper.EnableBlur", "type": "bool", "label": "TMDb Helper blur"},
+  {"from": "tmdbhelper.disableratings", "to": "TMDbHelper.DisableRatings", "type": "bool", "label": "TMDb Helper: no ratings"}
+ ]
+}
