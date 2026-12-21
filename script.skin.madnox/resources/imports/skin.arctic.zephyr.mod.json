@@ -1,0 +1,14 @@
+{
+ "format": "madnox-import",
+ "version": 1,
+ "skin": "skin.arctic.zephyr.mod",
+ "name": "Arctic Zephyr Mod",
+ "map": [
+  {"from": "focuscolorotherbar.name", "to": "PanelHighlight.color", "type": "color", "label": "Highlight colour"},
+  {"from": "furniture.coloredicons", "to": "IconsColored", "type": "bool", "label": "Coloured icons"},
+  {"from": "furniture.flagicons", "to": "MediaFlagsColored", "type": "bool", "label": "Coloured media flags"},
+  {"from": "blurenabled", "to": "BlurEnabled", "type": "bool", "label": "Background blur"},
+  {"from": "tmdbhelper.enablecolors", "to": "TMDbHelper.EnableColors", "type": "bool", "label": "TMDb Helper artwork colours"},
+  {"from": "tmdbhelper.enableblur", "to": "TMDbHelper.EnableBlur", "type": "bool", "label": "TMDb Helper blur"}
+ ]
+}
