@@ -57,7 +57,7 @@ def prep_search_str(text):
 
 class BaseProvider(ABC):
 
-    HEADERS = {'User-agent': 'Mozilla/5.0'}
+    HEADERS = {'User-agent': 'Mozilla/5.0 Chrome/159.0.0.0'}
 
     def __init__(self, *args, **kwargs):
         self.limit = kwargs.get("limit", 10)
@@ -98,7 +98,7 @@ class BaseProvider(ABC):
 
 class GoogleProvider(BaseProvider):
 
-    BASE_URL = "http://clients1.google.com/complete/{endpoint}"
+    BASE_URL = "https://google.com/complete/{endpoint}"
     FOLDER = "Google"
 
     def __init__(self, *args, **kwargs):
@@ -106,7 +106,7 @@ class GoogleProvider(BaseProvider):
         self.youtube = kwargs.get("youtube", False)
 
     def build_url(self, query):
-        url = f"search?hl={self.language}&q={query}&json=t&client=serp"
+        url = f"search?hl={self.language}&q={query}&client=chrome"
         if self.youtube:
             url += "&ds=yt"
         return url
@@ -114,7 +114,7 @@ class GoogleProvider(BaseProvider):
 
 class BingProvider(BaseProvider):
 
-    BASE_URL = "http://api.bing.com/osjson.aspx?{endpoint}"
+    BASE_URL = "https://api.bing.com/osjson.aspx?{endpoint}"
     FOLDER = "Bing"
 
     def __init__(self, *args, **kwargs):
