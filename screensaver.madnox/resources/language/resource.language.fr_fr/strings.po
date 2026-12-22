@@ -1,0 +1,231 @@
+# Kodi Media Center language file
+# Addon Name: Madnox Ambient
+# Addon id: screensaver.madnox
+# Addon Provider: Kittmaster
+msgid ""
+msgstr ""
+"Project-Id-Version: screensaver.madnox\n"
+"Last-Translator: Kittmaster\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: screensaver.madnox:/resources/lib/ambient.py script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32001"
+msgid "Unwatched"
+msgstr "Non vu"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32002"
+msgid "Continue watching"
+msgstr "Reprendre la lecture"
+
+#: screensaver.madnox:/resources/skins/default/1080i/screensaver-madnox.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32003"
+msgid "Now playing"
+msgstr "Lecture en cours"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32004"
+msgid "Watched"
+msgstr "Vu"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32010"
+msgid "General"
+msgstr "Général"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32011"
+msgid "Slideshow"
+msgstr "Diaporama d'images"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32012"
+msgid "Pictures from"
+msgstr "Source des photos"
+
+msgctxt "#32013"
+msgid "Which library items the slideshow uses."
+msgstr "Quels éléments de bibliothèque le diaporama utilise."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32014"
+msgid "Movies and TV shows"
+msgstr "Films et émissions de télévision"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32015"
+msgid "Movies"
+msgstr "Films"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32016"
+msgid "TV shows"
+msgstr "Émissions de télévision"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32017"
+msgid "Unwatched only"
+msgstr "Uniquement les titres pas encore regardés"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32018"
+msgid "Seconds per picture"
+msgstr "Secondes par image"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32019"
+msgid "How long each picture stays before the next one fades in."
+msgstr "Combien de temps chaque image reste avant que la suivante ne disparaisse."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32020"
+msgid "Cards"
+msgstr "Panneaux d'information"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32021"
+msgid "Featured title card"
+msgstr "Panneau d'informations sur un film ou une émission de télévision"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32022"
+msgid "Clock"
+msgstr "Horloge"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32023"
+msgid "Weather"
+msgstr "Météo"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32024"
+msgid "Now playing (music)"
+msgstr "Je joue actuellement (musique)"
+
+msgctxt "#32025"
+msgid "Shows the artist and track while music plays. Kodi only starts the screensaver during music when Settings > Interface > Screensaver > \"Disable screensaver for audio\" (or \"Use visualisation if playing audio\") is off."
+msgstr "Affiche l'artiste et la piste pendant la lecture de la musique. Kodi ne démarre l'économiseur d'écran pendant la musique que lorsque Paramètres > Interface > Économiseur d'écran > « Désactiver l'économiseur d'écran pour l'audio » (ou « Utiliser la visualisation en cas de lecture audio ») est désactivé."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32030"
+msgid "Screen care"
+msgstr "Protection d'écran"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32031"
+msgid "Burn-in protection"
+msgstr "Protection contre les brûlures d'écran"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32032"
+msgid "Move the cards slightly every few minutes"
+msgstr "Déplacez légèrement les panneaux d'information toutes les quelques minutes"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32033"
+msgid "Shifts the cards by a few pixels every 3 minutes, so nothing stays on the same spot all night."
+msgstr "Déplace les panneaux d'information de quelques pixels toutes les 3 minutes, afin que rien ne reste au même endroit toute la nuit."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32034"
+msgid "Night dim"
+msgstr "Luminosité réduite la nuit"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32035"
+msgid "Dim the screen at night"
+msgstr "Assombrir l'écran la nuit"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32036"
+msgid "Darkens the whole screensaver between the hours below."
+msgstr "Assombrit tout l'économiseur d'écran entre les heures ci-dessous."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32037"
+msgid "Night starts at (hour)"
+msgstr "Heure de début de nuit (heure)"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32038"
+msgid "Night ends at (hour)"
+msgstr "Heure de fin de nuit (heure)"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32039"
+msgid "Dim level"
+msgstr "Niveau de gradation"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32040"
+msgid "New episodes"
+msgstr "Nouveaux épisodes"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32041"
+msgid "The next new episodes of shows in your library (needs TMDb Helper)."
+msgstr "Les prochains nouveaux épisodes d'émissions dans votre bibliothèque (TMDb Helper)."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32042"
+msgid "Night mode"
+msgstr "Mode nuit"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32043"
+msgid "At night the screensaver changes to a quieter look, and a small moon badge says Night mode is on."
+msgstr "La nuit, l'économiseur d'écran adopte une apparence plus silencieuse et une petite icône de lune indique que le mode Nuit est activé."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32044"
+msgid "When"
+msgstr "Période"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32045"
+msgid "Sunset to sunrise"
+msgstr "Du coucher du soleil au lever du soleil"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32046"
+msgid "Fixed hours"
+msgstr "Horaires fixes"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32047"
+msgid "Show the Night mode badge"
+msgstr "Afficher l'icône du mode nuit"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32048"
+msgid "Night look"
+msgstr "Apparence nocturne"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32049"
+msgid "Bedside clock"
+msgstr "Horloge de table de chevet"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32050"
+msgid "Calm"
+msgstr "Calme"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32051"
+msgid "Lights out"
+msgstr "Écran noir"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32052"
+msgid "Bedside clock: black, a big clock, the date and the moon. Calm: darker fanart, only the clock and weather. Lights out: black with only the moon badge."
+msgstr "Horloge de table de chevet : fond noir avec une grande horloge, la date et la lune. Calme : images de fond plus sombres, uniquement l'horloge et la météo. Écran noir : complètement noir, avec seulement la petite icône de lune."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32053"
+msgid "A small moon top right with the time Night mode ends, so a dark screen never looks broken."
+msgstr "Affiche une petite lune en haut à droite avec l'heure à laquelle le mode Nuit se termine, afin que vous sachiez que l'écran sombre n'est pas un défaut."

@@ -1,0 +1,231 @@
+# Kodi Media Center language file
+# Addon Name: Madnox Ambient
+# Addon id: screensaver.madnox
+# Addon Provider: Kittmaster
+msgid ""
+msgstr ""
+"Project-Id-Version: screensaver.madnox\n"
+"Last-Translator: Kittmaster\n"
+"Language-Team: Māori (New Zealand)\n"
+"Language: mi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: screensaver.madnox:/resources/lib/ambient.py script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32001"
+msgid "Unwatched"
+msgstr "Kāore anō kia mātakihia"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32002"
+msgid "Continue watching"
+msgstr "Haere tonu te mātakitaki"
+
+#: screensaver.madnox:/resources/skins/default/1080i/screensaver-madnox.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32003"
+msgid "Now playing"
+msgstr "E pureihia ana"
+
+#: screensaver.madnox:/resources/lib/ambient.py
+msgctxt "#32004"
+msgid "Watched"
+msgstr "Kua mātakihia"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32010"
+msgid "General"
+msgstr "Whānui"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32011"
+msgid "Slideshow"
+msgstr "Whakaata whakaata pikitia"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32012"
+msgid "Pictures from"
+msgstr "Te puna o nga pikitia"
+
+msgctxt "#32013"
+msgid "Which library items the slideshow uses."
+msgstr "Ko ēhea tūemi whare pukapuka e whakamahia ana e te whakaatakiriata."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32014"
+msgid "Movies and TV shows"
+msgstr "Nga kiriata me nga whakaaturanga pouaka whakaata"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32015"
+msgid "Movies"
+msgstr "Kiriata"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32016"
+msgid "TV shows"
+msgstr "Ko nga whakaaturanga pouaka whakaata"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32017"
+msgid "Unwatched only"
+msgstr "Ko nga taitara anake kaore ano kia matakihia"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32018"
+msgid "Seconds per picture"
+msgstr "Hekona mo ia pikitia"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32019"
+msgid "How long each picture stays before the next one fades in."
+msgstr "Kia pehea te roa o te noho o ia pikitia i mua i te memeha haere o te pikitia."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32020"
+msgid "Cards"
+msgstr "Nga panui korero"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32021"
+msgid "Featured title card"
+msgstr "Paepae korero kiriata, pouaka whakaata ranei"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32022"
+msgid "Clock"
+msgstr "Karaka"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32023"
+msgid "Weather"
+msgstr "Huarere"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32024"
+msgid "Now playing (music)"
+msgstr "Kei te purei (puoro)"
+
+msgctxt "#32025"
+msgid "Shows the artist and track while music plays. Kodi only starts the screensaver during music when Settings > Interface > Screensaver > \"Disable screensaver for audio\" (or \"Use visualisation if playing audio\") is off."
+msgstr "Ka whakaatu i te kaitoi me te riu i te wa e purei ana te puoro. Ko Kodi anake te tiimata i te kaitiaki mata i te wa o te puoro ka mutu nga Tautuhinga> Atanga> Tiaki Mata> \"Whakakorehia te Tiaki mata mo te oro\" (me te \"Whakamahia tirohanga mena ka purei ororongo\") ka mutu."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32030"
+msgid "Screen care"
+msgstr "Tiaki mata"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32031"
+msgid "Burn-in protection"
+msgstr "Tiaki mata-mata"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py script.skin.madnox:/resources/lib/migrate_core.py
+msgctxt "#32032"
+msgid "Move the cards slightly every few minutes"
+msgstr "Nuku paku nga panui korero ia meneti"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32033"
+msgid "Shifts the cards by a few pixels every 3 minutes, so nothing stays on the same spot all night."
+msgstr "Ka nukuhia nga panui korero ma te iti o nga pika ia 3 meneti, no reira kaore he mea e noho ki te waahi kotahi i te po katoa."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32034"
+msgid "Night dim"
+msgstr "He iti te kanapa i te po"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32035"
+msgid "Dim the screen at night"
+msgstr "Momohia te mata i te po"
+
+#: script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32036"
+msgid "Darkens the whole screensaver between the hours below."
+msgstr "Ka whakapouritia te tiaki mata katoa i waenga i nga haora i raro nei."
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32037"
+msgid "Night starts at (hour)"
+msgstr "Wā tīmata pō (haora)"
+
+#: screensaver.madnox:/resources/settings.xml script.skin.madnox:/resources/lib/maintenance.py
+msgctxt "#32038"
+msgid "Night ends at (hour)"
+msgstr "Te wa mutunga o te po (haora)"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32039"
+msgid "Dim level"
+msgstr "Taumata rangirua"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32040"
+msgid "New episodes"
+msgstr "Nga wahanga hou"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32041"
+msgid "The next new episodes of shows in your library (needs TMDb Helper)."
+msgstr "Ko nga waahanga hou e whai ake nei o nga whakaaturanga i roto i to whare pukapuka (TMDb Helper)."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32042"
+msgid "Night mode"
+msgstr "Aratau po"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32043"
+msgid "At night the screensaver changes to a quieter look, and a small moon badge says Night mode is on."
+msgstr "I te po ka huri te kaaiti mata ki te ahua marino, ka whakaatu te tohu marama iti kei te ka te aratau Po."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32044"
+msgid "When"
+msgstr "Wā wā"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32045"
+msgid "Sunset to sunrise"
+msgstr "Te ra ki te whitinga o te ra"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32046"
+msgid "Fixed hours"
+msgstr "Nga wa kua whakaritea"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32047"
+msgid "Show the Night mode badge"
+msgstr "Whakaatuhia te ata aratau po"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32048"
+msgid "Night look"
+msgstr "Āhua pō"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32049"
+msgid "Bedside clock"
+msgstr "Te karaka tepu taha moenga"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32050"
+msgid "Calm"
+msgstr "Mārire"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32051"
+msgid "Lights out"
+msgstr "Mata pango"
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32052"
+msgid "Bedside clock: black, a big clock, the date and the moon. Calm: darker fanart, only the clock and weather. Lights out: black with only the moon badge."
+msgstr "Te karaka tepu taha moenga: te papamuri pango me te karaka nui, te ra me te marama. Mārire: he pouri ake nga pikitia papamuri, ko te karaka me te rangi anake. Mata pango: he pango katoa, me te tohu marama iti anake."
+
+#: screensaver.madnox:/resources/settings.xml
+msgctxt "#32053"
+msgid "A small moon top right with the time Night mode ends, so a dark screen never looks broken."
+msgstr "Ka whakaatu i te marama iti i te taha matau o runga me te wa ka mutu te aratau Po, kia mohio koe ehara te mata pouri i te he."
