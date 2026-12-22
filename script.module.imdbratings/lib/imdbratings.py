@@ -7,7 +7,9 @@ import sqlite3
 import threading
 import time
 from email.utils import parsedate_to_datetime
+from http.client import HTTPException
 from typing import Callable, Iterable, Iterator, Optional, Tuple
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import xbmc
@@ -18,11 +20,17 @@ _DATASET_URL = 'https://datasets.imdbws.com/title.ratings.tsv.gz'
 _STORE = 'special://temp/imdbratings.db'
 _HEADERS = {'User-Agent': _ADDON_ID, 'Accept-Encoding': 'identity'}
 _CHECK_GAP = 15 * 60
-_RETRY_GAP = 6 * 3600
+_FIRST_GAPS = (10, 30, 60, 5 * 60, 10 * 60, _CHECK_GAP)
+_STALL_TIMEOUT = 10
+_DOWNLOAD_LIMIT = 120
+_DOWNLOAD_TRIES = 5
 _STOP_CHECK_LINES = 10000
+_BUSY_TIMEOUT = 5
+_WAIT_STEP_MS = 1000
 _SCHEMA = 1
 
 _local = threading.local()
+_loaded = False
 _next_check = 0.0
 _stopped_until = 0.0
 _logged = set()
@@ -50,7 +58,7 @@ class _Holder:
 
 
 def get_rating(imdb_id: Optional[str]) -> Optional[Tuple[float, int]]:
-    """Get the rating and vote count of an IMDb title, updating the store first when it is due."""
+    """Get an IMDb title's rating and vote count, after a due update or another's first load."""
     title = _title_number(imdb_id)
     if title is None:
         return None
@@ -138,8 +146,8 @@ def _connect() -> Optional[sqlite3.Connection]:
 
 
 def _open(retry: bool = True) -> sqlite3.Connection:
-    """Open the store once per thread; creates, repairs, seeds next check, raises StoreError."""
-    global _next_check
+    """Open the store once per thread; creates, repairs, seeds update state, raises StoreError."""
+    global _loaded, _next_check
     holder = getattr(_local, 'holder', None)
     if holder is not None:
         return holder.conn
@@ -147,10 +155,11 @@ def _open(retry: bool = True) -> sqlite3.Connection:
     inode = _inode(path)
     conn = None
     try:
-        conn = sqlite3.connect(path, timeout=5, isolation_level=None)
-        conn.execute('PRAGMA journal_mode = WAL')
+        conn = sqlite3.connect(path, timeout=_BUSY_TIMEOUT, isolation_level=None)
+        _use_wal(conn)
         _create(conn)
         if not _next_check:
+            _loaded = _meta(conn, 'modified') is not None
             # once per interpreter, or each new thread waits out a busy store again
             _next_check = _due(conn)
     except sqlite3.Error as exc:
@@ -242,6 +251,20 @@ def _discard(inode: Optional[int]) -> bool:
     return True
 
 
+def _use_wal(conn: sqlite3.Connection) -> None:
+    """Use WAL mode, retrying a locked store; raises on timeout, Kodi shutdown or other error."""
+    deadline = time.monotonic() + _BUSY_TIMEOUT
+    while True:
+        try:
+            conn.execute('PRAGMA journal_mode = WAL')
+            return
+        except sqlite3.OperationalError as exc:
+            # SQLite skips its lock wait when two connections switch a new file at once
+            busy = 'locked' in str(exc) and time.monotonic() < deadline
+            if not busy or _monitor.waitForAbort(0.05):
+                raise
+
+
 def _create(conn: sqlite3.Connection) -> None:
     """Create the tables empty when the store is new or older; raises StoreError on a newer one."""
     if _schema(conn) < _SCHEMA:
@@ -287,12 +310,17 @@ def _due(conn: sqlite3.Connection) -> float:
 
 def _update(conn: sqlite3.Connection, abort: Optional[Callable[[], bool]] = None,
             on_download: Optional[Callable[[], None]] = None) -> bool:
-    """Update ratings when check is due and lock free, mending damage; True when new data loaded."""
-    global _next_check, _stopped_until
-    _next_check = time.time() + _CHECK_GAP
+    """Update ratings if due and lock free, after any first load; mends damage, True on new data."""
+    global _loaded, _next_check, _stopped_until
+    next_check = time.time() + _CHECK_GAP
+    if _loaded:
+        # other threads use the loaded ratings meanwhile, with none loaded they wait too
+        _next_check = next_check
+    stopped = _stopper(abort)
     try:
-        conn.execute('BEGIN IMMEDIATE')
+        _lock(conn, stopped)
     except sqlite3.Error as exc:
+        _next_check = next_check
         _log(f'update skipped: {exc}')
         _mend(exc)
         return False
@@ -300,9 +328,10 @@ def _update(conn: sqlite3.Connection, abort: Optional[Callable[[], bool]] = None
     try:
         if _due(conn) <= time.time():
             conn.execute("INSERT OR REPLACE INTO meta VALUES ('checked', ?)", (str(time.time()),))
-            loaded = _reload(conn, abort, on_download)
+            loaded = _reload(conn, stopped, on_download)
         conn.execute('COMMIT')
-        _next_check = _due(conn)
+        next_check = _due(conn)
+        _loaded = _meta(conn, 'modified') is not None
     except _Stopped:
         # rollback drops check stamp too, letting other add-ons check now
         _stopped_until = time.time() + _CHECK_GAP
@@ -321,30 +350,44 @@ def _update(conn: sqlite3.Connection, abort: Optional[Callable[[], bool]] = None
         if conn.in_transaction:
             conn.execute('ROLLBACK')
         raise
+    finally:
+        _next_check = next_check
     # else the WAL keeps a second copy of the ratings on disk
     conn.execute('PRAGMA wal_checkpoint(TRUNCATE)')
     return loaded
 
 
-def _reload(conn: sqlite3.Connection, abort: Optional[Callable[[], bool]],
+def _lock(conn: sqlite3.Connection, stopped: Callable[[], bool]) -> None:
+    """Lock store for update; waits out another's first load, raises if busy or stopped."""
+    waiting = False
+    try:
+        if _meta(conn, 'modified') is None:
+            # a longer lock wait would hold up a stop
+            conn.execute(f'PRAGMA busy_timeout = {_WAIT_STEP_MS}')
+        while True:
+            try:
+                conn.execute('BEGIN IMMEDIATE')
+                return
+            except sqlite3.OperationalError as exc:
+                # a loaded store can answer meanwhile, an empty one leaves the rating out
+                if 'locked' not in str(exc) or stopped() or _meta(conn, 'modified') is not None:
+                    raise
+                if not waiting:
+                    _log('waiting for the first load of the dataset', xbmc.LOGINFO)
+                    waiting = True
+    finally:
+        conn.execute(f'PRAGMA busy_timeout = {_BUSY_TIMEOUT * 1000}')
+
+
+def _reload(conn: sqlite3.Connection, stopped: Callable[[], bool],
             on_download: Optional[Callable[[], None]]) -> bool:
     """Reload newer IMDb ratings; True on load, stop or damage raises, else failure sets retry."""
     modified = _remote_modified()
-    if not modified or not _newer(modified, _meta(conn, 'modified')):
+    if not modified:
+        _postpone(conn)
         return False
-
-    callback = abort
-
-    def stopped() -> bool:
-        nonlocal callback
-        if _monitor.abortRequested():
-            return True
-        try:
-            return callback is not None and bool(callback())
-        except Exception as exc:
-            _log(f'abort callback failed, ignoring it: {exc}', xbmc.LOGERROR)
-            callback = None
-            return False
+    if not _newer(modified, _meta(conn, 'modified')):
+        return False
 
     if stopped():
         raise _Stopped()
@@ -357,10 +400,10 @@ def _reload(conn: sqlite3.Connection, abort: Optional[Callable[[], bool]],
     loaded = False
     conn.execute('SAVEPOINT reload')
     try:
+        packed = io.BytesIO(_download(modified, stopped))
         # rebuilt in place, another add-on may have the file open
         conn.execute('DELETE FROM ratings')
-        request = Request(_DATASET_URL, headers=_HEADERS)
-        with urlopen(request, timeout=30) as response, gzip.GzipFile(fileobj=response) as data:
+        with gzip.GzipFile(fileobj=packed) as data:
             lines = io.TextIOWrapper(data, encoding='utf-8', errors='replace')
             rows = _rows(lines, stopped)
             count = conn.executemany('INSERT INTO ratings VALUES (?, ?, ?)', rows).rowcount
@@ -376,14 +419,63 @@ def _reload(conn: sqlite3.Connection, abort: Optional[Callable[[], bool]],
             raise
         _log(f'download failed: {exc}', xbmc.LOGERROR)
         conn.execute('ROLLBACK TO reload')
-        gap = _RETRY_GAP
-        if _meta(conn, 'modified') is None:
-            last = _meta(conn, 'retry_gap')
-            gap = min(float(last) * 2, _RETRY_GAP) if last else _CHECK_GAP
-            conn.execute("INSERT OR REPLACE INTO meta VALUES ('retry_gap', ?)", (str(gap),))
-        conn.execute("INSERT OR REPLACE INTO meta VALUES ('retry', ?)", (str(time.time() + gap),))
+        _postpone(conn)
     conn.execute('RELEASE reload')
     return loaded
+
+
+def _postpone(conn: sqlite3.Connection) -> None:
+    """Postpone the next check after a failure; short, growing waits until a first dataset loads."""
+    gap = _CHECK_GAP
+    if _meta(conn, 'modified') is None:
+        last = float(_meta(conn, 'retry_gap') or 0)
+        gap = next((step for step in _FIRST_GAPS if step > last), _FIRST_GAPS[-1])
+        conn.execute("INSERT OR REPLACE INTO meta VALUES ('retry_gap', ?)", (str(gap),))
+        # the check gap would outlast the short wait
+        conn.execute("DELETE FROM meta WHERE key = 'checked'")
+    conn.execute("INSERT OR REPLACE INTO meta VALUES ('retry', ?)", (str(time.time() + gap),))
+
+
+def _download(modified: str, stopped: Callable[[], bool]) -> bytearray:
+    """Download the dataset, resuming after a break; raises on a stop, HTTP error or giving up."""
+    data = bytearray()
+    deadline = time.monotonic() + _DOWNLOAD_LIMIT
+    tries = 0
+    while True:
+        tries += 1
+        try:
+            _fetch(data, modified, deadline, stopped)
+            return data
+        except HTTPError:
+            raise
+        except (OSError, HTTPException) as exc:
+            if tries == _DOWNLOAD_TRIES or time.monotonic() >= deadline:
+                raise
+            _log(f'download interrupted at {len(data)} bytes, resuming: {exc}', xbmc.LOGINFO)
+        _monitor.waitForAbort(1)
+        if stopped():
+            raise _Stopped()
+
+
+def _fetch(data: bytearray, modified: str, deadline: float, stopped: Callable[[], bool]) -> None:
+    """Fetch the file's rest, or all of it if it changed; raises on a stop, break or deadline."""
+    headers = dict(_HEADERS)
+    if data:
+        headers.update({'Range': f'bytes={len(data)}-', 'If-Range': modified})
+    with urlopen(Request(_DATASET_URL, headers=headers), timeout=_STALL_TIMEOUT) as response:
+        if response.status != 206:
+            # whole file: a first request, or IMDb replaced it since
+            data.clear()
+        size = len(data) + int(response.headers.get('Content-Length') or 0)
+        # read1 returns what has arrived, read would wait out a trickle past the deadline
+        while chunk := response.read1(65536):
+            data += chunk
+            if stopped():
+                raise _Stopped()
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f'not finished after {_DOWNLOAD_LIMIT} seconds')
+    if len(data) < size:
+        raise ConnectionError('connection closed early')
 
 
 def _rows(lines: Iterable[str], stopped: Callable[[], bool]) -> Iterator[Tuple[int, int, int]]:
@@ -423,6 +515,24 @@ def _newer(remote: str, stored: Optional[str]) -> bool:
         return parsedate_to_datetime(remote) > parsedate_to_datetime(stored)
     except (TypeError, ValueError):
         return remote != stored
+
+
+def _stopper(abort: Optional[Callable[[], bool]]) -> Callable[[], bool]:
+    """Stop check, true once Kodi shuts down or the caller aborts; drops a callback that raises."""
+    callback = abort
+
+    def stopped() -> bool:
+        nonlocal callback
+        if _monitor.abortRequested():
+            return True
+        try:
+            return callback is not None and bool(callback())
+        except Exception as exc:
+            _log(f'abort callback failed, ignoring it: {exc}', xbmc.LOGERROR)
+            callback = None
+            return False
+
+    return stopped
 
 
 def _meta(conn: sqlite3.Connection, key: str) -> Optional[str]:

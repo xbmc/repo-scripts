@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="script.module.imdbratings"
   name="IMDb Ratings"
-  version="1.1.0"
+  version="1.1.1"
   provider-name="Team Kodi">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -12,18 +12,14 @@
     <description lang="en_GB">IMDb ratings and vote counts from IMDb's ratings dataset, updated when IMDb publishes a new one.</description>
     <disclaimer lang="en_GB">Information courtesy of IMDb (https://www.imdb.com). Used with permission.</disclaimer>
     <news>
-1.1.0
-- New lookup() reads a stored rating without updating, and StoreError separates a store problem from a missing rating
-- Works from any thread of an add-on, not only the one that first used it
-- A damaged store is rebuilt and the dataset downloaded again
-- Only a dataset newer than the stored one is loaded
-- A stopped download or a failing abort callback no longer delays updates for every add-on
-- A failed first download retries after 15 minutes, doubling up to 6 hours
-- Kodi stopping an add-on during the update check no longer starts a download
-- A download stopped by Kodi's kill no longer leaves the store locked
-- Malformed or oversized ids return None instead of raising or matching another title
-- One malformed row no longer fails the whole download
-- Repeated store errors are logged once
+1.1.1
+- get_rating() waits for another add-on's first download instead of returning None (thanks 78andyp)
+- Every thread of an add-on gets ratings during the first download, not only the one that started it (thanks 78andyp)
+- A stop is noticed within about a second while waiting for another add-on's first download (thanks 78andyp)
+- Several add-ons or threads opening a new store at once no longer fail
+- An interrupted download resumes where it stopped, and one not finished after two minutes counts as failed
+- A failed first download retries after 10 seconds, then at growing waits up to 15 minutes
+- A failed update retries after 15 minutes instead of 6 hours
     </news>
     <platform>all</platform>
     <license>GPL-3.0-or-later</license>
