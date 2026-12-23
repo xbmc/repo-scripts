@@ -150,13 +150,11 @@ def run() -> None:
                 mark_stopped(all_stats)
                 break
 
-        # Seasons and episodes use the show ids the show pass found; a
-        # stopped scan runs neither them nor the Kodi query for the map.
+        # Seasons and episodes read the show ids after the show pass (Kodi's
+        # uniqueid first, recorded ids fill a missing type); a stopped scan
+        # runs neither.
         later = (SEASON, EPISODE) if scans_seasons(libraries) else (EPISODE,)
-        show_id_map: dict[int, str] = {}
-        if not user_stopped(all_stats.values()):
-            show_id_map = tracker.get_show_id_map()
-        else:
+        if user_stopped(all_stats.values()):
             later = ()
         for media_type in later:
             all_stats[media_type.name] = run_scan(
@@ -166,7 +164,6 @@ def run() -> None:
                 tmdb_api_key=tmdb_api_key,
                 settings=settings,
                 monitor=monitor,
-                show_id_map=show_id_map,
                 breaker=breaker,
                 fanart_cache=fanart_cache,
                 show_cache=show_cache,

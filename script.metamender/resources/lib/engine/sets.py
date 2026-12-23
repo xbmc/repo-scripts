@@ -47,7 +47,6 @@ from resources.lib.data.identity import compute_identity
 from resources.lib.data.libraries import Library, LibraryConfig
 from resources.lib.data.media_types import MOVIE, SET
 from resources.lib.data.nfo import NFO, NO_NFO, UNREACHABLE, nfo_state
-from resources.lib.data.setfolder import folder_for
 from resources.lib.engine.art import ENGLISH
 from resources.lib.engine.chain import TRANSIENT
 from resources.lib.engine.scanctx import _call_provider, _ScanCtx, extract_ids
@@ -69,6 +68,9 @@ LEFT_SHARED = "shared"              # a set of the user's own that shares a coll
 # A stored "in no collection" answer is asked again at this age: TMDB adds
 # movies to collections over time. An answer naming a collection is final.
 NONE_RECHECK_DAYS = 180
+# Each movie waits up to this many days longer, by its TMDB id, so the
+# movies of one big first scan are not all asked again in one later scan.
+NONE_RECHECK_SPREAD_DAYS = 30
 
 _SETS_TOGGLE = "movie_sets"
 
@@ -91,6 +93,10 @@ class SetPlan:
     member_files: tuple[str, ...]
     # For a duplicate, the managed set it merges into.
     managed_setid: Optional[int]
+    # Set only by describe_set for a set left alone for want of a collection
+    # (LEFT_NO_COLLECTION, LEFT_NO_MAJORITY): a counted member's TMDB id has
+    # no stored answer, so the next scan may still decide the set.
+    unasked: bool = False
 
 
 @dataclass(frozen=True)
@@ -282,11 +288,12 @@ def plan_sets(
     """A plan for every Kodi set (in the order given) and the moves that
     merge duplicate sets.
 
-    ``members`` are the movies in a set (kodi.get_movies_for_sets, setid above 0);
-    ``collections`` maps a movie's TMDB id to its stored collection ("" for
-    none); ``holders`` maps a set identity to the setid its tracker row
-    records; ``names`` maps a set identity to its known lowercased names;
-    ``set_moves`` maps a movie identity to its recorded move;
+    ``members`` are the movies in a set (kodi.get_movies_for_sets, setid
+    above 0); ``collections`` maps a movie's TMDB id to its stored
+    collection ("" for none); ``holders`` maps a set identity to the setid
+    its tracker row records; ``names`` maps a set identity to its known
+    lowercased names; ``set_moves`` maps a movie identity to its recorded
+    move;
     ``merged_names`` maps a set identity to those of its known names that
     were learned only from a merge (TrackerDB.get_merged_set_names).
 
@@ -504,10 +511,13 @@ def _ask_tmdb(ctx: _ScanCtx, fetch: Callable[[], Any], identity: str) -> Any:
     return _call_provider("tmdb", fetch, ctx, identity)
 
 
-def collection_is_stale(row: Optional[dict[str, str]], today: str) -> bool:
+def collection_is_stale(row: Optional[dict[str, str]], today: str, tmdb_id: str) -> bool:
     """Whether a movie's stored collection answer is to be asked again: it
     was never asked, or it is "none" and undated or at least
-    NONE_RECHECK_DAYS old on ``today``."""
+    NONE_RECHECK_DAYS plus the movie's spread old on ``today``. The spread
+    is ``tmdb_id`` modulo NONE_RECHECK_SPREAD_DAYS for an all-digit id, else
+    0: fixed per movie, so its answer is asked again at the same age every
+    time."""
     if row is None:
         return True
     if row.get("collection_id"):
@@ -519,7 +529,8 @@ def collection_is_stale(row: Optional[dict[str, str]], today: str) -> bool:
         age = date.fromisoformat(today) - date.fromisoformat(checked_on)
     except ValueError:
         return True
-    return age.days >= NONE_RECHECK_DAYS
+    offset = int(tmdb_id) % NONE_RECHECK_SPREAD_DAYS if tmdb_id.isdecimal() else 0
+    return age.days >= NONE_RECHECK_DAYS + offset
 
 
 def _member_collections(
@@ -532,9 +543,9 @@ def _member_collections(
     of them unanswered. Only counted movies are looked at unless
     ``counted_only`` is False.
 
-    A movie without a stored answer, or whose "none" is NONE_RECHECK_DAYS
-    old, is asked (/movie/{id}, no append) and the answer kept; one TMDB did
-    not answer is left out (a stale "none" stays as stored and counts as
+    A movie without a stored answer, or whose "none" is stale
+    (collection_is_stale), is asked (/movie/{id}, no append) and the answer
+    kept; one TMDB did not answer is left out (a stale "none" stays as stored and counts as
     "none"), so it counts for no collection this scan and can only keep its
     set from being managed, never make it managed. It counts in
     stats["transient"], so Update now says it could not check rather than
@@ -553,7 +564,7 @@ def _member_collections(
             continue
         row = ctx.tracker.get_movie_collection_row(tmdb_id)
         stored = None if row is None else row["collection_id"]
-        if collection_is_stale(row, today):
+        if collection_is_stale(row, today, tmdb_id):
             if stop():
                 return collections, True, unanswered
             answer = _ask_tmdb(
@@ -785,9 +796,9 @@ def _new_set_name(
                   event="sets.join_skipped", movie=join.title, collection_id=cid,
                   reason="no_name")
         return None
-    if ctx.set_folder:
+    if ctx.set_folders.root:
         others = [text for text in dict.fromkeys(tmdb_names.values()) if text != picked]
-        return folder_for(ctx.set_folder, [picked] + others) or picked
+        return ctx.set_folders.first([picked] + others) or picked
     return picked
 
 
@@ -841,6 +852,9 @@ def _join_movies(
         if target is not None:
             good = landed == target
         else:
+            # Kodi lists only sets that hold a movie, and AddSet reuses a set
+            # by name: a set a failed creation left empty is not listed, so
+            # the next creation lands in it and is accepted as new here.
             good = bool(landed) and all(int(s.get("setid") or 0) != landed for s in listed)
         if landed is None or not good:
             # The movie sat in no set: taking it out again loses nothing.
@@ -1018,7 +1032,8 @@ def describe_set(setid: int, libraries: LibraryConfig, tracker: Any) -> Optional
 
     Reads only: it uses the collections already stored (a movie TMDB was
     never asked about counts for none, as one TMDB did not answer does in a
-    scan), asks no site and records nothing. For a shared set,
+    scan; ``unasked`` tells Details when that left the set alone), asks no
+    site and records nothing. For a shared set,
     ``managed_setid`` is the set that follows the collection, or, when no
     set of it is managed, another set of the collection, so Details can
     name the set it shares with.
@@ -1048,6 +1063,13 @@ def describe_set(setid: int, libraries: LibraryConfig, tracker: Any) -> Optional
         plan = replace(plan, member_files=member_files_after(plan.member_files, moved_in))
     if plan.reason == LEFT_DUPLICATE and not any(m.from_setid == setid for m in moves):
         return replace(plan, reason=LEFT_SHARED)
+    if plan.reason in (LEFT_NO_COLLECTION, LEFT_NO_MAJORITY):
+        tmdb_ids = [
+            extract_ids(m)[0] for m in members
+            if int(m.get("setid") or 0) == setid
+            and _counted_library(m, libraries) is not None]
+        unasked = any(t and t not in collections for t in tmdb_ids)
+        return replace(plan, unasked=unasked)
     if plan.reason != LEFT_SHARED:
         return plan
     same = [p for p in plans if p.collection_id == plan.collection_id and p.setid != setid]

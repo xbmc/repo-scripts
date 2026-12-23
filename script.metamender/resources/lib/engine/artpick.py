@@ -9,20 +9,21 @@ Logging:
 from __future__ import annotations
 
 import urllib.parse
-from typing import Any, Callable, NamedTuple, Optional
+from typing import Any, Callable, NamedTuple, Optional, Union
 
 from resources.lib.engine.art import (
     ENGLISH_SOURCE_SUFFIX,
     WEB_FANART,
     WEB_TMDB,
     Poster,
+    PosterPick,
     art_gate,
     classify,
     is_placeholder_art,
     pick_art,
     season_tie_break,
 )
-from resources.lib.engine.chain import TRANSIENT
+from resources.lib.engine.chain import TRANSIENT, Transient
 from resources.lib.engine.protect import fingerprint, may_write
 from resources.lib.engine.scanctx import kodi_form
 from resources.lib.providers.languages import tmdb_language
@@ -138,7 +139,11 @@ def tmdb_candidates(field: str, tmdb_record: Any) -> list[Poster]:
     return ((tmdb_record or {}).get(images) or []) if images else []
 
 
-def choose_art(slot: SlotInputs, tmdb_record: Any, fanart: Callable[[], Any]) -> Any:
+def choose_art(
+    slot: SlotInputs,
+    tmdb_record: Optional[Union[dict[str, Any], Transient]],
+    fanart: Callable[[], Any],
+) -> Optional[Union[PosterPick, Transient]]:
     """The scan's pick for one art slot (art.PosterPick), None when there is
     no candidate, or TRANSIENT when TMDB or fanart.tv did not answer and the
     pick could change once it does.

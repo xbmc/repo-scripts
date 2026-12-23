@@ -16,7 +16,7 @@ Logging:
 from __future__ import annotations
 
 import re
-from typing import List, Tuple
+from typing import Dict, List, Optional, Tuple
 from urllib.parse import unquote
 
 import xbmcvfs
@@ -222,7 +222,10 @@ def _within(folder: str, root: str) -> bool:
     return f == r or (f.startswith(r) and f[len(r):len(r) + 1] in ("/", "\\"))
 
 
-def media_gone(file_path: str, root: str = "") -> bool:
+def media_gone(
+    file_path: str, root: str = "",
+    verdicts: Optional[Dict[Tuple[str, str], bool]] = None,
+) -> bool:
     """The media (or show folder) is missing while a folder above it is
     readable and holds other entries.
 
@@ -236,12 +239,34 @@ def media_gone(file_path: str, root: str = "") -> bool:
     removed while the folder holding it (/Volumes, /media/<user>, /storage)
     still lists other drives. Any VFS error answers False, so the caller
     keeps treating the item as unreachable.
+
+    ``verdicts`` (one scan's, keyed on the media's folder and ``root``)
+    keeps the folder part of the answer, a VFS error's False included, so
+    the other items of a deleted folder or a dropped share do not climb and
+    list it again. The media's own existence is asked every time: it is
+    what differs between items of one folder.
     """
     try:
         media = _first_media_path(file_path) if file_path else ""
         if not media or _exists(media):
             return False
-        folder = _split(media)[0]
+    except Exception:
+        log.exception("Could not check for a gone folder", event="nfo.gone_check_failed",
+                      path=file_path)
+        return False
+    start = _split(media)[0]
+    if verdicts is None:
+        return _folder_lists_others(start, root, file_path)
+    key = (start, root)
+    if key not in verdicts:
+        verdicts[key] = _folder_lists_others(start, root, file_path)
+    return verdicts[key]
+
+
+def _folder_lists_others(folder: str, root: str, file_path: str) -> bool:
+    """media_gone's climb from the missing media's folder ``folder``: the
+    first existing folder within the bounds lists entries."""
+    try:
         if not folder:
             return False
         for level in range(_GONE_MAX_LEVELS):

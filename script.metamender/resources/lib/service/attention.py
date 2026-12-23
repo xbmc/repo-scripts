@@ -18,7 +18,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from resources.lib.utils import display_path, get_logger
+from resources.lib.utils import display_label, display_path, get_logger
 
 log = get_logger('attention')
 
@@ -101,6 +101,12 @@ class Attention:
             offline = {str(k): float(v) for k, v in data.get("offline", {}).items()}
         except (ValueError, TypeError, AttributeError):
             return record
+        # A new-library notice saved by an earlier version can name a share
+        # root with its credentials.
+        for stored in (open_, shown):
+            if NEW_LIBRARY in stored:
+                stored[NEW_LIBRARY] = ", ".join(
+                    display_label(f) for f in _folders(stored[NEW_LIBRARY]))
         record._open, record._shown = open_, shown
         record._streak_count, record._streak_first = count, first
         record._offline = offline

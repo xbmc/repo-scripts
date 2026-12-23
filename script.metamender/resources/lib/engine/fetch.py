@@ -12,7 +12,6 @@ from typing import Any
 from resources.lib.constants import (
     PROVIDER_CIRCUIT_BREAKER_THRESHOLD,
 )
-from resources.lib.data.setfolder import folder_for
 from resources.lib.engine.art import drop_show_copies
 from resources.lib.engine.chain import TRANSIENT
 from resources.lib.engine.ids import (
@@ -360,12 +359,15 @@ def _fetch_set(
     language and its images, from one request.
 
     The record's "title" is the name pick_set_name chooses (library
-    language, fallback, English; "title_from_fallback" when not the first)
-    and "plot" the library language's; the set pass's fallback plot step
-    reads "plots" rather than asking again. Every name TMDB knows is kept
-    as a known name of the collection, so a set Kodi makes under one of
-    them later is recognised as a duplicate. A disabled or failing TMDB
-    makes the record TRANSIENT."""
+    language, fallback, English), swapped for the name of a set
+    information folder when one exists; "title_from_fallback" is true
+    whenever the final name is not the library language's own name. The
+    flag only feeds from_fallback (monthly rechecks, the Details "From"
+    line). The "plot" is the library language's; the set pass's fallback
+    plot step reads "plots" rather than asking again. Every name TMDB
+    knows is kept as a known name of the collection, so a set Kodi makes
+    under one of them later is recognised as a duplicate. A disabled or
+    failing TMDB makes the record TRANSIENT."""
     collection_id = ids.tmdb or ""
     data: Any = None
     if ctx.breaker.is_disabled("tmdb"):
@@ -384,11 +386,14 @@ def _fetch_set(
             names = answer.get("names") or {}
             plots = answer.get("plots") or {}
             name, from_fallback = pick_set_name(names, language, fallback_lang or None)
-            if name and ctx.set_folder:
+            if name and ctx.set_folders.root:
                 # Kodi's set art picker and Export library look for the
                 # set's folder by its name, so a name that has one wins.
                 others = [n for n in dict.fromkeys(names.values()) if n and n != name]
-                name = folder_for(ctx.set_folder, [name] + others) or name
+                folder_name = ctx.set_folders.first([name] + others) or name
+                if folder_name != name:
+                    name = folder_name
+                    from_fallback = name != collection_text(names, language)
             data = {
                 "title": name,
                 "title_from_fallback": from_fallback,

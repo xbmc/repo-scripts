@@ -74,8 +74,13 @@ Logging:
         - scan.language_unmapped (WARNING): A folder or fallback language code
           has no TheTVDB language, so TVDB is not asked for it; once per code
           per scan
-        - scan.rekey_failed (WARNING): A show's title was written, but its
-          episode rows could not be re-keyed to it
+        - scan.episode_no_show (DEBUG): An episode skipped because Kodi did
+          not list its show, so it has no show key and no identity
+        - scan.holder_show_failed (DEBUG): The show of an episode a tracker
+          row records could not be read; the item is left unchecked
+        - scan.decorate_failed (WARNING): Kodi's newest episode dates could
+          not be read; the pass's shows count their age from their first
+          air date
 """
 from __future__ import annotations
 
@@ -102,7 +107,13 @@ from resources.lib.constants import (
 )
 from resources.lib.data import kodi
 from resources.lib.data.identity import compute_identity
-from resources.lib.data.kodi import ITEM_FAILED, ITEM_FOUND, get_item_by_id, lookup_item
+from resources.lib.data.kodi import (
+    ITEM_FAILED,
+    ITEM_FOUND,
+    ITEM_GONE,
+    get_item_by_id,
+    lookup_item,
+)
 from resources.lib.data.libraries import (
     TITLE_LANGUAGE,
     TITLE_ORIGINAL,
@@ -111,10 +122,10 @@ from resources.lib.data.libraries import (
     scan_settings,
 )
 from resources.lib.data.localart import EXISTS, MISSING, local_art_state
-from resources.lib.data.media_types import SEASON, SET, MediaType
-from resources.lib.data.nfo import NFO, UNREACHABLE, media_gone, nfo_state
+from resources.lib.data.media_types import EPISODE, SEASON, SET, TVSHOW, MediaType
+from resources.lib.data.nfo import NFO, UNREACHABLE, _split, media_gone, nfo_state
 from resources.lib.data.presets import load_preset
-from resources.lib.data.setfolder import folder_for
+from resources.lib.data.setfolder import SetFolders
 from resources.lib.data.sources import kodi_ui_language
 from resources.lib.data.tracker import (
     REASON_CHANGED_OUTSIDE,
@@ -193,6 +204,8 @@ from resources.lib.engine.maturity import (
     FETCH_NOW,
     FINAL,
     apply_fallback_recheck,
+    apply_running_show,
+    apply_settle_capture,
     compute_next_due,
     decide_certification,
     decide_field,
@@ -218,6 +231,13 @@ from resources.lib.engine.scanctx import (
     kodi_form,
 )
 from resources.lib.engine.sets import prepare_sets, set_nfo_state
+from resources.lib.engine.showkeys import (
+    ShowContext,
+    context_for,
+    load_show_contexts,
+    tmdb_by_show,
+    tvdb_by_show,
+)
 from resources.lib.engine.text import (
     _resolve_ratings,
     _text_chain,
@@ -225,6 +245,7 @@ from resources.lib.engine.text import (
 )
 from resources.lib.providers.languages import tmdb_language
 from resources.lib.utils import (
+    KodiQueryError,
     get_logger,
     is_empty,
 )
@@ -355,15 +376,46 @@ def _make_stats() -> dict[str, Any]:
     }
 
 
+def _full_date(value: Any) -> bool:
+    try:
+        date.fromisoformat(str(value or ""))
+    except ValueError:
+        return False
+    return True
+
+
+def age_date(item: dict[str, Any], media_type: MediaType) -> str:
+    """The date a field's age counts from: a show's newest episode date
+    (``age_date``) when it has a full one, else the item's own release date.
+    ``premiered`` itself is never replaced: it is a field metamender
+    compares and writes."""
+    newest = item.get("age_date")
+    if _full_date(newest):
+        return str(newest)
+    return str(item.get(media_type.date_field) or "")
+
+
+def running_show(
+    item: dict[str, Any], media_type: MediaType, age: int | None, threshold: int
+) -> bool:
+    """A show still airing, young by its newest episode (``age`` from
+    content_age_days): a field it was left without a next sample date is
+    due again (maturity.apply_running_show)."""
+    return (media_type is TVSHOW and _full_date(item.get("age_date"))
+            and age is not None and age < threshold)
+
+
 def content_age_days(
     item: dict[str, Any], media_type: MediaType, today: str
 ) -> int | None:
-    """Age of the content in days from its release date, or None if unknown.
+    """Age of the content in days from age_date(), or None if unknown.
 
-    Uses the release date (premiered/firstaired), never dateadded. Returns None
-    when the date is missing or not a full ISO date.
+    Uses a release date (premiered/firstaired, a show's newest episode),
+    never dateadded. Returns None
+    when the date is missing or not a full ISO date; a future date gives a
+    negative age.
     """
-    raw = item.get(media_type.date_field, "")
+    raw = age_date(item, media_type)
     if not raw or len(raw) < 10:
         return None
     try:
@@ -469,7 +521,7 @@ def _plan_writes(
     fs_map: dict[str, dict[str, Any]],
     identity: str,
     fill_only: frozenset[str] = frozenset(),
-    art_fps: dict[str, str] | None = None,
+    written_fps: dict[str, str] | None = None,
     missing: frozenset[str] = frozenset(),
 ) -> tuple[dict[str, Any], set[str]]:
     """Split extracted values into (fields to write, fields Kodi already holds).
@@ -478,10 +530,10 @@ def _plan_writes(
     a differing value overwrites the current one, an identical value is never
     rewritten. On an NFO-managed item, and for a field in ``fill_only``,
     may_write decides with the field's stored provenance; a field it forbids
-    is in neither result, so it gets no write and no source. ``art_fps``
-    holds field_keep's written_fp of the art fields, which outlives Reset
-    tracker: _gate_art and _drop_protected_art already let such a field
-    through as MetaMender's own, so it must be writable here too. An art
+    is in neither result, so it gets no write and no source. ``written_fps``
+    holds field_keep's written_fp of every non-rating field that has one,
+    which outlives Reset tracker: a field whose current value still matches
+    it is MetaMender's own, so it stays writable on an NFO item. An art
     field in ``missing`` holds a local file that no longer exists, which
     may_write takes as blank.
     """
@@ -493,7 +545,7 @@ def _plan_writes(
             held.add(f)
             continue
         protected = nfo_managed or f in fill_only
-        written = (art_fps or {}).get(f) or fs_map.get(f, {}).get("written_value")
+        written = (written_fps or {}).get(f) or fs_map.get(f, {}).get("written_value")
         if not may_write(protected, "" if f in missing else current, written):
             log.debug(
                 "Field protected, value left as it is",
@@ -783,7 +835,8 @@ def _gate_art(
     fs_map: dict[str, dict[str, Any]],
     decisions: dict[str, str],
     missing: set[str],
-    set_folder: str = "",
+    keep: dict[str, dict[str, Any]],
+    set_folders: SetFolders,
 ) -> None:
     """Take the art fields MetaMender may not touch out of ``decisions``
     (artpick.slot_verdict) before anything is fetched, and record why. A field in
@@ -803,9 +856,8 @@ def _gate_art(
     name = media_type == SET.name and decisions.get("title", FINAL) != FINAL
     if not gated and not name:
         return
-    keep = tracker.get_keep(media_type, identity)
     if name:
-        _gate_set_name(tracker, identity, item, fs_map, decisions, keep, set_folder)
+        _gate_set_name(tracker, identity, item, fs_map, decisions, keep, set_folders)
     for f in gated:
         current = kodi_form(item.get(f) or "")
         current_fp = fingerprint(current)
@@ -836,7 +888,7 @@ def _gate_set_name(
     fs_map: dict[str, dict[str, Any]],
     decisions: dict[str, str],
     keep: dict[str, dict[str, Any]],
-    set_folder: str = "",
+    set_folders: SetFolders,
 ) -> None:
     """_gate_art's rule for a movie set's name: a name changed outside
     MetaMender since its first look is the user's, locked for good. A name
@@ -850,7 +902,7 @@ def _gate_set_name(
         tracker.add_set_names(identity, [current])
     written_fp = written_fp_for(keep.get("title") or {}, fs_map.get("title") or {})
     if name_gate(current_fp, first_fp, written_fp) is None:
-        if current and folder_for(set_folder, [current]) == current:
+        if current and set_folders.first([current]) == current:
             del decisions["title"]
             _art_reason(tracker, SET.name, identity, "title", fs_map, REASON_SET_FOLDER)
             log.debug("Set name left as it is", event="scan.art_gated",
@@ -877,12 +929,10 @@ def _rebaseline_art(
 
 
 def _readd_due(
-    tracker: TrackerDB,
-    media_type: str,
-    identity: str,
     item: dict[str, Any],
     fs_map: dict[str, dict[str, Any]],
     decisions: dict[str, str],
+    keep: dict[str, dict[str, Any]],
 ) -> set[str]:
     """The fields of a re-added item whose value MetaMender wrote and Kodi
     no longer holds: its scraper put its own value there. MetaMender's own
@@ -893,18 +943,20 @@ def _readd_due(
     wrote, and one already due (its schedule, changed settings), is left to
     its own decision. ``decisions`` holds only fields the user did not
     lock."""
-    keep = tracker.get_keep(media_type, identity)
     ratings = item.get("ratings") or {}
-    ratings_differ = any(
-        (slot_fingerprint(ratings[slot]) if isinstance(ratings.get(slot), dict) else None)
-        != fp for slot, fp in _owned_slots(fs_map, ratings).items()
-    )
+    ratings_differ: bool | None = None
     due: set[str] = set()
     for f, decision in decisions.items():
         if decision == FETCH_NOW:
             continue
         fs = fs_map.get(f) or {}
         if f in RATING_FIELDS:
+            if ratings_differ is None:
+                ratings_differ = any(
+                    (slot_fingerprint(ratings[slot]) if isinstance(ratings.get(slot), dict)
+                     else None) != fp
+                    for slot, fp in _owned_slots(fs_map, ratings).items()
+                )
             differs = ratings_differ and bool(_parse_slots(fs.get("written_value")))
         else:
             written = written_fp_for(keep.get(f) or {}, fs)
@@ -925,6 +977,7 @@ def _drop_protected_art(
     protected: frozenset[str],
     reason: str,
     missing: set[str],
+    keep: dict[str, dict[str, Any]],
 ) -> None:
     """Take out the ``protected`` art fields (all of them on an NFO item,
     the fill-only ones in a folder without a language) that _plan_writes
@@ -935,7 +988,6 @@ def _drop_protected_art(
     longer exists (``missing``) counts as empty."""
     fields = [f for f in sorted(ART_FIELDS & protected & decisions.keys())
               if decisions[f] != FINAL]
-    keep = tracker.get_keep(media_type, identity) if fields else {}
     for f in fields:
         current = kodi_form(item.get(f) or "")
         written_fp = written_fp_for(keep.get(f) or {}, fs_map.get(f) or {})
@@ -954,6 +1006,7 @@ def _keep_originals(
     fields_to_write: dict[str, Any],
     fs_map: dict[str, dict[str, Any]],
     missing: set[str],
+    keep: dict[str, dict[str, Any]],
 ) -> None:
     """Keep the value each written field held before this scan replaced it,
     unless that value was metamender's own (its fingerprint is the one
@@ -967,7 +1020,6 @@ def _keep_originals(
     writes a local path, so a matching fingerprint is only the record of an
     earlier refill that found nothing."""
     fields = sorted(written - RATING_FIELDS)
-    keep = tracker.get_keep(media_type, identity) if fields else {}
     for f in fields:
         current = kodi_form(item.get(f))
         ours = written_fp_for(keep.get(f) or {}, fs_map.get(f) or {})
@@ -998,14 +1050,18 @@ def _check_local_art(
     fields: list[str],
     check_now: bool,
     today: str,
+    missing_folders: set[str],
 ) -> tuple[set[str], set[str]]:
     """Check the local art files of ``fields`` (the ticked, unlocked ones)
     and return (missing, unreachable).
 
     A file found to exist is checked again LOCAL_ART_RECHECK_DAYS later under
-    the same path; ``check_now`` (Update now, a manual scan) ignores that.
-    Missing and unreachable answers are not remembered, so they are asked
-    again next scan. Web links are never checked. None of this touches a
+    the same path; ``check_now`` (Update now, a manual scan) ignores that,
+    as does a file in one of ``missing_folders`` (the pass's folders in
+    which a file was found missing, added to here): files deleted in bulk
+    are all seen in one scan instead of over a week. Missing and
+    unreachable answers are not remembered, so they are asked again next
+    scan. Web links are never checked. None of this touches a
     field's clock: a file on disk is not a provider answer.
 
     A set has no video of its own (its ``file`` only stands for its library),
@@ -1020,7 +1076,8 @@ def _check_local_art(
         if classify(path) != LOCAL:
             continue
         path_fp = fingerprint(current)
-        if not check_now and _checked_recently(
+        folder = _split(path)[0]
+        if not check_now and folder not in missing_folders and _checked_recently(
                 tracker.get_art_check(media_type, identity, f), path_fp, today):
             continue
         state = local_art_state(path, media_path)
@@ -1030,6 +1087,7 @@ def _check_local_art(
             tracker.set_art_check(media_type, identity, f, path_fp, today)
         elif state == MISSING:
             missing.add(f)
+            missing_folders.add(folder)
         else:
             unreachable.add(f)
     return missing, unreachable
@@ -1173,6 +1231,7 @@ def _resolve_cert(
     primary: _Primary,
     ids: _Ids,
     fs: dict[str, Any],
+    keep_entry: dict[str, Any],
     media_type: str,
     due: bool,
     recheck: bool,
@@ -1190,7 +1249,7 @@ def _resolve_cert(
     """
     preset = cfg.preset
     current = str(item.get("mpaa") or "")
-    written = fs.get("written_value")
+    written = written_fp_for(keep_entry, fs)
     ours = written is not None and fingerprint(kodi_form(current)) == written
     placeholder = ours and fs.get("source") == "fallback"
     # A derived rating metamender wrote is in the configured system too, but
@@ -1319,10 +1378,120 @@ def _twin_entries(
     return {key: ids for key, ids in by_key.items() if len(ids) > 1}
 
 
+def _shared_identities(items: list[dict[str, Any]], media_type: MediaType) -> frozenset[str]:
+    """The identities that listed entries with more than one distinct file
+    compute: such an identity is a genuine duplicate, whose ``|<file>`` rows
+    stay duplicates (TrackerDB.adopt_episode_key's ``sole``)."""
+    files: dict[str, set[str]] = {}
+    for item in items:
+        identity = compute_identity(item, media_type)
+        if identity:
+            files.setdefault(identity, set()).add(str(item.get("file") or ""))
+    return frozenset(identity for identity, paths in files.items() if len(paths) > 1)
+
+
+@dataclass(frozen=True)
+class _EpisodeKeys:
+    """What a pass's listing tells the episode-key rename. ``listed`` is the
+    Kodi ids of a full pass's listing, None on a targeted or library-event
+    pass, which sees only some entries; ``shared`` is _shared_identities of
+    a full pass."""
+
+    listed: frozenset[int] | None = None
+    shared: frozenset[str] = frozenset()
+
+    def sole(self, identity: str) -> bool:
+        """Whether no other listed entry with another file computes
+        ``identity``; only a full pass can tell."""
+        return self.listed is not None and identity not in self.shared
+
+
+def _old_episode_keys(item: dict[str, Any], show_contexts: dict[int, ShowContext]) -> list[str]:
+    """Plain keys the episode had before its show key: ``"<showtitle> SxxEyy"``,
+    and the same numbers under the show's TheTVDB key when its key is TMDB's
+    (a show that gained a TMDB id)."""
+    numbers = "S{:02d}E{:02d}".format(int(item.get("season", 0) or 0),
+                                      int(item.get("episode", 0) or 0))
+    keys = []
+    showtitle = str(item.get("showtitle") or "")
+    if showtitle:
+        keys.append("{} {}".format(showtitle, numbers))
+    context = show_contexts.get(int(item.get("tvshowid") or -1))
+    if context is not None and context.show_key.startswith("tmdb:") and context.tvdb:
+        keys.append("tvdb:{}/{}".format(context.tvdb, numbers))
+    return keys
+
+
+def _adopt_replaced_file(
+    tracker: TrackerDB, item: dict[str, Any], identity: str, kodi_id: Any,
+    show_contexts: dict[int, ShowContext],
+    cache: dict[int, tuple[str, dict[str, Any] | None]], episode_keys: _EpisodeKeys,
+) -> bool:
+    """Move the old plain row of an episode whose file was replaced before
+    its first scan under its show key to ``identity``. With a new Kodi id the
+    row's id must be known to be gone (absent from a full pass's listing, or
+    answered gone by Kodi), and the scan then hands the row on as a re-add.
+    A row under this item's own Kodi id is the same entry, whose file Kodi
+    changed in place: a reused id would carry another show's key, which
+    _old_episode_keys never produces. Returns True when Kodi did not answer,
+    so the item is left unchecked."""
+    orphan = tracker.episode_key_orphan(_old_episode_keys(item, show_contexts))
+    if orphan is None:
+        return False
+    old_identity, old_kodi_id = orphan
+    if old_kodi_id is not None and old_kodi_id != kodi_id:
+        if episode_keys.listed is not None:
+            if old_kodi_id in episode_keys.listed:
+                return False
+            # Absent from the full listing: the re-add check below needs
+            # no call to know it.
+            cache.setdefault(old_kodi_id, (ITEM_GONE, None))
+        else:
+            status, _other = _cached_lookup(tracker, EPISODE, old_kodi_id, show_contexts, cache)
+            if status == ITEM_FAILED:
+                return True
+            if status != ITEM_GONE:
+                return False
+    tracker.adopt_episode_key(identity, kodi_id, str(item.get("file") or ""),
+                              old_identity=old_identity)
+    return False
+
+
+class _NewestEpisodes:
+    """Each show's newest episode date in Kodi for a TVSHOW pass, read when
+    the first show needs it: one listing of every show's on a listed pass,
+    one query per show on a targeted one. A failed read is logged once and
+    not retried in the pass; the shows then have no date."""
+
+    def __init__(self, whole_library: bool) -> None:
+        self._whole_library = whole_library
+        self._dates: dict[int, str] = {}
+        self._asked: set[int | None] = set()
+        self._failed = False
+
+    def date_for(self, tvshowid: int) -> str | None:
+        """The show's newest episode date, None when it has none or Kodi
+        could not answer."""
+        key = None if self._whole_library else tvshowid
+        if not self._failed and key not in self._asked:
+            self._asked.add(key)
+            try:
+                self._dates.update(kodi.newest_episode_dates(key))
+            except KodiQueryError:
+                # kodi logged the failed query; the pass goes on.
+                self._failed = True
+                log.warning(
+                    "Newest episode dates unavailable, shows age from their first air date",
+                    event="scan.decorate_failed", tvshowid=key,
+                )
+        return self._dates.get(tvshowid)
+
+
 def _resolve_identity(
     tracker: TrackerDB, media_type: MediaType, item: dict[str, Any], kodi_id: Any,
-    show_id_map: dict[int, str], cache: dict[int, tuple[str, dict[str, Any] | None]],
+    show_contexts: dict[int, ShowContext], cache: dict[int, tuple[str, dict[str, Any] | None]],
     twins: dict[tuple[str, str], list[int]] | None = None,
+    episode_keys: _EpisodeKeys | None = None,
 ) -> Resolved:
     """The tracker row for this Kodi item: its ``<identity>|<file>`` row when
     it has one, else compute_identity's.
@@ -1347,23 +1516,39 @@ def _resolve_identity(
     - The query failed: nothing is known, so the answer is ``unchecked``
       and the scan leaves the item and the row alone until it can tell.
 
+    An episode's row first moves to its key under the show key when it is
+    still under an older one (TrackerDB.adopt_episode_key, with
+    ``episode_keys`` telling a full pass's listing), the own ``|<file>``
+    key before the plain one.
+
     Answers are kept in ``cache`` by Kodi id for the scan, so a holder many
-    items point at is asked about once. Kodi gives a season no ids, so the
-    holder season gets its show's TMDB id from ``show_id_map``, as the
-    listing did for this one; it has no file either, so a season holder is
-    never taken for a second entry of the same file.
+    items point at is asked about once. Kodi gives a season or an episode
+    no show ids, so the holder gets them from its show's context in
+    ``show_contexts``, as the listing did for this item; a season holder has
+    no file either, so it is never taken for a second entry of the same file.
     """
     identity = compute_identity(item, media_type)
     file_path = item.get("file", "")
     own = "{}|{}".format(identity, file_path)
+    keys = episode_keys or _EpisodeKeys()
+    if media_type is EPISODE:
+        sole = keys.sole(identity)
+        tracker.adopt_episode_key(own, kodi_id, file_path, sole)
+        tracker.adopt_episode_key(identity, kodi_id, file_path, sole)
     row_identity = own
     row = tracker.get_item(media_type.name, own)
     if row is None:
-        # An id written back to Kodi (_enrich_imdb_id) changes the identity
-        # the item computes; keep its tracker row under the new one.
-        tracker.adopt_identity(media_type.name, identity, kodi_id)
+        if media_type is not EPISODE:
+            # An id written back to Kodi (_enrich_imdb_id) changes the
+            # identity the item computes; keep its tracker row under the new one.
+            tracker.adopt_identity(media_type.name, identity, kodi_id)
         row_identity = identity
         row = tracker.get_item(media_type.name, identity)
+        if row is None and media_type is EPISODE:
+            if _adopt_replaced_file(tracker, item, identity, kodi_id,
+                                    show_contexts, cache, keys):
+                return Resolved(identity, unchecked=True)
+            row = tracker.get_item(media_type.name, identity)
     recorded = row.get("kodi_id") if row else None
     if recorded is None or recorded == kodi_id:
         return Resolved(row_identity)
@@ -1371,7 +1556,7 @@ def _resolve_identity(
     if recorded in listed_twins:
         return Resolved(row_identity, duplicate_of=recorded)
 
-    status, other = _cached_lookup(media_type, recorded, show_id_map, cache)
+    status, other = _cached_lookup(tracker, media_type, recorded, show_contexts, cache)
     if status == ITEM_FAILED:
         return Resolved(row_identity, unchecked=True)
     other_identity = compute_identity(other, media_type) if other else ""
@@ -1406,27 +1591,57 @@ def _lowest_twin(resolved: Resolved, kodi_id: Any, listed_twins: list[int]) -> R
 
 
 def _cached_lookup(
-    media_type: MediaType, kodi_id: int, show_id_map: dict[int, str],
+    tracker: TrackerDB, media_type: MediaType, kodi_id: int,
+    show_contexts: dict[int, ShowContext],
     cache: dict[int, tuple[str, dict[str, Any] | None]],
 ) -> tuple[str, dict[str, Any] | None]:
-    """lookup_item's answer for ``kodi_id``, asked once per scan."""
+    """lookup_item's answer for ``kodi_id``, asked once per scan. A holder
+    season or episode gets its show's TMDB id or key from its own show's
+    context, loaded into ``show_contexts`` when the pass does not hold it
+    (another Kodi show with the same best id must compare equal); when that
+    show cannot be read, the answer is ITEM_FAILED, as for a failed lookup."""
     if kodi_id not in cache:
         status, other = lookup_item(media_type, kodi_id)
-        if other is not None and media_type is SEASON:
-            other["show_tmdb_id"] = show_id_map.get(int(other.get("tvshowid", -1)))
+        if other is not None and media_type in (SEASON, EPISODE):
+            try:
+                context = context_for(tracker, show_contexts, int(other.get("tvshowid") or -1))
+            except KodiQueryError:
+                log.debug("Holder's show could not be read",
+                          event="scan.holder_show_failed", kodi_id=kodi_id,
+                          media_type=media_type.name, tvshowid=other.get("tvshowid"))
+                context = None
+            if context is None:
+                status, other = ITEM_FAILED, None
+            elif media_type is SEASON:
+                other["show_tmdb_id"] = context.tmdb or None
+            else:
+                other["show_key"] = context.show_key
         cache[kodi_id] = (status, other)
     return cache[kodi_id]
 
 
-def _stamp_excluded(tracker: TrackerDB, media_type: MediaType, item: dict[str, Any]) -> None:
+def _stamp_excluded(
+    tracker: TrackerDB, media_type: MediaType, item: dict[str, Any],
+    episode_keys: _EpisodeKeys | None = None,
+) -> None:
     """Stamp today's last_seen on the row of an item in an excluded library
     without resolving its identity: its ``<identity>|<file>`` row when it has
-    one, else the identity it computes. A season of a show without a TMDB id
-    has no identity and no row."""
+    one, else the identity it computes. A season of a show without a TMDB id,
+    or an episode of a show without a context, has no identity and no row.
+    An episode's row first moves to its key under the show key, as in
+    _resolve_identity (``episode_keys`` likewise), so orphan pruning does not take
+    the row stamped under an older key; Kodi is not asked, so the
+    replaced-file fallback is not tried."""
     identity = compute_identity(item, media_type)
     if not identity:
         return
-    own = "{}|{}".format(identity, item.get("file", ""))
+    file_path = item.get("file", "")
+    own = "{}|{}".format(identity, file_path)
+    if media_type is EPISODE:
+        sole = (episode_keys or _EpisodeKeys()).sole(identity)
+        kodi_id = item.get(media_type.kodi_id_field)
+        tracker.adopt_episode_key(own, kodi_id, file_path, sole)
+        tracker.adopt_episode_key(identity, kodi_id, file_path, sole)
     if tracker.get_item(media_type.name, own) is not None:
         identity = own
     tracker.update_last_seen(media_type.name, identity, date.today().isoformat())
@@ -1461,12 +1676,11 @@ def manages_art(media_type: MediaType, libraries: LibraryConfig) -> bool:
 
 
 def _season_items(
-    tracker: TrackerDB, show_id_map: dict[int, str], new_only: bool,
-    libraries: LibraryConfig, stats: dict[str, Any],
+    ctx: _ScanCtx, new_only: bool, libraries: LibraryConfig, stats: dict[str, Any],
 ) -> list[dict[str, Any]]:
     """The library's seasons with their show's folder and ids
-    (kodi.get_seasons_for_scan); with ``new_only`` those whose Kodi id the
-    tracker does not know yet.
+    (kodi.get_seasons_for_scan, with the pass's show maps); with
+    ``new_only`` those whose Kodi id the tracker does not know yet.
 
     With ``new_only`` a season whose show folder is in a library or
     subfolder that is not included is counted as excluded in ``stats`` and
@@ -1474,10 +1688,10 @@ def _season_items(
     tracker row, so every library-event scan lists it as new again, and
     the item loop would stamp its last_seen one write at a time. The next
     full scan stamps it."""
-    items = kodi.get_seasons_for_scan(show_id_map, show_tvdb_map=tracker.get_show_tvdb_map())
+    items = kodi.get_seasons_for_scan(ctx.show_id_map, show_tvdb_map=ctx.show_tvdb_map)
     if not new_only:
         return items
-    known = tracker.known_kodi_ids(SEASON.name)
+    known = ctx.tracker.known_kodi_ids(SEASON.name)
     fresh: list[dict[str, Any]] = []
     excluded = 0
     for item in items:
@@ -1648,7 +1862,6 @@ def run_scan(
     tmdb_api_key: str,
     settings: dict[str, Any],
     monitor: Any = None,
-    show_id_map: dict[int, str] | None = None,
     items: list[dict[str, Any]] | None = None,
     breaker: CircuitBreaker | None = None,
     reset: bool = False,
@@ -1689,12 +1902,15 @@ def run_scan(
             file now instead of weekly; Update now always does).
         monitor: xbmc.Monitor instance (has abortRequested()), or
             None for tests.
-        show_id_map: Dict mapping a show's Kodi id to its show-level TMDB ID.
-            Required for season and episode scans so their TMDB calls use the
-            show ID. The show TVDB ids come from the tracker.
         items: Pre-built list of Kodi items to process. When provided,
             skips the Kodi library query. Useful for targeted scans
-            (single item, folder, season) and testing.
+            (single item, folder, season) and testing. A season or episode
+            pass reads its shows' contexts (engine/showkeys.py: an episode's
+            show key, the show ids its fetches use) for every show Kodi
+            lists, or only for the shows of these items; a TVSHOW pass reads
+            the shows' newest episode dates (``age_date``) the same way.
+            A failed read of the contexts raises KodiQueryError before any
+            item is processed, as a failed listing does.
         breaker: Shared CircuitBreaker for this scan cycle. The daemon
             creates one per cycle and passes the same instance into each
             media-type pass so a provider that fails repeatedly stays
@@ -1741,40 +1957,6 @@ def run_scan(
     ui_language = str(settings.get("ui_language") or kodi_ui_language())
     # One gate for every library: its request cap and memo are per cycle.
     gate = cert_gate or SiteGate(frozenset(settings.get("cert_sites") or ()), breaker, monitor)
-    shared = _ScanCtx(
-        media_type=media_type,
-        tracker=tracker,
-        breaker=breaker,
-        pacer=_Pacer(settings.get("rate_limit", 0.25)),
-        tmdb_api_key=tmdb_api_key,
-        enabled_fields=frozenset(),
-        show_id_map=show_id_map or {},
-        show_tvdb_map=(
-            tracker.get_show_tvdb_map() if media_type.name == "episode" else {}
-        ),
-        checked_shows=(
-            tracker.get_checked_show_ids()
-            if media_type.name == "episode" else frozenset()
-        ),
-        season_cache={},
-        tvdb_cache={},
-        logged_once=set(),
-        counts={"unknown_ids_accepted": 0, "episodes_found_by_tvdb": 0},
-        schedule=schedule,
-        rating_pref=FOLLOW_SCRAPER,
-        text_order=TEXT_FOLLOW_SCRAPER,
-        fallback_order=FALLBACK_TVDB_FIRST,
-        imdb_ready=bool(settings.get("imdb_ready", False)),
-        reset=reset,
-        tracked_shows=(
-            tracker.get_tracked_show_ids()
-            if media_type.name == "episode" else frozenset()
-        ),
-        fanart_client_key=str(settings.get("fanart_client_key") or ""),
-        fanart_cache={} if fanart_cache is None else fanart_cache,
-        show_cache={} if show_cache is None else show_cache,
-        set_folder=kodi.movie_set_folder() if media_type is SET else "",
-    )
     # Built on a library's first item, so a library the pass never meets
     # costs nothing (and logs no certification error).
     passes: dict[str, _LibraryPass] = {}
@@ -1800,8 +1982,57 @@ def run_scan(
         stats["aborted"] = True
         return stats
 
+    # One merge of Kodi's show listing and the tracker's recorded ids gives
+    # an episode its show key and the season and episode fetches their show
+    # ids. Without it keys would not match the rows and fetches would have
+    # no show ids, so a failed read leaves run_scan (KodiQueryError) as a
+    # failed listing does, and the caller retries the pass.
+    show_contexts: dict[int, ShowContext] = {}
+    if media_type in (SEASON, EPISODE):
+        show_contexts = load_show_contexts(
+            tracker,
+            None if items is None
+            else [int(it["tvshowid"]) for it in items if it.get("tvshowid") is not None],
+        )
+    # Only a full pass sees every entry: what is missing from its listing is
+    # gone, and an identity no other file computes is not a duplicate.
+    full_pass = items is None and not new_only
+    listed_pass = items is None
+    shared = _ScanCtx(
+        media_type=media_type,
+        tracker=tracker,
+        breaker=breaker,
+        pacer=_Pacer(settings.get("rate_limit", 0.25)),
+        tmdb_api_key=tmdb_api_key,
+        enabled_fields=frozenset(),
+        show_id_map=tmdb_by_show(show_contexts),
+        show_tvdb_map=tvdb_by_show(show_contexts),
+        checked_shows=(
+            tracker.get_checked_show_ids()
+            if media_type.name == "episode" else frozenset()
+        ),
+        season_cache={},
+        tvdb_cache={},
+        logged_once=set(),
+        counts={"unknown_ids_accepted": 0, "episodes_found_by_tvdb": 0},
+        schedule=schedule,
+        rating_pref=FOLLOW_SCRAPER,
+        text_order=TEXT_FOLLOW_SCRAPER,
+        fallback_order=FALLBACK_TVDB_FIRST,
+        imdb_ready=bool(settings.get("imdb_ready", False)),
+        reset=reset,
+        tracked_shows=(
+            tracker.get_tracked_show_ids()
+            if media_type.name == "episode" else frozenset()
+        ),
+        fanart_client_key=str(settings.get("fanart_client_key") or ""),
+        fanart_cache={} if fanart_cache is None else fanart_cache,
+        show_cache={} if show_cache is None else show_cache,
+        set_folders=SetFolders(kodi.movie_set_folder() if media_type is SET else ""),
+        show_contexts=show_contexts,
+    )
     if items is None and media_type is SEASON:
-        items = _season_items(tracker, shared.show_id_map, new_only, libraries, stats)
+        items = _season_items(shared, new_only, libraries, stats)
     elif items is None and media_type is SET:
         items = prepare_sets(shared, libraries, new_only, only_set, stats,
                              _before_set_move(monitor, reset, stats),
@@ -1812,6 +2043,21 @@ def run_scan(
             _new_items(tracker, media_type, art, libraries, stats) if new_only
             else kodi.get_all_items(media_type, art=art)
         )
+    episode_keys = _EpisodeKeys()
+    if media_type is EPISODE:
+        for item in items:
+            context = show_contexts.get(int(item.get("tvshowid") or -1))
+            if context is None:
+                item.pop("show_key", None)
+            else:
+                item["show_key"] = context.show_key
+        if full_pass:
+            episode_keys = _EpisodeKeys(
+                frozenset(int(it[EPISODE.kodi_id_field]) for it in items
+                          if it.get(EPISODE.kodi_id_field) is not None),
+                _shared_identities(items, EPISODE),
+            )
+    newest_episodes = _NewestEpisodes(whole_library=listed_pass)
     needed = _pass_providers(media_type, libraries, items, reset)
     # Kodi's answers about the Kodi ids tracker rows record, for this pass.
     holder_answers: dict[int, tuple[str, dict[str, Any] | None]] = {}
@@ -1889,19 +2135,28 @@ def run_scan(
                 event="scan.skip", reason="excluded", title=title,
                 media_type=media_type.name, library=lib.path,
             )
-            _stamp_excluded(tracker, media_type, item)
+            _stamp_excluded(tracker, media_type, item, episode_keys)
             stats["skipped"] += 1
             stats["excluded"] += 1
             continue
 
         # A season is keyed on its show's TMDB id, so without one it has no
-        # identity; it is picked up once its show is resolved.
-        if media_type is SEASON and not compute_identity(item, media_type):
-            log.debug(
-                "Skipping season of a show without a TMDB id",
-                event="scan.season_no_show_id", title=title,
-                tvshowid=item.get("tvshowid"),
-            )
+        # identity; it is picked up once its show is resolved. An episode is
+        # keyed on its show's key, which a show Kodi did not list has not:
+        # a key from its showtitle would be read as another item's row.
+        if media_type in (SEASON, EPISODE) and not compute_identity(item, media_type):
+            if media_type is SEASON:
+                log.debug(
+                    "Skipping season of a show without a TMDB id",
+                    event="scan.season_no_show_id", title=title,
+                    tvshowid=item.get("tvshowid"),
+                )
+            else:
+                log.debug(
+                    "Skipping episode of a show without a context",
+                    event="scan.episode_no_show", title=title,
+                    tvshowid=item.get("tvshowid"),
+                )
             stats["skipped"] += 1
             continue
 
@@ -1912,7 +2167,7 @@ def run_scan(
         resolved = (
             Resolved(compute_identity(item, media_type)) if media_type is SET
             else _resolve_identity(tracker, media_type, item, kodi_id,
-                                   shared.show_id_map, holder_answers, twins)
+                                   show_contexts, holder_answers, twins, episode_keys)
         )
         # MetaMender does not merge or remove a second Kodi entry for a file:
         # that is the user's library. It is left alone and the row stays with
@@ -1938,6 +2193,9 @@ def run_scan(
             stats["transient"] += 1
             continue
         identity = resolved.identity
+        # Read once: nothing below writes a written_fp or an original before
+        # the helpers that compare against them have run.
+        keep = tracker.get_keep(media_type.name, identity)
         if media_type is SEASON and not item.get(media_type.date_field):
             # Kodi has no date on a season: its TMDB air date, once a fetch
             # found it, is kept as the row's premiered.
@@ -1975,6 +2233,13 @@ def run_scan(
             tracker.update_last_seen(media_type.name, identity, date.today().isoformat())
             stats["skipped"] += 1
             continue
+
+        if media_type is TVSHOW:
+            # The show's age counts from its newest episode in the library;
+            # without one, from its own first air date.
+            newest = newest_episodes.date_for(int(item.get("tvshowid") or -1))
+            if newest:
+                item["age_date"] = newest
 
         language, fill_only = folder_language_rules(folder_language, ui_language)
         if fill_only and "language_unconfigured" not in ctx.logged_once:
@@ -2026,6 +2291,7 @@ def run_scan(
         age = content_age_days(item, media_type, today)
         fs_map = tracker.get_field_status_map(media_type.name, identity)
         threshold = settings.get("stale_threshold_days", 365)
+        running = running_show(item, media_type, age, threshold)
 
         fields = item_fields(candidates, media_type, identity)
         # A locked field is the user's: never fetched, written or sampled,
@@ -2077,19 +2343,26 @@ def run_scan(
                     decisions[f] = FETCH_NOW
                     refills.add(f)
                 continue
-            base = decide_field(
-                age,
-                int(fs.get("fetch_count") or 0),
-                fs.get("next_retry"),
-                today,
-                threshold,
+            base = apply_settle_capture(
+                decide_field(
+                    age,
+                    int(fs.get("fetch_count") or 0),
+                    fs.get("next_retry"),
+                    today,
+                    threshold,
+                ),
+                age, fs.get("fetched_at"), today, threshold,
             )
-            decisions[f] = apply_fallback_recheck(
-                base,
-                bool(fs.get("from_fallback")),
-                int(fs.get("fallback_checks") or 0),
+            decisions[f] = apply_running_show(
+                apply_fallback_recheck(
+                    base,
+                    bool(fs.get("from_fallback")),
+                    int(fs.get("fallback_checks") or 0),
+                    fs.get("next_retry"),
+                    today,
+                ),
+                running,
                 fs.get("next_retry"),
-                today,
             )
             if base == FINAL and decisions[f] == FETCH_NOW:
                 rechecks.add(f)
@@ -2106,8 +2379,7 @@ def run_scan(
         readd_refills: set[str] = set()
         if resolved.readded_from is not None:
             _rebaseline_art(tracker, media_type.name, identity, item)
-            readd_refills = _readd_due(tracker, media_type.name, identity, item, fs_map,
-                                       decisions)
+            readd_refills = _readd_due(item, fs_map, decisions, keep)
             for f in readd_refills:
                 decisions[f] = FETCH_NOW
             log.info(
@@ -2118,10 +2390,12 @@ def run_scan(
             )
 
         # A local art file that no longer exists is fair game like a broken
-        # link; one whose share does not answer waits, untouched and
-        # unsampled. A FINAL field gets one refill for a missing file, like
-        # a blanked one; a refill that found nothing recorded the dead path
-        # as written, so that field is not checked (or fetched) again.
+        # link; one due now whose share does not answer waits, untouched
+        # and unsampled (a field not due has nothing to wait for and goes
+        # through the art gate like any other). A FINAL field gets one refill
+        # for a missing file, like a blanked one; a refill that found nothing
+        # recorded the dead path as written, so that field is not checked (or
+        # fetched) again.
         art_check = [
             f for f in fields if f in ART_FIELDS and not (
                 decisions[f] == FINAL
@@ -2132,21 +2406,22 @@ def run_scan(
         missing, unreachable = _check_local_art(
             tracker, media_type.name, identity, item, art_check,
             reset or bool(settings.get("check_local_art_now")), today,
+            ctx.missing_art_folders,
         )
         for f in sorted(missing):
             if decisions[f] == FINAL:
                 decisions[f] = FETCH_NOW
                 refills.add(f)
         for f in sorted(unreachable):
-            if decisions[f] != FINAL:
+            if decisions[f] == FETCH_NOW:
                 del decisions[f]
                 stats["transient"] += 1
                 _art_reason(tracker, media_type.name, identity, f, fs_map, REASON_UNCHECKED)
 
         _gate_art(tracker, media_type.name, identity, item, fs_map, decisions, missing,
-                  ctx.set_folder)
+                  keep, ctx.set_folders)
         _drop_protected_art(tracker, media_type.name, identity, item, fs_map, decisions,
-                            fill_only, REASON_FILL_ONLY, missing)
+                            fill_only, REASON_FILL_ONLY, missing, keep)
         due = any(d == FETCH_NOW for d in decisions.values())
 
         # NFO detection touches the share, so it runs once, and only for an
@@ -2158,7 +2433,8 @@ def run_scan(
             state = item_nfo_state(media_type, item)
             if (state == UNREACHABLE and media_type is not SET
                     and media_gone(item.get("file", ""),
-                                   root=libraries.root_for(item.get("file", "")))):
+                                   root=libraries.root_for(item.get("file", "")),
+                                   verdicts=ctx.gone_folders)):
                 # The parent folder lists other entries, so this item was
                 # deleted or moved, not stranded behind an offline share.
                 log.debug(
@@ -2181,7 +2457,7 @@ def run_scan(
             nfo_managed = state == NFO
             if nfo_managed:
                 _drop_protected_art(tracker, media_type.name, identity, item, fs_map,
-                                    decisions, ART_FIELDS, REASON_NFO, missing)
+                                    decisions, ART_FIELDS, REASON_NFO, missing, keep)
                 due = any(d == FETCH_NOW for d in decisions.values())
 
         # Fetched only because of the re-add: the fields not yet due are
@@ -2278,10 +2554,9 @@ def run_scan(
 
         reopened = _reopened_fallbacks(item, fs_map, rebaseline)
         art_due = sorted(ART_FIELDS.intersection(nonfinal))
-        due_keep = tracker.get_keep(media_type.name, identity) if art_due else {}
         english = {
             f for f in art_due
-            if english_allowed(f, item, fs_map.get(f) or {}, due_keep.get(f) or {}, missing)
+            if english_allowed(f, item, fs_map.get(f) or {}, keep.get(f) or {}, missing)
         }
         outcomes, values, providers = _resolve_fields(
             ctx, item, identity, primary, ids, language, fallback_lang, nonfinal,
@@ -2292,6 +2567,7 @@ def run_scan(
         if "mpaa" in nonfinal and ctx.cert is not None:
             cert_answer, cert_value = _resolve_cert(
                 ctx.cert, item, identity, primary, ids, fs_map.get("mpaa", {}),
+                keep.get("mpaa") or {},
                 media_type.name, decisions["mpaa"] == FETCH_NOW, "mpaa" in rechecks,
                 nfo_managed,
             )
@@ -2316,14 +2592,10 @@ def run_scan(
         for f in reopened:
             if f in answered and outcomes[f].value is None:
                 extracted[f] = ""
-        art_keep = (
-            tracker.get_keep(media_type.name, identity)
-            if ART_FIELDS & extracted.keys() else {}
-        )
         fields_to_write, held = _plan_writes(
             extracted, item, nfo_managed, fs_map, identity, fill_only,
-            {f: k["written_fp"] for f, k in art_keep.items()
-             if f in ART_FIELDS and k.get("written_fp")},
+            {f: k["written_fp"] for f, k in keep.items()
+             if f not in RATING_FIELDS and k.get("written_fp")},
             frozenset(missing),
         )
         stats["protected"] += len(extracted) - len(fields_to_write) - len(held)
@@ -2369,19 +2641,8 @@ def run_scan(
             tracker.add_set_names(identity, [str(fields_to_write["title"])])
         _keep_originals(
             tracker, media_type.name, identity, item, written, fields_to_write, fs_map,
-            missing,
+            missing, keep,
         )
-        # Episodes are keyed on their show's title; keep their rows. A failed
-        # re-key is undone in the tracker, so the episodes keep the old key
-        # and start over under the new title.
-        if (media_type.name == "tvshow" and "title" in written and item.get("title")
-                and tracker.rename_show_episodes(
-                    item["title"], fields_to_write["title"]) is None):
-            log.warning(
-                "Show title written, but its episode rows kept the old title",
-                event="scan.rekey_failed", identity=identity,
-                old_title=item["title"], new_title=fields_to_write["title"],
-            )
 
         # A field whose write was attempted and rejected by Kodi was NOT filled,
         # so its clock must not advance: otherwise aged content reaches FINAL on
@@ -2401,9 +2662,13 @@ def run_scan(
             f: fingerprint(fields_to_write[f])
             for f in written if f in fields_to_write
         }
-        # A refill the provider could not fill records the blank as the
-        # field's value, so the same blank does not trigger it again.
+        # A refill the provider answered but could not fill records the blank
+        # as the field's value, so the same blank does not trigger it again.
+        # One it could not answer (transient) records nothing: the field is
+        # retried, and a fingerprint of the dead path would end that.
         for f in refills - written:
+            if f in outcomes and outcomes[f].transient:
+                continue
             provenance[f] = fingerprint(kodi_form(item.get(f)))
         # The same fingerprints in field_keep, which Reset tracker keeps, so
         # _keep_originals still knows metamender's own value after a reset.
@@ -2422,7 +2687,8 @@ def run_scan(
         # Changed settings re-baseline it. Update now, and the rewrite after
         # a re-add, leave the clock of a field with history alone and record
         # only what was written: neither is a sample of the item's ageing.
-        premiered = item.get(media_type.date_field, "")
+        premiered = age_date(item, media_type)
+        repeat_last = media_type is TVSHOW and age is not None and age < threshold
         for f in nonfinal:
             outcome = outcomes[f]
             if outcome.transient:
@@ -2435,6 +2701,7 @@ def run_scan(
             new_count = 1 if f in rebaseline else int(fs.get("fetch_count") or 0) + 1
             next_due = compute_next_due(
                 new_count, ctx.schedule, premiered, threshold, today,
+                repeat_last=repeat_last,
             )
             if f in RATING_FIELDS:
                 # Rating/votes are sourced from the named-slot ratings map;

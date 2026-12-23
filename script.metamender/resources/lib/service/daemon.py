@@ -443,7 +443,7 @@ def _run_scan(
     (scan.scans_seasons).
 
     A Stop scan request ends the cycle after the pass it arrived in: the
-    later passes, and the show id map between them, are skipped.
+    later passes are skipped.
 
     Returns:
         Dict keyed by media type name with stats dicts as values.
@@ -485,13 +485,6 @@ def _run_scan(
             mark_stopped(all_stats)
             return all_stats
 
-    show_id_map = tracker.get_show_id_map()
-    log.info(
-        "Show ID map built for season and episode scans",
-        event="service.show_id_map",
-        shows=len(show_id_map),
-    )
-
     later = (SEASON, EPISODE) if scans_seasons(libraries) else (EPISODE,)
     for media_type in later:
         all_stats[media_type.name] = run_scan(
@@ -501,7 +494,6 @@ def _run_scan(
             tmdb_api_key=tmdb_api_key,
             settings=settings,
             monitor=monitor,
-            show_id_map=show_id_map,
             new_only=new_only,
             breaker=breaker,
             fanart_cache=fanart_cache,
@@ -823,12 +815,15 @@ def run() -> None:
                             "Skipping scan, video is playing",
                             event="service.skip_playback",
                         )
-                elif should_scan and playback_wait_since is not None:
-                    log.debug(
-                        "Playback stopped, scan can start",
-                        event="service.playback_wait_end",
-                        waited_s=int(time.monotonic() - playback_wait_since),
-                    )
+                elif playback_wait_since is not None:
+                    # A wait also ends when the scan stops being due: the next
+                    # due scan found playing starts a new wait, and says so.
+                    if should_scan:
+                        log.debug(
+                            "Playback stopped, scan can start",
+                            event="service.playback_wait_end",
+                            waited_s=int(time.monotonic() - playback_wait_since),
+                        )
                     playback_wait_since = None
 
                 settings: dict[str, Any] | None = None

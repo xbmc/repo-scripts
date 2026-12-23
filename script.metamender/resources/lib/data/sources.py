@@ -21,7 +21,7 @@ from urllib.parse import unquote
 import xbmc
 
 from resources.lib.providers.languages import tmdb_language
-from resources.lib.utils import get_logger, log_timing
+from resources.lib.utils import display_path, get_logger, log_timing
 
 if TYPE_CHECKING:
     from resources.lib.data.libraries import LibraryConfig
@@ -162,7 +162,7 @@ def _parent(path: str) -> str | None:
 def _folder_label(path: str) -> str:
     """The last two parts of a folder path, e.g. "TVSeries/EN": enough to
     tell library folders apart without the server name."""
-    bare = path.split("://", 1)[-1]
+    bare = display_path(path).split("://", 1)[-1]
     parts = [p for p in bare.replace("\\", "/").split("/") if p]
     return "/".join(parts[-2:])
 

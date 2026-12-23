@@ -33,6 +33,7 @@ from resources.lib.data.media_types import EPISODE, SEASON, TVSHOW, MediaType
 from resources.lib.data.tracker import TrackerDB
 from resources.lib.engine.breaker import CircuitBreaker
 from resources.lib.engine.scan import manages_art, run_scan, scans_seasons
+from resources.lib.engine.showkeys import load_show_contexts, tmdb_by_show, tvdb_by_show
 from resources.lib.service import attention
 from resources.lib.service.daemon import (
     _get_db_path,
@@ -261,7 +262,6 @@ def _pass(
     tracker: TrackerDB,
     monitor: Any,
     breaker: CircuitBreaker,
-    show_id_map: dict[int, str] | None = None,
     caches: tuple[dict[tuple[str, str], Any], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """One run_scan pass over ``items``, counting each finished item into
@@ -284,7 +284,7 @@ def _pass(
     stats = run_scan(
         media_type, tracker, libraries,
         settings["tmdb_api_key"], settings, monitor=monitor, items=items,
-        reset=True, breaker=breaker, show_id_map=show_id_map, progress=on_item,
+        reset=True, breaker=breaker, progress=on_item,
         fanart_cache=caches[0] if caches else None,
         show_cache=caches[1] if caches else None,
     )
@@ -304,9 +304,10 @@ def run_refresh(
 ) -> RefreshOutcome:
     """Refresh a show (its record, its season posters, then every episode) or
     a season (its poster, then its episodes), as Update now does for one
-    item. The season and episode passes build their show id maps after the
-    show pass, so they use the ids that pass found. Only what lies in an
-    included library and subfolder is refreshed.
+    item. The season and episode passes read the show's ids after the show
+    pass (engine/showkeys.py: Kodi's uniqueid first, the ids the tracker
+    recorded fill a missing type). Only what lies in an included library
+    and subfolder is refreshed.
 
     ``prepare`` readies the IMDb ratings store (its first use downloads the
     dataset, which takes a while) and answers ``settings["imdb_ready"]``;
@@ -348,19 +349,19 @@ def run_refresh(
         passes.append(_pass(TVSHOW, [show], progress, settings, libraries,
                             tracker, monitor, breaker, caches=caches))
     if scans_seasons(libraries) and not halted():
-        show_id_map = tracker.get_show_id_map()
+        contexts = load_show_contexts(tracker, [scope.tvshowid])
         seasons = [
-            s for s in get_seasons_for_scan(show_id_map, tvshowid=scope.tvshowid,
-                                            show_tvdb_map=tracker.get_show_tvdb_map())
+            s for s in get_seasons_for_scan(tmdb_by_show(contexts), tvshowid=scope.tvshowid,
+                                            show_tvdb_map=tvdb_by_show(contexts))
             if (scope.season is None or s.get("season") == scope.season)
             and libraries.included_for(s.get("file", ""))
         ]
         if seasons:
             passes.append(_pass(SEASON, seasons, progress, settings, libraries,
-                                tracker, monitor, breaker, show_id_map, caches))
+                                tracker, monitor, breaker, caches))
     if episodes and not halted():
         passes.append(_pass(EPISODE, episodes, progress, settings, libraries,
-                            tracker, monitor, breaker, tracker.get_show_id_map(), caches))
+                            tracker, monitor, breaker, caches))
     shutdown = bool(monitor is not None and monitor.abortRequested())
     outcome = RefreshOutcome(
         stopped=any(s.get("stopped") for s in passes),

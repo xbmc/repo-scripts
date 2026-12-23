@@ -13,6 +13,7 @@ Logging:
 from __future__ import annotations
 
 import json
+import re
 import time
 from typing import Any
 
@@ -58,11 +59,14 @@ _SEASON_PROPERTIES = ["season", "showtitle", "tvshowid", "art", "title"]
 # A set has no file, ids or date of its own: those come from its members.
 _SET_PROPERTIES = ["title", "plot", "art"]
 
-# What the set planning reads of a movie in a set (engine/sets.py).
+# What the set planning reads of every movie, in a set or not (engine/sets.py).
 _SET_MEMBER_PROPERTIES = ["title", "set", "setid", "file", "uniqueid", "premiered"]
 
 # Kodi's "All seasons" pseudo-entry.
 _ALL_SEASONS = -1
+
+# JSON-RPC "Invalid params": Kodi's answer for an id it does not hold.
+_INVALID_PARAMS = -32602
 
 
 def _build_properties(media_type: MediaType, art: bool = True) -> list[str]:
@@ -118,15 +122,16 @@ def get_all_items(
     """Query Kodi library for items of the given media type.
 
     Args:
-        media_type: The media type to query (MOVIE, TVSHOW, SEASON or
-            EPISODE).
+        media_type: The media type to query (MOVIE, TVSHOW, SEASON,
+            EPISODE or SET). Kodi has no file on a season or a movie set,
+            so their listings never carry one.
         tvshowid: For seasons and episodes, limit to this TV show (Kodi
             param, not filter).
         season: For episodes, limit to this season (requires tvshowid).
         ids_only: Ask for the file only: each item carries its Kodi id,
             label and file, which keeps a listing of a large library cheap
-            and still tells which library an item is in. Kodi has no file
-            on a season or a movie set, so their listings ask for nothing.
+            and still tells which library an item is in. A season's or a
+            set's ids-only listing asks for nothing.
         art: Ask for the art map and expose the managed art slots as
             ``poster`` / ``thumb``. Without it the items carry no art field
             at all, so nothing can read an unrequested slot as empty.
@@ -208,6 +213,86 @@ def get_all_items(
     return items
 
 
+_FULL_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+_SHOW_ID_PROPERTIES = ["uniqueid", "title", "premiered"]
+
+
+def _query_or_raise(
+    method: str, params: dict[str, Any], what: str, tolerate_gone: bool = False,
+) -> dict[str, Any] | None:
+    """One JSON-RPC call returning its ``result`` dict. Raises KodiQueryError
+    when the call fails or Kodi answers with an error, as get_all_items does;
+    with ``tolerate_gone`` Kodi's "no such id" answer returns None instead."""
+    query = {"jsonrpc": "2.0", "method": method, "params": params, "id": 1}
+    try:
+        data = json.loads(xbmc.executeJSONRPC(json.dumps(query)))
+    except Exception as exc:
+        log.exception("Failed to query library", event="kodi.query", what=what)
+        raise KodiQueryError("JSON-RPC query failed for {}".format(what)) from exc
+    error = data.get("error")
+    if tolerate_gone and isinstance(error, dict) and error.get("code") == _INVALID_PARAMS:
+        return None
+    if error is not None or "result" not in data:
+        log.error("Library query returned an error", event="kodi.query", what=what,
+                  error=str(error if error is not None else "no result key"))
+        raise KodiQueryError("JSON-RPC error response for {}".format(what))
+    return data["result"] or {}
+
+
+def newest_episode_dates(tvshowid: int | None = None) -> dict[int, str]:
+    """Each show's newest full ``firstaired`` date (``YYYY-MM-DD``), keyed by
+    tvshowid, over all shows or just ``tvshowid``. Only the two properties
+    the answer needs are requested, so the listing stays cheap on a large
+    library. An empty or partial date (a bare year) is not a full date and is
+    skipped, so a show without any has no entry; future dates are kept.
+    Raises KodiQueryError when the listing fails."""
+    params: dict[str, Any] = {
+        "properties": ["tvshowid", "firstaired"],
+        "limits": {"start": 0, "end": 99999},
+    }
+    if tvshowid is not None:
+        params["tvshowid"] = tvshowid
+    result = _query_or_raise("VideoLibrary.GetEpisodes", params, "newest episode dates")
+    newest: dict[int, str] = {}
+    for episode in (result or {}).get("episodes", []):
+        aired = str(episode.get("firstaired") or "")
+        show = episode.get("tvshowid")
+        if show is None or not _FULL_DATE.fullmatch(aired):
+            continue
+        if aired > newest.get(int(show), ""):
+            newest[int(show)] = aired
+    return newest
+
+
+def get_show_ids(tvshowid: int | None = None) -> dict[int, dict[str, Any]]:
+    """Each show's ``uniqueid`` map, ``title`` and ``premiered``, keyed by
+    tvshowid, over all shows or just ``tvshowid`` (``{}`` when Kodi no longer
+    has it). Raises KodiQueryError when the query fails."""
+    if tvshowid is not None:
+        result = _query_or_raise(
+            "VideoLibrary.GetTVShowDetails",
+            {"tvshowid": tvshowid, "properties": _SHOW_ID_PROPERTIES},
+            "show ids", tolerate_gone=True,
+        )
+        detail = (result or {}).get("tvshowdetails")
+        shows = [detail] if detail else []
+    else:
+        result = _query_or_raise(
+            "VideoLibrary.GetTVShows",
+            {"properties": _SHOW_ID_PROPERTIES, "limits": {"start": 0, "end": 99999}},
+            "show ids",
+        )
+        shows = (result or {}).get("tvshows", [])
+    return {
+        int(show["tvshowid"]): {
+            "uniqueid": show.get("uniqueid") or {},
+            "title": show.get("title") or "",
+            "premiered": show.get("premiered") or "",
+        }
+        for show in shows if "tvshowid" in show
+    }
+
+
 def get_movies_for_sets() -> list[dict[str, Any]]:
     """Every movie in the library, in a set or not (``setid`` 0), with what
     the set planning needs. Raises KodiQueryError when the listing fails: no
@@ -272,7 +357,8 @@ def get_seasons_for_scan(
     Kodi gives a season no file and no ids, so each carries its show's: the
     show folder as ``file`` (which places it in a library and holds the
     tvshow.nfo that governs it), and ``show_tmdb_id`` / ``show_tvdb_id`` from
-    the tracker's show maps, None when unknown. A season of a show Kodi did
+    ``show_id_map`` / ``show_tvdb_map`` (the per-show contexts' ids,
+    engine/showkeys.py), None when unknown. A season of a show Kodi did
     not list keeps an empty ``file``. ``show_seasons`` lists the season
     numbers Kodi has for that show ("All seasons" excluded), the reference
     for the fanart.tv season poster tie-break.
@@ -305,7 +391,6 @@ def get_seasons_for_scan(
 ITEM_FOUND = "found"
 ITEM_GONE = "gone"
 ITEM_FAILED = "failed"
-_INVALID_PARAMS = -32602
 
 
 def lookup_item(
@@ -333,8 +418,8 @@ def get_item_by_id(
     expects the id to exist. lookup_item tells the two apart.
 
     Args:
-        media_type: The media type to query (MOVIE, TVSHOW, SEASON or
-            EPISODE).
+        media_type: The media type to query (MOVIE, TVSHOW, SEASON,
+            EPISODE or SET).
         item_id: The Kodi database ID for the item.
         art: As for get_all_items.
 

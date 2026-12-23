@@ -8,14 +8,24 @@ provider may answer correctly next time.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable, List
+from enum import Enum
+from typing import Any, Callable, Final, List
 
 from .textrules import is_empty_text
+
+
+class Transient(Enum):
+    """The type of TRANSIENT. An enum member, not a bare object(), so that a
+    type checker narrows ``x is TRANSIENT`` and a result typed
+    ``Optional[Union[X, Transient]]`` is checked at each use."""
+
+    TRANSIENT = "transient"
+
 
 # Returned by a step when its provider could not give an answer (unreachable,
 # not loaded, breaker open, auth disabled). Distinct from None, which means the
 # provider answered and has nothing.
-TRANSIENT = object()
+TRANSIENT: Final = Transient.TRANSIENT
 
 
 @dataclass(frozen=True)

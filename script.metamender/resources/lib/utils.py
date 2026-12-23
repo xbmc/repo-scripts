@@ -68,16 +68,31 @@ def _escape_control(match: re.Match[str]) -> str:
 # Credentials in a URL, as Kodi stores them in source paths
 # ("smb://user:password@nas/Series/").
 _URL_CREDENTIALS = re.compile(r"(//)[^/@\s]+@")
+# The same URL percent-encoded inside another one: a file in an archive
+# ("rar://smb%3a%2f%2fuser%3apassword%40nas%2f...") or a folder of a
+# multipath source, encoded once more (%25) for each level of nesting. The
+# user part ends at the encoded @ of the same level as the encoded // before
+# it: a / or @ inside the password is encoded one level deeper (%252f,
+# %2540) and so belongs to the password.
+_ENCODED_CREDENTIALS = re.compile(
+    r"(%(?P<n>(?:25)*)2f%(?P=n)2f)(?:(?!%(?P=n)2f)[^/\s])+(%(?P=n)40)", re.IGNORECASE)
 
 
 def _redact(text: str) -> str:
-    return _URL_CREDENTIALS.sub(r"\1***@", _SECRET_RE.sub(r"\1***", text))
+    text = _URL_CREDENTIALS.sub(r"\1***@", _SECRET_RE.sub(r"\1***", text))
+    return _ENCODED_CREDENTIALS.sub(r"\1***\3", text)
 
 
 def display_path(path: str) -> str:
     """A path as it may be shown or stored for display: without the
-    credentials a source URL can carry."""
-    return _URL_CREDENTIALS.sub(r"\1", path)
+    credentials a source URL can carry, plain or encoded."""
+    return _ENCODED_CREDENTIALS.sub(r"\1", _URL_CREDENTIALS.sub(r"\1", path))
+
+
+def display_label(label: str) -> str:
+    """A folder label without the credentials of a share root, which
+    labels built from "smb://user:password@nas/Movies/" held."""
+    return display_path("//" + label)[2:]
 
 
 def remove_suffix(text: str, suffix: str) -> str:
@@ -217,12 +232,12 @@ class StructuredLogger:
 
     File lifecycle:
         ``start_scan_log()`` opens a new timestamped file for one scan (or
-        one Update now) and ``stop_scan_log()`` closes it; files beyond
-        older than LOG_KEEP_DAYS or beyond the newest LOG_MAX_FILES are removed
-        when a new one opens. Between them, lines
-        go to the activity log ``metamender.log``, which every process
-        (service, wizard, context actions) appends to and which rotates at
-        LOG_ACTIVITY_MAX_BYTES, keeping LOG_ACTIVITY_ROTATED older copies.
+        one Update now) and ``stop_scan_log()`` closes it. When a new one
+        opens, scan logs older than LOG_KEEP_DAYS, and any beyond the newest
+        LOG_MAX_FILES, are removed. Between scans, lines go to the activity
+        log ``metamender.log``, which every process (service, wizard, context
+        actions) appends to and which rotates at LOG_ACTIVITY_MAX_BYTES,
+        keeping LOG_ACTIVITY_ROTATED older copies.
 
     Thread Safety:
         All file operations protected by threading.Lock().
@@ -286,8 +301,9 @@ class StructuredLogger:
     def start_scan_log(cls) -> str | None:
         """Open a new timestamped log file for this scan.
 
-        Cleans up files older than LOG_KEEP_DAYS or beyond LOG_MAX_FILES. Returns the file path
-        or None if logging is disabled or the directory is unavailable.
+        Removes scan logs older than LOG_KEEP_DAYS and any beyond the newest
+        LOG_MAX_FILES. Returns the file path, or None if logging is disabled
+        or the directory is unavailable.
         """
         with cls._lock:
             if not cls._debug_enabled or cls._log_dir is None:
