@@ -31,7 +31,6 @@ from resources.lib.providers.http import provider_get
 from resources.lib.utils import (
     ApiKeyError,
     FanartAuthError,
-    TransientProviderError,
     get_logger,
     log_timing,
 )
@@ -78,8 +77,6 @@ def _get(
             )
         except ApiKeyError:
             raise FanartAuthError("fanart.tv rejected the API key") from None
-    if data is not None and not isinstance(data, dict):
-        raise TransientProviderError("fanart.tv answered with a non-object body")
     return data
 
 

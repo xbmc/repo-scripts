@@ -21,8 +21,8 @@ from typing import Any, Optional
 
 from resources.lib.constants import COUNTRY_CODES
 from resources.lib.data.presets import country_for_setting
-from resources.lib.data.sources import _path_matches, source_paths
-from resources.lib.utils import get_logger
+from resources.lib.data.sources import _folder_label, _path_matches, source_paths
+from resources.lib.utils import display_label, get_logger
 
 log = get_logger('libraries')
 
@@ -215,8 +215,18 @@ def _art_source(value: Any) -> int:
     return ART_SOURCE_TMDB
 
 
+def _stored_label(path: str, label: str) -> str:
+    """The saved label, rebuilt when it is the one earlier versions made
+    from a share root with its credentials ("user:password@nas/Movies")."""
+    if display_label(label) != label and _norm(path).endswith("//" + _norm(label)):
+        return _folder_label(path)
+    return label
+
+
 def _from_dict(raw: dict[str, Any]) -> Library:
-    base = new_library(str(raw["path"]), str(raw.get("label", "")), str(raw.get("language", "")))
+    path = str(raw["path"])
+    base = new_library(path, _stored_label(path, str(raw.get("label", ""))),
+                       str(raw.get("language", "")))
     return Library(
         path=base.path,
         label=base.label,

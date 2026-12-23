@@ -244,10 +244,6 @@ def update_now(dbtype: str, dbid: str) -> None:
 
         tracker = TrackerDB(_get_db_path())
 
-        show_id_map: dict[int, str] | None = None
-        if media_type.name == "episode":
-            show_id_map = tracker.get_show_id_map()
-
         monitor = xbmc.Monitor()
         settings["imdb_ready"] = _prepare_imdb_ratings([lib], monitor)
         stats = run_scan(
@@ -260,7 +256,6 @@ def update_now(dbtype: str, dbid: str) -> None:
             items=[item],
             reset=True,
             breaker=CircuitBreaker(),
-            show_id_map=show_id_map,
         )
 
         _report(tracker, media_type, item.get("title", "") or str(item_id), stats,
@@ -375,4 +370,16 @@ def _update_set(tracker: TrackerDB, setid: int) -> None:
                  reason=after.reason)
         return True
 
-    _report(tracker, SET, plan.title or str(setid), stats, settings, left_alone)
+    title = plan.title or str(setid)
+    if plan.reason == LEFT_DUPLICATE and plan.managed_setid is not None:
+        # The pass merged the duplicate into the managed set and refreshed
+        # that one; the duplicate's own name would say nothing was done to it.
+        try:
+            managed = get_item_by_id(SET, plan.managed_setid)
+        except Exception:
+            # The scan has run; only the name in the toast is lost.
+            log.exception("Could not read the managed set's name",
+                          event="actions.error", setid=plan.managed_setid)
+        else:
+            title = str((managed or {}).get("title") or title)
+    _report(tracker, SET, title, stats, settings, left_alone)

@@ -176,10 +176,11 @@ def provider_get(
     """GET a provider URL and classify the outcome.
 
     Returns parsed JSON on 200, None on 404. Raises ApiKeyError on 401 and
-    TransientProviderError on 3xx/429/5xx/timeout/connection/malformed-JSON,
-    and on 400 when `transient_400` is set. `headers` are merged over the
-    default User-Agent. `label` is used as the log event domain (e.g.
-    "tmdb.movie"); `timeout` is the read timeout.
+    TransientProviderError on 3xx/429/5xx/timeout/connection/malformed-JSON
+    or a JSON body that is not an object, and on 400 when `transient_400`
+    is set. `headers` are merged over the default User-Agent. `label` is
+    used as the log event domain (e.g. "tmdb.movie"); `timeout` is the
+    read timeout.
     """
     try:
         resp = _send(url, params=params, headers=headers, read_timeout=timeout)
@@ -255,7 +256,7 @@ def _classify(
         if as_text:
             return resp.text
         try:
-            return resp.json()
+            parsed = resp.json()
         except ValueError:
             # Deliberate warning() not exception(): malformed JSON is a
             # transient provider hiccup that can recur; a stack trace per
@@ -265,6 +266,17 @@ def _classify(
                 event="{}.transient".format(label),
             )
             raise TransientProviderError("malformed json")
+        if not isinstance(parsed, dict):
+            # Every caller indexes the answer as an object, so a list or a
+            # scalar from a misbehaving provider or proxy is a failed
+            # lookup, not an empty one. Same deliberate warning() as above.
+            logger.warning(
+                "Unexpected JSON body",
+                event="{}.transient".format(label),
+                body_type=type(parsed).__name__,
+            )
+            raise TransientProviderError("unexpected body")
+        return parsed
     if status == 404:
         logger.debug(
             "No data found (404)",

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="script.metamender"
        name="MetaMender"
-       version="1.4.0"
+       version="1.5.1"
        provider-name="Rouzax">
     <requires>
         <import addon="xbmc.python" version="3.0.1" />
@@ -40,21 +40,25 @@
         <website>https://rouzax.github.io/script.metamender/</website>
         <source>https://github.com/Rouzax/script.metamender</source>
         <forum>https://forum.kodi.tv/showthread.php?tid=389809</forum>
-        <news>v1.4.0 (2026-12-13)
+        <news>v1.5.1 (2026-12-23)
+- Network share user names and passwords no longer show up in logs for videos inside rar or zip archives or in sources with several folders
+- A library at the root of a share no longer shows its user name and password in its name
+
+v1.5.0 (2026-12-23)
+- Shows that are still airing keep getting their scores updated while new episodes come out
+- A show counts as new again when a new season starts: its age comes from the newest episode in your library
+- Scores get their last check when a movie or episode turns a year old, as the settings promise
+- Two shows with the same title, such as a series and its remake, no longer share episode records
+- Deleted local art is mostly filled in one scan instead of over a week
+- Details explains better why a movie set was left alone, and changes nothing when Kodi cannot tell which entry a record belongs to
+
+v1.4.0 (2026-12-13)
 - New in Details: Choose image lets you pick a poster, fanart or other art yourself from TMDB and fanart.tv
 - Your pick is locked, so no scan replaces it; Restore original puts back the image from before
 - Details shows every button a row offers, such as Restore original and Choose image side by side
 
 v1.3.4 (2026-12-02)
-- The scan after a library update no longer goes through the seasons of shows in libraries you left out, so it takes about half as long on a slow device
-
-v1.3.3 (2026-11-29)
-- A manual scan always checks every item, so local art you deleted is filled straight away
-- Episodes of a deleted show count as gone; a drive that is not plugged in still counts as offline
-- Update now says "Nothing to look up" for an item without a TMDB, TheTVDB or IMDb id
-- Movie sets: a set you made is no longer renamed because MetaMender once merged it
-- Movie sets: a duplicate set whose movies all stay shows as left alone
-- The scan after a library update skips a second Kodi entry of a file it already follows</news>
+- The scan after a library update no longer goes through the seasons of shows in libraries you left out, so it takes about half as long on a slow device</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>

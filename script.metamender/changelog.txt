@@ -1,6 +1,177 @@
 MetaMender Changelog
 ====================
 
+v1.5.1 (2026-12-23)
+-------------------
+Bug Fixes:
+  - Share user names and passwords no longer reach Kodi's log or the
+    add-on's own log file through percent-encoded paths: a file inside
+    a rar or zip archive on a share, or a folder of a multipath source
+    ("smb%3a%2f%2fuser%3apassword%40nas"), at any level of nesting.
+    _redact and display_path remove the encoded form
+    (_ENCODED_CREDENTIALS) as well as the plain one.
+  - A library at a share's root no longer gets the label
+    "user:password@nas/Movies" when Kodi lists no video sources:
+    sources._folder_label builds it from display_path. A label saved
+    that way is rebuilt when sources.json is read
+    (libraries._stored_label), and a saved new-library notice drops the
+    credentials when it is read (Attention.from_json, via the new
+    utils.display_label).
+
+v1.5.0 (2026-12-23)
+-------------------
+Improvements:
+  - A TV show's own fields count their content age from the newest
+    episode in the Kodi library (age_date, from VideoLibrary.GetEpisodes
+    asked once per TVSHOW pass, or once per show on a targeted scan and
+    in the Details window), falling back to the show's first air date
+    when no episode has a full ISO air date or the query fails (logged
+    at WARNING; the pass goes on). A new season after a long break makes
+    the show young again. Seasons, episodes, sets and the certification
+    are unchanged.
+  - A show still airing keeps being sampled: once a TVSHOW field's
+    refetch schedule is used up while the show is young, its next sample
+    is the earlier of today plus the schedule's last step (90 days by
+    default, with the usual random spread of up to a quarter of the
+    step) and the settle date (newest episode plus
+    stale_threshold_days); compute_next_due takes repeat_last for this.
+    A young show whose field has no next_retry (an undated show sampled
+    past its schedule) is due again once it has an age_date
+    (maturity.apply_running_show, composed after decide_field and
+    apply_fallback_recheck). Upgrade effect: a running show whose fields
+    were FINAL becomes young again and is sampled at the first scan
+    after the upgrade, again after about a month (a show first seen when
+    already old has fetch_count 1), then about every 3 months while it
+    airs. Ended shows are unchanged.
+  - Episodes of two shows with one title (a series and its remake) are
+    tracked apart instead of sharing tracker rows or falling back to
+    "<identity>|<file>" duplicate rows, which cost extra Kodi lookups on
+    every scan.
+  - Season and episode fetches use the show ids the episode key is built
+    from: Kodi's ids first, the tracker's recorded ids filling a missing
+    id type only from the tvshow row that is this show. Where Kodi's show
+    id changed since the last show pass, Kodi's is now used.
+  - Keep this value and Let MetaMender update this again in the Details
+    window write nothing when a scan moved the item's row while the
+    window was open; a notification says "Nothing was saved: the item
+    changed since this window opened." (string 32821) and the window
+    reloads under the new key.
+  - Details says more precisely why a set or a moved movie is left
+    alone: a set named after its movie set information folder shows the
+    hint "set folder" on its Title; a set left alone because TMDB was not
+    yet asked about all of its movies says "Left alone for now" instead of
+    "TMDB has no collection" (or "no collection holds more than half of
+    its movies"); and a movie Kodi re-added after you took it out of the
+    set MetaMender put it in says "Left in the set X: MetaMender no longer
+    moves this movie" instead of "you moved it there".
+  - Update now on a duplicate movie set names the set it refreshed (the
+    one MetaMender manages) in its notification, as "Updated: Heat
+    Collection", instead of naming the duplicate it merged away.
+  - When a scan finds a local art file missing, the local art files in
+    that folder that the scan reaches after it are checked straight away
+    instead of waiting out their weekly check, so art deleted in bulk
+    (all of a show's episode thumbs, say) is mostly filled in one
+    background scan instead of over a week. A folder the share did not answer for keeps the weekly check.
+  - The add-on's fanart (fanart.jpg) shows one episode before and after
+    MetaMender: the scraper's title, frame grab, first-week score and US
+    rating next to its real title, plot, official still, current score
+    and Dutch age rating (built by docs/art/promo.py).
+
+Bug Fixes:
+  - A set named after its set information folder is now marked as a
+    fallback name when the folder holds a name that is not in the
+    library language, so the Details window's From line says the name
+    was a fallback.
+  - An unreachable share no longer marks a local art field that was
+    not due as "could not be checked" nor counts it in Update now's
+    transient result.
+  - A field last sampled while its content was young is sampled once
+    more after the content reaches the stability age
+    (stale_threshold_days, 365 by default), as the Settings and Scans
+    pages say: decide_field settled such a field at that age without
+    the settle-capture its next_retry was set to. The new
+    maturity.apply_settle_capture, composed after decide_field, makes
+    it due when the age at its last sample (fetched_at) was below the
+    threshold; the Details window shows it as due. Upgrade effect: every
+    field that settled this way is sampled once at the first scans after
+    the upgrade, one lookup per item; content first sampled when already
+    old is unchanged.
+  - On an item with an NFO file, text and age ratings MetaMender wrote
+    are refreshed again after Reset tracker, as art already was.
+  - Unlocking a field in the Details window reports a failure, and the
+    field stays locked, when the tracker could not forget its first-seen
+    art; it used to say the field was unlocked.
+  - A provider answer whose body is JSON but not an object (a list or a
+    bare value) counts as a transient failure, so the field is retried
+    instead of being treated as having no data.
+  - A web image link with no path (such as http://thetvdb.com) counts as
+    a broken link, like one that ends in a slash, so it is replaced
+    instead of being kept as art.
+  - The Details window shows an item read-only when Kodi cannot say
+    whether MetaMender's record belongs to it (Kodi does not answer about
+    the entry the record names, or that entry's show cannot be read or
+    is not listed), with "Kodi could not tell whether MetaMender's record
+    belongs to this entry, so nothing can be changed here now." (string
+    32825), and Choose image refuses with the same message. These are
+    the cases a scan leaves the item unchecked; Keep, Unlock, Restore
+    and Choose image could otherwise write to another entry's record,
+    such as the same show in a second library.
+  - Restore original, Keep this value and Let MetaMender update this
+    again in the Details window ask again whose MetaMender's record is
+    when pressed, as Choose image does before it saves. Nothing is saved
+    and the window reloads when a second entry of the same file now
+    holds the record (string 32789) or Kodi does not answer about the
+    item or the entry the record names (string 32825); nothing is saved
+    either when the item's records are now under another key (Keep and
+    Unlock: string 32821; Restore: string 32590). The reloaded window
+    shows the item read-only while Kodi still cannot answer, and closes
+    with "Item not found" if it cannot read the item at all.
+
+Performance:
+  - A movie TMDB lists in no collection is asked again once that answer
+    is 180 to 209 days old instead of exactly 180: each movie waits an
+    extra 0 to 29 days fixed by its TMDB id, so the movies of one big
+    first scan are no longer all asked again in one scan half a year
+    later.
+  - The movie set information folder is listed once per set pass
+    instead of asking the share about each set's folder name on its own.
+    A name the listing holds only in another case is still asked about
+    once, so a case-insensitive share (SMB, Windows) finds the same
+    folders as before.
+  - A scan checks a deleted media folder once: the other missing items
+    of the same folder reuse its verdict (gone, or unreachable after a
+    VFS error) for the rest of the pass instead of climbing and listing
+    the folders above them again. Each item's own file is still checked.
+
+Internal:
+  - Episode identity is "<show key>/SxxEyy", where the show key is the
+    first present of tmdb:<id>, tvdb:<id>, imdb:<id>, tvmaze:<id>, else
+    "<show title> (<year>)", else the show title (engine/showkeys.py,
+    one per-show context built from Kodi's show listing and the
+    tracker's get_show_ids_by_kodi_id). Kodi's untyped "unknown"
+    uniqueid counts as TheTVDB only when the tracker recorded it as the
+    show's verified tvdb_id. An episode without a show key is skipped.
+  - Old rows are renamed lazily when the same episode is next seen
+    (TrackerDB.adopt_episode_key: a row of this file, or a row without a
+    file under this Kodi id, ending in the same SxxEyy), moving
+    field_keep, art_seen and art_checks in one savepoint; fetch_count,
+    next_retry and field_status values are unchanged. A
+    "<old key>|<file>" row keeps its "|<file>" suffix, except on a full
+    scan when no other listed entry computes the same plain key; a
+    replaced file follows its old plain row as a re-add.
+    Excluded libraries are renamed too. The Details window, Update now
+    and Choose image read the row the next scan would move, without
+    moving it.
+  - Two indexes on items, (media_type, source_path) and
+    (media_type, kodi_id), added in place with CREATE INDEX IF NOT
+    EXISTS; no schema version bump.
+  - TrackerDB.rename_show_episodes, the Details result
+    EPISODES_NOT_MOVED and its string 32605 are removed: restoring or
+    writing a show title no longer re-keys episode rows. The daemon,
+    Update now, the manual scan and Refresh no longer build a show map;
+    get_show_id_map and get_show_tvdb_map are replaced by
+    get_show_ids_by_kodi_id.
+
 v1.4.0 (2026-12-13)
 -------------------
 New Features:

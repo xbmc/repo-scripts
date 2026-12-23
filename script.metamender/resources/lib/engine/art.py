@@ -9,9 +9,9 @@ from __future__ import annotations
 import os
 import string
 import urllib.parse
-from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple
+from typing import Any, Callable, Dict, List, NamedTuple, Optional, Tuple, Union
 
-from resources.lib.engine.chain import TRANSIENT
+from resources.lib.engine.chain import TRANSIENT, Transient
 
 # The art types besides poster and thumb, as covered by the "other_art" tick
 # (data/libraries.FIELD_TOGGLES).
@@ -149,8 +149,9 @@ def classify(url: str) -> str:
         return LOCAL
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme in ("http", "https"):
-        # TheTVDB stores an empty banner link for episodes without an image.
-        if parsed.path.endswith("/"):
+        # TheTVDB stores an empty banner link for episodes without an image,
+        # with or without the trailing slash.
+        if not parsed.path or parsed.path.endswith("/"):
             return BROKEN
         host = (parsed.hostname or "").lower()
         if host == "image.tmdb.org":
@@ -272,7 +273,7 @@ def pick_art(
     current: str,
     english: bool = False,
     tie_break: Optional[Callable[[Poster], int]] = None,
-) -> Any:
+) -> Optional[Union[PosterPick, Transient]]:
     """Best image for an art field, or None when there is none, or TRANSIENT
     when fanart.tv could not answer and the pick might change once it does.
 

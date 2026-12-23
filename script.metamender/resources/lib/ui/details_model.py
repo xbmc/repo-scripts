@@ -50,11 +50,13 @@ from resources.lib.engine.maturity import (
     FINAL,
     SKIP_NOT_DUE,
     apply_fallback_recheck,
+    apply_running_show,
+    apply_settle_capture,
     decide_certification,
     decide_field,
 )
 from resources.lib.engine.protect import fingerprint, is_blank
-from resources.lib.engine.scan import blanked, content_age_days
+from resources.lib.engine.scan import blanked, content_age_days, running_show
 from resources.lib.engine.scanctx import (
     LANGUAGE_FIELDS,
     RATING_FIELDS,
@@ -71,7 +73,12 @@ from resources.lib.engine.sets import (
     LEFT_SHARED,
     LEFT_TIE_LIBRARY,
 )
-from resources.lib.service.details import can_restore
+from resources.lib.service.details import (
+    ENTRY_MESSAGES,
+    ENTRY_OWN,
+    ENTRY_UNDECIDED,
+    can_restore,
+)
 from resources.lib.ui.field_labels import FIELD_LABELS
 from resources.lib.utils import is_empty, lang, remove_suffix
 
@@ -176,11 +183,14 @@ _SET_LEFT_ALONE = {
 _MOVED_HERE = 32771
 _MOVED_BY_METAMENDER = 32772
 _MOVED_BY_YOU = 32773
+# A movie Kodi re-added (a refresh) after the user's move was locked.
+_LEFT_IN_SET = 32824
+# The no-collection and no-majority reasons while TMDB was not asked about
+# every counted movie: the scan will ask, so nothing is decided yet.
+_SET_NOT_ASKED = 32823
 # The same for a movie that was in no set: MetaMender added it.
 _ADDED_HERE = 32786
 _ADDED_BY_METAMENDER = 32785
-# A second Kodi entry for a file whose other entry holds the item's row.
-_SECOND_ENTRY = 32789
 
 
 @dataclass
@@ -267,25 +277,30 @@ def _value_text(field: str, item: dict[str, Any]) -> str:
 
 
 def _decision(field: str, fs: dict[str, Any], age: int | None, today: str,
-              threshold: int) -> str:
-    """The scan's maturity decision for the field, as engine/scan.py makes it."""
+              threshold: int, running: bool) -> str:
+    """The scan's maturity decision for the field, as engine/scan.py makes it.
+    ``running``: scan.running_show for the item."""
     count = int(fs.get("fetch_count") or 0)
     from_fallback = bool(fs.get("from_fallback"))
     checks = int(fs.get("fallback_checks") or 0)
     next_retry = fs.get("next_retry")
     if field == "mpaa":
         return decide_certification(count, from_fallback, checks, next_retry, today)
-    base = decide_field(age, count, next_retry, today, threshold)
-    return apply_fallback_recheck(base, from_fallback, checks, next_retry, today)
+    base = apply_settle_capture(decide_field(age, count, next_retry, today, threshold),
+                                age, fs.get("fetched_at"), today, threshold)
+    return apply_running_show(
+        apply_fallback_recheck(base, from_fallback, checks, next_retry, today),
+        running, next_retry,
+    )
 
 
 def _settled(field: str, fs: dict[str, Any], age: int | None, today: str,
-             threshold: int) -> bool:
+             threshold: int, running: bool) -> bool:
     """Not sampled again: FINAL, or answered with no date left to sample on
     (the refetch schedule ran out and the content has no release date)."""
     if int(fs.get("fetch_count") or 0) == 0:
         return False
-    decision = _decision(field, fs, age, today, threshold)
+    decision = _decision(field, fs, age, today, threshold, running)
     return decision == FINAL or (decision == SKIP_NOT_DUE and not fs.get("next_retry"))
 
 
@@ -313,6 +328,7 @@ def _field_row(
     count = int(fs.get("fetch_count") or 0)
     source = fs.get("source")
     age = content_age_days(item, media_type, today)
+    running = running_show(item, media_type, age, threshold)
     current = item.get(field)
     mine = holds_written_value(field, current, fs, entry)
     written = entry.get("written_fp") or fs.get("written_value")
@@ -322,12 +338,12 @@ def _field_row(
     written_blank = blank and written == fingerprint(kodi_form(current))
     # MetaMender wrote this field once, but Kodi now holds something else.
     changed = not rating and not mine and bool(written) and not written_blank
-    decision = _decision(field, fs, age, today, threshold)
+    decision = _decision(field, fs, age, today, threshold, running)
     # Kodi lost a settled field's MetaMender value: the scan fills it again
     # (scan.blanked), so it is not settled.
     refill = (managed and not locked and count > 0 and decision == FINAL
               and blanked(item, field, fs))
-    settled = not refill and _settled(field, fs, age, today, threshold)
+    settled = not refill and _settled(field, fs, age, today, threshold, running)
     checked = count > 0 or reason in (REASON_NOTHING, REASON_UNCHECKED)
     # An unlock leaves the "locked" (or art "changed outside") reason until
     # the next scan records one,
@@ -371,6 +387,8 @@ def _field_row(
             why = _SETTLED_NOTHING
         if reason == REASON_NFO:
             hint = lang(32549)
+        elif reason == REASON_SET_FOLDER:
+            hint = lang(32822)
         elif settled:
             hint = lang(32547)
         else:
@@ -485,13 +503,16 @@ def _tvmaze_only(item: dict[str, Any]) -> bool:
 def _set_ids_lines(item: dict[str, Any], row: dict[str, Any]) -> list[tuple[str, str]]:
     """A movie set's Ids lines. The details session puts on the item what
     the set planning says of it: ``collection_id``, ``set_reason`` with
-    ``set_reason_name`` (the library or set its text names) and
+    ``set_reason_name`` (the library or set its text names),
+    ``set_unasked`` (TMDB was not asked about every counted movie) and
     ``set_moves`` (title, from_name, moved_on of each movie moved in)."""
     lines: list[tuple[str, str]] = []
     collection = item.get("collection_id") or row.get("tmdb_id")
     if collection:
         lines.append((lang(_COLLECTION), str(collection)))
     reason = _SET_LEFT_ALONE.get(str(item.get("set_reason") or ""))
+    if reason and item.get("set_unasked"):
+        reason = _SET_NOT_ASKED
     if reason:
         lines.append(("", lang(reason).format(item.get("set_reason_name") or "")))
     for move in item.get("set_moves") or ():
@@ -506,7 +527,11 @@ def _set_ids_lines(item: dict[str, Any], row: dict[str, Any]) -> list[tuple[str,
 def _movie_move_line(move: dict[str, Any]) -> tuple[str, str]:
     """A movie's set move, as the details session puts it on the item
     (``set_move``): moved or added by MetaMender, or since put in ``set`` by
-    the user. An empty ``from_name`` means the movie was in no set."""
+    the user. An empty ``from_name`` means the movie was in no set.
+    ``readded`` marks a user move recorded for an earlier Kodi movie of the
+    same file: the movie is in ``set`` and MetaMender no longer moves it."""
+    if move.get("user") and move.get("readded"):
+        return "", lang(_LEFT_IN_SET).format(move.get("set") or "")
     if move.get("user"):
         return "", lang(_MOVED_BY_YOU).format(move.get("set") or "")
     moved_on = long_date(move.get("moved_on"))
@@ -619,7 +644,7 @@ def build_rows(
     managed: Iterable[str] | None = None,
     cert_country_missing: bool = False,
     threshold_days: int = DEFAULT_THRESHOLD_DAYS,
-    second_entry: bool = False,
+    entry: str = ENTRY_OWN,
 ) -> list[DetailRow]:
     """The Ids entry, then the fields grouped updated, left as it is and
     waiting, each group in the scan's field order (sorted by name).
@@ -632,9 +657,12 @@ def build_rows(
     age rating country is set up.
     ``threshold_days`` is the stale_threshold_days setting, which decides
     when a field is settled. Rating and votes are one "Rating" row.
-    ``second_entry``: Kodi lists the item's file twice and the rows belong to
-    the other entry, so the Ids entry says so and no row has an action: a
-    Restore, Lock or picked image here would act on the other entry's row.
+    ``entry`` says whose the rows are (details._read_identity): ENTRY_OWN
+    the item's own; ENTRY_SECOND another Kodi entry for the same file holds
+    them; ENTRY_UNDECIDED Kodi could not say, as the scan leaves the item
+    unchecked. For any but the item's own the Ids entry says so and no row
+    has an action: a Restore, Lock or picked image here could act on
+    another entry's row.
     """
     names = sorted(set(fields if fields is not None else media_type.backfill_fields))
     managed_set = set(managed) if managed is not None else set(names)
@@ -652,9 +680,9 @@ def build_rows(
         for f in names
     ]
     ids = _ids_row(media_type, item, item_row)
-    if second_entry:
+    if entry != ENTRY_OWN:
         rows = [replace(r, actions=()) for r in rows]
-        ids.lines.insert(0, ("", lang(_SECOND_ENTRY)))
+        ids.lines.insert(0, ("", lang(ENTRY_MESSAGES.get(entry, ENTRY_MESSAGES[ENTRY_UNDECIDED]))))
     ordered = [ids]
     for group in GROUP_HEADINGS:
         ordered.extend(r for r in rows if r.group == group)
