@@ -26,8 +26,14 @@ def connection_id(base_url: str) -> str:
 
     Used only to tell whether Start was run for the current pairing; the sync record is keyed
     by viewer, because CrossWatch counts uploads per device and viewer, not per address.
+
+    Empty for an address urlsplit refuses: nothing can be sent there, and the ValueError
+    quotes the address with any login in it, which Kodi would write to its log.
     """
-    parts = urlsplit((base_url or "").strip())
+    try:
+        parts = urlsplit((base_url or "").strip())
+    except ValueError:
+        return ""
     scheme = parts.scheme.lower()
     host = parts.netloc.rsplit("@", 1)[-1].lower()
     # The same server spelled with or without its default port is the same pairing.

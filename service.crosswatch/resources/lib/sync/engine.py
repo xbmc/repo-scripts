@@ -20,7 +20,8 @@ Log events: sync.engine.started, sync.engine.stopped, sync.engine.action_failed 
 sync.engine.input_failed (warning), sync.engine.record_busy (info), sync.engine.waiting_on_action
 (debug), sync.drain.applied (debug), sync.drain.dropped (info), sync.drain.server_backed (debug),
 sync.owners_moved (info),
-sync.owners_moved_failed (warning), sync.record.missing (warning).
+sync.owners_moved_failed (warning), sync.record.missing (warning), sync.upload.failed (warning),
+sync.upload.unsent_dropped (warning).
 """
 
 from __future__ import annotations
@@ -250,6 +251,11 @@ class SyncEngine:
         # Published for the service thread; replaced whole.
         self.server_backed_rows: frozenset[tuple[str, int]] = frozenset()
         self.epochs: Mapping[str, int] = MappingProxyType({})
+
+    def failing_since(self, quiet_since: float) -> float | None:
+        """plan.failing_since for the service thread: the state is replaced whole, never
+        changed in place, so one read of it is consistent."""
+        return plan.failing_since(self._state, quiet_since)
 
     # -- lifecycle ----------------------------------------------------------------------
 
@@ -1284,6 +1290,20 @@ class SyncEngine:
     def _upload_failed(self, viewer: str, kind: plan.Request, err: SyncError, bodies: list[UploadBody]) -> None:
         store = self._store
         assert store is not None
+        # The request that failed: a full resends its one part, a delta stops at its first body.
+        failed = bodies[0] if bodies else None
+        _log.warning(
+            "sync.upload.failed",
+            viewer=viewer,
+            kind=kind,
+            part=failed.part if failed else 0,
+            parts=failed.parts if failed else 0,
+            rows=failed.rows if failed else 0,
+            bytes=len(failed.body) if failed else 0,
+            status=err.status,
+            error=err.code,
+            from_crosswatch=err.from_crosswatch,
+        )
         self._state, outcome = plan.on_error(self._state, viewer, kind, err, self._clock())
         vs = self._state.viewers.get(viewer, plan.ViewerState())
         if kind == "delta" or not vs.full_in_progress:

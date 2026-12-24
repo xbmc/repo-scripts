@@ -106,6 +106,7 @@
                 <scrolltime>0</scrolltime>
                 <pagecontrol>201</pagecontrol>
                 <ondown>20</ondown>
+                <onright>20</onright>
                 <itemlayout width="790" height="76">
                     <control type="image">
                         <left>0</left><top>0</top><width>790</width><height>66</height>

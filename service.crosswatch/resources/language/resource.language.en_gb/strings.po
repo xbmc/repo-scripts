@@ -906,3 +906,11 @@ msgstr ""
 msgctxt "#30262"
 msgid "Rating window starts on"
 msgstr ""
+
+msgctxt "#30263"
+msgid "Failing for an hour. See its status."
+msgstr ""
+
+msgctxt "#30264"
+msgid "CrossWatch library sync"
+msgstr ""

@@ -33,6 +33,9 @@ WINDOW_INVALID = 9999
 
 MAX_SETTINGS_FILE_BYTES = 256 * 1024
 
+# The home window, which exists as long as Kodi runs.
+HOME_WINDOW_ID = 10000
+
 
 class Progress(Protocol):
     def update(self, percent: int, message: str) -> None: ...
@@ -49,11 +52,14 @@ class KodiApi(Protocol):
     def set_setting(self, key: str, value: str) -> None: ...
     def addon_version(self) -> str: ...
     def info_label(self, key: str) -> str: ...
+    def window_property(self, key: str) -> str: ...
     def translate(self, path: str) -> str: ...
     def read_text(self, path: str, max_bytes: int = MAX_SETTINGS_FILE_BYTES) -> str | None: ...
     def is_playing(self) -> bool: ...
     def is_playing_video(self) -> bool: ...
     def player_times(self) -> tuple[int | None, int | None]: ...
+    def player_video_info(self) -> dict[str, Any]: ...
+    def playing_file(self) -> str: ...
     def topmost_dialog_id(self) -> int: ...
     def who_watched(self, request: WhoWatchedRequest) -> tuple[str, ...] | None: ...
     def confirm_window(self, heading: str, message: str) -> bool: ...
@@ -160,6 +166,10 @@ class KodiRuntime:
     def info_label(self, key: str) -> str:
         return str(self._xbmc.getInfoLabel(key) or "")
 
+    def window_property(self, key: str) -> str:
+        """A property on the home window, where add-ons leave values for one another."""
+        return str(self._xbmcgui.Window(HOME_WINDOW_ID).getProperty(key) or "")
+
     def translate(self, path: str) -> str:
         return self._xbmcvfs.translatePath(path)
 
@@ -209,6 +219,29 @@ class KodiRuntime:
         except Exception:
             duration = None
         return position, duration
+
+    def playing_file(self) -> str:
+        """The file being played, to tell one item from the next. It can hold credentials."""
+        try:
+            return str(self._player.getPlayingFile() or "")
+        except RuntimeError:
+            return ""
+
+    def player_video_info(self) -> dict[str, Any]:
+        """What the player knows about the video, under Player.GetItem's names."""
+        tag = self._player.getVideoInfoTag()
+        ids = {name: str(tag.getUniqueID(name) or "") for name in ("imdb", "tmdb", "tvdb")}
+        # The default id, which is where a plugin's imdbnumber lands.
+        ids["unknown"] = str(tag.getIMDBNumber() or "")
+        return {
+            "type": str(tag.getMediaType() or ""),
+            "title": tag.getTitle(),
+            "showtitle": tag.getTVShowTitle(),
+            "season": tag.getSeason(),
+            "episode": tag.getEpisode(),
+            "year": tag.getYear(),
+            "uniqueid": {name: value for name, value in ids.items() if value},
+        }
 
     def topmost_dialog_id(self) -> int:
         return int(self._xbmcgui.getCurrentWindowDialogId())

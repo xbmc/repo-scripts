@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import threading
 from collections.abc import Callable
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from typing import Any
 
 from resources.lib import identity as identity_mod
@@ -26,20 +26,24 @@ from resources.lib.advanced_settings import Thresholds
 from resources.lib.config import Settings
 from resources.lib.constants import (
     FAILURE_BACKOFF_SECONDS,
+    FILE_CHANGE_GRACE_SECONDS,
     INDEX_MAX_AGE_MULTIPLIER,
     MAX_FAILURE_BACKOFF_SECONDS,
     NOTIFY_HEADING,
     NOTIFY_UNREADABLE,
     PING_INTERVAL_SECONDS,
+    PLUGIN_IDS_IDLE_SECONDS,
+    PLUGIN_IDS_WAIT_SECONDS,
     PROMPT_AUTOCLOSE_SECONDS,
     RATING_AUTOCLOSE_SECONDS,
     TICK_SECONDS,
 )
 from resources.lib.kodi import WINDOW_INVALID, KodiApi
 from resources.lib.log import get_logger
-from resources.lib.media import MediaResolver, Resolution
+from resources.lib.media import Candidate, MediaResolver, Resolution, complete
 from resources.lib.models import EventKind, MediaItem, PingEvent, PlaybackEvent, Viewer
 from resources.lib.playlist_index import IndexBuilder, PlaylistIndex
+from resources.lib.plugin_ids import IDS_PROPERTY, PublishedIds
 from resources.lib.reporter import EventQueue
 from resources.lib.service.session import PlaybackSession
 from resources.lib.storage import PromptMemory, ViewerStore
@@ -51,6 +55,15 @@ from resources.lib.sync.writer import OwnWrites, episode_counts, restore_copies
 from resources.lib.ui.rating import RATE_FAILED, RateRequest, counter_text, question_text
 
 _log = get_logger("service")
+
+
+@dataclass
+class _Waiting:
+    """A playback whose start has not been sent: the plugin may still publish the show's ids."""
+
+    candidate: Candidate
+    position_ms: int | None = None
+    duration_ms: int | None = None
 
 
 class Controller:
@@ -91,6 +104,25 @@ class Controller:
         self._session: PlaybackSession | None = None
         self._pending_stop: PlaybackSession | None = None
         self._paused = False
+        # What a plugin published for scrobblers (plugin_ids.py), read all through a playback:
+        # a value that was there for one item is no news for the next. None while nothing plays.
+        self._published_raw: str | None = None
+        # The last value read. It counts as this playback's once a second look finds it still
+        # there; one that turns up just before the item changes is the next item's.
+        self._published_last = self._read_published("")
+        self._published = PublishedIds(self._published_last)
+        self._published_title: str | None = None
+        # Since when the value has been there while nothing played; None during a playback.
+        self._published_idle_since: float | None = None
+        # The tick closed a playback before Kodi's stop callback, which may still come.
+        self._stop_callback_due = False
+        # The file the current playback started with, and since when Kodi plays another one.
+        self._file = ""
+        self._file_changed_at: float | None = None
+        self._wait_until = 0.0
+        self._waiting: _Waiting | None = None
+        # An untyped item ended without a session, so no stop will ask the ratings it left waiting.
+        self._ratings_due = False
         self._index: PlaylistIndex | None = None
         # The viewers an index was built from: a change in the settings screen rebuilds it.
         self._index_viewers: tuple[Viewer, ...] = ()
@@ -213,6 +245,9 @@ class Controller:
         # A parked stop goes out unattributed rather than delaying the next item: in a binge
         # nobody would answer a prompt about the episode that just finished.
         self._flush_pending(allow_prompt=False)
+        self._settle_waiting()
+        self._commit_published()
+        self._stop_callback_due = False
         if self._session is not None:
             self._park(self._session, reason="superseded")
             self._flush_pending(allow_prompt=False)
@@ -221,10 +256,22 @@ class Controller:
         # emit a second stop under the same session_id.
         self._session = None
         self._skipped_play = None
+        self._paused = False
+        self._ratings_due = False
 
         resolution = self._media.resolve()
         self._note_play_started(resolution)
-        media = resolution.media
+        media, candidate = resolution.media, resolution.candidate
+        known = candidate.media if candidate is not None else media
+        self._published_title = known.title if known is not None else None
+        self._published_raw = self._published_last = self._read_published(self._published_last)
+        self._file = self._kodi.playing_file()
+        self._file_changed_at = None
+        if candidate is not None:
+            self._waiting = _Waiting(candidate, *self._kodi.player_times())
+            self._wait_until = self._monotonic() + PLUGIN_IDS_WAIT_SECONDS
+            self._look_for_ids()
+            return
         if media is None:
             return
         if media.is_pkc and self._settings.skip_pkc:
@@ -235,19 +282,134 @@ class Controller:
                 self._skipped_play = (media.media_type, media.library_id)
             _log.info("service.playback_skipped", reason="plexkodiconnect", count=self.pkc_skipped)
             return
+        self._begin(media, *self._kodi.player_times())
 
+    def _begin(self, media: MediaItem, position_ms: int | None, duration_ms: int | None) -> None:
         viewers = self._viewers()
         who = identity_mod.resolve(
             self._servable_index(viewers), viewers, media, self._profile_label(), self._recall(media, viewers)
         )
         session = PlaybackSession(session_id=self._ids(), media=media, identity=who)
-        session.sample(*self._kodi.player_times())
-        self._paused = False
+        session.sample(position_ms, duration_ms)
         self._session = session
         self._emit("start", session)
 
+    # -- ids a plugin publishes --------------------------------------------
+
+    def _read_published(self, fallback: str) -> str:
+        try:
+            return self._kodi.window_property(IDS_PROPERTY)
+        except Exception as exc:
+            _log.warning("service.published_ids_unreadable", error=type(exc).__name__)
+            return fallback
+
+    def _commit_published(self) -> None:
+        """Close the reading with what this playback was seen with, not the value there now:
+        that one may already be the next item's."""
+        if self._published_raw is not None:
+            self._published.commit(self._published_raw, self._published_title)
+            self._published_raw = None
+            self._published_idle_since = None
+
+    def _drop_unplayed(self) -> None:
+        """Whatever is published now belongs to a video that never started."""
+        self._published_last = self._read_published(self._published_last)
+        self._published.commit(self._published_last, None)
+
+    def _tick_unplayed(self) -> None:
+        if self._kodi.is_playing():
+            # Kodi is opening a video, whose ids these may be.
+            return
+        now = self._monotonic()
+        raw = self._read_published(self._published_last)
+        if raw != self._published_last or self._published_idle_since is None:
+            self._published_last = raw
+            self._published_idle_since = now
+        elif now - self._published_idle_since >= PLUGIN_IDS_IDLE_SECONDS:
+            self._published.commit(raw, None)
+
+    def _look_for_ids(self) -> None:
+        """Start the waiting playback if its show ids are there."""
+        waiting = self._waiting
+        if waiting is None:
+            return
+        candidate = waiting.candidate
+        if self._published.judge(self._published_last, candidate.media.title, candidate.uniqueid).ids:
+            self._published_raw = self._published_last
+            self._settle_waiting()
+
+    def _settle_waiting(self) -> None:
+        """End the wait: start the playback with the ids there are. Every way a playback can
+        end comes through here first, so a stop during the wait still has its session."""
+        waiting, self._waiting = self._waiting, None
+        if waiting is None:
+            return
+        candidate = waiting.candidate
+        judged = self._published.judge(self._published_last, candidate.media.title, candidate.uniqueid)
+        media = complete(candidate, judged)
+        if media is None:
+            self._ratings_due = True
+            return
+        self._begin(media, waiting.position_ms, waiting.duration_ms)
+        if self._paused and self._session is not None:
+            # The pause came before there was a session to send it for.
+            self._emit("pause", self._session)
+
+    def _tick_published(self) -> None:
+        if self._published_raw is None:
+            self._tick_unplayed()
+            return
+        if not self._kodi.is_playing():
+            self._settle_waiting()
+            self._commit_published()
+            self._stop_callback_due = True
+            return
+        if self._same_item():
+            raw = self._read_published(self._published_last)
+            if raw == self._published_last:
+                self._published_raw = raw
+            self._published_last = raw
+            self._sample_waiting()
+            self._look_for_ids()
+        if self._waiting is not None and self._monotonic() >= self._wait_until:
+            self._settle_waiting()
+
+    # -- the item Kodi plays -----------------------------------------------
+
+    def _same_item(self) -> bool:
+        """Whether Kodi still plays the item of the last start callback.
+
+        Kodi moves to the next item before that item's callback arrives here. Until then its
+        position and its ids would be taken for the current playback's.
+        """
+        file = self._kodi.playing_file()
+        if file == self._file:
+            self._file_changed_at = None
+            return True
+        now = self._monotonic()
+        if self._file_changed_at is None:
+            self._file_changed_at = now
+        if now - self._file_changed_at < FILE_CHANGE_GRACE_SECONDS:
+            return False
+        self._file = file
+        self._file_changed_at = None
+        return True
+
+    def _sample(self, session: PlaybackSession) -> None:
+        if self._same_item():
+            session.sample(*self._kodi.player_times())
+
+    def _sample_waiting(self) -> None:
+        waiting = self._waiting
+        if waiting is None or not self._same_item():
+            return
+        position_ms, duration_ms = self._kodi.player_times()
+        waiting.position_ms = position_ms if position_ms is not None else waiting.position_ms
+        waiting.duration_ms = duration_ms or waiting.duration_ms
+
     def on_paused(self) -> None:
         self._paused = True
+        self._sample_waiting()
         self._emit_for_live("pause")
 
     def on_resumed(self) -> None:
@@ -256,6 +418,7 @@ class Controller:
 
     def on_seek(self) -> None:
         """Record the jump. The tick emits, because a callback must not submit."""
+        self._sample_waiting()
         session = self._session
         if session is None:
             _log.info("service.event_dropped", kind="seek", reason="no_session")
@@ -263,10 +426,18 @@ class Controller:
         session.note_seek()
         # Sampled here too: a jump to the end followed by Stop within a tick would otherwise
         # leave library sync judging Kodi's play count from the position before the jump.
-        session.sample(*self._kodi.player_times())
+        self._sample(session)
 
     def on_stopped(self, completed: bool) -> None:
-        """Park only. Emission happens from the tick, so the callback stays trivial."""
+        """Park only. The stop goes out from the tick, so the callback stays trivial; a start
+        still waiting for its ids goes out here, since the stop needs its session."""
+        self._settle_waiting()
+        if self._published_raw is not None:
+            self._commit_published()
+        elif not self._stop_callback_due:
+            # Kodi reports a video that failed to start as a stop without a start.
+            self._drop_unplayed()
+        self._stop_callback_due = False
         session = self._session
         self._session = None
         if session is None:
@@ -285,6 +456,7 @@ class Controller:
         dropped = self._ratings.clear()
         if dropped:
             _log.info("rating.dropped", reason="shutdown", count=dropped)
+        self._settle_waiting()
         if self._session is not None:
             self._park(self._session, reason="abort")
             self._session = None
@@ -310,6 +482,7 @@ class Controller:
         # After the flush, never before: the queue is FIFO and the worker blocks, so a ping
         # submitted first sits in front of the parked stop and can cost it at shutdown.
         self._maybe_ping()
+        self._tick_published()
         session = self._session
         if session is not None:
             self._tick_playing(session)
@@ -322,6 +495,10 @@ class Controller:
             # music and unsupported streams all leave _session None while the decoder runs,
             # and the index build is the most expensive thing the addon does.
             return
+        elif self._ratings_due:
+            self._ratings_due = False
+            if len(self._ratings):
+                self._run_ratings(self._ratings.take_all(), after_window=False)
         self._tick_idle()
 
     def _tick_playing(self, session: PlaybackSession) -> None:
@@ -332,7 +509,7 @@ class Controller:
             self._session = None
             self._park(session, reason="liveness")
             return
-        session.sample(*self._kodi.player_times())
+        self._sample(session)
         if session.should_emit_progress(self._monotonic(), self._settings.progress_interval_seconds, self._paused):
             self._emit("progress", session)
 
@@ -807,7 +984,7 @@ class Controller:
         if session is None:
             _log.info("service.event_dropped", kind=kind, reason="no_session")
             return
-        session.sample(*self._kodi.player_times())
+        self._sample(session)
         self._emit(kind, session)
 
     def _emit(self, kind: EventKind, session: PlaybackSession) -> bool:

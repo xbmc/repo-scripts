@@ -86,6 +86,7 @@
                 <radiowidth>32</radiowidth><radioheight>32</radioheight>
                 <radioposx>1100</radioposx><radioposy>14</radioposy>
                 <ondown>11</ondown>
+                <onright>10</onright>
             </control>
             <control type="label">
                 <left>50</left><top>650</top><width>1140</width><height>125</height>

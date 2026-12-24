@@ -16,6 +16,8 @@ RATING_SCAN_SECONDS = 300
 # starting the pair run for 1800 s; the run itself has no bound, so this is a heuristic.
 SETTLE_SECONDS = 2400
 BACKOFF_SECONDS = (5, 15, 60, 300, 900)
+# Sync failing this long without a request getting through is shown once per Kodi start.
+FAILING_NOTICE_SECONDS = 3600
 # A connect in progress has no socket for SyncClient.cancel() to shut down, so it alone gets
 # a timeout short enough to fit Kodi's exit window; the request and reply keep the full one.
 CONNECT_TIMEOUT_SECONDS = 2.0
