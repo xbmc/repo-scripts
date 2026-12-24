@@ -1,6 +1,137 @@
 CrossWatch for Kodi Changelog
 =============================
 
+v1.4.1 (2026-12-24)
+-------------------
+Bug Fixes:
+  - Fixed: show ids published for a video that never started could be
+    sent with the next episode, when the add-on playing that one
+    publishes none, so it was reported as the wrong show. The value
+    counts as left over after a failed start, which Kodi reports as
+    a stop without a start, and after two minutes in the property
+    with nothing playing (PLUGIN_IDS_IDLE_SECONDS). The property is
+    now also read while nothing plays.
+  - Fixed: the "Failing for an hour" notification could appear for a
+    viewer CrossWatch no longer lists, although every listed viewer
+    synced. on_reply drops the failing run of an unlisted viewer and
+    plan.failing_since skips it.
+  Both found in the review of xbmc/repo-scripts #3048.
+
+v1.4.0 (2026-12-24)
+-------------------
+New Features:
+  - Episodes another add-on plays, outside Kodi's library, are sent
+    with the show's ids, read from the script.trakt.ids home window
+    property (plugin_ids.py). The start waits up to three seconds
+    for them (PLUGIN_IDS_WAIT_SECONDS). Ids that look left over from
+    an earlier item are ignored. "Who watched" answers can be
+    remembered for these shows. An episode with a season and episode
+    number that is not marked as an episode is reported when show
+    ids were found. media.resolved has a new field, ids_from. (#131)
+
+Bug Fixes:
+  - Fixed: a film or episode from another add-on could be ignored
+    when Kodi had played it before. Player.GetItem returns a blank
+    item for such a path; the player's own video info is used then.
+  - Fixed: when Kodi had already moved to the next video, its
+    position could be counted for the one before it, library videos
+    included. The position is read only while Kodi still plays the
+    file the playback started with (Controller._same_item).
+
+v1.3.3 (2026-12-23)
+-------------------
+Bug Fixes:
+  - Fixed: a login in the CrossWatch address could still reach
+    kodi.log when no plain "@" showed it was there, as in an address
+    1.3.1 or older had cut at a "?" in the password, or one with a
+    full-width "@". The address is no longer logged at all: the url=
+    field is gone from every reporter line, validate_webhook_url
+    gives only the reason, and error_text logs a connection error as
+    its type and the system's reason, never its message. Found in the
+    review of xbmc/repo-scripts #3048.
+  - Fixed: pairing with a "#" before the webhook path ended with a
+    script error after the code was typed. normalise_address checks
+    the address with the pairing path added, so what it accepts
+    exchange_code accepts too.
+  - Fixed: the "Failing for an hour" notification could stay away
+    after something was played when CrossWatch had refused the first
+    library upload, or uploads had stopped as too large
+    (plan.failing_since).
+
+v1.3.2 (2026-12-23)
+-------------------
+Bug Fixes:
+  - Fixed: part of a password in the CrossWatch address could still
+    reach kodi.log. With "@" and "/" in the password, a piece of it
+    is taken for the host, and http.client's error quotes that piece
+    without an "@"; for an address with a login, HttpReporter now
+    logs only the error's type. An address urlsplit refuses ended
+    the service at start in connection_id, and Kodi logged the error
+    with the whole login; connection_id now returns "". The refusal
+    in validate_webhook_url no longer chains that error, and
+    split_token leaves an address with an "@" after its "?" whole.
+    Found in the review of xbmc/repo-scripts #3048.
+  - Fixed: pairing with an address ending in "#" ended with a script
+    error after the code was typed; an empty "#" or "?" at the end
+    is now dropped. "Enter address and token" checks the address
+    with the reporter's own rules, so one that can never work (a bad
+    port, a "#" part) gets the "Not a CrossWatch address" message.
+  - Fixed: the "Failing for an hour" notification never came once
+    something was played after CrossWatch refused the token or had no
+    sync endpoint, because nothing is tried again then
+    (SyncEngine.refused).
+
+v1.3.1 (2026-12-23)
+-------------------
+Bug Fixes:
+  - Fixed: a password in the CrossWatch address (user:password@host,
+    which the add-on never uses) could reach kodi.log when it held
+    "@", a quote, a space or "/": the log's login pattern stops at
+    those characters. reporter._loggable leaves out any address or
+    connection error with an "@" in it, in validate_webhook_url's
+    messages, every delivery line's url= and the error= of failed
+    and lost deliveries. Found in the review of xbmc/repo-scripts
+    #3048; already in 1.2.0.
+  - Fixed: "Enter address and token" with a lone "[" in the address
+    ended with a script error instead of the "Not a CrossWatch
+    address" message (urlsplit's ValueError, now caught).
+  - Fixed: the "Failing for an hour" notification could appear after
+    a single failure just before a long film, before sync had tried
+    again, and after library sync was stopped. It now needs a
+    failure after Kodi turned quiet (ViewerState.failed_at,
+    SyncEngine.failed_at), sync running on this device, and counts
+    the hour from the last Start or Stop; a new engine session also
+    starts a new failing run (plan.session_start).
+
+v1.3.0 (2026-12-23)
+-------------------
+New Features:
+  - When library sync has failed for an hour, the add-on shows one
+    notification, "CrossWatch library sync: Failing for an hour. See
+    its status.", at most once per Kodi start and never during
+    playback; a successful upload restarts the hour (#119). Each
+    viewer records when its failures started (failing_since); logged
+    as sync.hooks.failing_shown.
+  - Right from a list jumps to the button that confirms it: in the
+    who-watched window (to Done), every pick list (to Done, or Close
+    when the list is read-only) and library sync setup (from the
+    "send ratings" toggle to Start), so a remote needs one press
+    instead of several Downs (#117).
+
+Improvements:
+  - A failed library upload is logged as sync.upload.failed with the
+    viewer, list, part, rows, bytes, the HTTP status and whether the
+    answer came from CrossWatch, so a firewall or proxy refusing the
+    upload shows up in the add-on's log (#119).
+
+Documentation:
+  - Troubleshooting has a section on firewalls that refuse the library
+    upload (tested with CrowdSec 1.8.3), and says how CrossWatch
+    0.16.4 and later turns off JSON-RPC while keeping the add-on.
+
+Internal:
+  - Live checks run against CrossWatch 0.17.1.
+
 v1.2.0 (2026-12-12)
 -------------------
 New Features:

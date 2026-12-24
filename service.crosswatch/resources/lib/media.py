@@ -16,13 +16,14 @@ sees an item that is in fact unidentifiable.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal
 from urllib.parse import unquote_to_bytes, urlsplit, urlunsplit
 
 from resources.lib.kodi import KodiApi
 from resources.lib.log import get_logger, log_timing, redact
 from resources.lib.models import MediaItem, Source
+from resources.lib.plugin_ids import Judged
 
 _log = get_logger("media")
 
@@ -122,13 +123,61 @@ ResolveReason = Literal["ok", "not_listed", "error", "not_library"]
 
 
 @dataclass(frozen=True)
+class Candidate:
+    """An episode outside the library, whose show ids only the plugin playing it can tell.
+
+    media holds what Kodi knows. typed is False when Kodi calls the item "unknown" while it
+    has a season and an episode number: it counts as an episode only once ids are found.
+    """
+
+    media: MediaItem
+    uniqueid: Any
+    typed: bool
+
+
+@dataclass(frozen=True)
 class Resolution:
     media: MediaItem | None
     reason: ResolveReason
+    # Set when the ids are still to be looked for: complete() makes the media to report.
+    candidate: Candidate | None = None
 
 
 def _int_or_none(value: Any) -> int | None:
     return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def _log_resolved(media: MediaItem, ids_from: str) -> None:
+    has_ids = bool(media.show_ids or media.episode_ids)
+    _log.info(
+        "media.resolved",
+        media_type=media.media_type,
+        library_id=media.library_id,
+        show_library_id=media.show_library_id,
+        source=media.source,
+        ids=",".join(sorted(media.show_ids)) or "none",
+        episode_ids=",".join(sorted(media.episode_ids)) or "none",
+        ids_from=ids_from if has_ids else "none",
+    )
+
+
+def complete(candidate: Candidate, judged: Judged) -> MediaItem | None:
+    """The candidate with the show ids the plugin published, or as Kodi knows it without any.
+    None when that leaves nothing to call it an episode by."""
+    media = candidate.media
+    if judged.ids:
+        own = media.episode_ids
+        # A show id the item names itself fills in what was not published.
+        named = {name: own[f"{name}_show"] for name in ("imdb", "tmdb", "tvdb") if f"{name}_show" in own}
+        # Confirmed: the item carries the show's ids as its own, so none of its other ids can
+        # be trusted to be the episode's.
+        episode_ids = {} if judged.confirmed else {k: v for k, v in own.items() if not k.endswith("_show")}
+        media = replace(media, show_ids={**named, **judged.ids}, episode_ids=episode_ids)
+    elif not candidate.typed:
+        _log.info("media.ignored", media_type="unknown")
+        return None
+    _log_resolved(media, "plugin" if judged.ids else "item")
+    return media
 
 
 class MediaResolver:
@@ -161,7 +210,14 @@ class MediaResolver:
             timer.mark("get_item")
 
             media_type = str(item.get("type") or "").strip().lower()
-            if media_type not in {"episode", "movie"}:
+            if media_type == "unknown" and not item.get("id"):
+                item = self._known_to_player(item)
+                media_type = str(item.get("type") or "").strip().lower()
+            season, episode = _int_or_none(item.get("season")), _int_or_none(item.get("episode"))
+            # Kodi reports -1 for a number it does not have; season 0 holds the specials.
+            numbered = season is not None and season >= 0 and episode is not None and episode > 0
+            typed = media_type in {"episode", "movie"}
+            if not typed and not (media_type == "unknown" and numbered):
                 _log.info("media.ignored", media_type=media_type or "unknown")
                 return Resolution(None, "not_library")
 
@@ -174,7 +230,7 @@ class MediaResolver:
             rating_key = self._rating_key(file_path) if is_pkc else None
             playcount = _int_or_none(item.get("playcount"))
 
-            if media_type == "episode":
+            if media_type != "movie":
                 tvshowid = _int_or_none(item.get("tvshowid"))
                 tvshowid = tvshowid if tvshowid and tvshowid > 0 else None
                 show_ids, show_year = self._lookup_show(tvshowid) if tvshowid else ({}, None)
@@ -189,8 +245,8 @@ class MediaResolver:
                     show_library_id=tvshowid,
                     title=str(item.get("showtitle") or "") or None,
                     year=_int_or_none(item.get("year")),
-                    season=_int_or_none(item.get("season")),
-                    episode=_int_or_none(item.get("episode")),
+                    season=season,
+                    episode=episode,
                     episode_title=str(item.get("title") or "") or None,
                     show_ids=show_ids,
                     episode_ids=own_ids,
@@ -201,6 +257,12 @@ class MediaResolver:
                     show_year=show_year,
                     playcount=playcount,
                 )
+                if numbered and library_id is None and tvshowid is None and not is_pkc:
+                    candidate = Candidate(media, item.get("uniqueid"), typed)
+                    return Resolution(media if typed else None, "ok" if typed else "not_library", candidate)
+                if not typed:
+                    _log.info("media.ignored", media_type=media_type)
+                    return Resolution(None, "not_library")
             else:
                 media = MediaItem(
                     media_type="movie",
@@ -220,16 +282,26 @@ class MediaResolver:
                     playcount=playcount,
                 )
 
-        _log.info(
-            "media.resolved",
-            media_type=media.media_type,
-            library_id=media.library_id,
-            show_library_id=media.show_library_id,
-            source=media.source,
-            ids=",".join(sorted(media.show_ids)) or "none",
-            episode_ids=",".join(sorted(media.episode_ids)) or "none",
-        )
+        in_library = media.library_id is not None or media.show_library_id is not None
+        _log_resolved(media, "library" if in_library else "item")
         return Resolution(media, "ok")
+
+    def _known_to_player(self, item: dict[str, Any]) -> dict[str, Any]:
+        """The item with what the player knows filled in.
+
+        Player.GetItem looks the path up in the video database first, and Kodi keeps a row
+        there for every file it played. Outside the library that row is blank, and it
+        replaces what a plugin said about the video (VideoLibrary.cpp FillFileItem), so an
+        episode played before comes back as "unknown" without a title, numbers or ids.
+        """
+        try:
+            info = self._kodi.player_video_info()
+        except Exception as exc:
+            _log.warning("media.player_info_failed", error=type(exc).__name__)
+            return item
+        # Kodi's other types, such as the plain "video", are what Player.GetItem calls unknown.
+        media_type = info.get("type")
+        return {**item, **info, "type": media_type if media_type in {"episode", "movie"} else "unknown"}
 
     def _active_player(self) -> int | None:
         result = self._kodi.jsonrpc("Player.GetActivePlayers")

@@ -82,6 +82,7 @@
                 <pagecontrol>101</pagecontrol>
                 <onup>30</onup>
                 <ondown>22</ondown>
+                <onright>22</onright>
                 <itemlayout width="1140" height="76">
                     <control type="image">
                         <left>0</left><top>0</top><width>1140</width><height>66</height>

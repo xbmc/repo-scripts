@@ -15,6 +15,7 @@ from __future__ import annotations
 import http.client
 import json
 import queue
+import ssl
 import threading
 import time
 from dataclasses import dataclass
@@ -30,7 +31,7 @@ from resources.lib.constants import (
     SHUTDOWN_DRAIN_SECONDS,
     SHUTDOWN_HTTP_TIMEOUT_SECONDS,
 )
-from resources.lib.log import get_logger, is_debug, redact
+from resources.lib.log import get_logger, is_debug
 from resources.lib.models import Device, PingEvent, PlaybackEvent
 from resources.lib.outbox import Outbox
 from resources.lib.payload import build_payload
@@ -70,29 +71,41 @@ class InvalidWebhookUrl(ValueError):
     pass
 
 
+def error_text(exc: Exception) -> str:
+    """An error from a connection, for the log: its type, and the system's reason when it has
+    one. Never its message: http.client and ssl quote the host, and an address can hold a
+    login that nothing in it shows, so any piece of the address may be a password."""
+    name = type(exc).__name__
+    # An SSLError's strerror quotes the host name too; its reason is OpenSSL's fixed code.
+    detail = exc.reason if isinstance(exc, ssl.SSLError) else exc.strerror if isinstance(exc, OSError) else None
+    return f"{name}: {detail}" if detail else name
+
+
 def validate_webhook_url(url: str) -> str:
     """Accept only http and https.
 
     urlopen also handles file:, ftp: and data:, so a mistyped URL would otherwise read a
-    local file and report as posted. The error message carries only the redacted URL,
-    because the token lives in the query string.
+    local file and report as posted. The error message gives only the reason,
+    never the address: it can hold a token or a login, and nothing in it reliably shows that.
     """
     try:
         parts = urlsplit(url)
         # urlsplit checks the port only when it is read, so a bad one would otherwise surface
         # later as a plain ValueError that no caller of this function expects.
         port = parts.port
-    except ValueError as exc:
-        raise InvalidWebhookUrl(f"unparseable webhook URL: {redact(url)}") from exc
+    except ValueError:
+        # The ValueError quotes the address, login included, so it is not chained: a traceback
+        # would print it.
+        raise InvalidWebhookUrl("unparseable webhook URL") from None
     if port == 0:
         # A valid number, but no server listens on it: the connect would only fail later.
-        raise InvalidWebhookUrl(f"webhook URL has port 0: {redact(url)}")
+        raise InvalidWebhookUrl("webhook URL has port 0")
     if parts.scheme.lower() not in ALLOWED_SCHEMES or not parts.netloc:
-        raise InvalidWebhookUrl(f"webhook URL must be http or https: {redact(url)}")
+        raise InvalidWebhookUrl("webhook URL must be http or https")
     if parts.fragment:
         # The request is built from path + query, so a fragment would be dropped silently,
         # and a token containing '#' would be truncated to something the receiver rejects.
-        raise InvalidWebhookUrl(f"webhook URL must not contain a fragment: {redact(url)}")
+        raise InvalidWebhookUrl("webhook URL must not contain a fragment")
     return url
 
 
@@ -195,7 +208,6 @@ class HttpReporter:
         self._path = target.path
         self._timeout = timeout
         self._factory = connection_factory or open_connection
-        self._safe_url = redact(url)
         self._connection = connection_id(url)
         self._abort = abort
         self._clock = clock
@@ -285,7 +297,7 @@ class HttpReporter:
         try:
             connection = self._connect()
         except Exception as exc:
-            _log.warning("reporter.failed", url=self._safe_url, event=kind, error=str(exc))
+            _log.warning("reporter.failed", event=kind, error=error_text(exc))
             return "retry"
         try:
             return self._exchange(connection, body, kind, ticket)
@@ -300,7 +312,7 @@ class HttpReporter:
             connection.request("POST", self._path, body=body, headers=dict(self._headers))
         except Exception as exc:
             # Nothing was necessarily written, so this is safe to retry.
-            _log.warning("reporter.failed", url=self._safe_url, event=kind, error=str(exc))
+            _log.warning("reporter.failed", event=kind, error=error_text(exc))
             return "retry"
 
         try:
@@ -313,21 +325,21 @@ class HttpReporter:
             # /scrobble/* endpoints, which dedupe server side and answer 409, and the media
             # sinks set a watched flag, which is idempotent. So losing the response is worth
             # another attempt, where previously it cost the event.
-            _log.warning("reporter.lost_response", url=self._safe_url, event=kind, error=str(exc))
+            _log.warning("reporter.lost_response", event=kind, error=error_text(exc))
             return "retry"
 
         if 500 <= status < 600:
-            _log.warning("reporter.failed", url=self._safe_url, event=kind, status=status)
+            _log.warning("reporter.failed", event=kind, status=status)
             return "retry"
         parsed = _reply_of(raw)
         if status < 200 or status >= 300:
             if "ok" not in parsed:
                 # Not retried live either: a login page answers every attempt the same way.
-                _log.warning("reporter.failed", url=self._safe_url, event=kind, status=status, reason="not_crosswatch")
+                _log.warning("reporter.failed", event=kind, status=status, reason="not_crosswatch")
                 return "foreign"
             # A 4xx is a decision, not a hiccup. 401 is a bad token; retrying for two minutes
             # helps nobody and delays every event behind it.
-            _log.warning("reporter.rejected", url=self._safe_url, event=kind, status=status)
+            _log.warning("reporter.rejected", event=kind, status=status)
             if kind == "ping":
                 self._note_library_sync(None, ticket)
             return "refused"
@@ -350,7 +362,6 @@ class HttpReporter:
         if parsed.get("ignored") is True or parsed.get("activity_recorded") is False:
             _log.warning(
                 "reporter.rejected",
-                url=self._safe_url,
                 event=kind,
                 reason=str(parsed.get("error") or "activity_not_recorded"),
             )
@@ -360,18 +371,16 @@ class HttpReporter:
             # captive portal answering in CrossWatch's place, so nothing was delivered and a
             # completed watch must stay on disk. The body is not logged: a login page is not
             # ours to copy into kodi.log.
-            _log.warning("reporter.failed", url=self._safe_url, event=kind, status=status, reason="not_crosswatch")
+            _log.warning("reporter.failed", event=kind, status=status, reason="not_crosswatch")
             return "retry"
         rated = parsed.get("rated")
         if kind == "rate" and isinstance(rated, list):
             # A write that failed at a destination is still a 200: CrossWatch logs why, and
             # sending the same score again would fail the same way.
             failed = sum(1 for route in rated if isinstance(route, dict) and route.get("ok") is False)
-            (_log.warning if failed else _log.info)(
-                "reporter.rated", url=self._safe_url, routes=len(rated), failed=failed
-            )
+            (_log.warning if failed else _log.info)("reporter.rated", routes=len(rated), failed=failed)
         else:
-            _log.info("reporter.posted", url=self._safe_url, event=kind)
+            _log.info("reporter.posted", event=kind)
         instance = parsed.get("instance")
         if kind == "ping" and self._on_instance is not None and isinstance(instance, str) and instance.strip():
             try:

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <addon id="service.crosswatch"
        name="CrossWatch for Kodi"
-       version="1.2.0"
+       version="1.4.1"
        provider-name="Rouzax">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
@@ -16,20 +16,25 @@
         <forum>https://forum.kodi.tv/showthread.php?tid=389119</forum>
         <source>https://github.com/crosswatch-app/kodi-addon</source>
         <website>https://crosswatch-app.github.io/kodi-addon/</website>
-        <news>v1.2.0 (2026-12-12)
-- New setting: the rating window can open on a score instead of Skip, so rating takes one press.
-- A viewer linked to a name in a CrossWatch whitelist can be renamed again after that name changes in CrossWatch; before, it stayed stuck on the old name.
-- The add-on's description now covers library sync next to reporting who watched what.
+        <news>v1.4.1 (2026-12-24)
+- Fixed: an episode played by another add-on could be reported as the wrong show after a video that failed to start.
+- Fixed: "Failing for an hour" could appear because of a viewer who was removed from sync in CrossWatch.
 
-v1.1.6 (2026-12-07)
-- Fixed: pressing OK in the add-on's settings could forget the pairing, turn library sync off, or not take effect until Kodi restarted.
-- Library sync shows its state in the settings and has a Stop button instead of an on/off switch. A device where the switch was off shows Stopped; Set up library sync starts it again.
-- Set up library sync shows its progress, can be cancelled, and is faster on large libraries.
-- The add-on's windows look right on Arctic Zephyr Martian and other skins with their own fonts.
+v1.4.0 (2026-12-24)
+- New: episodes played by another add-on are sent with the show's ids when that add-on provides them, so more services recognise them.
+- New: the who-watched answer can be remembered for those shows.
+- Fixed: a film or episode from another add-on could be ignored when you had played it before.
+- Fixed: the position of the next video could be counted for the one before it.
 
-v1.1.5 (2026-11-29)
-- Items from PlexKodiConnect and Jellyfin for Kodi are now recognised by their artwork, without reading those add-ons' own files.
-- The library sync setup screen warns when one of them is installed.</news>
+v1.3.3 (2026-12-23)
+- Changed: Kodi's log no longer contains the address of your CrossWatch, so a password typed into it can't end up there.
+- Fixed: pairing with a "#" in the middle of the address stopped with an error.
+- Fixed: "Failing for an hour" could stay away when CrossWatch had refused the first library upload.
+
+v1.3.2 (2026-12-23)
+- Fixed: part of a password typed into the CrossWatch address could still end up in Kodi's log.
+- Fixed: pairing with an address ending in "#" stopped with an error.
+- Fixed: "Failing for an hour" did not appear after CrossWatch refused this Kodi, once something had been played.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>

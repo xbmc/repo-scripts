@@ -87,6 +87,11 @@ class ViewerState:
     full_again: bool = False
     # Failed requests in a row, for the backoff; a success clears it.
     failures: int = 0
+    # When the current run of failed requests began, and when its latest failure was (the
+    # worker's clock); both 0 while the last request went through. The service thread tells
+    # the household after a long run, once a failure shows the run is still going.
+    failing_since: float = 0.0
+    failed_at: float = 0.0
     # 409 viewer_unknown in a row: after two the status names the viewer.
     viewer_unknown: int = 0
     # Rows per list in a full's part; halved after a 413, never below MIN_PART_ROWS.
@@ -404,6 +409,11 @@ def on_reply(
             resets.append(Reset(viewer, cw, fresh))
             vs = replace(vs, full_due=True, fresh=fresh, full_in_progress=False, full_current=False)
         viewers[viewer] = replace(vs, judged=True, run_unknown=False)
+    if not (state.unauthorized or state.no_sync):
+        # Nothing goes out for a viewer CrossWatch does not list, so no success would ever
+        # end its failing run; listed again, it starts a new one.
+        for viewer in viewers.keys() - reply.viewers.keys():
+            viewers[viewer] = replace(viewers[viewer], failing_since=0.0, failed_at=0.0)
     state = replace(state, reply=reply, viewers=viewers)
     if state.start_full_pending and reply.viewers:
         state = replace(request_full(state, reply.viewers), start_full_pending=False)
@@ -440,7 +450,16 @@ def session_start(state: EngineState, now: float) -> EngineState:
     a full for every viewer the next reply maps. A full that was going up when the last
     session ended is never resumed: a new one goes with a higher seq."""
     viewers = {
-        v: replace(vs, full_in_progress=False, in_flight=False, full_again=False, uploads_stopped="", failures=0)
+        v: replace(
+            vs,
+            full_in_progress=False,
+            in_flight=False,
+            full_again=False,
+            uploads_stopped="",
+            failures=0,
+            failing_since=0.0,
+            failed_at=0.0,
+        )
         for v, vs in state.viewers.items()
     }
     return replace(arm_gate(replace(state, viewers=viewers), now), start_full_pending=True)
@@ -660,7 +679,7 @@ def on_error(
     A full in progress goes on with its next part after a backoff, the failed part sent again;
     only a failure of the full itself starts it over."""
     vs = state.viewers.get(viewer, ViewerState())
-    vs = replace(vs, in_flight=False)
+    vs = replace(vs, in_flight=False, failing_since=vs.failing_since or now, failed_at=now)
     outcome = ErrorOutcome()
     stops = False
     if not err.from_crosswatch:
@@ -727,10 +746,37 @@ def on_error(
     return arm_gate(state, now), outcome
 
 
+def failing_since(state: EngineState, quiet_since: float) -> float | None:
+    """When the oldest run of failed requests that is known to go on began, or None.
+
+    Nothing is sent during playback, so a run goes on only when a request failed after Kodi
+    turned quiet, or when nothing will be tried again by itself: CrossWatch refused the token
+    or has no sync, uploads stopped, or the first full was refused and none is due. A viewer
+    CrossWatch does not list counts only while it refuses the whole connection: a request
+    already out when the viewer was unlisted can still fail."""
+    stopped = state.unauthorized or state.no_sync
+    listed = state.viewers.keys() if stopped or state.reply is None else state.reply.viewers.keys()
+    since = [
+        vs.failing_since
+        for viewer, vs in state.viewers.items()
+        if vs.failing_since
+        and viewer in listed
+        and (
+            stopped
+            or vs.failed_at >= quiet_since
+            or vs.uploads_stopped
+            or not (vs.first_full_committed or vs.full_due or vs.full_in_progress)
+        )
+    ]
+    return min(since) if since else None
+
+
 def on_success(state: EngineState, viewer: str) -> EngineState:
     """A request for this viewer went through: the backoff and the error clear."""
     vs = state.viewers.get(viewer, ViewerState())
-    vs = replace(vs, in_flight=False, failures=0, viewer_unknown=0, error="", backoff_until=0.0)
+    vs = replace(
+        vs, in_flight=False, failures=0, failing_since=0.0, failed_at=0.0, viewer_unknown=0, error="", backoff_until=0.0
+    )
     return replace(state, viewers={**state.viewers, viewer: vs})
 
 
