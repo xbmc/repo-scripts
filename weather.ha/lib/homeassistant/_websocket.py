@@ -10,6 +10,7 @@ import ssl
 import struct
 import urllib.parse
 
+from ._closing import watch
 from ._http import is_pinned
 
 _GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
@@ -32,7 +33,7 @@ class MiniWebSocket:
         port = parts.port or (443 if secure else 80)
         self._buffer = b""
         try:
-            sock = socket.create_connection((host, port), timeout=timeout)
+            sock = socket.create_connection((host, port), timeout=min(timeout, 5))
             if secure:
                 pinned = is_pinned(check_ssl)
                 context = ssl.create_default_context(cafile=None if pinned else cafile)
@@ -43,9 +44,10 @@ class MiniWebSocket:
                 if pinned and hashlib.sha256(sock.getpeercert(binary_form=True) or b"").hexdigest() != check_ssl:
                     sock.close()
                     raise WebSocketError("Certificate isn't the trusted one (fingerprint mismatch)")
-        except (OSError, ssl.SSLError) as e:
+            sock.settimeout(timeout)
+        except (OSError, ssl.SSLError, ValueError) as e:        # ValueError: an impossible host name
             raise WebSocketError("Can't connect to %s:%s: %s" % (host, port, e))
-        self._sock = sock
+        self._sock = watch(sock)
         key = base64.b64encode(os.urandom(16)).decode()
         host_header = host if ":" not in host else "[%s]" % host
         if parts.port:

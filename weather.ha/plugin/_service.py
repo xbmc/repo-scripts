@@ -1,8 +1,6 @@
 """The background service: keeps the weather working without anybody having to notice.
 
-What can be fixed without asking is fixed quietly: Home Assistant got a new IP (found again by its
-uuid), it switched between http and https, or the weather entity was renamed and there is only one.
-Experts can turn that off ("Fix problems by itself"); then these become questions too.
+What can be fixed without asking is fixed quietly, see _healing.py. Experts can turn that off ("Fix problems by itself"); then these become questions too.
 What needs the user becomes ONE question, asked once per Kodi start and only when nobody is busy:
 an idle home screen, no playback, no other dialog. Saying yes opens the setup right at the fix.
 Problems that can't be fixed from Kodi (Home Assistant switched off...) are only mentioned once they
@@ -13,10 +11,12 @@ from typing import Callable, Dict, Optional, Set
 
 import xbmc
 
-from lib.homeassistant import (Diagnosis, Finding, diagnose, find_by_uuid, find_home_assistants, same_place,
-                               uuid_for)
+from lib.homeassistant import Diagnosis, Finding, find_home_assistants, same_place, uuid_for
+from lib.homeassistant._closing import closing
 from lib.kodi import KodiLogLevel
 from ._kodi_adapter import _KodiHomeAssistantWeatherPluginAdapter, _HomeAssistantWeatherPluginStrings as Messages
+from ._closing import hang_up_when_kodi_closes
+from ._healing import check_settings, heal
 from ._prompt import ask as ask_dialog
 
 
@@ -44,10 +44,6 @@ class _Toast:
     SET_UP_HA_AGAIN = 30374
     NO_WEATHER = 30375
 
-
-# findings that may mean the address now leads somewhere else: worth looking for our HA by its uuid
-_MAYBE_MOVED = (Finding.UNREACHABLE, Finding.NOT_HOME_ASSISTANT, Finding.TOKEN_REJECTED, Finding.CERTIFICATE,
-                Finding.NOT_ONBOARDED)
 
 # nothing Kodi can do about these: say it once they've lasted a while
 _TOASTS = {
@@ -121,7 +117,8 @@ class WeatherService:
             self.update_problem_seen = update_problem
             self.next_check = min(self.next_check, now)
         if now >= self.next_check and not self.kodi.settings_dialog_open():
-            self.check(now)             # (a quiet fix saved now would be undone by the settings dialog)
+            with hang_up_when_kodi_closes():
+                self.check(now)         # (a quiet fix saved now would be undone by the settings dialog)
         if self.question is not None and self.question not in self.asked and self.kodi.kodi_is_idle():
             self.ask(self.question)
 
@@ -137,11 +134,14 @@ class WeatherService:
         if not (kodi.home_assistant_url_raw.strip() or kodi.home_assistant_token):
             self._not_set_up(now)
             return
-        result = self._diagnose()
-        result, fixed = self.heal(result) if kodi.fix_by_itself else (result, False)
+        result, fixed = check_settings(kodi), False
+        if kodi.fix_by_itself:
+            result, fixed = heal(kodi, result, save=self._quietly)
+        if closing():
+            return                      # cut off by Kodi's exit, that says nothing about Home Assistant
         if result.ok and not result.url_changed:
             if fixed:
-                kodi.refresh_weather_if_ours()
+                kodi.ask_for_fresh_weather()
             if kodi.fix_by_itself:
                 self.learn_uuid(result.url)     # only needed to follow HA by itself
             if self.last_finding not in (None, Finding.OK):
@@ -164,40 +164,6 @@ class WeatherService:
         self.recheck = min(self.recheck * 2, self.RECHECK_MAX)
         kodi.log("Weather check: %s %s (for %d min)" % (finding, result.detail, lasted // 60),
                  level=KodiLogLevel.WARNING)
-
-    def _diagnose(self) -> Diagnosis:
-        kodi = self.kodi
-        return diagnose(kodi.home_assistant_url_raw, kodi.home_assistant_token, kodi.home_assistant_entity_forecast,
-                        check_ssl=kodi.get_check_ssl)
-
-    def heal(self, result: Diagnosis):
-        """The fixes nobody has to be asked about. Returns the diagnosis after them, and if anything changed."""
-        kodi = self.kodi
-        fixed = False
-        for _ in range(3):
-            if result.url_changed:
-                kodi.log("Fixed: Home Assistant answers at %s now" % result.url, level=KodiLogLevel.WARNING)
-                self._quietly(kodi.move_home_assistant, result.url)
-                result.url_given = result.url           # what the settings say now
-                fixed = True
-            if result.finding in _MAYBE_MOVED and kodi.home_assistant_uuid:
-                found = find_by_uuid(kodi.home_assistant_uuid, check_ssl=kodi.get_check_ssl)
-                if found and found.finding == Finding.OK and not same_place(found.url, result.url):
-                    kodi.log("Fixed: Home Assistant moved to %s" % found.url, level=KodiLogLevel.WARNING)
-                    self._quietly(kodi.move_home_assistant, found.url)
-                    fixed = True
-                    result = self._diagnose()
-                    continue
-            suggested = result.suggested_entity
-            if result.finding == Finding.ENTITY_MISSING and suggested is not None:
-                kodi.log("Fixed: weather %s is gone, using %s (the only one)" % (result.entity_id, suggested.entity_id),
-                         level=KodiLogLevel.WARNING)
-                self._quietly(kodi.set_home_assistant_entity_forecast, suggested.entity_id)
-                fixed = True
-                result = self._diagnose()
-                continue
-            break
-        return result, fixed
 
     def learn_uuid(self, url: str) -> None:
         """Which HA this is, from its announcement - so it can be found again if its IP changes.

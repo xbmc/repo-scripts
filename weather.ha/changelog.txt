@@ -1,3 +1,42 @@
+0.0.7.8 Beta
+
+- a weather update which failed tries again when everything is fine a moment later (Home Assistant is back, or the address was fixed in the meantime) - before, the old weather stayed until the next update
+- settings changed while a weather update or a repair is running count right away, and never get overwritten with the old ones
+
+0.0.7.7 Beta
+
+- the part of a login typed into the address field stays out of Kodi's log also after the add-on has fixed the address by itself, or when it was corrected during an update
+- the setup doesn't pick somebody else's Home Assistant without asking, and doesn't send it the login of yours
+
+0.0.7.6 Beta
+
+- a password typed into the address field stays out of Kodi's log also when it starts with digits, and addresses with an @ in them all work again
+- an address with https is never changed to http without asking: the login would travel unencrypted then
+- Home Assistant restarting at the wrong moment isn't mistaken for a switch to https anymore
+- when Kodi closes in the middle of a weather update, no repair gets started anymore and the last good forecast is kept
+
+0.0.7.5 Beta
+
+- when Home Assistant got a new address (or switched to https, or the weather entity was renamed) the weather update finds it and carries on right away, without waiting for the next one
+- the background service doesn't touch Kodi's own weather setting anymore
+- doesn't switch to another weather entity while Home Assistant is still starting
+
+0.0.7.4 Beta
+
+- tokens are kept out of Kodi's log in a few more rare cases (pasted into other fields, or sent back by a server which isn't Home Assistant)
+- Kodi closes right away, also when Home Assistant doesn't answer at that moment
+- an address with an @ in it works again (it didn't in 0.0.7.3)
+
+0.0.7.3 Beta
+
+- a password or a token typed into the address field by mistake doesn't end up in Kodi's log anymore
+
+0.0.7.2 Beta
+
+- new icon, fanart and banner
+- the logo shows up on the weather page now, with a transparent background (in skins which show it) - the add-on pointed to a file which wasn't there
+- small fix in the phone login
+
 0.0.7.1 Beta
 
 - installs on Kodi 19 now - addon.xml asked for Kodi 20 by mistake

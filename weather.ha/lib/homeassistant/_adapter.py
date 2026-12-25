@@ -89,11 +89,11 @@ class HomeAssistantAdapter:
         except ValueError:
             raise RequestError(error_code=RequestErrorCode.NOT_HOME_ASSISTANT, url=response.url,
                                method=response.request.method if response.request else "GET",
-                               body=response.text[:500])
+                               body=response.text)
         if not isinstance(data, dict):
             raise RequestError(error_code=RequestErrorCode.NOT_HOME_ASSISTANT, url=response.url,
                                method=response.request.method if response.request else "GET",
-                               body=response.text[:500])
+                               body=response.text)
         return data
 
     @staticmethod
@@ -213,7 +213,7 @@ class HomeAssistantAdapter:
         current_json = HomeAssistantAdapter.__json(current)
         if "attributes" not in current_json and "state" not in current_json:
             raise RequestError(error_code=RequestErrorCode.UNEXPECTED_DATA, url=current_url, method="GET",
-                               body=str(current_json)[:500])
+                               body=str(current_json))
         current_forecast_attributes = HomeAssistantAdapter.filter_attributes(current_json.get("attributes"), 'current')
         current_forecast_attributes['condition'] = current_json.get('state')
         supported_features = current_forecast_attributes.get("supported_features") or 0

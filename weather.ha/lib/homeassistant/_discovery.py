@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Tuple
 
+from ._closing import closing
 from ._doctor import Finding, probe
 from ._input import clean_server_url
 from ._login import local_ip_towards
@@ -193,7 +194,7 @@ def query_mdns(timeout: float = 2.0, target: Tuple[str, int] = MDNS_ADDRESS,
             except OSError as e:
                 trace.append("couldn't ask on %s: %s" % (address or "default interface", e))
         deadline = time.monotonic() + timeout
-        while sockets and time.monotonic() < deadline:
+        while sockets and time.monotonic() < deadline and not closing():
             readable, _, _ = select.select(sockets, [], [], max(0.0, min(0.2, deadline - time.monotonic())))
             for sock in readable:
                 try:

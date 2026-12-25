@@ -24,6 +24,7 @@ class Finding:
     UNREACHABLE = "unreachable"                 # nobody answers there
     CERTIFICATE = "certificate"                 # https certificate can't be verified
     NOT_HOME_ASSISTANT = "not_home_assistant"   # something answers, but it isn't HA
+    NOT_ENCRYPTED = "not_encrypted"             # the settings say https, but HA answers only with http
     NOT_ONBOARDED = "not_onboarded"             # HA is there, but was never set up
     NO_TOKEN = "no_token"                       # HA found, we just aren't logged in yet
     TOKEN_REJECTED = "token_rejected"           # HA says no to our token
@@ -53,6 +54,7 @@ class Diagnosis:
     detail: str = ""                    # for the log only, never shown as the main message
     url: str = ""                       # the address that was checked (http/https corrected if needed)
     url_given: str = ""                 # what the settings said, cleaned
+    still_starting: bool = False        # HA is up, but not everything in it yet
     entity_id: str = ""                 # cleaned entity id that was checked
     ha_version: str = ""
     location_name: str = ""
@@ -64,12 +66,15 @@ class Diagnosis:
 
     @property
     def url_changed(self) -> bool:
-        """True when the address only works with the other scheme - worth saving to the settings."""
+        """True when the address only works with the other scheme - worth saving to the settings, except
+        when it's NOT_ENCRYPTED: that's for the user to decide."""
         return bool(self.url and self.url_given and self.url != self.url_given)
 
     @property
     def suggested_entity(self) -> Optional[WeatherEntity]:
         """The entity to use without asking: the only one there is, or the only one that works."""
+        if self.still_starting:
+            return None             # the right one may just not be there yet
         if len(self.weather_entities) == 1:
             return self.weather_entities[0]
         working = [e for e in self.weather_entities if e.available]
@@ -137,10 +142,16 @@ def probe(url: str, check_ssl: bool = True) -> Tuple[str, str]:
     scheme, rest = url.split("://", 1)
     other = ("https" if scheme == "http" else "http") + "://" + rest
     other_finding, _ = _probe_once(other, check_ssl)
-    if other_finding in (Finding.OK, Finding.NOT_ONBOARDED) or (
-            scheme == "http" and other_finding == Finding.CERTIFICATE):
+    if other_finding in (Finding.OK, Finding.NOT_ONBOARDED):
         return other_finding, other
+    if scheme == "http" and other_finding == Finding.CERTIFICATE and _http.certificate_fingerprint(other):
+        return other_finding, other     # it has a certificate, so it's not just HA restarting in this moment
     return finding, url
+
+
+def loses_encryption(old_url: str, new_url: str) -> bool:
+    """Whoever breaks https on purpose would get the token in plain text, so this step always needs a yes."""
+    return old_url.startswith("https://") and new_url.startswith("http://")
 
 
 def is_home_assistant(url: str, check_ssl: bool = True) -> str:
@@ -184,9 +195,11 @@ def diagnose(raw_url: str, raw_token: str, raw_entity_id: str, check_ssl: bool =
     result = Diagnosis(finding=Finding.OK, url=url, url_given=url, entity_id=entity_id)
     try:
         if not url:
-            raise _Stop(Finding.BAD_URL, "address %r can't be used" % (raw_url or ""))
+            raise _Stop(Finding.BAD_URL, "the address is empty or can't be used")   # never what was typed
         found, url = probe(url, check_ssl)
         result.url = url
+        if loses_encryption(result.url_given, url):
+            raise _Stop(Finding.NOT_ENCRYPTED, url)     # so the token isn't sent there
         if found != Finding.OK:
             raise _Stop(found, url)
         if not token:
@@ -199,6 +212,7 @@ def diagnose(raw_url: str, raw_token: str, raw_entity_id: str, check_ssl: bool =
         if isinstance(config, dict):
             result.ha_version = str(config.get("version") or "")
             result.location_name = str(config.get("location_name") or "")
+            result.still_starting = config.get("state") not in (None, "RUNNING")
 
         result.weather_entities = list_weather_entities(url, token, check_ssl)
         if not result.weather_entities:
@@ -211,5 +225,6 @@ def diagnose(raw_url: str, raw_token: str, raw_entity_id: str, check_ssl: bool =
     except _Stop as stop:
         result.finding, result.detail = stop.finding, stop.detail
     except Exception as e:      # a doctor that crashes is worse than no doctor
-        result.finding, result.detail = Finding.UNKNOWN, "unexpected: %r" % e
+        # not repr(): for some exceptions it has the whole text they stumbled over, e.g. the token
+        result.finding, result.detail = Finding.UNKNOWN, "unexpected %s: %s" % (type(e).__name__, e)
     return result

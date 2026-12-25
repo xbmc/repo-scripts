@@ -434,5 +434,9 @@ msgid "Fix problems by itself"
 msgstr ""
 
 msgctxt "#30377"
-msgid "When Home Assistant gets a new address, switches between http and https, or its weather gets renamed, the add-on quietly follows. Turned off, it asks first."
+msgid "When Home Assistant gets a new address, switches from http to https, or its weather gets renamed, the add-on quietly follows. Turned off, it asks first."
+msgstr ""
+
+msgctxt "#30378"
+msgid "Home Assistant only answers without encryption (http) there. Connect anyway?"
 msgstr ""
