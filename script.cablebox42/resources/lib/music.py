@@ -19,6 +19,7 @@ import time
 import xbmcvfs
 
 from . import kodiutil as K
+from . import titles
 from .kodiutil import _
 
 AUDIO_EXT = (".mp3", ".flac", ".ogg", ".m4a", ".wav", ".aac", ".wma", ".opus", ".ape", ".wv", ".mka", ".alac")
@@ -52,7 +53,7 @@ def clean(v):
 def from_filename(path):
     """('Artist', 'Title') from a file name like '03 - Artist - Title.flac'
     or 'Artist - Title (Remastered).mp3'.  Artist may be ''."""
-    base = os.path.splitext(re.split(r"[\\/]", path.rstrip("\\/"))[-1])[0]
+    base = os.path.splitext(titles.basename(path))[0]
     base = re.sub(r"[_]+", " ", base).strip()
     base = re.sub(r"^\s*(\d{1,3}|[A-D]\d{1,2})(\s*[-.)]\s*|\s+)", "", base)     # track number
     parts = [x.strip() for x in re.split(r"\s+-\s+", base) if x.strip()]
@@ -297,9 +298,9 @@ def describe_source(s):
     if t == "malbum":
         return _("Album: %s") % s.get("value")
     if t == "mplaylist":
-        return _("Smart playlist: %s") % os.path.basename(s.get("path", ""))
+        return _("Smart playlist: %s") % K.shown_name(s.get("path"))
     if t == "mfolder":
-        return _("Music folder: %s") % s.get("path", "")
+        return _("Music folder: %s") % K.no_login(s.get("path", ""))
     return t or ""
 
 

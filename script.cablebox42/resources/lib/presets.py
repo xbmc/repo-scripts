@@ -87,7 +87,7 @@ def _manual_busy(c):
 
 def _ranked_shows(c, assignment):
     ok = assign.allowed_fn(assignment, c["id"])
-    hidden = set(x.lower() for x in c.get("exclude", []))
+    hidden = set(x.lower() for x in library.hidden_titles(c))
     # shows parked here only because no channel fits them never make prime time
     pool = library.resolve([x for x in c.get("sources", []) if not x.get("orphans")])
     own = set()

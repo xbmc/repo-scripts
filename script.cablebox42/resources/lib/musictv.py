@@ -180,7 +180,7 @@ class MusicScreen(object):
         skipped = want is None and e["s"] < self.items[0]["s"]      # its file was missing
         if not skipped and (want is None or abs(pos - want) > 1):
             K.log("Music: Kodi is on %s, the plan says %s - back to the plan"
-                  % (self.items[pos]["p"], e["p"]), xbmc.LOGINFO)
+                  % (K.no_login(self.items[pos]["p"]), K.no_login(e["p"])), xbmc.LOGINFO)
             self.start(sched, e, now)
             return
         if len(self.items) - pos - 1 < TOP_UP:

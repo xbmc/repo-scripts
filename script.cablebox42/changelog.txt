@@ -1,3 +1,104 @@
+v1.2.5 (2026-12-24)
+- Logins and keys stay out of Kodi's log (found in the Kodi repository's review). When a folder's or a video's path
+  carries its login, CableBox's log lines now show smb://***@nas/tv/a.mkv. Of a web or stream address only the server
+  is left (http://server/***), because IPTV links and .strm files often hold a login or a key in the rest. Kodi itself
+  can still log full addresses, and a log saved with an earlier CableBox may hold a login: look before you post one
+- The same on screen: folder rows, station folders, the weekly planner, Video check, Check music videos and the
+  messages that name a folder or a file. Only the text changes; your saved folders and playlists stay as they are
+- A programme named after a web file no longer has the address's key in its title
+- Channel manager > What's on this channel: the message about shows that air on their own home channels took away every
+  show on the Shows that never air list, also the ones that have nothing to do with the channel, so its count was too
+  low or the message didn't come up
+
+v1.2.4 (2026-12-19)
+- Number keys (Discussion #32): typing a channel number no longer brings up Kodi's seek bar or sets a time to jump
+  to (OK right after a number could jump the programme there). Number keys enter a channel number whatever a keymap
+  (Keymap Editor) maps them to, except Play/Pause (Kodi doesn't say which key that was); your keymap and Kodi's
+  settings are not changed. If a keymap puts another Kodi action on a number key, such as a seek, Kodi still carries
+  that out too. With captions on, a remote whose keys send JumpSMS can still show the bar for a moment on 0 or 1
+- A channel number is tuned as soon as no longer number could be a channel: with channels up to 99 there is never a
+  third digit, and the next key starts a new number
+- Wait for me (asked for by Blue01 on the Kodi forum): a show goes on to its next episode only after you've watched
+  the one that aired. Settings > Channels > Wait for me: None (the default, as before), Shows on my list, or All shows.
+  The list is Channel manager > Shows that wait for me (with Select all and Clear all), or Menu > Wait for me on '...'
+  and Stop waiting for '...' on the TV. A show that waits keeps its slots; until you've watched the episode, every
+  airing shows it again, on every channel and in pinned slots too. How much counts as watched: Half or Most (about 90%) of the
+  programme on your screen, breaks not counted. Once watched, airings already planned switch to the next episode and
+  nothing else in the plan moves. Only what you watch on CableBox counts; Kodi's watched marks and resume points are
+  neither read nor changed. Marathons, holidays and specials air as you planned them, and a show that waits has no
+  summer reruns. The list is saved in the add-on's profile and kept while the setting is None or All shows
+- Intros before movies: a movie before a pinned show or a special's start or end no longer loses its last seconds to its
+  intro. Only a movie that fits together with its intro airs there, the others air another time. A movie you picked by
+  name for a pinned slot or a special still airs where you put it, without the intro when there's no room for both
+- Between shows (Discussion #33): a channel with no clock can air something after each show. Channel manager > channel >
+  Schedule > Between shows: Off (the default, back to back as before), Station ID only (one of the channel's ID clips, or
+  the built-in station ID card for 8 seconds when it has none) or Short break (about a minute: house ads, a promo, the
+  station ID, Up next; or your commercials where the channel has them). Pinned shows and specials still start on time, no
+  show is cut short for a break, and shorts (12 minutes or less) still run back to back with one break after the last
+- House breaks: the station ID clip airs in every gap at the end of a show that it fits. It was left out when
+  the gap was less than about half a minute longer than the clip
+- Channels with no clock: after a refresh or a change to the channel, the next programme's old entry could stay in the
+  schedule under the new one, so the guide showed two programmes at one time and "next" could name a show that wasn't
+  going to air
+
+v1.2.3 (2026-12-16)
+- Guide: the channel numbers in the guide's table are plain text again, as before 1.2.2.
+  The number styles are for the number on the TV screen only (steady, above the CRT effect)
+- Guide and Weather channel music no longer stops after one pass of the folder: when the
+  50 songs have played, a fresh shuffled round follows (every file is heard over time, no
+  gap between rounds), for as long as you stay on the channel
+- A show put on a channel by hand (Move shows between channels, Shows without a good channel, a
+  pinned slot in the weekly planner) that has already aired asks once where it goes on from:
+  Continue from S02E05 (the default), Start from episode 1 or Pick an episode...
+- A show that kept airing the same episode: a library file that holds two episodes (S01E02 and
+  S01E03 in one file) is now stepped past once it has aired. When a slot has to air the same
+  file as last time, the log says why (in kodi.log, at info level)
+- Start a show from any episode: Settings > Tools > Start series over > One show now lists the show's
+  episodes (the first one selected), and a pinned slot in the weekly planner has "Start the series from a
+  chosen episode..." next to starting over. Only that show (or that slot) moves. A file that holds two
+  episodes is one line there (S01E01-E02 Title), also in "Continue from", and picking it airs that file next
+- With Go straight to TV on, the channel manager is still one step away: Settings > Tools > Open the
+  CableBox menu, RunScript(script.cablebox42,menu), or Menu > Channel manager on the TV (it turns off first)
+- Shows that never air (Discussion #26): one list for the whole lineup (Channel manager > Shows that
+  never air, Settings > Channels, Menu > Never air '...' anywhere on the TV, and the finder's Keep it off).
+  A listed show airs on no channel's automatic programming, channels added later included. Pinned slots
+  and marathons or holidays you set yourself still air it. Per-channel hides stay as they are. The list
+  is saved in the add-on's profile
+- Channel banner: Settings > On screen > Show channel banner for has Off. Flipping channels then shows only
+  the channel number; the Info key still brings the banner up. The default stays 6 seconds
+- Guide: flipping to the guide while a channel's listings were still being worked out (the first minutes
+  after an update, say) could stop it with an error. That channel's row now says Updating listings...
+  until they are ready
+- Kodi's log no longer repeats "JSON-RPC Settings.GetSettingValue failed" every minute on a box whose audio
+  device can't pass audio through (Kodi hides the passthrough settings there). A Kodi setting that isn't on the box
+  is noted once (debug log); any other failure names the setting
+- Schedule updates wait for Kodi's own library scan. Both read the media drive, and on the ODROID N2 (USB drive,
+  NTFS) the two at once jammed the drive until a reboot. After Kodi starts, CableBox's update waits for Kodi's
+  start-up scan; after a settings or lineup change the box says "Waiting for Kodi's library scan to finish...".
+  Top-ups, measuring clips and reading chapters wait too. The TV goes on with the schedules it has meanwhile
+- AV1 videos: Automatic now really skips them on the ODROID N2 and other Amlogic boxes without an AV1 decoder.
+  The check misread the video driver's list ("av1_unsupport") as support, so AV1 commercials and episodes were
+  scheduled, and Kodi's software AV1 decoding froze and crashed the N2. The decision is in Kodi's log once
+  ("AV1 videos: skipped ..."). Extras promos and the Behind the scenes channel follow the setting too, and the
+  TV never hands Kodi an AV1 file on such a box, also one planned before the update
+- Intros before movies: Channel manager > a channel > Breaks & clips > Intros before movies takes a folder of
+  short clips (a premium channel's "feature presentation"). Every movie on that channel starts with one, picked
+  at random, and the movie follows with no gap. The intro is part of the movie's slot: the break after the movie
+  is shorter by its length, and a movie that no longer fits runs over into the next slot. The guide, What's on
+  now and the banner show the movie at the slot time. A marathon or holiday can have its own intro folder
+  (Holidays and specials > the channel's line > Intros before its movies). With no folder set there, a
+  channel's station folder intros/ is used (a time block's own first), like bumps and commercials. Episodes
+  and shorts get none; a channel with neither folder is planned exactly as before
+- Fewer short black gaps between clips: when a clip ran a moment into the next one's time, Kodi was about to
+  move on to the next by itself, but CableBox could take that moment for a failed start and open the next clip
+  again (about a second of black). It now lets Kodi move on, and still plays it if Kodi doesn't
+- A clip replaced by another file with the same name (an AV1 intro re-encoded to H.264, say) is read again.
+  CableBox remembered the old file's codec and length for good, so the new one stayed skipped. It now notices
+  a changed date or size: commercials, bumps, station IDs, intros, folder channels, Extras and Extras promos,
+  any file it would skip as AV1, and, on a box that skips AV1, any file it's about to play
+- Choosing an intro folder with no usable clip now says why: how many are AV1 (which this box can't play), longer
+  than 10 minutes or unreadable, or that the folder has no videos
+
 v1.2.2 (2026-12-10)
 - Channel 0: a channel (the guide, say) can now be numbered 0 in the Channel
   manager, Rearrange (also Close the gaps from 0) and Add a channel; before, 0 did

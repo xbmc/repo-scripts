@@ -7,6 +7,8 @@ then the file name read as "Artist - Title (Year)".
 import random
 import re
 
+from . import titles
+
 MIN_VIDEOS = 30            # Build my lineup offers Boombox from this many videos
 MIN_SECONDS = 30           # anything shorter is skipped
 GROUP_MIN = 20 * 60        # a frame-rate group shorter than this joins the nearest one
@@ -22,8 +24,8 @@ _NOISE = re.compile(r"\s*[(\[][^)\]]*\b(official|video|hd|hq|4k|1080p|720p|remas
 
 
 def stem(path):
-    name = re.split(r"[\\/]", path.rstrip("/\\"))[-1]
-    return re.sub(r"\.[A-Za-z0-9]{2,4}$", "", name)
+    """The file's name without its extension (or a web address's query and headers: an API key)."""
+    return re.sub(r"\.[A-Za-z0-9]{2,4}$", "", titles.basename(path))
 
 
 def clean(text):

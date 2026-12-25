@@ -26,6 +26,10 @@
         <setting id="share_mode" type="enum" label="32039" lvalues="32040|32041|32042" default="0"/>
         <setting id="shorts_mode" type="enum" label="32044" lvalues="32045|32046|32047" default="0"/>
         <setting id="skip_short" type="enum" label="33996" lvalues="33454|33997|33998|33999" default="2"/>
+        <setting id="tool_never_air" type="action" label="34639" action="RunScript(script.cablebox42,tool,never_air)" option="close"/>
+        <setting id="wait_mode" type="enum" label="34669" lvalues="32426|34670|33434" default="0"/>
+        <setting id="wait_share" type="enum" label="34671" lvalues="34672|34673" default="0" enable="!eq(-1,0)"/>
+        <setting id="tool_wait_for_me" type="action" label="34674" action="RunScript(script.cablebox42,tool,wait_for_me)" option="close"/>
         <setting label="34438" type="lsep"/>
         <setting id="stations_folder" type="folder" label="34439" source="files" default=""/>
         <setting id="logo_folder" type="folder" label="34440" source="pictures" default=""/>
@@ -33,7 +37,7 @@
     <!-- On screen -->
     <category label="34441">
         <setting label="34442" type="lsep"/>
-        <setting id="banner_secs" type="labelenum" label="32012" values="3|6|10" default="6"/>
+        <setting id="banner_secs" type="labelenum" label="32012" values="Off|3|6|10" default="6"/>
         <setting id="logo_banner" type="bool" label="32089" default="true"/>
         <setting id="logo_bug" type="bool" label="32077" default="true"/>
         <setting id="logo_corner" type="enum" label="32078" lvalues="32079|32080|32081|32082" default="3" enable="eq(-1,true)"/>
@@ -105,6 +109,8 @@
     </category>
     <!-- Tools: maintenance (lineup tools are in the Channel manager) -->
     <category label="32048">
+        <setting label="33379" type="lsep"/>
+        <setting id="tool_menu" type="action" label="34638" action="RunScript(script.cablebox42,tool,menu)" option="close"/>
         <setting label="34471" type="lsep"/>
         <setting id="tool_refresh" type="action" label="33431" action="RunScript(script.cablebox42,tool,refresh)" option="close"/>
         <setting id="tool_restart_series" type="action" label="33432" action="RunScript(script.cablebox42,tool,restart_series)" option="close"/>

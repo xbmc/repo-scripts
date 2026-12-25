@@ -20,6 +20,7 @@ from . import library
 from . import scheduler
 from . import assign
 from . import stations
+from . import waiting
 from .kodiutil import _
 
 D = xbmcgui.Dialog()
@@ -38,9 +39,9 @@ TYPE_SHORT = {"network": _("Network"), "movies": _("Movies"), "loop": _("Loop"),
               "weather": _("Weather"), "extras": _("Behind the scenes"), "musicvideos": _("Music videos"),
               "music": _("Music channel")}
 # channel editor rows that mean nothing on a Behind the scenes channel
-EXTRAS_HIDDEN = ("sources", "planner", "dayparts", "shows", "lineup", "slot")
+EXTRAS_HIDDEN = ("sources", "planner", "dayparts", "shows", "lineup", "slot", "intro")
 # ... or on a music video channel (Boombox)
-MV_HIDDEN = ("planner", "dayparts", "shows", "lineup")
+MV_HIDDEN = ("planner", "dayparts", "shows", "lineup", "intro")
 # a music channel's editor shows only these rows (no breaks, clips, time blocks or off-air hours;
 # no built-in station either: using one adds its TV shows)
 MUSIC_ROWS = ("name", "number", "callsign", "logo", "musrc", "mucheck")
@@ -120,12 +121,12 @@ def _describe_source(s):
             bits.append(_("set: ") + s["set"])
         return _("Movies: ") + ", ".join(bits)
     if t == "folder":
-        return _("Folder (%s): %s") % (s.get("mode", "shows"), s.get("path"))
+        return _("Folder (%s): %s") % (s.get("mode", "shows"), K.no_login(s.get("path")))
     if t == "playlist":
-        return _("Smart playlist: %s") % os.path.basename(s.get("path", ""))
+        return _("Smart playlist: %s") % K.shown_name(s.get("path"))
     if t == "musicvideos":
         if s.get("paths"):
-            return _("Music videos: %s") % ", ".join(s["paths"])
+            return _("Music videos: %s") % ", ".join(K.no_login(p) for p in s["paths"])
         return _("Music videos: Kodi's library and the folders they're in")
     what = {"both": _("movies + shows"), "tv": _("shows"), "movies": _("movies")}.get(s.get("what", "both"), "")
     v = s.get("value")
@@ -143,7 +144,7 @@ def _describe_source(s):
     if t == "movie":
         v = s.get("value") or []
         return _("Movies: ") + ", ".join(v[:3]) + (_(" +%d more") % (len(v) - 3) if len(v) > 3 else "")
-    return str(s)
+    return K.no_login(str(s))
 
 
 def ask_what():
@@ -164,21 +165,29 @@ def _matches(items, query):
     return starts + rest
 
 
-def search_pick(heading, items, multi=False, preselected=None, details=None, query=""):
+def search_pick(heading, items, multi=False, preselected=None, details=None, query="", note=None, bulk=False):
     """Kodi's select dialog has no search, which is painful with 1000 tags.
 
     Single mode returns the chosen string (or None).  Multi mode toggles items
     on and off and returns the final list of chosen strings (or None if the
     user backs out).  Searching matches every typed word anywhere in the
-    name; names starting with the text come first.
+    name; names starting with the text come first.  note: (line, second line)
+    shown as the list's first row, above Search (OK on it does nothing; the
+    focus starts on Search), for what doesn't fit in the heading.  bulk: with
+    multi, Select all and Clear all rows at the top (with a search, they act on
+    the names shown).
     """
     details = details or {}
     chosen = list(preselected or [])
-    pos = 0
+    top = 1 if note else 0                   # rows above Search
+    pos = top
     last_head = None
     while True:
         matches = _matches(items, query)
         rows, actions = [], []
+        if note:
+            rows.append(xbmcgui.ListItem(note[0], note[1]))
+            actions.append("note")
         rows.append(xbmcgui.ListItem(_("[B]Search...[/B]") if not query else _("[B]Search: %s[/B]") % query,
                                     _("Type part of a name  -  %d of %d shown") % (len(matches), len(items))))
         actions.append("search")
@@ -189,6 +198,10 @@ def search_pick(heading, items, multi=False, preselected=None, details=None, que
             rows.append(xbmcgui.ListItem(_("[B]Done  (%d selected)[/B]") % len(chosen),
                                          ", ".join(chosen[:6]) + (" ..." if len(chosen) > 6 else "")))
             actions.append("done")
+            if bulk:
+                rows.append(xbmcgui.ListItem(_("[B]Select all[/B]"), _("The %d shown") % len(matches) if query else ""))
+                rows.append(xbmcgui.ListItem(_("[B]Clear all[/B]"), _("The %d shown") % len(matches) if query else ""))
+                actions += ["all", "none"]
             if chosen:
                 rows.append(xbmcgui.ListItem(_("[B]Show only selected[/B]"), ""))
                 actions.append("selected")
@@ -222,9 +235,15 @@ def search_pick(heading, items, multi=False, preselected=None, details=None, que
                         pos = head
             elif act == "clear":
                 query = ""
-                pos = 0
+                pos = top
             elif act == "done":
                 return chosen
+            elif act == "all":
+                have = set(chosen)
+                chosen += [m for m in matches if m not in have]
+            elif act == "none":
+                shown = set(matches)
+                chosen = [c for c in chosen if c not in shown]
             elif act == "selected":
                 sel = search_pick(heading + _(" - selected"), list(chosen), True, chosen, details)
                 if sel is not None:
@@ -648,7 +667,7 @@ def ask_musicvideos(old, mode):
 
 
 def _folders_label(folders):
-    return ", ".join(f.rstrip("/\\") for f in folders or [])
+    return ", ".join(K.no_login(f).rstrip("/\\") for f in folders or [])
 
 
 def _mv_line(c):
@@ -996,7 +1015,7 @@ def setup_summary(chans):
     root = K.setting("stations_folder")
     lines.append("")
     if root:
-        lines.append(_("[B]Station folders[/B]  [COLOR grey]%s[/COLOR]") % root)
+        lines.append(_("[B]Station folders[/B]  [COLOR grey]%s[/COLOR]") % K.no_login(root))
         for c in chans:
             if c["type"] in CLIP_TYPES:
                 lines += folder_lines(c)
@@ -1053,6 +1072,13 @@ def schedule_inputs(clips=True, lib=False):
                extras_unrecognised=K.setting_bool("extras_unrecognised", False),
                av1_mode=K.setting_int("av1_mode", 0),
                weather_location=K.setting("weather_location"))   # house breaks: a weather ad needs a place
+    never = library.never_titles()
+    if never:                                # only when used: the fingerprint of everyone else stays as it was
+        cfg.update(never_air=sorted(never))
+    cfg.pop("wait", None)                    # Wait for me: the same, only when a show waits
+    waits = waiting.fingerprint(K.schedule_cfg())
+    if waits:
+        cfg.update(wait=waits)
     chans = C.load()
     out = {"settings": md5(cfg),
            "channels": md5([{k: v for k, v in c.items() if k not in COSMETIC} for c in chans])}
@@ -1069,7 +1095,7 @@ def code_fingerprint():
     version number) plans breaks differently, so the first run after one refreshes."""
     import hashlib
     h = hashlib.md5(K.ADDON.getAddonInfo("version").encode("utf-8"))
-    for name in ("scheduler.py", "promos.py", "ads.py", "chapters.py", "specials.py",
+    for name in ("scheduler.py", "promos.py", "ads.py", "chapters.py", "specials.py", "waiting.py",
                  os.path.join("..", "ads", "ads.json")):
         try:
             with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), "rb") as f:
@@ -1224,7 +1250,8 @@ def refresh_now(quiet=False, busy=None):
     """Refresh schedules, keep my place.  Holds TOOL_BUSY (open_settings waits for
     it, so the menu never opens over this).  Unless quiet (the background service),
     the centred box says what is happening from the start (Busy): working out home
-    channels, then each channel's schedule.  busy: the caller's box to carry on."""
+    channels, then each channel's schedule.  busy: the caller's box to carry on.
+    While Kodi scans its library it waits for the scan first (the box says so)."""
     home = xbmcgui.Window(10000)
     mine = not home.getProperty(TOOL_BUSY)
     if mine:
@@ -1239,6 +1266,9 @@ def refresh_now(quiet=False, busy=None):
     def progress(i, n, _c):
         busy.update(10 + 90.0 * i / max(1, n), _("Updating schedules..."))
     try:
+        # never alongside Kodi's own library scan (both read the media drive)
+        if not library.wait_for_scan(lambda: busy.update(0, _("Waiting for Kodi's library scan to finish..."))):
+            return
         scheduler.Lineup(K.schedule_cfg()).refresh(progress=progress, stage=stage)
         busy.update(100, _("Updating schedules..."))
         library.durations().save()
@@ -1320,10 +1350,19 @@ def start_series_over():
         k = D.select(_("Start which show over?"), [s["title"] for s in shows])
         if k < 0:
             return
-        first = (shows[k]["episodes"] or [{}])[0].get("label") or _("its first episode")
+        eps = shows[k]["episodes"]
+        if len(scheduler.episode_rows(eps)) > 1:   # the list is the question: the first file is preselected
+            path = pick_episode(shows[k]["title"], eps, preselect=0)
+            if not path:
+                return
+            if path != eps[0]["path"]:
+                set_positions({shows[k]["title"]: path})
+                D.notification(TITLE, _("%s starts from %s") % (shows[k]["title"], file_text(eps, path=path)),
+                               time=3000)
+                return
         scope = ("show", shows[k]["title"])
-        q = _("%s will start again from %s.[CR]Continue?") % (shows[k]["title"], first)
-    if not confirm(q, _("Start over")):      # Cancel / Start over, focus on Cancel
+        q = None
+    if q and not confirm(q, _("Start over")):      # Cancel / Start over, focus on Cancel
         return
     home = xbmcgui.Window(10000)
     mine = not home.getProperty(TOOL_BUSY)
@@ -1364,7 +1403,9 @@ def manager():
     while True:
         chans = C.load()
         top = [_("[B]+ Add a channel[/B]"), _("[B]Rearrange channel numbers[/B]"),
-               _("[B]Lineup tools[/B]  [COLOR grey]build a lineup, move shows, sign-off, station folders[/COLOR]")]
+               _("[B]Lineup tools[/B]  [COLOR grey]build a lineup, move shows, sign-off, station folders[/COLOR]"),
+               _("[B]Shows that never air[/B]  [COLOR grey]kept off every channel's automatic programming[/COLOR]"),
+               _("[B]Shows that wait for me[/B]  [COLOR grey]%s[/COLOR]") % wait_status()]
         rows = list(top)
         for c in chans:
             what = TYPE_SHORT.get(c["type"], c["type"])
@@ -1384,8 +1425,114 @@ def manager():
             rearrange()
         elif i == 2:
             lineup_tools()
+        elif i == 3:
+            never_air()
+        elif i == 4:
+            wait_list()
         else:
             edit_channel(chans[i - len(top)]["id"])
+
+
+def never_air():
+    """Channel manager > Shows that never air (also Settings > Channels): the library's shows and
+    movies, the ones on the list ticked.  Kept off every channel's automatic programming, channels
+    added later too; pinned slots in the weekly planner and hand-set marathons and holidays still air
+    them.  A channel's own hides ('What's on this channel') are separate and stay as they are."""
+    saved = library.never_titles()
+    busy = xbmcgui.DialogProgress()
+    busy.create(TITLE, _("Reading your library..."))
+    try:
+        titles = [s["title"] for s in library.all_tvshows()]
+        try:
+            titles += [m["title"] for m in library.all_movies(["title"])]
+        except Exception:
+            pass
+    finally:
+        busy.close()
+    seen, listed = set(), []
+    for t in sorted(titles, key=library.natural_key):
+        if t.lower() not in seen:
+            seen.add(t.lower())
+            listed.append(t)
+    for t in saved:                          # still on the list although the library has lost it
+        if t.lower() not in seen:
+            seen.add(t.lower())
+            listed.append(t)
+    if not listed:
+        D.ok(TITLE, _("No TV shows in the library"))
+        return False
+    sel = search_pick(_("Shows that never air"), listed, multi=True,
+                      preselected=[t for t in listed if t in set(saved)],
+                      note=(_("[I]Pinned slots still air these shows[/I]"),
+                            _("So do the marathons and holidays you set yourself")))
+    if sel is None:
+        return False
+    if sorted(sel) == sorted(saved):
+        return False
+    library.save_never(sel)
+    refresh_assignments()                    # a show's home channel is worked out without these
+    refresh_if_changed()
+    D.notification(TITLE, _("%d shows never air") % len(sel), time=2500)
+    return True
+
+
+def wait_status():
+    """What the Shows that wait for me row says: who waits now."""
+    mode, n = waiting.mode(K.schedule_cfg()), len(waiting.titles())
+    if mode == waiting.ALL:
+        return _("not used: all shows wait")
+    if mode == waiting.NONE:
+        return _("off now (Settings > Channels)")
+    return _("%d shows move on only once you've watched them") % n if n != 1 else \
+        _("1 show moves on only once you've watched it")
+
+
+def wait_list():
+    """Channel manager > Shows that wait for me (also Settings > Channels): the library's TV shows,
+    the ones on the list ticked.  They go on to the next episode only after the viewer has watched
+    the one that aired, on every channel and in every pinned slot (waiting.py).  The list is kept
+    while the setting Wait for me is None or All shows, and this screen says it isn't used then."""
+    saved, mode = waiting.titles(), waiting.mode(K.schedule_cfg())
+    busy = xbmcgui.DialogProgress()
+    busy.create(TITLE, _("Reading your library..."))
+    try:
+        titles = [s["title"] for s in library.all_tvshows()]
+    finally:
+        busy.close()
+    seen, listed = set(), []
+    for t in sorted(titles, key=library.natural_key) + saved:     # (one the library has lost stays on the list)
+        if t.lower() not in seen:
+            seen.add(t.lower())
+            listed.append(t)
+    if not listed:
+        D.ok(TITLE, _("No TV shows in the library"))
+        return False
+    note = {waiting.ALL: (_("[I]All shows wait: this list isn't used[/I]"),
+                          _("It's kept for when you change it back (Settings > Channels > Wait for me)")),
+            waiting.NONE: (_("[I]Wait for me is off: these shows don't wait yet[/I]"),
+                           _("Settings > Channels > Wait for me"))}.get(
+        mode, (_("[I]These shows move on only once you've watched them[/I]"),
+               _("On every channel, and in pinned slots too")))
+    low = set(t.lower() for t in saved)
+    before = [t for t in listed if t.lower() in low]
+    sel = search_pick(_("Shows that wait for me"), listed, multi=True, preselected=before, note=note, bulk=True)
+    if sel is None:
+        return False
+    changed = sorted(sel) != sorted(before)
+    if changed:
+        waiting.save(sel)
+    if sel and mode == waiting.NONE and confirm(
+            _("Wait for me is off, so the shows on your list don't wait yet.[CR][CR]Turn it on for them?"),
+            _("Turn it on"), _("Leave it off")):
+        K.set_setting("wait_mode", waiting.LISTED)
+        mode, changed = waiting.LISTED, True
+    if not changed:
+        return False
+    refresh_if_changed()
+    if mode == waiting.LISTED:
+        D.notification(TITLE, _("%d shows wait for you") % len(sel) if len(sel) != 1 else _("1 show waits for you"),
+                       time=2500)
+    return True
 
 
 def lineup_tools():
@@ -1738,10 +1885,14 @@ def _editor_rows(ch, chans):
     add("breaks", "midroll", _("Break into shows for commercials: %s") % onoff(ch.get("midroll", ch["type"] != "movies")))
     add("breaks", "adflavour", _("Ad flavour: %s") % _ad_flavour_label(ch),
         _("Which retro ads its house breaks run."))
-    add("breaks", "cpath", _("Channel commercials folder: %s") % (ch.get("commercials_path") or _("global")),
+    add("breaks", "cpath", _("Channel commercials folder: %s") % (K.no_login(ch.get("commercials_path")) or _("global")),
         _("This channel's own commercials, instead of the shared folder in Settings."))
-    add("breaks", "bpath", _("Channel bumps folder: %s") % (ch.get("bumps_path") or _("global")),
+    add("breaks", "bpath", _("Channel bumps folder: %s") % (K.no_login(ch.get("bumps_path")) or _("global")),
         _("This channel's own bumps, instead of the shared folder in Settings."))
+    sintro = "" if ch.get("intro_path") else stations.kind_folder(folder, "intros")
+    add("breaks", "intro", _("Intros before movies: station folder (%d clips)") % stations.count_clips(sintro) if sintro else
+        _("Intros before movies: %s") % (_folder_label(ch.get("intro_path")) or _("none")),
+        _("A short clip from this folder plays right before every movie on this channel, a different one each time."))
 
     # -- schedule: when things air
     add("schedule", "planner", _("[B]Weekly planner[/B] (%d pinned shows)") % len(ch.get("slots", [])))
@@ -1757,6 +1908,10 @@ def _editor_rows(ch, chans):
     add("schedule", "slot", _("Programs start on: %s") % ({0: _("no clock (back to back)"), 15: ":00 :15 :30 :45",
                                                          30: _(":00 and :30"), 60: _("the hour")}.get(ch.get("slot"),
                                                                                                str(ch.get("slot")))))
+    if ch.get("slot") == 0 and ch["type"] in PROGRAM_TYPES:
+        add("schedule", "between", _("Between shows: %s") % {"id": _("Station ID only"), "break": _("Short break (about a minute)")}
+            .get(ch.get("between"), _("Off")),
+            _("What airs after each show. Pinned shows still start on time."))
     hidden = set()
     if ch["type"] not in AIR_TYPES:
         hidden.add("adflavour")                 # retro ads run in house breaks only
@@ -1925,6 +2080,15 @@ def _edit_row(key, ch, chans, cid):
                                            _("every 15 minutes"), _("no clock - back to back")])
         if j >= 0:
             ch["slot"] = opts[j]
+    elif key == "between":
+        opts = [None, "id", "break"]
+        cur = ch.get("between")
+        j = D.select(_("Between shows"), [_("Off"), _("Station ID only"), _("Short break (about a minute)")],
+                     preselect=opts.index(cur) if cur in opts else 0)
+        if j == 0:
+            ch.pop("between", None)         # Off: no key, so the schedule stays as it was
+        elif j > 0:
+            ch["between"] = opts[j]
     elif key in ("cpath", "bpath"):
         field = "commercials_path" if key == "cpath" else "bumps_path"
         j = D.select(_("Folder"), [_("Use global setting"), _("Choose folder...")])
@@ -1934,6 +2098,15 @@ def _edit_row(key, ch, chans, cid):
             p = D.browse(0, _("Folder"), "video")
             if p:
                 ch[field] = p
+    elif key == "intro":
+        from . import stations
+        p = pick_intro_folder(_("Intros before movies"), ch.get("intro_path"),
+                              _("The station folder's intros") if stations.kind_folder(stations.channel_folder(ch), "intros")
+                              else _("None"))
+        if p == "":
+            ch.pop("intro_path", None)
+        elif p:
+            ch["intro_path"] = p
     elif key == "clip:ids":
         j = D.select(_("Station ID clips"), [_("None"), _("Choose folder...")])
         if j == 0:
@@ -2198,7 +2371,8 @@ def edit_brand_blocks(ch):
 
 # ------------------------------------------------------------------ branding & clips
 def _folder_name(path):
-    return path.rstrip("/\\").replace("\\", "/").split("/")[-1] if path else ""
+    """For the screen only (never a login): not a name to open or rename."""
+    return K.shown_name(path)
 
 
 def _logo_row(ch, ts=None):
@@ -2206,7 +2380,7 @@ def _logo_row(ch, ts=None):
     from . import stations
     br = stations.brand(ch, ts) if ts else stations.brand(dict(ch, brand_blocks=[]))
     path, src = br["logo"], br["logo_from"]
-    name = os.path.basename(path) if path else _("none")
+    name = K.shown_name(path) or _("none")
     detail = {
         "picked": _("The image you chose for this channel."),
         "block_picked": _("The image you chose for this time-of-day name."),
@@ -2217,7 +2391,7 @@ def _logo_row(ch, ts=None):
         "block_logofolder": _("Matched by this time-of-day name in the logo folder (Settings > Channels)."),
         "none": _("Switched off for this channel. Select to choose a logo."),
     }.get(src, _("No logo found. Select to choose an image, or put a logo.png in the channel's folder."))
-    if src in ("folder", "block_folder") and os.path.splitext(name)[0].lower() != "logo":
+    if src in ("folder", "block_folder") and os.path.splitext(os.path.basename(path))[0].lower() != "logo":
         detail += _(" There's no logo.png, so the first image in the folder is used.")
     return _("Logo: %s") % name, detail
 
@@ -2267,11 +2441,11 @@ def station_folder(ch, chans):
             add("root", _("Station folder: not set up"),
                 _("Select to choose where channel folders go (Settings > Channels > Stations folder)."))
         elif folder:
-            add("browse", _("Station folder: %s") % _folder_name(folder), _("Select to look inside. ") + folder)
+            add("browse", _("Station folder: %s") % _folder_name(folder), _("Select to look inside. ") + K.no_login(folder))
         else:
             add("repair", _("Station folder: none yet"),
                 _("Looking for a folder named %s in %s. Select to make it.") % (
-                    " / ".join("'%s'" % n for n in stations.folder_names(ch)[:3]), root))
+                    " / ".join("'%s'" % n for n in stations.folder_names(ch)[:3]), K.no_login(root)))
         for kind in ("bumps", "ids", "commercials"):
             label, detail, _on = _clip_row(ch, kind, folder)
             add("", label, detail)
@@ -2336,9 +2510,9 @@ def _folder_follows(ch, old_folder):
     stations.clear_cache()
     if stations.channel_folder(ch):
         return
-    old, new = _folder_name(old_folder), _safe_name(ch["name"])
+    old, new = old_folder.rstrip("/\\").replace("\\", "/").split("/")[-1], _safe_name(ch["name"])
     if D.yesno(TITLE, _("Rename its station folder too?[CR][CR]%s  ->  %s[CR][CR]Otherwise the channel stops using "
-                        "that folder's logo and clips.") % (old, new),
+                        "that folder's logo and clips.") % (_folder_name(old_folder), new),
                nolabel=_("Leave it"), yeslabel=_("Rename folder")):
         if not stations.rename_folder(old, new):
             D.ok(TITLE, _("Couldn't rename the folder (a folder with that name may already exist)."))
@@ -2348,14 +2522,14 @@ def _logo_label(ch):
     if ch.get("logo") == "none":
         return _("none")
     if ch.get("logo"):
-        return os.path.basename(ch["logo"])
+        return K.shown_name(ch["logo"])
     from . import stations
     br = stations.brand(dict(ch, brand_blocks=[]))
     if not br["logo"]:
         return _("none")
     how = {"folder": _("%s (station folder)"), "logofolder": _("%s (from the logo folder)"),
            "builtin": _("%s (built-in)")}.get(br["logo_from"], "%s")
-    return how % os.path.basename(br["logo"])
+    return how % K.shown_name(br["logo"])
 
 
 def _browse_logo(ch):
@@ -2375,14 +2549,16 @@ def _browse_logo(ch):
 def pick_logo(ch):
     from . import logos
     j = D.select(_("Station logo for %s") % ch["name"],
-                 [_("Choose an image..."), _("Use the logo folder (matched by name, call letters or number)"),
+                 [_("Choose an image..."), _("Find it automatically (station folder, then logo folder)"),
                   _("No logo")])
     if j == 0:
         _browse_logo(ch)
     elif j == 1:
+        from . import stations
         ch.pop("logo", None)
         logos.clear_cache()
-        if not K.setting("logo_folder"):
+        found = stations.brand(dict(ch, brand_blocks=[]))["logo_from"] in ("folder", "logofolder")
+        if not found and not K.setting("logo_folder"):
             D.ok(TITLE, _("Set the logo folder first: Settings > Channels > Logo folder."))
     elif j == 2:
         ch["logo"] = "none"
@@ -2467,10 +2643,44 @@ def pick_days(heading, current="all"):
     return sorted(sel) if sel else None
 
 
+def _folder_label(path):
+    return K.shown_name(path)
+
+
+def pick_intro_folder(heading, current, none_label):
+    """A folder of intro clips (scheduler._intro): its path, "" for none_label, None
+    for Back.  Says how many clips will play from it, or why none will (_no_intro_text)."""
+    j = D.select(heading, [none_label, _("Choose folder...")])
+    if j == 0:
+        return ""
+    if j != 1:
+        return None
+    p = D.browse(0, heading, "video", defaultt=current or "")
+    if not p:
+        return None
+    ok, bad, long_, av1 = library.filler_report(p)
+    if ok:
+        D.notification(TITLE, _("%d intros in %s") % (len(ok), _folder_label(p)), time=2500)
+    else:
+        D.ok(heading, _no_intro_text(_folder_label(p), len(av1), len(long_), len(bad)))
+    return p
+
+
+def _no_intro_text(folder, av1, long_, bad):
+    """Why none of a folder's clips can play as an intro (library.filler_report's lists)."""
+    why = [text % n for n, text in (
+        (av1, _("%d in AV1, which this box can't play (re-encode to H.264)")),
+        (long_, _("%d longer than 10 minutes")),
+        (bad, _("%d with an unreadable length"))) if n]
+    if not why:
+        return _("No videos in %s yet. Movies start with an intro once the folder has some.") % folder
+    return _("No clip in %s can play as an intro: %s.") % (folder, "; ".join(why))
+
+
 def _signoff_label(ch):
     mode = C.signoff_mode(ch)
     if mode == "folder":
-        return os.path.basename(ch["signoff_path"].rstrip("/\\")) or ch["signoff_path"]
+        return K.shown_name(ch["signoff_path"])
     return _("Built-in sign-off card") if mode == "card" else _("none")
 
 
@@ -2485,7 +2695,7 @@ def edit_offair(ch):
         rows += [_("Off-air screen: %s") % dict(styles).get(style, style),
                  _("Sign-off clip (anthem, farewell...): %s") % _signoff_label(ch),
                  _("Sign-on clip (morning start-up): %s") % (
-                     os.path.basename(ch.get("signon_path", "").rstrip("/\\")) or _("none"))]
+                     K.shown_name(ch.get("signon_path")) or _("none"))]
         i = done_select(_("Off-air hours"), rows)
         if i < 0:
             return
@@ -2569,7 +2779,7 @@ def effective_titles(ch, assignment):
     """Titles this channel actually airs: its home shows + your explicit picks
     (automatic part), everything in its time blocks, minus anything hidden."""
     ok = assign.allowed_fn(assignment, ch["id"])
-    hidden = set(x.lower() for x in ch.get("exclude", []))
+    hidden = set(x.lower() for x in library.hidden_titles(ch))
     out = []
     pool = library.share(ch.get("sources", []), ch.get("part"), ch.get("own"), ch.get("not_genres"))
     out += [s["title"] for s in pool["series"] if ok(s["title"].lower(), False)]
@@ -2601,7 +2811,9 @@ def whats_on(ch):
     others = [c for c in C.load() if c["id"] != ch["id"]] + [ch]
     a = assign.compute(others)
     titles = sorted(effective_titles(ch, a), key=library.natural_key)
-    elsewhere = len(raw_titles(ch)) - len(titles) - len(ch.get("exclude", []))
+    # the never-air list is every channel's: only the titles these sources have count
+    here = set(t.lower() for t in titles + library.hidden_titles(ch))
+    elsewhere = len(set(t.lower() for t in raw_titles(ch)) - here)
     busy.close()
     if not titles:
         D.ok(TITLE, _("Nothing on this channel yet - add programming first."))
@@ -2637,6 +2849,88 @@ def _remove_pick(ch, title):
         if src.get("explicit") and isinstance(src.get("value"), list):
             src["value"] = [v for v in src["value"] if v.lower() != title.lower()]
     ch["sources"] = [s for s in ch.get("sources", []) if not (s.get("explicit") and not s.get("value"))]
+
+
+# ----------------------------------------------------------------------- where a show goes on from
+PENDING_POSITIONS = {}           # {title: path of the episode that airs next, or None}: set by the screens
+                                 # below, applied once the lineup is saved (apply_pending_positions)
+
+
+def episode_text(e):
+    """'S02E05 The Wedding' for a list of episodes."""
+    label = e.get("label") or ""
+    sub = e.get("sub") or ""
+    return ("%s %s" % (label, sub)).strip() or K.shown_name(e.get("path"))
+
+
+def file_text(eps, index=None, path=None):
+    """episode_text of the file at eps[index] (or with this path), a double-episode file as one
+    'S01E01-E02 Title'."""
+    rows = scheduler.episode_rows(eps)
+    return episode_text(rows[scheduler.row_of(rows, index, path)]) if rows else ""
+
+
+def pick_episode(title, eps, preselect=0):
+    """A list of a show's episodes in air order ('S01E01 Pilot'), one line per file (a file that
+    holds two episodes is one line, 'S01E01-E02 Pilot'); preselect: an index into eps.  The path of
+    the chosen file, None when backed out of."""
+    rows = scheduler.episode_rows(eps)
+    i = D.select(_("Start %s from which episode?") % title, [episode_text(r) for r in rows],
+                 preselect=scheduler.row_of(rows, preselect))
+    return rows[i]["path"] if i >= 0 else None
+
+
+def ask_start_position(title, pinned=False):
+    """The viewer put a TV show on a channel (or in a pinned slot) by hand and it is already part-way
+    through its series: ask once where it goes on from.  Returns ("start", path of the episode that airs
+    next, None = the first) when something has to be set, None to leave it as it is (Back, or the
+    default).  A channel's shows continue where they were (that is the default); a pinned slot has a run
+    of its own that starts from episode 1, so there its default of continuing sets the slot's run."""
+    place = scheduler.show_place(title)
+    if place is None:
+        return None
+    eps, nxt = place["episodes"], place["next"]
+    rows = [_("Continue from %s") % file_text(eps, nxt), _("Start from episode 1"), _("Pick an episode...")]
+    while True:
+        j = D.select(_("%s has already aired. Where should it start?") % title, rows, preselect=0)
+        if j < 0:
+            return None
+        if j == 0:
+            return ("start", eps[nxt]["path"]) if pinned else None
+        if j == 1:
+            return None if pinned else ("start", None)
+        path = pick_episode(title, eps, preselect=nxt)
+        if path:
+            return ("start", path)
+
+
+def set_positions(positions):
+    """Make these shows go on from the chosen episodes (Lineup.set_positions) with the progress bar."""
+    home = xbmcgui.Window(10000)
+    mine = not home.getProperty(TOOL_BUSY)
+    if mine:
+        home.setProperty(TOOL_BUSY, "positions")
+    try:
+        busy = xbmcgui.DialogProgressBG()
+        busy.create(TITLE, _("Updating schedules..."))
+        try:
+            scheduler.Lineup(K.schedule_cfg()).set_positions(
+                positions, progress=lambda i, n, _c: busy.update(int(100.0 * i / max(1, n))))
+            library.durations().save()
+            K.save_json(APPLIED_FILE, schedule_inputs())
+        finally:
+            busy.close()
+    finally:
+        if mine:
+            home.clearProperty(TOOL_BUSY)
+
+
+def apply_pending_positions():
+    """After the lineup is saved and the home channels worked out: the episodes the viewer chose."""
+    pos = dict(PENDING_POSITIONS)
+    PENDING_POSITIONS.clear()
+    if pos:
+        set_positions(pos)
 
 
 def shows_and_channels():
@@ -2688,6 +2982,10 @@ def shows_and_channels():
         if sel is None:
             continue
         sel = set(sel)
+        if not is_movie and any(j in sel and not on(c0, title) for j, c0 in enumerate(chans)):
+            pos = ask_start_position(title)          # put on a channel by hand, part-way through its series
+            if pos:
+                PENDING_POSITIONS[title] = pos[1]
         all_chans = C.load()
         by_id = dict((c["id"], c) for c in all_chans)
         for j, c0 in enumerate(chans):
@@ -2707,6 +3005,7 @@ def shows_and_channels():
         recompute()
     if changed:
         refresh_assignments()
+    apply_pending_positions()
 
 
 def clean_in_progress():
@@ -2998,23 +3297,23 @@ def check_fillers():
     for n, (label, path) in enumerate(paths):
         pd.update(int(100.0 * n / len(paths)), label)
         ok, bad, long_, av1 = library.filler_report(path)
-        out.append(_("[B]%s[/B]  [COLOR grey]%s[/COLOR]") % (label, path))
+        out.append(_("[B]%s[/B]  [COLOR grey]%s[/COLOR]") % (label, K.no_login(path)))
         if ok:
             out.append(_("  %d usable clips, %d minutes total, %ds to %ds long") % (
                 len(ok), sum(ok) // 60, min(ok), max(ok)))
         else:
             out.append(_("  [COLOR red]No usable clips found[/COLOR]"))
         if bad:
-            exts = sorted(set(os.path.splitext(b)[1].lower() for b in bad))
+            exts = sorted(set(os.path.splitext(library._basename(b))[1].lower() for b in bad))
             out.append(_("  [COLOR orange]%d clips skipped - length unreadable (%s):[/COLOR]") % (len(bad), " ".join(exts)))
-            out += ["     " + os.path.basename(b) for b in bad[:12]]
+            out += ["     " + K.shown_name(b) for b in bad[:12]]
             if len(bad) > 12:
                 out.append("     ...")
         if long_:
             out.append(_("  %d clips longer than 10 minutes skipped") % len(long_))
         if av1:
             out.append(_("  [COLOR orange]%d AV1 clips skipped (no hardware decoding):[/COLOR]") % len(av1))
-            out += ["     " + os.path.basename(b) for b in av1[:12]]
+            out += ["     " + K.shown_name(b) for b in av1[:12]]
             if len(av1) > 12:
                 out.append("     ...")
         out.append("")
@@ -3025,7 +3324,7 @@ def check_fillers():
     if bad_now:
         out[0:0] = [_("[B]Videos that wouldn't play[/B]  [COLOR grey]kept off the air for 3 days, "
                       "then tried again[/COLOR]")] + \
-            ["  %s  [COLOR grey]%s[/COLOR]" % (os.path.basename(p), time.strftime("%b %d %H:%M", time.localtime(at)))
+            ["  %s  [COLOR grey]%s[/COLOR]" % (K.shown_name(p), time.strftime("%b %d %H:%M", time.localtime(at)))
              for p, at, _why in bad_now[:30]] + (["  ..."] if len(bad_now) > 30 else []) + \
             [_("  Check that each file plays from Kodi's own menus.  A damaged file can often be "
                "re-downloaded or remuxed.")]
@@ -3163,7 +3462,8 @@ optional sign-off clip (anthem, farewell) and sign-on clip from your own folders
 
 [B]Station IDs[/B]
 Give a channel a folder of station ID clips ("You're watching...") and one plays
-between programs, right before the next show starts.
+between programs, right before the next show starts.  A channel with no clock
+has no breaks: switch on Between shows (channel > Schedule) to see them there.
 
 [B]Commercials & bumps[/B]
 Point Settings at a folder of commercials and (optionally) bumps.  Breaks are cut
@@ -3247,6 +3547,8 @@ TOOLS = {
     "refresh": lambda: refresh_tool(),
     "rebuild": lambda: refresh_tool(),      # the old Rebuild schedules (favourites, skins)
     "restart_series": lambda: start_series_over(),
+    "never_air": lambda: never_air(),
+    "wait_for_me": lambda: wait_list(),
     "folders": lambda: make_station_folders(),
     "reset": lambda: factory_reset(),
     "cckeys": lambda: cc_button(),
@@ -3376,8 +3678,8 @@ def check_skipped():
     lines = [_("Shorter than %d min (Settings > Channels > Skip episodes shorter than). "
                "Their series go on to the next real episode; the files stay where they are.") % limit, ""]
     for path, series, label, secs in sorted(eps, key=lambda e: (e[1].lower(), e[2], e[0])):
-        lines.append(_("%s  %s  (%d:%02d)") % (series, label or os.path.basename(path), int(secs) // 60, int(secs) % 60))
-        lines.append("    " + path)
+        lines.append(_("%s  %s  (%d:%02d)") % (series, label or K.shown_name(path), int(secs) // 60, int(secs) % 60))
+        lines.append("    " + K.no_login(path))
     xbmcgui.Dialog().textviewer(_("Skipped episodes"), "[CR]".join(lines))
 
 
@@ -3533,7 +3835,7 @@ def make_station_folders(ask=True, report=True):
     stations.clear_cache()
     if not report:
         return made
-    lines = [_("[B]Station folders[/B]  [COLOR grey]%s[/COLOR]") % root,
+    lines = [_("[B]Station folders[/B]  [COLOR grey]%s[/COLOR]") % K.no_login(root),
              _("%d new folders made - nothing that was already there was changed.") % made, ""]
     for c in chans:
         if c["type"] in CLIP_TYPES:
@@ -3598,8 +3900,8 @@ def folder_lines(c):
         return [_("%s   [COLOR orange]no folder[/COLOR]") % head]
     counts = ", ".join("%s %d" % (k, stations.count_clips(stations.kind_folder(f, k))) for k in CLIP_KINDS)
     logo = stations._image_in(f)
-    out = [_("%s   [COLOR grey]%s[/COLOR]") % (head, f.rstrip("/\\").replace("\\", "/").split("/")[-1]),
-           _("        %s   logo: %s") % (counts, os.path.basename(logo) if logo else _("none"))]
+    out = [_("%s   [COLOR grey]%s[/COLOR]") % (head, _folder_name(f)),
+           _("        %s   logo: %s") % (counts, K.shown_name(logo) or _("none"))]
     for b in c.get("brand_blocks") or []:
         bf = stations._subfolder(f, b.get("name"), b.get("call"), loose=True)
         if bf:
@@ -3612,6 +3914,9 @@ NO_REFRESH = ("refresh", "rebuild", "restart_series", "reset", "skipped", "speci
 
 
 def run_tool(name):
+    if name == "menu":                       # Settings > Tools > Open the CableBox menu (Settings has closed)
+        main_menu()
+        return
     fn = TOOLS.get(name)
     if fn is None:
         return
@@ -3788,7 +4093,7 @@ MENU_OPEN = "cablebox42.main_menu"     # home-window property while the main men
 def tv_wants_menu():
     """The last TV session ended with Menu > CableBox menu."""
     from . import tv
-    return tv.last_exit == "menu"
+    return tv.last_exit in ("menu", "manager")
 
 
 def watch_from_menu(channel=None):
@@ -3796,7 +4101,17 @@ def watch_from_menu(channel=None):
     menu (Back, Stop, Turn off TV or CableBox menu); False: go to Kodi (sleep
     timer, the viewer left the TV, Kodi closing)."""
     from . import tv
-    return tv.run(channel) in ("back", "menu")
+    r = tv.run(channel)
+    if r == "manager":                       # Menu > Channel manager: open it from the menu, which stays behind it
+        open_manager_from_menu()
+    return r in ("back", "menu", "manager")
+
+
+def open_manager_from_menu():
+    from . import tv
+    tv.last_exit = None
+    if manager():                            # only after a saved change: channels, branding, station clips
+        refresh_if_changed()
 
 
 def main_menu():
@@ -3823,7 +4138,8 @@ def note_unplaced():
         for group in ("explicit", "shared"):
             for titles in (a.get(group) or {}).values():
                 placed |= set(titles)
-        hidden = set(x.lower() for c in C.load() for x in c.get("exclude", []))
+        hidden = set(x.lower() for c in C.load() for x in c.get("exclude", [])) | \
+            set(x.lower() for x in library.never_titles())
         unplaced = sorted(s["title"] for s in library.all_tvshows()
                           if s["title"].lower() not in placed and s["title"].lower() not in hidden)
         def note(st):
@@ -3867,10 +4183,7 @@ GUI_SOUNDS_FILE = os.path.join(K.PROFILE, "gui_sounds.json")    # 1.2.0's backup
 
 def _kodi_setting(sid):
     """A Kodi setting's value (read only: CableBox never changes Kodi's settings)."""
-    try:
-        return K.rpc("Settings.GetSettingValue", {"setting": sid}).get("value")
-    except Exception:
-        return None
+    return K.kodi_setting(sid)
 
 
 def _gui_sounds_name(v):
@@ -3941,6 +4254,9 @@ def _main_menu():
     if not os.path.exists(K.CHANNELS_FILE) and welcome() and not tv_wants_menu():
         return
     menu_notes()
+    from . import tv as _tv
+    if _tv.last_exit == "manager":           # the TV's Menu > Channel manager: straight into it
+        open_manager_from_menu()
     mon = xbmc.Monitor()
     while not mon.abortRequested():
         chans = C.load()
@@ -3991,8 +4307,7 @@ def _main_menu():
             K.update_state({"cc_on": on})
             D.notification(TITLE, _("Closed captions on") if on else _("Closed captions off"), time=2000)
         elif k == "manager":
-            if manager():                    # only after a saved change: channels, branding, station clips
-                refresh_if_changed()
+            open_manager_from_menu()
         elif k == "planner":
             if pick_planner_channel():       # left with no change: nothing to check
                 refresh_if_changed()

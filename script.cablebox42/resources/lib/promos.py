@@ -412,10 +412,13 @@ def extras_promos(path, title=""):
                 base = os.path.basename(p.replace("\\", "/")).lower()
                 if not any(w in base for w in _EXTRAS_WORDS) or library.is_bad(p):
                     continue
+                library.durations().check(p)
+                if library.av1_blocked() and library.durations().codec(p) == "av1":
+                    continue                     # the box can't decode it (Kodi's software AV1 crashed the N2)
                 dur = library.durations().get(p)
                 if 0 < dur <= EXTRAS_MAX:
                     out.append({"path": p, "dur": float(dur),
-                                "title": os.path.splitext(os.path.basename(p.replace("\\", "/")))[0]})
+                                "title": os.path.splitext(library._basename(p))[0]})
             break
         library.durations().save()
     except Exception as exc:

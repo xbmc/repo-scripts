@@ -369,7 +369,7 @@ class AdPreviewWindow(xbmcgui.WindowXML):
         if not nb:
             K.log_err("preview up next: nothing planned on %s" % ch.get("name"))
             return
-        first = sched.entry_at(nb["s"] + 0.5) or {}
+        first = sched.first_entry(nb) or {}
         br = stations.brand(ch, nb["s"])
         chlogo = br["logo"]
         c = ads.upnext_card(ch, ch["number"], br["name"], nb, nb["s"], fmt_time(nb["s"]),

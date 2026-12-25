@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.cablebox42" name="CableBox 42" version="1.2.2" provider-name="Seadog McGrog">
+<addon id="script.cablebox42" name="CableBox 42" version="1.2.5" provider-name="Seadog McGrog">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
     </requires>
@@ -11,30 +11,28 @@
         <summary lang="en_GB">Retro cable TV from your own library - flip channels, not menus.</summary>
         <description lang="en_GB">CableBox 42 turns your Kodi library into a live cable TV lineup. Shows air on a real-time schedule with commercial breaks and bumps from your own clip folders, a scrolling program guide channel, a retro weather channel, static between channels and a channel banner. Lineups build themselves from your library (genres, decades, studios, tags, smart playlists or folders) and can be fine-tuned show by show - there is no schedule to compile. Playback uses Kodi's own player, so hardware decoding works exactly as it does for the rest of your library.[CR][CR]Inspired by the FieldStation42 project; not affiliated with it.</description>
         <disclaimer lang="en_GB">Plays only media from your own Kodi library and folders. The optional weather channel uses Kodi's weather service or, if you enter a location, fetches forecasts (and nearby cities' temperatures) from open-meteo.com. Map data: Natural Earth (public domain).</disclaimer>
-        <news>1.2.2
-- New: six channel number styles (Settings > On screen); steady, never CRT-filtered, also in the guide
-- New: retro volume bar when Kodi's volume or mute changes (can be turned off)
-- New: Watched only / Unwatched only for a channel's shows and movies
-- Fixed: a channel can be numbered 0 (the guide, say)
-1.2.1
-- CableBox no longer changes any Kodi setting, not even for a moment
-- Quick static sound needs Play GUI sounds on Always; otherwise a clip or silent
-- Subtitle search follows Kodi's own pause setting
-- Stuck sound: asks before restarting Kodi, also with the TV on
-- Kodi closes promptly while CableBox reads the library
-1.2.0
-- New: Holidays and specials: marathons and holiday lineups on a calendar
-- New: holiday seasons for any holiday, each with its own page
-- New: promos and retro ads in breaks, made from your library
-- New: house breaks for channels without commercials
-- New: station ID, Up next and sign-off cards; colour bars with tone
-- New: breaks at chapter marks; squeezed credits
-- New: 90s guide crawl, rating box, 90s weather, summer reruns
-- New: Behind the scenes, Boombox TV, music channels, Red Thread TV
-- New: Start series over; skip episodes shorter than 5 min
-- On by default: promos, retro ads, chapter breaks, rating box, reruns
-- Changes and library scans apply by themselves; your place is kept
-- Tight breaks: quick cuts between spots, no black gaps
+        <news>1.2.5
+- Fixed: logins in network paths and keys in stream links no longer appear in Kodi's log or on CableBox's screens
+- Fixed: What's on this channel miscounted the shows that air on other channels
+1.2.4
+- New: Wait for me, a show moves on only once you've watched it (Settings > Channels; off by default)
+- New: Between shows, a station ID or a short break on channels with no clock (off by default)
+- Fixed: number keys no longer bring up Kodi's seek bar, and work when a keymap maps them to something else
+- Fixed: a channel number tunes as soon as it is complete, no third digit
+1.2.3
+- Fixed: AV1 clips crashing Kodi on Amlogic boxes
+- Fixed: schedule updates wait for Kodi's library scan (a USB drive could jam)
+- Fixed: guide channel numbers are plain text again
+- Fixed: Guide and Weather music no longer stops after one pass
+- Fixed: a file holding two episodes no longer airs again and again
+- Fixed: the guide could stop with an error while listings were planned
+- Fixed: a clip replaced under the same name is read again
+- New: intros before movies, a folder per channel
+- New: start a show from any episode (Tools > Start series over)
+- New: a show placed by hand asks: continue, episode 1 or pick
+- New: Shows that never air, one list for every channel
+- New: Channel manager in the TV menu, and RunScript(...,menu)
+- New: channel banner Off
 Restart Kodi after updating.</news>
         <platform>all</platform>
         <license>MPL-2.0 AND CC0-1.0 AND OFL-1.1 AND Bitstream-Vera</license>
@@ -47,6 +45,8 @@ Restart Kodi after updating.</news>
             <screenshot>resources/screenshots/screenshot-02.jpg</screenshot>
             <screenshot>resources/screenshots/screenshot-03.jpg</screenshot>
             <screenshot>resources/screenshots/screenshot-04.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-05.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-06.jpg</screenshot>
         </assets>
     </extension>
 </addon>

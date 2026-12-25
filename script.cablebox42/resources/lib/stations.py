@@ -9,6 +9,7 @@ Two sources, the second overriding the first:
         <Stations folder>/<channel name, call letters or number>/
             logo.png              the channel's logo
             bumps/ ids/ commercials/    clips used all day (optional)
+            intros/               intros before its movies (when the channel manager names no folder)
             <block name>/         e.g. "CAM Jr." - the same, for that time block
 A channel's branding blocks live in channels.json ("brand_blocks") so they can
 be edited later in the channel manager.
@@ -633,7 +634,8 @@ def brand(ch, ts=None):
 
 # a channel's clip folders, and other names the viewer might give them
 KIND_NAMES = {"bumps": ("bumps", "bumpers"), "ids": ("ids", "station ids", "idents"),
-              "commercials": ("commercials", "ads"), "promos": ("promos", "promo")}
+              "commercials": ("commercials", "ads"), "promos": ("promos", "promo"),
+              "intros": ("intros", "intro", "feature intros")}
 VIDEO_EXT = (".mp4", ".mkv", ".avi", ".mov", ".m4v", ".mpg", ".mpeg", ".ts", ".wmv", ".webm", ".flv", ".divx")
 
 
@@ -642,7 +644,7 @@ def kind_folder(folder, kind):
 
 
 def clip_folder(ch, ts, kind):
-    """bumps / ids / commercials folder from the viewer's station folders for this
+    """bumps / ids / commercials / promos / intros folder from the viewer's station folders for this
     moment (block folder first, then the channel's), or ''."""
     br = brand(ch, ts)
     for f in (br["block_folder"], br["folder"]):

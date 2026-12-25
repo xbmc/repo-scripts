@@ -14,6 +14,8 @@ SPECIALS_REPLAN = os.path.join(K.PROFILE, "specials_replan.json")   # specials_e
 
 
 LIBRARY_SETTLE = 30         # s after the last library scan/clean before a refresh
+STARTUP_SCAN_GRACE = 90     # s after the service starts: Kodi's start-up scan may still be to come
+SCAN_HOLD_MAX = 1800        # s CableBox's own drive work waits for one scan at most
 TUNE_QUIET = 4.0            # no chapter reading this soon after the TV opened a file (a channel change)
 REPLAN_EVERY = 600          # chapters read for planned episodes: re-plan once the next 6 hours are all
                             # read, or 10 min after the first one not planned with yet
@@ -23,8 +25,13 @@ class Monitor(xbmc.Monitor):
     """Notes when Kodi's video library was scanned or cleaned (start-up scans and
     add-ons scanning on CoreELEC come in bursts: one refresh after the last)."""
     library_at = 0
+    scan_seen = False                        # Kodi has scanned since it started
+
+    def onScanStarted(self, library):
+        self.scan_seen = True
 
     def onScanFinished(self, library):
+        self.scan_seen = True
         if library == "video":
             self.library_at = time.time()
 
@@ -33,8 +40,48 @@ class Monitor(xbmc.Monitor):
             self.library_at = time.time()
 
 
+class ScanHold(object):
+    """CableBox's own work on the media drive (refreshes, top-ups, measuring clips,
+    reading chapters) waits while Kodi scans its library, and right after Kodi starts
+    while Kodi's own start-up scan is still to come.  Both together jammed the N2's
+    drive (USB, NTFS) three times.  The TV goes on with the schedules it has.
+    Call it from the main thread: True = hold now."""
+
+    def __init__(self, monitor):
+        from . import library
+        self.monitor, self.lib = monitor, library
+        self.started = time.time()
+        self.expect = library.startup_scan_expected()
+        self.since = 0.0                     # when the current hold began
+        self.gave_up = False
+
+    def __call__(self):
+        if self.lib.kodi_scanning():
+            self.monitor.scan_seen = True
+            why = "Kodi is scanning its library"
+        elif self.expect and not self.monitor.scan_seen and time.time() - self.started < STARTUP_SCAN_GRACE:
+            why = "Kodi's start-up library scan is due"
+        else:
+            if self.since:
+                K.log("Kodi's library scan is over (%.0f s): CableBox's refreshes go ahead"
+                      % (time.time() - self.since), xbmc.LOGINFO)
+            self.since, self.gave_up = 0.0, False
+            return False
+        if not self.since:
+            self.since = time.time()
+            K.log("%s: CableBox's refreshes wait for it" % why, xbmc.LOGINFO)
+        if time.time() - self.since >= SCAN_HOLD_MAX:
+            if not self.gave_up:
+                self.gave_up = True
+                K.log("Kodi is still scanning after %.0f min: CableBox's refreshes go ahead"
+                      % ((time.time() - self.since) / 60), xbmc.LOGINFO)
+            return False
+        return True
+
+
 def run():
     monitor = Monitor()
+    hold = ScanHold(monitor)
     home = xbmcgui.Window(10000)
     from . import audiowatch
     audiowatch.start()                       # stuck HDMI audio after a DTS start: from Kodi's start, TV on or off
@@ -144,6 +191,8 @@ def run():
                 playing = playing_file()
                 if busy or (playing and not on):
                     pass
+                elif library.kodi_scanning():
+                    wait = 10.0                  # Kodi's scan has the drive
                 elif library.load_too_high():
                     wait = 10.0
                 else:
@@ -176,7 +225,7 @@ def run():
     def specials_pending():
         # Holidays and specials: the editor saved and asked for the affected channels
         # to be planned again (it never waits for that itself): within a second
-        if os.path.exists(SPECIALS_REPLAN):
+        if os.path.exists(SPECIALS_REPLAN) and not hold():
             try:
                 from . import specials_editor
                 specials_editor.run_pending(home.getProperty(TOOL_BUSY))
@@ -197,14 +246,20 @@ def run():
     for key in ("weather_source", "weather_units"):  # 1.1 stored text, 1.3 uses numbers
         if not K.ADDON.getSetting(key).isdigit():
             K.set_setting(key, "0")
-    if os.path.exists(K.CHANNELS_FILE) and not home.getProperty(TOOL_BUSY):
-        # a new build of the add-on: breaks planned by the old one take the new
-        # layout from each channel's next programme (keep my place; what's on air stays)
+    # a new build of the add-on: breaks planned by the old one take the new layout
+    # from each channel's next programme (keep my place; what's on air stays).  Now,
+    # unless Kodi's scan has the drive or is about to: then after it (main loop)
+    startup_due = os.path.exists(K.CHANNELS_FILE)
+
+    def startup_refresh():
         try:
             from . import manager
             manager.refresh_if_changed(clips=False, quiet=True)
         except Exception as exc:
             K.log_err("refresh after an update failed: %s" % exc)
+    if startup_due and not home.getProperty(TOOL_BUSY) and not hold():
+        startup_due = False
+        startup_refresh()
     try:
         resume = audiowatch.resume_tv()      # Kodi restarted for stuck sound with the TV on
     except Exception as exc:
@@ -249,6 +304,12 @@ def run():
     while not monitor.abortRequested():
         tick += 1
         on = tv_running()
+        held = hold()
+        if startup_due and monitor.library_at:
+            startup_due = False              # the refresh after Kodi's scan (below) checks the code too
+        if startup_due and not held and not home.getProperty(TOOL_BUSY):
+            startup_due = False
+            startup_refresh()
         if was_on and not on:
             # TV just switched off: confirm every resume point is back (twice,
             # in case Kodi was still writing when the TV closed)
@@ -257,7 +318,7 @@ def run():
                     return
                 progress.repair_pending()
         was_on = on
-        if tick % 3 == 0 and not on and not home.getProperty(TOOL_BUSY) and \
+        if tick % 3 == 0 and not on and not held and not home.getProperty(TOOL_BUSY) and \
                 not home.getProperty("cablebox42.main_menu"):
             # settings changed from Kodi's own add-on settings (the CableBox menu and
             # its tools refresh on their own): apply them, never while the TV is on
@@ -267,7 +328,7 @@ def run():
             except Exception as exc:
                 K.log_err("refresh after a settings change failed: %s" % exc)
         if monitor.library_at and time.time() - monitor.library_at >= LIBRARY_SETTLE \
-                and not home.getProperty(TOOL_BUSY):
+                and not held and not home.getProperty(TOOL_BUSY):
             # the library changed: new episodes, shows, movies, files gone.  Works
             # with the TV on too: a refresh never touches what's on air
             monitor.library_at = 0
@@ -277,17 +338,18 @@ def run():
                 manager.refresh_if_changed(clips=False, quiet=True, lib=True)
             except Exception as exc:
                 K.log_err("refresh after a library change failed: %s" % exc)
-        if extras_due and not on and not home.getProperty(TOOL_BUSY):
+        if extras_due and not on and not held and not home.getProperty(TOOL_BUSY):
             extras_due = False
             try:
                 extras_after_scan()
             except Exception as exc:
                 K.log_err("extras after a library change failed: %s" % exc)
         try:
-            chapters_replan()
+            if not held:
+                chapters_replan()
         except Exception as exc:
             K.log_err("re-plan after chapters failed: %s" % exc)
-        if not on and idle <= 0:
+        if not on and idle <= 0 and not held:
             try:
                 progress.repair_pending()
                 topup()

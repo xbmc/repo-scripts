@@ -328,6 +328,27 @@ def _flv(r):
 
 
 # ---------------------------------------------------------------- video codec
+def av1_hardware(profile):
+    """Can this Amlogic box decode AV1 in hardware?  profile: the text of
+    /sys/class/amstream/vcodec_profile, one 'name:capabilities;' entry per line.
+    (True/False, the entry that decided).  An 'av1_unsupport' entry means no;
+    otherwise an 'av1' or 'mav1' entry with capabilities ('av1:4k, 10bit, ...')
+    means yes, and none means no.  The ODROID N2 (S922X) lists 'av1_unsupport:;'
+    and an empty 'mav1:;': a plain "'av1' in the text" read that as yes."""
+    entries = {}
+    for part in (profile or "").replace("\n", ";").split(";"):
+        name, _sep, caps = part.partition(":")
+        name = name.strip().lower()
+        if name:
+            entries[name] = caps.strip()
+    if "av1_unsupport" in entries:
+        return False, "av1_unsupport"
+    for name in ("av1", "mav1"):
+        if entries.get(name):
+            return True, "%s:%s" % (name, entries[name])
+    return False, "no AV1 decoder listed"
+
+
 _MKV_CODECS = ((b"V_AV1", "av1"), (b"V_MPEGH/ISO/HEVC", "hevc"), (b"V_MPEG4/ISO/AVC", "h264"),
                (b"V_VP9", "vp9"), (b"V_VP8", "vp8"), (b"V_MPEG2", "mpeg2"))
 _MP4_CODECS = ((b"av01", "av1"), (b"hvc1", "hevc"), (b"hev1", "hevc"), (b"avc1", "h264"),

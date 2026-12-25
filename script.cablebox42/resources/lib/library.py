@@ -17,13 +17,16 @@ import json
 import re
 import threading
 import time
+import zlib
+from urllib.parse import unquote
 
 import xbmc
 import xbmcvfs
 
 import os
 
-from .kodiutil import rpc, load_json, save_json, DURATIONS_FILE, PROFILE, log, setting_int, closing
+from .kodiutil import rpc, load_json, save_json, DURATIONS_FILE, PROFILE, log, setting_int, closing, kodi_setting, \
+    shown_name
 from . import probe
 from . import titles as tnames
 
@@ -100,30 +103,114 @@ def natural_key(s):
 CODECS_FILE = os.path.join(PROFILE, "codecs.json")
 CHAPTERS_FILE = os.path.join(PROFILE, "chapters.json")
 CHAPTER_MODES_FILE = os.path.join(PROFILE, "chapter_shows.json")
-_AV1_OK = None
+VCODEC_PROFILE = "/sys/class/amstream/vcodec_profile"     # the Amlogic video driver's codec list
+_AV1_AUTO = None    # (blocked, why) for Automatic, worked out once per Kodi process
+_AV1_NOTED = [None]
+_AV1_CHECKED = [0.0, False]          # (when, blocked): for av1_blocked(cached=True)
+AV1_RECHECK = 30.0                   # s: how old a cached answer may be
+AV1_NOTE_PROP = "cablebox42.av1"     # Home property: the AV1 decision as last logged (once a Kodi session)
 SKIPPED = {}        # resolve key -> titles skipped because the box can't decode them
 
 
-def av1_blocked():
+def av1_blocked(cached=False):
     """Should AV1 videos be skipped?  Setting: 0 automatic, 1 always skip, 2 always play.
-    Automatic asks the Amlogic driver which codecs it decodes in hardware; other
-    devices are assumed to cope (PCs, Shield, newer boxes)."""
+    Automatic reads the Amlogic driver's codec list (probe.av1_hardware); other
+    devices (no such list: PCs, Shield, the rig) are assumed to cope.  Without
+    hardware AV1, Kodi decodes in software, which froze and crashed the N2.
+    cached: the TV, which asks for every item it opens or queues, may get an answer
+    up to AV1_RECHECK s old; planning always reads the setting afresh."""
+    now = time.time()
+    if cached and now - _AV1_CHECKED[0] < AV1_RECHECK:
+        return _AV1_CHECKED[1]
     mode = setting_int("av1_mode", 0)
     if mode in (1, 2):
-        return mode == 1
-    global _AV1_OK
-    if _AV1_OK is None:
-        try:
-            with open("/sys/class/amstream/vcodec_profile") as f:
-                _AV1_OK = "av1" in f.read().lower()
-        except (IOError, OSError):
-            _AV1_OK = True
-    return not _AV1_OK
+        blocked, why = mode == 1, "setting " + ("Always skip" if mode == 1 else "Always play")
+    else:
+        global _AV1_AUTO
+        if _AV1_AUTO is None:
+            try:
+                with open(VCODEC_PROFILE) as f:
+                    ok, why = probe.av1_hardware(f.read())
+                why = "the video driver lists " + why
+            except (IOError, OSError):
+                ok, why = True, "no Amlogic video driver: assumed to cope"
+            _AV1_AUTO = (not ok, why)
+        blocked, why = _AV1_AUTO
+    _note_av1(blocked, why)
+    _AV1_CHECKED[:] = [now, blocked]
+    return blocked
+
+
+def _note_av1(blocked, why):
+    """Log the AV1 decision once a Kodi session (and again if it changes)."""
+    text = ("AV1 videos: skipped, this box can't decode AV1 in hardware (%s)" if blocked
+            else "AV1 videos: played (%s)") % why
+    if _AV1_NOTED[0] == text:
+        return
+    _AV1_NOTED[0] = text
+    try:
+        import xbmcgui
+        home = xbmcgui.Window(10000)
+        if home.getProperty(AV1_NOTE_PROP) == text:
+            return                       # another CableBox process said it already
+        home.setProperty(AV1_NOTE_PROP, text)
+    except Exception:
+        pass
+    log(text, level=xbmc.LOGINFO)
+
+
+# ---------------------------------------------------------------- Kodi's own library scans
+# Kodi's scan reads the whole media drive.  A CableBox refresh at the same time reads
+# it too, and on the N2 (USB drive, NTFS) the pair jammed the drive's driver three
+# times (20 Nov, 16 Dec twice).  So CableBox's refreshes wait for Kodi's scan; the TV
+# goes on with the schedules it has.
+SCAN_WAIT_MAX = 900          # s a refresh waits for Kodi's scan at most, then goes ahead
+
+
+def kodi_scanning():
+    """True while Kodi scans its video or music library."""
+    try:
+        return bool(xbmc.getCondVisibility("Library.IsScanningVideo") or
+                    xbmc.getCondVisibility("Library.IsScanningMusic"))
+    except Exception:
+        return False
+
+
+def startup_scan_expected():
+    """Kodi's own Update library on startup is on (video or music): Kodi starts a
+    scan shortly after it starts."""
+    return bool(kodi_setting("videolibrary.updateonstartup", False) or
+                kodi_setting("musiclibrary.updateonstartup", False))
+
+
+def wait_for_scan(note=None, most=SCAN_WAIT_MAX):
+    """Wait while Kodi scans its library, at most `most` seconds.  note() is called
+    once when the wait starts (the menu's box says so).  False if Kodi is closing."""
+    if not kodi_scanning():
+        return True
+    t0 = time.time()
+    log("Schedules: waiting for Kodi's library scan to finish", level=xbmc.LOGINFO)
+    if note:
+        note()
+    while kodi_scanning():
+        if time.time() - t0 >= most:
+            log("Schedules: Kodi is still scanning after %.0f s - refreshing anyway" % (time.time() - t0),
+                level=xbmc.LOGINFO)
+            return True
+        if closing(1.0):
+            return False
+    log("Schedules: Kodi's library scan finished after %.0f s - refreshing" % (time.time() - t0),
+        level=xbmc.LOGINFO)
+    return True
 
 
 def item_codec(it):
     if it.get("codec") is None:
-        it["codec"] = durations().codec(it["path"])
+        c = durations().codec(it["path"])
+        if c == "av1":                   # about to be skipped: is it still the same file?
+            durations().check(it["path"])
+            c = durations().codec(it["path"])
+        it["codec"] = c
     return it["codec"]
 
 
@@ -132,8 +219,18 @@ def _stream_codec(entry):
     return (vids[0].get("codec") or "").lower() if vids else None
 
 
+def _file_stamp(path):
+    """A number that changes with the file's date or size; 0 when it can't be told (file or share away)."""
+    try:
+        st = xbmcvfs.Stat(path)
+        mt, size = int(st.st_mtime()), int(st.st_size())
+    except Exception:
+        return 0
+    return zlib.crc32(("%d:%d" % (mt, size)).encode("ascii")) or 1 if size > 0 else 0
+
+
 class Durations(object):
-    """Persistent cache of probed media durations (path -> seconds)."""
+    """Persistent cache of probed media durations (path -> seconds) and codecs."""
 
     def __init__(self):
         self.data = load_json(DURATIONS_FILE, {})
@@ -141,6 +238,40 @@ class Durations(object):
         self.lock = threading.Lock()
         self.codecs = load_json(CODECS_FILE, {})
         self.codecs_dirty = False
+        self.checked = {}                # path -> when check() last looked at the file
+
+    # What the file was when it was measured: "st|<path>" -> _file_stamp, in both files, so
+    # each stamp is always saved with the value it belongs to (several CableBox processes
+    # write these files).  Numbers, like "fps|" below.
+    STAMP = "st|"
+
+    def check(self, path, every=0):
+        """Forget what is known about a file that was replaced under the same name (its date
+        or size changed), so it's read again.  One Stat: for files CableBox lists itself and
+        a file about to be opened or skipped, never for a whole library.  every: not again
+        within that many seconds.  A value from before stamps (1.2.3) is kept, except "av1":
+        that one keeps a clip off the air, so it's read once more."""
+        now = time.time()
+        if every and now - self.checked.get(path, 0) < every:
+            return
+        self.checked[path] = now
+        stamp = _file_stamp(path)
+        if not stamp:
+            return
+        key = self.STAMP + path
+        old = self.codecs.get(key)
+        if old != stamp:
+            if old is not None or self.codecs.get(path) == "av1":
+                self.codecs.pop(path, None)
+            self.codecs[key] = stamp
+            self.codecs_dirty = True
+        old = self.data.get(key)
+        if old != stamp:
+            if old is not None:
+                self.data.pop(path, None)
+                self.data.pop(self.FPS + path, None)
+            self.data[key] = stamp
+            self.dirty = True
 
     def codec(self, path):
         c = self.codecs.get(path)
@@ -238,11 +369,13 @@ def _episode_item(ep):
 
 
 def _movie_item(m):
+    """mv: a movie, not an episode (an intro plays before it on a channel with an
+    intro folder, scheduler._intro)."""
     title = m.get("title", "")
     if m.get("year"):
         title = "%s (%s)" % (title, m["year"])
     return {"path": m["file"], "title": title, "sub": "", "label": "", "dur": _lib_duration(m),
-            "codec": _stream_codec(m)}
+            "codec": _stream_codec(m), "mv": 1}
 
 
 # ------------------------------------------------------------- library helpers
@@ -588,6 +721,13 @@ def _walk(path, exts, depth=0):
     return out
 
 
+def _walk_checked(path):
+    """The videos in a folder; one replaced since it was measured is read again."""
+    for p in _walk(path, VIDEO_EXT):
+        durations().check(p)
+        yield p
+
+
 def _basename(p):
     """The last part of a path, whichever slashes it uses (Windows paths use backslashes)."""
     return tnames.basename(p)
@@ -648,22 +788,31 @@ def _resolve_folder(src, pool):
             dirs, files = [], []
         for d in sorted(dirs, key=natural_key):
             show = tnames.folder_title(path + d, log)      # tvshow.nfo, else the cleaned folder name
-            eps = [_file_item(p, show) for p in _walk(path + d, VIDEO_EXT)]
+            eps = [_file_item(p, show) for p in _walk_checked(path + d)]
             eps = [e for e in eps if e["dur"] > 0]
             if eps:
                 pool["series"].append({"key": "dir:" + path + d, "title": show, "episodes": eps})
         for f in sorted(files, key=natural_key):
             if f.lower().endswith(VIDEO_EXT):
+                durations().check(path + f)
                 it = _file_item(path + f)
                 if it["dur"] > 0:
+                    it["mv"] = 1             # a film on its own, not a folder show's episode
                     pool["singles"].append(it)
     else:
-        items = [it for it in (_file_item(p) for p in _walk(path, VIDEO_EXT)) if it["dur"] > 0]
+        items = [it for it in (_file_item(p) for p in _walk_checked(path)) if it["dur"] > 0]
         if mode == "sequential":
             if items:
-                pool["series"].append({"key": "seq:" + path, "title": tnames.folder_title(path, log),
+                # a server's top folder (ftp://user:pass@nas/): titled by the server, not the login
+                # a Kodi source of several folders (multipath://smb%3a%2f%2fuser...): the wrapped folder's name
+                last = _basename(path)
+                wrapped = "%3a%2f%2f" in last.lower()
+                name = shown_name(unquote(last) if wrapped else path) if wrapped or "@" in last else ""
+                pool["series"].append({"key": "seq:" + path, "title": tnames.folder_title(path, log, name),
                                        "episodes": items})
         else:
+            for it in items:
+                it["mv"] = 1                 # files picked one at a time: each a film of its own
             pool["singles"].extend(items)
 
 
@@ -706,6 +855,40 @@ RESOLVERS = {
     "keyword": _resolve_by_field("title", "contains"),
     "movie": _resolve_movie_titles,
 }
+
+
+# Shows that never air: one list for the whole lineup (Channel manager > Shows that never air, the
+# TV's Menu, the finder's Keep it off).  Kept in the profile, like the chapter choices: an upgrade
+# leaves it alone and none of the viewer's own files are touched.  Automatic programming only:
+# pinned slots, time blocks and hand-set marathons and holidays still air these shows.
+NEVER_FILE = os.path.join(PROFILE, "never_air.json")
+_NEVER = [None, ()]          # [file's mtime, titles]
+
+
+def never_titles():
+    """The titles that never air (as saved)."""
+    try:
+        stamp = os.path.getmtime(NEVER_FILE)
+    except OSError:
+        stamp = 0
+    if _NEVER[0] != stamp:
+        data = load_json(NEVER_FILE, {}) if stamp else {}
+        _NEVER[0], _NEVER[1] = stamp, tuple(t for t in (data.get("titles") or []) if isinstance(t, str))
+    return list(_NEVER[1])
+
+
+def save_never(titles):
+    save_json(NEVER_FILE, {"titles": sorted(set(titles), key=natural_key)})
+    _NEVER[0] = None
+
+
+def without_never(pool):
+    return without(pool, never_titles())
+
+
+def hidden_titles(ch):
+    """What this channel's automatic programming leaves out: its own hides and the never list."""
+    return list(ch.get("exclude") or []) + never_titles()
 
 
 def without(pool, exclude):
@@ -872,7 +1055,7 @@ def filler_pool(path):
         return hit[1]
     out = []
     skip_av1 = av1_blocked()
-    for p in _walk(path, VIDEO_EXT):
+    for p in _walk_checked(path):
         d = durations().get(p)
         if 0 < d <= 600 and not (skip_av1 and durations().codec(p) == "av1") and not is_bad(p):
             out.append({"path": p, "dur": d, "title": _file_item(p)["title"]})
@@ -885,7 +1068,7 @@ def filler_report(path):
     """(usable durations, unreadable paths, too-long paths, AV1 paths) for a clip folder."""
     ok, bad, long_, av1 = [], [], [], []
     skip_av1 = av1_blocked()
-    for p in _walk(path, VIDEO_EXT):
+    for p in _walk_checked(path):
         d = durations().get(p)
         if skip_av1 and durations().codec(p) == "av1":
             av1.append(p)
@@ -1131,6 +1314,7 @@ def _extras_refresh(abort, progress, retry, dates=False):
     unreadable = cache.get("unreadable") or {}
     movies = _extras_movies()
     listed = changed = 0
+    durs = durations()
     for n, (folder, ms) in enumerate(movies.items()):
         if abort():
             break
@@ -1147,6 +1331,8 @@ def _extras_refresh(abort, progress, retry, dates=False):
             base[disc] = _mtime(disc)
             top = _find_extras(disc)
         files, fdates = _list_extras(top) if top else ([], {})
+        for rel in files:
+            durs.check(top + rel.replace("/", _psep(top)))
         if not entry or entry.get("files") != files or entry.get("extras") != top:
             changed += 1
         folders[folder] = {"extras": top, "files": files, "dates": fdates, "base": base,
@@ -1159,15 +1345,15 @@ def _extras_refresh(abort, progress, retry, dates=False):
     cache["folders"] = folders
     save_json(EXTRAS_FILE, cache)
     t1 = time.time()
-    durs = durations()
     todo = []
+    skip_av1 = av1_blocked()             # the codec is read with the length (cached in codecs.json)
     for folder, entry in folders.items():
         top = entry.get("extras")
         if not top or len(movies.get(folder) or []) != 1:
             continue
         for rel in entry.get("files") or []:
             p = top + rel.replace("/", _psep(top))
-            if durs.data.get(p):
+            if durs.data.get(p) and not (skip_av1 and durs.codecs.get(p) is None):
                 continue
             if not retry and t1 - unreadable.get(p, 0) < EXTRAS_UNREADABLE_RETRY:
                 continue
@@ -1182,6 +1368,8 @@ def _extras_refresh(abort, progress, retry, dates=False):
             unreadable.pop(p, None)
         else:
             unreadable[p] = time.time()
+        if skip_av1:
+            durs.codec(p)
         probed += 1
         if probed % 20 == 0:
             durs.save()
@@ -1267,11 +1455,18 @@ def extras_programme(loose=False):
         return hit[1]
     from . import extras
     out = []
+    skip_av1 = av1_blocked()
+    codecs = {}
+    if skip_av1:                         # what the service's extras pass has read so far, and this process
+        codecs = load_json(CODECS_FILE, {})
+        codecs.update(durations().codecs)
     for f in extras_films():
         if f["shared"]:
             continue
         segs = []
         for rel, path, dur in f["files"]:
+            if skip_av1 and codecs.get(path) == "av1":
+                continue
             info = extras.classify(rel, f["title"], f["year"], dur, loose)
             if info["air"] and dur > 0:
                 # the clip's own NFO title first (read-only, cached), else extras' cleaned name
@@ -1293,7 +1488,7 @@ def extras_programme(loose=False):
 MV_PROPS = ["file", "title", "artist", "album", "year", "studio", "runtime", "streamdetails"]
 MVINFO_FILE = os.path.join(PROFILE, "musicvideos.json")
 MV_UNREADABLE_RETRY = 86400        # a file that couldn't be read is tried again a day later
-MV_SKIPPED = {}            # source key -> [(file name, reason)] for the log and Check music videos
+MV_SKIPPED = {}            # source key -> [(path, reason)] for the log and Check music videos
 _MV_CACHE = [None, 0]
 
 
@@ -1427,7 +1622,7 @@ def _resolve_musicvideos(src, pool):
         audio = c.get("a") if c.get("a") is not None else _lib_has_audio(entry)
         why = MV.skip_reason(p, dur, audio)
         if why:
-            skipped.append((_pname(p), why))
+            skipped.append((p, why))
             continue
         if not dur:
             continue                 # not measured yet: airs once the background has read it
@@ -1437,7 +1632,7 @@ def _resolve_musicvideos(src, pool):
                                 "fps": c.get("f") or 0, "mv": info})
     key = json.dumps(src, sort_keys=True)
     if skipped and MV_SKIPPED.get(key) != skipped:
-        log("Music videos skipped: %s" % "; ".join("%s (%s)" % s for s in skipped[:40]), level=xbmc.LOGINFO)
+        log("Music videos skipped: %s" % "; ".join("%s (%s)" % (shown_name(p), w) for p, w in skipped[:40]), level=xbmc.LOGINFO)
     MV_SKIPPED[key] = skipped
 
 
@@ -1533,7 +1728,7 @@ def musicvideos_refresh(abort=lambda: False, pause=None, sources=None, recheck=F
         _POOL_CACHE.clear()
         log("music videos: %d of %d new files measured in %.1f s%s" % (
             done - len([p for p in todo if p in bad]), len(todo), time.time() - t0,
-            "; couldn't read: " + ", ".join(_pname(p) for p in todo if p in bad) if any(p in bad for p in todo) else ""),
+            "; couldn't read: " + ", ".join(shown_name(p) for p in todo if p in bad) if any(p in bad for p in todo) else ""),
             level=xbmc.LOGINFO)
     return done
 
@@ -1547,10 +1742,10 @@ def musicvideos_report(src):
     cache = _mv_cache()
     airs = set(it["path"] for it in pool["singles"])
     skipped = list(MV_SKIPPED.get(json.dumps(src, sort_keys=True), []))
-    names = set(n for n, _w in skipped)
-    waiting = [p for p in paths if p not in airs and _pname(p) not in names and p not in cache["unreadable"]]
-    return {"airs": pool["singles"], "skipped": skipped, "waiting": len(waiting),
-            "unreadable": [_pname(p) for p in paths if p in cache["unreadable"]],
+    left_out = set(p for p, _w in skipped)
+    waiting = [p for p in paths if p not in airs and p not in left_out and p not in cache["unreadable"]]
+    return {"airs": pool["singles"], "skipped": [(shown_name(p), w) for p, w in skipped], "waiting": len(waiting),
+            "unreadable": [shown_name(p) for p in paths if p in cache["unreadable"]],
             "lib": len(lib), "total": len(paths), "folders": folders}
 
 

@@ -133,19 +133,10 @@
                         <texture colordiffuse="FF46226E">white.png</texture>
                         <visible>String.IsEqual(ListItem.Property(rt),ad)</visible>
                     </control>
-                    <control type="image">
-                        <left>20</left><top>20</top><width>37</width><height>47</height>
-                        <texture>$INFO[ListItem.Property(n1)]</texture>
-                        <visible>String.IsEqual(ListItem.Property(rt),ch)</visible>
-                    </control>
-                    <control type="image">
-                        <left>57</left><top>20</top><width>37</width><height>47</height>
-                        <texture>$INFO[ListItem.Property(n2)]</texture>
-                        <visible>String.IsEqual(ListItem.Property(rt),ch)</visible>
-                    </control>
-                    <control type="image">
-                        <left>94</left><top>20</top><width>37</width><height>47</height>
-                        <texture>$INFO[ListItem.Property(n3)]</texture>
+                    <control type="label">
+                        <left>20</left><top>4</top><width>110</width><height>80</height>
+                        <font>font37</font><textcolor>FFFFD24A</textcolor><align>center</align>
+                        <label>$INFO[ListItem.Label]</label>
                         <visible>String.IsEqual(ListItem.Property(rt),ch)</visible>
                     </control>
                     <control type="label">
@@ -324,19 +315,10 @@
                         <texture colordiffuse="FF46226E">white.png</texture>
                         <visible>String.IsEqual(ListItem.Property(rt),ad)</visible>
                     </control>
-                    <control type="image">
-                        <left>20</left><top>20</top><width>37</width><height>47</height>
-                        <texture>$INFO[ListItem.Property(n1)]</texture>
-                        <visible>String.IsEqual(ListItem.Property(rt),ch)</visible>
-                    </control>
-                    <control type="image">
-                        <left>57</left><top>20</top><width>37</width><height>47</height>
-                        <texture>$INFO[ListItem.Property(n2)]</texture>
-                        <visible>String.IsEqual(ListItem.Property(rt),ch)</visible>
-                    </control>
-                    <control type="image">
-                        <left>94</left><top>20</top><width>37</width><height>47</height>
-                        <texture>$INFO[ListItem.Property(n3)]</texture>
+                    <control type="label">
+                        <left>20</left><top>4</top><width>110</width><height>80</height>
+                        <font>font37</font><textcolor>FFFFD24A</textcolor><align>center</align>
+                        <label>$INFO[ListItem.Label]</label>
                         <visible>String.IsEqual(ListItem.Property(rt),ch)</visible>
                     </control>
                     <control type="label">
@@ -3467,6 +3449,23 @@
                 <texture>$INFO[Window.Property(vu)]</texture>
                 <visible>!Integer.IsGreater(Window.Property(vol),19)</visible>
             </control>
+        </control>
+
+        <!-- ============ Number keys (tv.take_digits) ============
+             Invisible, and always one of them has the focus (the window's default control).  A digit no
+             control takes goes on to Kodi's player as a time to jump to: its seek bar over the full-screen
+             player, and OK would jump.  The spin control takes Number0-9, the list JumpSMS2-9 (remote.xml).
+             Every key still reaches tv.onAction, and volume and the rest go on to Kodi as before. -->
+        <control type="spincontrol" id="9000">
+            <left>-20</left><top>-20</top><width>1</width><height>1</height>
+            <subtype>int</subtype>
+            <textcolor>00FFFFFF</textcolor>
+        </control>
+        <control type="list" id="9001">
+            <left>-20</left><top>-20</top><width>1</width><height>1</height>
+            <itemlayout width="1" height="1"></itemlayout>
+            <focusedlayout width="1" height="1"></focusedlayout>
+            <content><item><label></label><onclick>noop</onclick></item></content>
         </control>
 
         <!-- ============ Redraw heartbeat (N2) ============

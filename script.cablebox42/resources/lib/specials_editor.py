@@ -1204,6 +1204,8 @@ def edit_block(cal, sp, blk, chans):
             ("what", _("Change what airs (%s)") % source_text(blk))]
     if not single_movie(blk):                    # one movie: nothing to put in order
         acts.append(("order", _("Change the order (%s)") % order_text(blk)))
+    acts.append(("intro", _("Intros before its movies (%s)") % (
+        M._folder_label(blk.get("intro_path")) or _("the channel's"))))
     acts += [("remove", _("Remove this channel from the special")), ("cancel", _("Cancel"))]
     i = D.select(block_text(chans, blk), [a[1] for a in acts])
     act = acts[i][0] if i >= 0 else "cancel"
@@ -1232,6 +1234,18 @@ def edit_block(cal, sp, blk, chans):
         if not order:
             return
         new["order"] = order
+    elif act == "intro":
+        # its movies' intros, instead of the channel's: nothing to check, only to plan again
+        p = M.pick_intro_folder(_("Intros before its movies"), blk.get("intro_path"),
+                                _("Use the channel's intros"))
+        if p is None or p == (blk.get("intro_path") or ""):
+            return
+        if p:
+            blk["intro_path"] = p
+        else:
+            blk.pop("intro_path", None)
+        save(cal, [blk.get("channel")])
+        return
     elif act == "remove":
         remove_block(cal, sp, blk, chans)
         return
