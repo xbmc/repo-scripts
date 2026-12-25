@@ -10,8 +10,11 @@ Where a show is in its series is its bookmark (bookmarks.py): shared by the show
 home channel wherever that is, kept per channel elsewhere.  Every bookmark a plan
 moves is written to the schedule's undo log with the start of the block that moved
 it, so the plan can be cut after any block and the bookmarks put back (cut()).
+A show that waits for the viewer (waiting.py) is the exception: planning never moves
+its bookmark, only watching it does.
 """
 import bisect
+import copy
 import datetime
 import hashlib
 import json
@@ -24,7 +27,7 @@ import time
 
 import xbmc
 
-from .kodiutil import SCHEDULE_DIR, PROFILE, load_json, save_json, log, ensure_dirs, setting_bool
+from .kodiutil import SCHEDULE_DIR, PROFILE, load_json, save_json, log, no_login, ensure_dirs, setting_bool
 from . import library
 from . import channels as chmod
 from . import assign
@@ -34,6 +37,7 @@ from . import promos
 from . import musicvideos
 from . import music
 from . import bookmarks
+from . import waiting
 from . import ads
 from . import chapters
 from . import specials
@@ -46,6 +50,7 @@ SKIP_SHORT_MIN = (0, 2, 5, 10)
 SKIPPED_FILE = os.path.join(PROFILE, "skipped.json")
 _SKIPPED = {}            # path -> [series, label, seconds]: skipped since the last refresh
 _SKIP_LOGGED = set()     # files the log has named since the last refresh
+_SAME_LOGGED = set()     # (channel, show, file) the log has named as aired again (_note_same)
 _SKIP_LOCK = threading.Lock()
 
 
@@ -102,6 +107,12 @@ GAP_PROMOS = 3
 OFFAIR_PROMOS = 2
 SIGNOFF_CARD_SECS = 25.0    # the built-in "This concludes our broadcast day" card
 BREAK_KINDS = ("retro", "promo", "house", "card", "bump", "ad")
+# Between shows on a channel with no clock (channel key "between", absent: nothing)
+BETWEEN_ID, BETWEEN_BREAK = "id", "break"
+BETWEEN_SECS = 60.0      # the short break
+BETWEEN_CARD = 8.0       # station ID only, no clips: the built-in ID card
+BETWEEN_LEFT = 60.0      # less than this left before a fixed start: the break takes it too
+BETWEEN_RUN = 1800.0     # shorts back to back: one break after the run, or after about this long
 
 
 _PLANNING_CODE = []
@@ -198,6 +209,82 @@ def rerun_range(eps, last_i):
             prev = _season_of(eps[before])
             rng = [j for j in range(before + 1) if _season_of(eps[j]) == prev]
     return rng if len(rng) >= RERUN_MIN else []
+
+
+def episode_after(eps, last):
+    """Index of the episode that airs after the file `last` (a bookmark): after the file's
+    last row (a double-episode file is two rows with one file).  0 when last is None or isn't
+    in the list."""
+    hit = [i for i, e in enumerate(eps) if e["path"] == last] if last else []
+    return (hit[-1] + 1) % len(eps) if hit else 0
+
+
+def episode_before(eps, start):
+    """The bookmark (a file) that makes the episode at path `start` air next: the file before
+    its first row.  None: start is None or the first episode (the series from its beginning)."""
+    if not start:
+        return None
+    i = next((j for j, e in enumerate(eps) if e["path"] == start), 0)
+    return eps[i - 1]["path"] if i > 0 else None
+
+
+def episode_span(a, b):
+    """'S01E01-E02' for the labels of a file's first and last episode ('S01E13-S02E01' across
+    seasons); one label when there is only one."""
+    if not b or a == b:
+        return a
+    if not a:
+        return b
+    ma, mb = re.match(r"(S\d+)E\d+$", a, re.I), re.match(r"(S\d+)(E\d+)$", b, re.I)
+    if ma and mb and ma.group(1).upper() == mb.group(1).upper():
+        return "%s-%s" % (a, mb.group(2))
+    return "%s-%s" % (a, b)
+
+
+def episode_rows(eps):
+    """A show's episodes as the viewer picks them: one row per file, in air order.  A file that
+    holds two episodes (two library rows next to each other with one path) is one row:
+    label 'S01E01-E02', sub the first episode's title (a line that fits; no second title).
+    Each row: {"path", "label", "sub", "first", "last"} (first/last: indexes into eps)."""
+    rows = []
+    for i, e in enumerate(eps):
+        if rows and rows[-1]["path"] == e["path"]:
+            rows[-1]["last"] = i
+            rows[-1]["parts"].append(e)
+            continue
+        rows.append({"path": e["path"], "first": i, "last": i, "parts": [e]})
+    for r in rows:
+        parts = r.pop("parts")
+        r["label"] = episode_span(parts[0].get("label") or "", parts[-1].get("label") or "")
+        r["sub"] = next((p["sub"] for p in parts if p.get("sub")), "")
+    return rows
+
+
+def row_of(rows, index=None, path=None):
+    """Position in episode_rows() of the episode at eps[index], or of the file path; 0 if none."""
+    for n, r in enumerate(rows):
+        if (index is not None and r["first"] <= index <= r["last"]) or (path is not None and r["path"] == path):
+            return n
+    return 0
+
+
+def show_episodes(title):
+    """A TV show's episodes in air order (empty when the library has no such show)."""
+    ser = next((s for s in library.resolve([{"type": "alltv"}])["series"] if s["title"] == title), None)
+    return list(ser["episodes"]) if ser else []
+
+
+def show_place(title):
+    """Where a TV show is in its series, for the question when the viewer puts it on a channel
+    by hand: None when it has no place yet (it starts at its first episode), else
+    {"episodes": [...], "next": index of the episode that airs next}."""
+    known, last = bookmarks.get("tv:%s" % title)
+    if not known or not last:
+        return None
+    ser = next((s for s in library.resolve([{"type": "alltv"}])["series"] if s["title"] == title), None)
+    if ser is None or not ser["episodes"] or not any(e["path"] == last for e in ser["episodes"]):
+        return None
+    return {"episodes": ser["episodes"], "next": episode_after(ser["episodes"], last), "last": last}
 
 
 # ----------------------------------------------------------------- holidays and specials
@@ -399,6 +486,14 @@ class ChannelSchedule(object):
         where the episode is in the series, should its file leave the library.
         A summer rerun (_next_episode just picked it as one) moves the series'
         rerun bookmark instead: the main one stays where the season stopped."""
+        if waiting.waits(key, self.cfg):     # it goes on when it's watched, not when it's planned
+            base, run = waiting.series(key), self._wait_pick
+            after = run[1] if run and run[0] == base else self._wait_last(key)
+            self._wait_pick = (base, after, path)
+            self._follow(key)
+            self._rerun_pick = self._rr_path = None
+            bookmarks.remember(path, label)
+            return
         rr = getattr(self, "_rerun_pick", None)
         self._rerun_pick = None
         if rr == (key, path):
@@ -413,6 +508,235 @@ class ChannelSchedule(object):
             bookmarks.put(key, path)
         else:
             self.data["state"]["last"][key] = path
+
+    # -- shows that wait for the viewer (waiting.py)
+    _wait_pick = None            # (series, the bookmark planned after, file): the waiting show in the block being planned
+    _after = ()                  # what is planned after a block being planned again in place (_replan_airing)
+
+    def _wait_last(self, key):
+        """The episode a waiting show goes on after: the show's shared bookmark, whatever
+        channel or pinned slot airs it; within a slot of shorts, the one just picked."""
+        base, run = waiting.series(key), self._wait_pick
+        if run and run[0] == base:
+            return run[2]
+        known, last = bookmarks.get(base)
+        if not known:
+            # no shared bookmark yet (a show without a home channel): this channel's own run so far
+            own = self.data["state"]["last"]
+            last = own.get(key) or own.get(base)
+            if last:
+                bookmarks.put(base, last)
+        return last
+
+    def _mark_waiting(self):
+        """The block just added airs a waiting show: "w" the series, "wa" the bookmark it
+        was planned after (follow_waiting, the TV).  Nothing on screen shows it."""
+        run, self._wait_pick = self._wait_pick, None
+        if run:
+            self.data["blocks"][-1].update(w=run[0], wa=run[1])
+
+    def _settle_waiting(self, now):
+        """The programme on air when a show starts or stops waiting (called by cut()): one
+        that waits from now on hasn't been watched yet, so its bookmark goes back to the
+        episode before; one that no longer waits has aired, like any other."""
+        changed = self._stop_following()
+        b = self.block_at(now)
+        if b is None or b.get("k") != "show":
+            return changed
+        key = b.get("w")
+        if not key:
+            return self._wait_on_air(b, "s") or changed
+        if waiting.waits(key, self.cfg):
+            return changed
+        b.pop("w")
+        b.pop("wa", None)
+        mine = [e for e in self.data["entries"] if b["s"] - 0.01 <= e["s"] < b["e"] and e.get("k") == "show"]
+        if mine:
+            rule = self._rule_at(b["s"])[0]
+            if rule and rule.get("order", "inorder") != "random":
+                key = "rule:%s|%s" % (rule.get("id", ""), key)
+            self._plan_t = b["s"]
+            try:
+                self._bm_set(key, mine[-1]["p"], mine[-1].get("lb"))
+            finally:
+                self._plan_t = None
+        return True
+
+    def _wait_on_air(self, b, kinds):
+        """Block b (on air) waits from now on: the bookmark it moved goes back to before it.
+        kinds: "s" the shared bookmark, "l" this channel's own or a pinned slot's run."""
+        undo = self.data.get("undo", [])
+        mine = [u for u in undo if abs(u[0] - b["s"]) < 0.01 and u[1] in kinds and waiting.waits(u[2], self.cfg)]
+        if not mine:
+            return False
+        for u in reversed(mine):
+            self._restore(u)
+            if u[1] == "l":
+                self._follow(u[2])
+        self.data["undo"] = [u for u in undo if u not in mine]
+        b.update(w=waiting.series(mine[0][2]), wa=mine[0][3])
+        return True
+
+    def _follow(self, key):
+        """This run of the channel's own (a pinned slot's, a show at home elsewhere) follows the
+        show's shared bookmark while the show waits (_stop_following)."""
+        st = self.data["state"]
+        if not self._shared(key) and key not in (st.get("wk") or ()):
+            self._undo("st", "wk", st.get("wk"))
+            st["wk"] = list(st.get("wk") or ()) + [key]
+
+    def wait_from_here(self, now):
+        """TV menu > Wait for me on '<show>', after the cut: the show waits from the run the
+        viewer is watching, also a pinned slot's own one: its shared bookmark moves there."""
+        b = self.block_at(now)
+        if b is None or b.get("k") != "show" or b.get("w") or not self._wait_on_air(b, "l"):
+            return False
+        bookmarks.put(b["w"], b["wa"])
+        return True
+
+    def _stop_following(self):
+        """Runs of this channel's own (pinned slots, shows at home elsewhere) whose show no
+        longer waits go on from where the show is, not from where they were before."""
+        st = self.data["state"]
+        keep, gone = [], []
+        for key in st.get("wk") or ():
+            (keep if waiting.waits(key, self.cfg) else gone).append(key)
+        for key in gone:
+            known, last = bookmarks.get(waiting.series(key))
+            if known and not self._shared(key):
+                st["last"][key] = last
+        if gone:
+            st["wk"] = keep
+            if not keep:
+                del st["wk"]
+        return bool(gone)
+
+    def behind(self, now):
+        """The first planned airing of a waiting show whose bookmark has moved since, or None."""
+        place = {}                           # series -> its bookmark, or False: it doesn't wait (any more)
+        for b in self.data["blocks"]:
+            key = b.get("w")
+            if not key or b["s"] <= now + 2:
+                continue
+            if key not in place:
+                place[key] = bookmarks.get(key)[1] if waiting.waits(key, self.cfg) else False
+            if place[key] is not False and b.get("wa") != place[key]:
+                return b
+        return None
+
+    def follow_waiting(self, now):
+        """Airings already planned for a waiting show, after a bookmark that has moved since:
+        their programme is planned again in the same slot, the rest of the plan stays.
+        Returns [[start, title, file, episode title]] of the airings planned again."""
+        done = []
+        for _guard in range(200):
+            b = self.behind(now)
+            if b is None:
+                break
+            new = self._replan_airing(b, now)
+            if new is None:                  # (the same episode after all)
+                continue
+            done.append([new["s"], new["t"], self._block_path(new), new.get("sub")])
+        if done:
+            try:
+                self._resolve_promos(now)
+            except Exception as exc:
+                log("promos %s: %s" % (self.ch.get("name"), exc))
+        return done
+
+    def _replan_airing(self, b, now):
+        """One planned airing of a waiting show, after its bookmark moved.  Its breaks are laid
+        out again for the new episode's length, everything before and after stays as planned.
+        An episode that needs more or fewer slots than the one before, or doesn't fit before the
+        next pinned show: the channel is planned again from here (_plan_from).  Returns the
+        block now in its place, None when nothing had to change."""
+        t, key = b["s"], b["w"]
+        got = self._waiting_episode(b)
+        if got is None:
+            return self._plan_from(t, now)
+        ser, ep, ptr = got
+        last = bookmarks.get(key)[1]
+        if ep["path"] == self._block_path(b):
+            b["wa"] = last
+            return None
+        hard, edge = self._next_fixed(t), self._special_edge(t)
+        if edge is not None and (hard is None or edge < hard):
+            hard = edge
+        if hard is not None and not ptr.startswith("rule:") and float(ep["dur"]) > hard - t - 2:
+            return self._plan_from(t, now)
+        ents, blocks = self.data["entries"], self.data["blocks"]
+        before = [e for e in ents if e["s"] < t - 0.001]
+        after = [e for e in ents if e["s"] > b["e"] - 0.001]
+        w = copy.copy(self)                  # planned aside: the TV and the guide read this one meanwhile
+        w.data = dict(self.data, entries=list(before), blocks=[x for x in blocks if x["s"] < t - 0.001])
+        w._index()
+        w._after, w._plan_t, w._rr_path = after, None, None
+        w._cont, w._wait_pick = ("series", ser, ptr), (key, last, ep["path"])
+        if abs(w._program(t, ep, hard) - b["e"]) > 0.05:
+            return self._plan_from(t, now)
+        new = w.data["blocks"][-1]
+        path = self._block_path(b)
+        self.data["entries"] = before + w.data["entries"][len(before):] + after
+        self.data["blocks"] = [new if x is b else x for x in blocks]
+        self._index()
+        for e in self.data["entries"]:       # this channel's promos for it: the new episode's picture and title
+            if e.get("pp") == path and e["s"] > now and not e.get("xc") and abs((e.get("pt") or 0) - t) < 0.01:
+                self._promo_episode(e, ep["path"], new.get("sub"))
+        return new
+
+    @staticmethod
+    def _promo_episode(e, path, sub):
+        e["pp"] = path
+        if sub:
+            e["sub"] = sub
+        else:
+            e.pop("sub", None)
+
+    def _plan_from(self, t, now):
+        """Plan this channel again from the block that starts at t, as far as it was planned."""
+        until = self.data["until"]
+        self.cut(now, at=t)
+        self.ensure(now, horizon=until - now, low_water=until - now)
+        return self.block_at(t + 0.5)
+
+    def _waiting_episode(self, b):
+        """(series, episode, bookmark key) a waiting show's planned block should air now: from the
+        same source as the one planned (a Watched rule leaves episodes out of some), None if
+        there's nothing."""
+        t, key = b["s"], b["w"]
+        planned = self._block_path(b)
+        rule = self._rule_at(t)[0]
+        dkey, sources, _off, _until = self._daypart(t)
+        part, fallback, own, not_genres = self._daypart_extra(dkey)
+        pools = []
+        if rule:
+            pools.append((lambda: library.resolve(rule["sources"]), "rule:%s|%s" % (rule.get("id", ""), key)))
+        pools.append((lambda: self._skip_short(library.without(library.share(sources or [], part, own, not_genres),
+                                                               library.hidden_titles(self.ch))), key))
+        if fallback:
+            pools.append((lambda: self._skip_short(library.without_never(
+                library.partition(library.resolve(fallback), part))), key))
+        pools.append((lambda: self._skip_short(library.without_never(library.resolve([{"type": "alltv"}]))), key))
+        found = None
+        for get, ptr in pools:
+            ser = next((s for s in get()["series"] if s["key"] == key), None)
+            if ser is None:
+                continue
+            if found is None:
+                found = (ser, ptr)
+            if any(e["path"] == planned for e in ser["episodes"]):
+                found = (ser, ptr)
+                break
+        if found is None:
+            return None
+        ser, ptr = found
+        self._wait_pick = None
+        self._season_t = None if ptr.startswith("rule:") else t
+        try:
+            ep = self._next_episode(ser, ptr)
+        finally:
+            self._season_t = None
+        return None if library.stale(ep["path"]) else (ser, ep, ptr)
 
     def _undo(self, kind, key, prev):
         """Note how to put a change back: [block start, kind, key, value before]."""
@@ -429,15 +753,15 @@ class ChannelSchedule(object):
         b = self.block_at(now)
         return b["e"] if b is not None else now
 
-    def cut(self, now=None):
+    def cut(self, now=None, at=None):
         """Forget the plan after the programme on air now (and its breaks), and put
         every bookmark it moved back, so the next plan airs the same episodes next.
-        Returns True if anything was cut."""
+        at: from this planned block on instead.  Returns True if anything was cut."""
         d = self.data
         now = now or time.time()
-        c = self._cut_point(now)
+        c = self._cut_point(now) if at is None else at
         if c >= d["until"]:
-            return False
+            return self._settle_waiting(now)
         st = d["state"]
         if "undo" in d:
             for u in reversed(d["undo"]):
@@ -449,7 +773,10 @@ class ChannelSchedule(object):
             self._legacy_rollback(c)         # planned before the update: no undo log
         for p in [p for p, when in st.get("srecent", {}).items() if when >= c]:
             del st["srecent"][p]             # holiday specials that won't air after all
-        ents = [e for e in d["entries"] if e["s"] < c]
+        # entries start on a whole millisecond, a mark on a channel with no clock may not: the entry
+        # that starts at c can read a hair before it, and would stay under the new plan
+        near = c - 0.001
+        ents = [e for e in d["entries"] if e["s"] < near]
         # Promos still to air in the breaks kept (the programme on air) may name
         # what was planned after the cut: they're named again from the new plan
         # (_resolve_promos), so a promo never names a show that won't air then.
@@ -464,10 +791,11 @@ class ChannelSchedule(object):
             elif e.get("pr") == "extras":    # a show's own promo clip: back to its card
                 ents[i] = {"s": e["s"], "e": e["e"], "k": "promo"}
         d["entries"] = ents
-        d["blocks"] = [b for b in d["blocks"] if b["s"] < c]
+        d["blocks"] = [b for b in d["blocks"] if b["s"] < near]
         d["marks"] = [m for m in d.get("marks", []) if m < c]
         d["until"] = c
         self._index()
+        self._settle_waiting(now)            # (after the rest: the programme on air moved its bookmark first)
         return True
 
     def _restore(self, u):
@@ -548,8 +876,9 @@ class ChannelSchedule(object):
 
     def full_hash(self):
         """Channel settings + which shows this channel may air automatically, + its
-        specials (calendar.json), when it has any."""
-        return self._plain_hash() + self._specials_hash()
+        specials (calendar.json), when it has any, + the shows that wait for the viewer."""
+        h = self._plain_hash() + self._specials_hash()
+        return h + waiting.fingerprint(self.cfg) if self.ch.get("type") in assign.PROGRAM_TYPES else h
 
     def _plain_hash(self):
         if self.ch.get("type") == "extras":
@@ -587,6 +916,7 @@ class ChannelSchedule(object):
         if not d["entries"] or d["until"] < now:
             # nothing planned, or nothing left (Kodi was off): start at this half hour
             start = floor_slot(now, self.slot or 1800) - (1800 if self.slot else 0)
+            self._stop_following()
             d.update(hash=h, entries=[], blocks=[], until=start, undo=[], marks=[])
             changed = True
         elif d["hash"] != h:
@@ -598,12 +928,13 @@ class ChannelSchedule(object):
         if d["until"] < now + low_water or changed:
             target = now + horizon
             guard = 0
-            marks = d.setdefault("marks", [])
+            self._plan_now, self._tight = now, None
+            d.setdefault("marks", [])
             kind = self.ch.get("type")
             try:
                 while d["until"] < target and guard < 5000:
                     self._plan_t = d["until"]        # bookmarks moved now are undone with this block
-                    marks.append(d["until"])
+                    d["marks"].append(d["until"])    # (a list cut() may have replaced: _between_undo)
                     if kind in ("extras", "musicvideos", "music"):   # their rotation, as it was before this block
                         name = {"extras": "x", "musicvideos": "mv", "music": "mu"}[kind]
                         self._undo("st", name, json.loads(json.dumps(d["state"].get(name))))
@@ -626,26 +957,41 @@ class ChannelSchedule(object):
             self.save()
         return changed
 
+    # The readers below run on the TV's threads while its background builder may be planning
+    # the same schedule: ensure() replaces or extends data["entries"] / data["blocks"] and
+    # rebuilds the index (_starts, _bstarts) only at the end.  So each reader takes the list
+    # once and checks the index against it: a stale index gives None ("Updating listings...")
+    # or a shorter answer, never an IndexError.
     def entry_at(self, ts):
+        ents = self.data["entries"]
         i = bisect.bisect_right(self._starts, ts) - 1
-        if i >= 0:
-            e = self.data["entries"][i]
+        if 0 <= i < len(ents):
+            e = ents[i]
             if e["s"] <= ts < e["e"]:
                 return e
         return None
 
+    def first_entry(self, b):
+        """The entry block b opens with, past a movie's intro (None if there's none)."""
+        e = self.entry_at(b["s"] + 0.5)
+        if e is not None and e.get("in"):
+            e = self.entry_at(e["e"] + 0.01)
+        return e
+
     def block_at(self, ts):
+        blocks = self.data["blocks"]
         i = bisect.bisect_right(self._bstarts, ts) - 1
-        if i >= 0:
-            b = self.data["blocks"][i]
+        if 0 <= i < len(blocks):
+            b = blocks[i]
             if b["s"] <= ts < b["e"]:
                 return b
         return None
 
     def blocks_between(self, t0, t1):
+        blocks = self.data["blocks"]
         i = max(0, bisect.bisect_right(self._bstarts, t0) - 1)
         out = []
-        for b in self.data["blocks"][i:]:
+        for b in blocks[i:]:
             if b["s"] >= t1:
                 break
             if b["e"] > t0:
@@ -653,9 +999,10 @@ class ChannelSchedule(object):
         return out
 
     def next_block(self, ts):
+        blocks = self.data["blocks"]
         i = bisect.bisect_right(self._bstarts, ts)
-        if i < len(self.data["blocks"]):
-            return self.data["blocks"][i]
+        if i < len(blocks):
+            return blocks[i]
         return None
 
     # -- generation
@@ -862,11 +1209,15 @@ class ChannelSchedule(object):
         self._cont = None
         self._season_t = None            # never a summer rerun, never held back as out of season
         self._sp_spent = False
-        prog = self._pick_special(sp, blk, pool, t, s0, hard - t - 2)
+        self._intro_blk = blk                # its own intro folder, if it has one
+        try:
+            prog = self._pick_special(sp, blk, pool, t, s0, hard - t - 2)
+            end = self._program(t, prog, hard, blk.get("sources")) if prog else None
+        finally:
+            self._intro_blk = None
         if prog is None and self._sp_spent:
             return None, False           # every holiday episode has aired today: normal programming
         if prog:
-            end = self._program(t, prog, hard)
             if self._holiday_source(blk) is not None:
                 # shorts packed into the slot with it have aired today too
                 st, hkey = self.data["state"], "hd:%s" % sp["id"]
@@ -889,14 +1240,17 @@ class ChannelSchedule(object):
         """A special's next programme that ends by the end of its hours (None: nothing
         does).  'continue' / 'first': each show in order from its own bookmark
         ('event:<id>|tv:<title>'), several shows in turn; 'first' starts them over on
-        each new date.  'random': any episode or movie, none again until half have aired."""
+        each new date.  'random': any episode or movie, none again until half have aired.
+        A movie's intro needs room too (_fits), except one picked by name: it airs without the
+        intro then (_program)."""
         rid = "event:%s" % sp["id"]
         series, singles = pool["series"], pool["singles"]
         st = self.data["state"]
         # Movies: features take the main slots (the length rule that sends shorts to
         # Short Subjects); a short only fills time no feature fits, unless it was picked
         # by name or the special has nothing but shorts.
-        features, shorts = self._special_movies(blk, singles)
+        features, shorts, named = self._special_movies(blk, singles)
+        fits = self._fits(t, room, named)
         # Holiday episodes: none twice in one special day (aired: this date's paths);
         # when they've all aired, the rest of the hours are normal programming.
         hol = self._holiday_source(blk) is not None
@@ -921,7 +1275,7 @@ class ChannelSchedule(object):
             keep = min(len(every) // 2, 200)
             avoid = set(recent[-keep:]) if keep else set()
             for cands in (every, shorts):            # shorts only when no feature or episode fits
-                fit = [e for e in cands if 0 < float(e["dur"]) <= room and not library.is_bad(e["path"])
+                fit = [e for e in cands if 0 < float(e["dur"]) and fits(e) and not library.is_bad(e["path"])
                        and e["path"] not in aired]
                 fit = [e for e in fit if e["path"] not in avoid] or ([] if hol else fit)
                 rng = random.Random("%s|%.0f|%s" % (self.ch["id"], t, rid))
@@ -958,7 +1312,7 @@ class ChannelSchedule(object):
             kind, ser = shows[(i0 + k) % len(shows)]
             key = rid + "|" + (ser["key"] if kind == "s" else "movies")
             ep = self._next_episode(ser if kind == "s" else {"episodes": features}, key)
-            if library.stale(ep["path"]) or float(ep["dur"]) > room or ep["path"] in aired:
+            if library.stale(ep["path"]) or not fits(ep) or ep["path"] in aired:
                 continue
             self._undo("rr", rid, i0)
             rr[rid] = i0 + k + 1
@@ -970,7 +1324,7 @@ class ChannelSchedule(object):
         if shorts:
             key = rid + "|shorts"
             ep = self._next_episode({"episodes": shorts}, key)
-            if not library.stale(ep["path"]) and float(ep["dur"]) <= room and ep["path"] not in aired:
+            if not library.stale(ep["path"]) and fits(ep) and ep["path"] not in aired:
                 self._bm_set(key, ep["path"], ep.get("label"))
                 mark(ep["path"])
                 self._cont = ("singles", shorts, rid)
@@ -978,22 +1332,28 @@ class ChannelSchedule(object):
         return None
 
     def _special_movies(self, blk, singles):
-        """(features, shorts) of a special's movies.  Shorts (up to short_limit) are
-        features too when picked by name (Specific movies) or when the special has
-        no longer movie at all."""
+        """(features, shorts, the paths picked by name) of a special's movies.  Shorts (up to
+        short_limit) are features too when picked by name (Specific movies) or when the
+        special has no longer movie at all."""
         thr = self.short_limit()
         long_ = [i for i in singles if float(i.get("dur") or 0) > thr]
         if not long_:
-            return singles, []
-        named = set()
-        for src in blk.get("sources") or ():
+            return singles, [], set()
+        named = self._named_movies(blk.get("sources"))
+        feats = [i for i in singles if float(i.get("dur") or 0) > thr or i["path"] in named]
+        return feats, [i for i in singles if not (float(i.get("dur") or 0) > thr or i["path"] in named)], named
+
+    @staticmethod
+    def _named_movies(sources):
+        """The paths of the movies picked by name (Specific movies) in a pin's or special's sources."""
+        out = set()
+        for src in sources or ():
             if isinstance(src, dict) and src.get("type") == "movie":
                 try:
-                    named |= set(i["path"] for i in library.resolve([src])["singles"])
+                    out |= set(i["path"] for i in library.resolve([src])["singles"])
                 except Exception:
                     pass
-        feats = [i for i in singles if float(i.get("dur") or 0) > thr or i["path"] in named]
-        return feats, [i for i in singles if not (float(i.get("dur") or 0) > thr or i["path"] in named)]
+        return out
 
     def _clash_free(self, pool, t):
         """Drop titles that would be on another channel at the same time."""
@@ -1073,7 +1433,8 @@ class ChannelSchedule(object):
                 for p, when in other.data.get("state", {}).get("srecent", {}).items():
                     if when > aired.get(p, 0):
                         aired[p] = when
-        its = [i for i in its if aired.get(i["path"], 0) < t - gap and (room is None or i["dur"] <= room)]
+        fits = self._fits(t, room)
+        its = [i for i in its if aired.get(i["path"], 0) < t - gap and fits(i)]
         if its:
             its = self._clash_free({"series": [], "singles": its}, t)["singles"]
         if not its:
@@ -1086,6 +1447,7 @@ class ChannelSchedule(object):
 
     def _block(self, t):
         ch = self.ch
+        self._wait_pick = None
         if ch["type"] == "music":
             return self._music_block(t)
         if ch["type"] in ("guide", "weather"):
@@ -1109,7 +1471,7 @@ class ChannelSchedule(object):
             if end is not None:
                 return end
             pins = not mine
-        rule, _rs, _re = self._rule_at(t) if pins else (None, None, None)
+        rule, rs, _re = self._rule_at(t) if pins else (None, None, None)
         if rule:
             pool = library.resolve(rule["sources"])
             if rule.get("order") == "random":       # e.g. "Movie at 8": don't pick what's on elsewhere
@@ -1119,21 +1481,24 @@ class ChannelSchedule(object):
             self._cont = None
             prog = self._pick_rule(pool, t, rule)
             if prog:
-                return self._program(t, prog, hard)
+                again = self._between_undo(t, prog, hard, rs)
+                if again is not None:
+                    return self._block(again)
+                return self._program(t, prog, hard, rule["sources"])
 
         key, sources, offair, until = self._daypart(t)
         if offair and not pins:          # the rest of a special's hours: on the air
             key, sources, offair = "base", ch.get("sources", []), False
         if offair:
             end = until if hard is None else min(until, hard)
-            return self._offair(t, end, until)
+            return self._offair(self._between_before(t, None, end), end, until)
         if ch["type"] == "extras":
             return self._extras_block(t, hard)
         if ch["type"] == "musicvideos":
             return self._mv_block(t, hard)
 
         part, fallback, own, not_genres = self._daypart_extra(key)
-        full = library.without(library.share(sources, part, own, not_genres), ch.get("exclude"))
+        full = library.without(library.share(sources, part, own, not_genres), library.hidden_titles(ch))
         mine = full
         self._fallback = (fallback, part)
         if key == "base":    # time blocks are the user's own choice - never filtered
@@ -1212,7 +1577,7 @@ class ChannelSchedule(object):
                 if i == 2:
                     continue
                 cand = library.resolve([{"type": "alltv"}])
-            cand = self._skip_short(cand)
+            cand = self._skip_short(library.without_never(cand))
             if i < 4:
                 cand = self._clash_free(cand, t)
             self._cont = None
@@ -1227,8 +1592,18 @@ class ChannelSchedule(object):
         if room is not None and (pool["series"] or pool["singles"]):
             # Nothing short enough before the next pinned show: station break.
             ads, bumps, ids = self._fillers(t)
+            pos = t
+            if self._between():
+                ents = self.data["entries"]
+                if ents and ents[-1].get("k") == "show":     # a run of shorts ended here: its break first
+                    n = self._between_secs(t, ids)
+                    pos = self._between_fill(t, n if hard - t - n >= BETWEEN_LEFT else hard - t, ads, bumps,
+                                             random.Random("%s|%.0f|between" % (ch["id"], t)), True, ids=ids)
+                if self._id_in_gap():
+                    ids = []             # the break after the last show had it
             rng = random.Random("%s|%.0f|gap" % (ch["id"], t))
-            self._breaks(ads)(t, hard - t, ads, bumps, rng, final=True, ids=ids)
+            if pos < hard:
+                self._breaks(ads)(pos, hard - pos, ads, bumps, rng, final=True, ids=ids)
             self._add_block(t, hard, _("Station Break"), "card")
             return hard
         e = t + (slot or 1800)
@@ -1279,11 +1654,14 @@ class ChannelSchedule(object):
         self._add_block(t, end, _("Off the Air"), "offair")
         return end
 
-    def _program(self, t, prog, hard):
+    def _program(self, t, prog, hard, chosen=None):
         """Lay one programme out with commercial breaks, ending on a slot
-        boundary and never running into the next pinned slot."""
+        boundary and never running into the next pinned slot.  chosen: the sources of the
+        pin or special it comes from; a movie picked by name there matters more than its intro."""
         ch = self.ch
         slot = self.slot
+        between = self._between()
+        t = self._between_before(t, prog, hard)
         rng = random.Random("%s|%.0f" % (ch["id"], t))
         dur = float(prog["dur"])
         ads, bumps, ids = self._fillers(t)
@@ -1294,15 +1672,28 @@ class ChannelSchedule(object):
             if more:
                 return self._shorts_block(t, [prog] + more, hard, ads, bumps, ids, rng, cont)
 
+        # a movie on a channel with an intro folder: the intro opens the slot and the
+        # movie follows it; its length is part of the programme (the break after is shorter)
+        intro = self._intro(t, prog)
+        if intro and hard is not None and dur + intro["dur"] > hard - t - 2 \
+                and prog["path"] in self._named_movies(chosen):
+            log("intro skipped for room: %s, %s, %s" % (
+                ch.get("name"), prog["title"], time.strftime("%a %H:%M", time.localtime(t))), level=xbmc.LOGINFO)
+            intro = None
+        lead = intro["dur"] if intro else 0.0
         if slot:
-            end = ceil_slot(t + dur + 2, slot)
+            end = ceil_slot(t + lead + dur + 2, slot)
             nslots = max(1, int(round((end - t) / slot)))
         else:
-            end, nslots = t + dur, 1
+            end, nslots = t + lead + dur, 1
+            if between:
+                end = round(end + self._between_after(t, end, dur, hard, ids), 3)
         if hard is not None and end > hard:
             end = hard
-        dur = min(dur, end - t)      # runs into a pinned slot: the network cuts away
-        gap = end - t - dur
+        if intro and end - t - lead < 60:
+            intro, lead = None, 0.0  # (a pin a minute after the intro: no room for the movie at all)
+        dur = min(dur, end - t - lead)      # runs into a pinned slot: the network cuts away
+        gap = end - t - lead - dur
 
         house = self._house_on(ads)
         fill = self._breaks(ads)
@@ -1311,6 +1702,8 @@ class ChannelSchedule(object):
             per = self.cfg.get("breaks_per_slot", 2)
             k = max(0, min(per * nslots * slot // 1800 if slot else per, int(gap // 75) - 1))
         midroll = ch.get("midroll", ch["type"] != "movies")
+        if between:
+            fill, midroll = self._between_fill, False    # its break comes after the show, never inside
         if not midroll:
             k = 0
         # breaks at the episode's chapter marks (act breaks) when its chapters have
@@ -1323,7 +1716,11 @@ class ChannelSchedule(object):
             brk = min(brk, HOUSE_MAX)    # short house breaks inside; the rest at the end
         points = [0.0] + marks + [dur] if marks else [dur * i / (k + 1) for i in range(k + 2)]
         credits = self._credits_at(prog, dur, cut=dur < float(prog["dur"]) - 1)
-        pos = t
+        pos = t0 = t + lead
+        if intro:
+            # never a separate programme: the guide, "What's on now" and the banner show the movie
+            # from the slot's start (the block); "in" marks the entry for the TV
+            self._add(t, t0, "clip", p=intro["path"], o=0, t=prog["title"], **{"in": 1})
         for i in range(k + 1):
             seg = points[i + 1] - points[i]
             # the last part knows where its end credits start (file time): the squeeze
@@ -1332,14 +1729,201 @@ class ChannelSchedule(object):
                       t=prog["title"], sub=prog.get("sub"), lb=prog.get("label"), cr=cr)
             pos += seg
             # to the break's planned end: a part that started early (absorbed seconds) gives them back here
-            blen = (t + points[i + 1] + brk * (i + 1) - pos) if i < k else end - pos
+            blen = (t0 + points[i + 1] + brk * (i + 1) - pos) if i < k else end - pos
             pos = fill(pos, blen, ads, bumps, rng, final=(i == k), ids=ids if i == k else None,
                        absorb=i < k)
         self._add_block(t, end, prog["title"], "show", prog.get("sub", ""), prog.get("label", ""))
         if getattr(self, "_rr_path", None) == prog["path"]:
             self.data["blocks"][-1]["rr"] = 1     # a summer rerun: "(R)" in the guide and banner
         self._rr_path = None
+        self._mark_waiting()
         return end
+
+    # ------------------------------------------------- between shows (no clock)
+    def _between(self):
+        """What airs between two shows on a channel with no clock: BETWEEN_ID (one station ID),
+        BETWEEN_BREAK (a short house break), or "" (back to back; every channel on a clock)."""
+        mode = self.ch.get("between")
+        on = mode in (BETWEEN_ID, BETWEEN_BREAK) and not self.slot and self.ch.get("type") in assign.PROGRAM_TYPES
+        return mode if on else ""
+
+    def _between_clip(self, ids, at, room=None):
+        """The station ID clip after the programme that ends at `at`, the same one on a re-plan;
+        room: another that fits when that one is longer.  None: no clip, or none that short."""
+        def pick(clips):
+            return random.Random("%s|%.0f|between" % (self.ch["id"], at)).choice(clips) if clips else None
+        clip = pick(ids)
+        if clip and room is not None and clip["dur"] > room + 0.001:
+            clip = pick([c for c in ids if c["dur"] <= room + 0.001])
+        return clip
+
+    def _between_secs(self, at, ids):
+        """How long the break after a programme that ends at `at` is, with room for all of it."""
+        if self._between() == BETWEEN_BREAK:
+            return BETWEEN_SECS
+        clip = self._between_clip(ids, at)
+        return float(clip["dur"]) if clip else BETWEEN_CARD
+
+    def _between_after(self, t, end, dur, hard, ids):
+        """Seconds of break after the programme from t to end (dur: its own length).  Shorts run
+        back to back: the break comes after the last one (_between_before), or here when the run
+        has lasted BETWEEN_RUN.  Before a fixed start it shrinks, never the programme, and it
+        takes a rest too short for anything else."""
+        left = None if hard is None else max(0.0, hard - end)
+        n = 0.0
+        if not self._is_tight(t) and (dur > self.short_limit() or end - self._shorts_since(t) >= BETWEEN_RUN):
+            n = self._between_secs(end, ids)
+        return n if left is None or left - n >= BETWEEN_LEFT else left
+
+    def _shorts_since(self, t):
+        """Where the run of shorts that ends at t began (t: none before it)."""
+        for e in reversed(self.data["entries"]):
+            if e.get("k") != "show" or abs(e["e"] - t) > 0.5 or e["e"] - e["s"] > self.short_limit():
+                break
+            t = e["s"]
+        return t
+
+    def _between_before(self, t, prog, hard):
+        """The break still due when prog (None: off-air hours) is next at t: after a run of
+        shorts, and after a show planned before the viewer switched this on.  It belongs to the
+        programme before it.  Not when t is a fixed start (a pin, a special's start or end) or
+        when prog would no longer fit before hard.  Returns prog's start."""
+        ents, blocks = self.data["entries"], self.data["blocks"]
+        if not self._between() or not blocks or not ents or ents[-1].get("k") != "show" or \
+                abs(ents[-1]["e"] - t) > 0.5 or self._is_tight(t):
+            return t
+        limit = self.short_limit()
+        if prog is not None and float(prog["dur"]) <= limit and ents[-1]["e"] - ents[-1]["s"] <= limit:
+            return t                     # the run goes on
+        for fixed in (self._next_fixed(t - 1), self._special_edge(t - 1)):
+            if fixed is not None and abs(fixed - t) < 0.5:
+                return t
+        ads, bumps, ids = self._fillers(t)
+        start = round(t + self._between_secs(t, ids), 3)
+        if hard is not None:
+            need = 60.0
+            if prog is not None:
+                need = float(prog["dur"]) + (self._intro(start, prog) or {"dur": 0.0})["dur"]
+            if start + need > hard - 2:
+                return t
+        rng = random.Random("%s|%.0f|between" % (self.ch["id"], t))
+        self._between_fill(t, start - t, ads, bumps, rng, True, ids=ids)
+        blocks[-1] = dict(blocks[-1], e=round(start, 3))
+        if getattr(self, "_plan_t", None) is not None:
+            # prog's block starts here now: a cut or an undo of it does too
+            self.data["marks"][-1:] = [start]
+            for u in self.data.get("undo", []):
+                if u[0] == self._plan_t:
+                    u[0] = start
+            self._plan_t = start
+        return start
+
+    _tight = None                # (start, end): no breaks between the shows here (_between_undo)
+
+    def _is_tight(self, t):
+        return self._tight is not None and self._tight[0] <= t < self._tight[1]
+
+    def _between_undo(self, t, prog, hard, rs):
+        """A pinned slot (from rs) goes on with prog at t, whatever its length.  When only the breaks
+        since rs make it run into the next fixed start, the slot's shows not on air yet are planned
+        again back to back: a show is never cut off for a break.  Returns where to plan from, else None."""
+        if not self._between() or hard is None or self._is_tight(t):
+            return None
+        first = t                            # the slot's first show (a special may have run into it)
+        for b in reversed(self.data["blocks"]):
+            if b["s"] < rs - 0.5 or b["k"] != "show" or b.get("sp"):
+                break
+            first = b["s"]
+        rs = first
+        over = t + (self._intro(t, prog) or {"dur": 0.0})["dur"] + float(prog["dur"]) - hard
+        spent = sum(e["e"] - e["s"] for e in self.data["entries"]
+                    if e["s"] > rs - 0.5 and e.get("k") != "show" and not e.get("in"))
+        first = min([m for m in self.data["marks"] if m > max(rs - 0.5, self._plan_now)] or [t])
+        if not 0 < over <= spent or first >= t:
+            return None
+        self._tight = (rs, hard)
+        self.cut(self._plan_now, at=first)       # (their bookmarks go back too)
+        self.data["marks"].append(first)
+        self._plan_t = first
+        return first
+
+    def _between_fill(self, pos, length, ads, bumps, rng, final, ids=None, absorb=False):
+        """The break after a show on a channel with no clock.  Station ID only: the clip alone
+        (the built-in ID card without clips); in a longer rest before a fixed start the 'Up next'
+        card as well.  Short break: a house break, or commercials where the channel has them."""
+        end = pos + length
+        if length < 0.5:
+            if length > 0 and self.data["entries"]:
+                self.data["entries"][-1]["e"] = round(end, 3)    # the show holds
+            return end
+        if self._between() == BETWEEN_BREAK:
+            return (self._fill if ads else self._house_fill)(pos, length, ads, bumps, rng, final, ids=ids)
+        clip = self._between_clip(ids, pos, length)
+        if clip is None and not ids:
+            n = BETWEEN_CARD if length - BETWEEN_CARD >= self.CARD_MIN else length
+            self._add(pos, pos + n, "card", sub="id")
+            pos += n
+        elif clip is not None and length - clip["dur"] < 0.5:
+            self._add(pos, end, "bump", p=clip["path"], o=0)
+            pos = end
+        return self._fill(pos, end - pos, [], [], rng, final, ids=[clip] if clip else None) if pos < end else end
+
+    def _id_in_gap(self):
+        """True when the gap being planned has had a station ID clip: in the break after the
+        programme before it (whose clips are the ones that programme's start gives)."""
+        ents, blocks = self.data["entries"], self.data["blocks"]
+        if not blocks:
+            return False
+        ids = set(c["path"] for c in self._fillers(blocks[-1]["s"])[2])
+        for e in reversed(ents):
+            if e.get("k") not in BREAK_KINDS:
+                break
+            if e.get("k") == "bump" and e.get("p") in ids:
+                return True
+        return False
+
+    _intro_blk = None            # the special's block being planned (its own intro folder)
+
+    def _intro(self, t, prog):
+        """The intro clip ({path, dur}) that opens a movie's slot, or None (no movie, no intro folder)."""
+        return self._intro_clip(t) if self._takes_intro(prog) else None
+
+    def _takes_intro(self, prog):
+        """A movie: not an episode, not a short."""
+        return bool(prog.get("mv")) and not prog.get("label") and float(prog.get("dur") or 0) > self.short_limit()
+
+    def _fits(self, t, room, named=()):
+        """A test for what can air at t: does it end within room seconds (None: no fixed start
+        ahead)?  A movie that takes the slot's intro needs the intro's length as well, or its
+        ending would be cut off by it.  named: paths the viewer picked by name, the movie alone counts."""
+        if room is None:
+            return lambda prog: True
+        clip = self._intro_clip(t)
+        lead = float(clip["dur"]) if clip else 0.0
+        if not lead:
+            return lambda prog: prog["dur"] <= room
+        return lambda prog: prog["dur"] + (
+            lead if self._takes_intro(prog) and prog["path"] not in named else 0.0) <= room
+
+    def _intro_clip(self, t):
+        """The intro clip of the slot at t, whatever airs in it, or None: on a channel with an
+        intro folder, or in a marathon or holiday lineup with its own (used instead of the
+        channel's).  The channel's folder is the one the channel manager names, else its station
+        folder's intros/ (the time block's first, stations.clip_folder).  One at random from the
+        folder (its usable clips: library.filler_pool), the same one for the same slot on a re-plan."""
+        folder = (self._intro_blk or {}).get("intro_path") or self.ch.get("intro_path")
+        if not folder:
+            try:
+                folder = stations.clip_folder(self.ch, t, "intros")
+            except Exception as exc:
+                log("station folders %s: %s" % (self.ch.get("name"), exc))
+                folder = ""
+        if not folder:
+            return None
+        clips = library.filler_pool(folder)
+        if not clips:
+            return None
+        return random.Random("%s|%.0f|intro" % (self.ch["id"], t)).choice(clips)
 
     def _chapter_points(self, prog, dur, gap, timed_k, midroll):
         """Break points from the episode's chapters (chapters.points), or None for
@@ -1769,6 +2353,7 @@ class ChannelSchedule(object):
             title = cont[1]["title"] if cont[0] == "series" else _("Short Subjects")
             sub = ", ".join(titles)
         self._add_block(t, end, title, "show", sub, "")
+        self._mark_waiting()
         return end
 
     CARD_MIN, CARD_MAX = 3.0, 10.0   # a station ID card stretched to fill what's left
@@ -1978,6 +2563,19 @@ class ChannelSchedule(object):
             if fit:
                 bump = rng.choice(fit)
                 break
+        fit = [x for x in ids or [] if x["dur"] <= length] if final else []
+        if fit and (bump is None or bump not in ids):
+            # the station ID first, whenever the gap fits it: the house ads get what it leaves,
+            # and a rest too short for them is the 'Up next' card's
+            bump = rng.choice(fit)
+            rest = length - bump["dur"]
+            upnext = min(UPNEXT_MAX, max(UPNEXT_MIN, rest - HOUSE_MAX))
+            if rest - upnext < HOUSE_FINAL_MIN:
+                self._add(pos, pos + bump["dur"], "bump", p=bump["path"], o=0)
+                if rest >= 0.5:
+                    self._add(pos + bump["dur"], end, "card", sub="next")
+                self.data["entries"][-1]["e"] = round(end, 3)    # under half a second: the clip holds
+                return end
         house = length - upnext - (bump["dur"] if bump else 0)
         last = None
         if final and house > GAP_SPLIT:
@@ -2071,6 +2669,11 @@ class ChannelSchedule(object):
                 break
             if e.get("k") == "retro":
                 out.add(ads.key(e))
+        for e in self._after:                # an airing planned again in place: the ads after it stay
+            if e["s"] > t + ads.RECENT + (self.slot or 1800):
+                break
+            if e.get("k") == "retro":
+                out.add(ads.key(e))
         return out
 
     def _retro_movies(self, t):
@@ -2142,7 +2745,7 @@ class ChannelSchedule(object):
         planned in this break so far (not added yet)."""
         flav = ads.flavour(self.ch)
         movies = (lambda: self._retro_movies(t)) if flav != "K" else None
-        want = not brk_video and ads.video_ok(flav, *self._retro_share(t, more))
+        want = not brk_video and not self._after and ads.video_ok(flav, *self._retro_share(t, more))
         return ads.pick(rng, flav, t, self.cfg.get("retro_ads"), recent=self._retro_recent(t),
                         used=used, gags=gags, movies=movies, want_video=want)
 
@@ -2281,7 +2884,7 @@ class ChannelSchedule(object):
         if avoid is None:                # at air time: the promo before it
             avoid = set()
             ents = self.data["entries"]
-            j = bisect.bisect_left(self._starts, e["s"] - 0.001) - 1
+            j = min(bisect.bisect_left(self._starts, e["s"] - 0.001), len(ents)) - 1   # stale index: see entry_at
             while j >= 0 and ents[j]["s"] > e["s"] - 2 * 3600:
                 if ents[j].get("k") == "promo" and ents[j].get("t"):
                     avoid.add(ents[j]["t"])
@@ -2354,7 +2957,7 @@ class ChannelSchedule(object):
         if cur is None:
             return None
         ents = self.data["entries"]
-        j = bisect.bisect_left(self._starts, e["s"] - 0.001) - 1
+        j = min(bisect.bisect_left(self._starts, e["s"] - 0.001), len(ents)) - 1   # stale index: see entry_at
         while j >= 0 and ents[j]["s"] >= cur["s"] - 0.05:
             p = ents[j]
             if p.get("k") == "promo":
@@ -2840,20 +3443,22 @@ class ChannelSchedule(object):
 
     def _next_episode(self, ser, ptr_key):
         eps = ser["episodes"]
-        last = self._bm_get(ptr_key)
+        waits = waiting.waits(ptr_key, self.cfg)     # after the last one watched; no summer reruns
+        last = self._wait_last(ptr_key) if waits else self._bm_get(ptr_key)
         self._rerun_pick = None
         when = getattr(self, "_season_t", None)
-        if when is not None and last and not ptr_key.startswith("rule:") and                 rerun_channel(self.ch, self.cfg) and rerun_season(when, self.cfg):
+        if when is not None and last and not waits and not ptr_key.startswith("rule:") and                 rerun_channel(self.ch, self.cfg) and rerun_season(when, self.cfg):
             ep = self._rerun_episode(eps, ptr_key, last, when)
             if ep is not None:
                 self._rerun_pick = (ptr_key, ep["path"])
                 return ep
         idx = 0
         if last:
-            for i, e in enumerate(eps):
-                if e["path"] == last:
-                    idx = (i + 1) % len(eps)
-                    break
+            # the file's LAST row: a double-episode file is listed as two episodes with one
+            # file, and the next row after the first would be the same file again, for ever
+            hit = [i for i, e in enumerate(eps) if e["path"] == last]
+            if hit:
+                idx = (hit[-1] + 1) % len(eps)
             else:
                 # the bookmarked file has left the library (deleted, renamed, a new
                 # copy): go on after the same season/episode, not from the start
@@ -2871,14 +3476,32 @@ class ChannelSchedule(object):
                 continue
             if when is not None and seasons.out_of_season(e, when, self.cfg):
                 continue
-            return e
-        return eps[idx]
+            return self._note_same(ptr_key, eps, last, e, when)
+        return self._note_same(ptr_key, eps, last, eps[idx], when)
+
+    def _note_same(self, ptr_key, eps, last, e, when):
+        """The episode picked is the file that aired last time (more than one file in the
+        series): say why in the log, once per show and file (a user's log then shows what
+        keeps a show on one episode).  Returns e."""
+        if last and e["path"] == last and len(set(x["path"] for x in eps)) > 1:
+            k = (self.ch["id"], ptr_key, last)
+            if k not in _SAME_LOGGED:
+                _SAME_LOGGED.add(k)
+                others = [x for x in eps if x["path"] != last]
+                bad = sum(1 for x in others if library.is_bad(x["path"]))
+                gone = sum(1 for x in others if not library.is_bad(x["path"]) and library.stale(x["path"]))
+                off = sum(1 for x in others if when is not None and seasons.out_of_season(x, when, self.cfg))
+                log("%s on %s airs the same file as last time (%s): of its other %d episodes %d are marked "
+                    "unplayable, %d are missing from disk, %d are out of season"
+                    % (no_login(ptr_key).split("|")[-1], self.ch.get("name"), no_login(last), len(others), bad, gone, off),
+                    level=xbmc.LOGINFO)
+        return e
 
     def _rerun_episode(self, eps, ptr_key, last, when):
         """Summer reruns (automatic programming only, never a pinned slot): the next
         episode, in order, of the season the series is in, up to the last that aired;
         round again from the season's start.  None: nothing to rerun (airs normally)."""
-        last_i = next((i for i, e in enumerate(eps) if e["path"] == last), None)
+        last_i = max((i for i, e in enumerate(eps) if e["path"] == last), default=None)
         rng = rerun_range(eps, last_i)
         if not rng:
             return None
@@ -2939,10 +3562,11 @@ class ChannelSchedule(object):
     def _pick(self, pool, t, key, maxdur=None):
         series, singles = pool["series"], pool["singles"]
         if maxdur is not None:
-            # Only shows whose next episode ends before the next pinned slot.
-            series = [ser for ser in series
-                      if self._next_episode(ser, ser["key"])["dur"] <= maxdur]
-            singles = [it for it in singles if it["dur"] <= maxdur]
+            # Only shows whose next episode ends before the next pinned slot, and movies
+            # that do with their intro.
+            fits = self._fits(t, maxdur)
+            series = [ser for ser in series if fits(self._next_episode(ser, ser["key"]))]
+            singles = [it for it in singles if fits(it)]
         if not series and not singles:
             return None
         if self.cfg.get("shorts_mode", 0) == SHORTS_PINNED_ONLY:
@@ -3172,6 +3796,67 @@ class Lineup(object):
                     log("Schedule build failed for %s: %s" % (c.get("name"), exc))
         log("Start series over: %s %s" % (kind, value or ""), level=xbmc.LOGINFO)
 
+    def set_positions(self, positions, progress=None):
+        """The viewer chose where TV shows go on from: positions {title: path of the episode
+        that airs next, or None for the first}.  Like Start series over for these shows:
+        every channel is cut after what's on air first (bookmarks back to what has aired),
+        then each show's shared bookmark, its own runs on other channels and its pinned
+        slots' runs are set to the episode before the chosen one, and the plans are made
+        again.  No other show's bookmark is touched.  The home channels are the saved ones."""
+        now = time.time()
+        with self.lock:
+            self.reload_channels()
+            if not bookmarks.exists():
+                self.migrate(now)
+            self.cut_changed(now, every=True)
+            series = dict((s["title"], s) for s in library.resolve([{"type": "alltv"}])["series"])
+            keys = {}
+            for title, start in positions.items():
+                ser = series.get(title)
+                if ser is not None:
+                    keys["tv:%s" % title] = episode_before(ser["episodes"], start)
+            for key, prev in keys.items():
+                bookmarks.put(key, prev)             # known: None = from its first episode
+            for c in self.channels:
+                s = self.schedule(c, ensure=False)
+                st = s.data["state"]["last"]
+                for k in [k for k in st if k.split("|", 1)[-1] in keys]:
+                    prev = keys[k.split("|", 1)[-1]]
+                    if prev is None:
+                        del st[k]
+                    else:
+                        st[k] = prev
+                s.save()
+            for i, c in enumerate(self.channels):
+                if progress:
+                    progress(i, len(self.channels), c)
+                try:
+                    self.schedule(c, ensure=False).ensure(now)
+                except Exception as exc:
+                    log("Schedule build failed for %s: %s" % (c.get("name"), exc))
+        log("Series positions set: %s" % ", ".join(sorted(positions)), level=xbmc.LOGINFO)
+
+    def seed_slot(self, channel_id, rule_id, title, start):
+        """A new pinned slot's own run starts at start (the path of its first episode; None:
+        from the first).  Its bookmark is the episode before."""
+        with self.lock:
+            ch = next((c for c in chmod.load() if c["id"] == channel_id), None)
+            ser = next((s for s in library.resolve([{"type": "alltv"}])["series"] if s["title"] == title), None)
+            if ch is None or ser is None:
+                return
+            prev = episode_before(ser["episodes"], start)
+            s = self.schedule(ch, ensure=False)
+            s.reload()
+            st = s.data["state"]["last"]
+            key = "rule:%s|%s" % (rule_id, ser["key"])
+            if prev is None:
+                st.pop(key, None)
+            else:
+                st[key] = prev
+            if waiting.waits(key, self.cfg):         # its pinned slots follow the show's own place
+                bookmarks.put(ser["key"], prev)
+            s.save()
+
     def migrate(self, now=None):
         """The first run with shared bookmarks (no series.json yet).  Each channel's
         plan is cut after the programme on air, so its bookmarks go back to what has
@@ -3199,6 +3884,43 @@ class Lineup(object):
             log("Series bookmarks: %d shows, from what has aired (%d channels planned again)"
                 % (len(shared), cut), level=xbmc.LOGINFO)
 
+    def follow_waiting(self, now=None):
+        """A waiting show's bookmark moved (it was watched), or another process planned with the
+        old one: planned airings of it go on to the right episode, on every channel and in every
+        pinned slot (ChannelSchedule.follow_waiting).  Returns [(channel name, start, title)]."""
+        if not waiting.active(self.cfg):
+            return []
+        now = now or time.time()
+        out, moved = [], []
+        for c in self.channels:
+            if c.get("type") not in assign.PROGRAM_TYPES:
+                continue
+            with self.lock:
+                try:
+                    s = self.schedule(c, ensure=False)
+                    s.reload()
+                    if s.behind(now) is None:
+                        continue
+                    for t, title, path, sub in s.follow_waiting(now):
+                        out.append((c.get("name"), t, title))
+                        moved.append((c["id"], t, title, path, sub))
+                    s.save()
+                except Exception as exc:
+                    log("Wait for me, %s: %s" % (c.get("name"), exc))
+        for c in self.channels if moved else ():            # other channels' promos for those airings
+            with self.lock:
+                s = self.schedule(c, ensure=False)
+                touched = False
+                for cid, t, title, path, sub in moved:
+                    for e in s.data["entries"]:
+                        if e.get("xc") == cid and e.get("k") == "promo" and e["s"] > now and path \
+                                and e.get("t") == title and abs((e.get("pt") or 0) - t) < 0.01:
+                            s._promo_episode(e, path, sub)
+                            touched = True
+                if touched:
+                    s.save()
+        return out
+
     def refresh_assignment(self):
         """Work out every show's home channel again (slow: resolves all sources)."""
         self.assignment, changed = assign.refresh(self.channels)
@@ -3214,6 +3936,7 @@ class Lineup(object):
             if abort and abort():
                 return
             self.schedule(c, True, now)
+        self.follow_waiting(now)
         skip_short_save()
 
     def neighbour(self, ch, step):

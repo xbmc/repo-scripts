@@ -1989,7 +1989,7 @@ msgid "Choose an image..."
 msgstr ""
 
 msgctxt "#32566"
-msgid "Use the logo folder (matched by name, call letters or number)"
+msgid "Find it automatically (station folder, then logo folder)"
 msgstr ""
 
 msgctxt "#32567"
@@ -2839,7 +2839,7 @@ msgstr ""
 
 # Added in 1.0.15
 msgctxt "#33075"
-msgid "[B]Remote control[/B]\nCH+ / CH-, Up / Down, Page Up / Down ... change channel\nNumber keys ...................................... go to channel\nLeft ................................................... last channel\nRight ................................................ what's on now\nOK / Info ........................................... channel banner\nMenu / Context ............ captions, sleep timer & more\nBack / Stop ...................................... turn off the TV\n\nBack takes you to where you switched the TV on: this menu if you chose Watch TV\nhere, otherwise Kodi.  Menu > CableBox menu turns the TV off and opens this menu\nfrom anywhere; Watch TV turns it back on, on the same channel.\n\n[B]Closed captions[/B]\nMain menu > Closed captions, or the Menu button while watching, switches captions\non or off for every programme (like a TV's CC setting).  'Caption options' in that\nmenu picks a track or loads a subtitle file.  To use the remote's subtitle button,\nrun Settings > On screen > Remote CC button once.\n\n[B]Station folders[/B]\nSet a Stations folder (Settings > Channels) and CableBox keeps one folder per channel,\nnamed after the channel (or its call letters, or 'Channel 7'): logo.png, bumps/,\nids/ and commercials/, plus a folder per time-of-day name such as CAM Jr.  Channel\nmanager > channel > Breaks & clips shows the clips the channel really uses and where\nthey come from; Identity > Station folder makes or repairs its folders.  Renaming a\nchannel offers to rename its folder too.\n\n[B]Stations and your own channels[/B]\nA built-in station (Comedy Corner, Chameleon...) is a brand - name, call letters,\nlogo, names by time of day - plus its shows.  Channel manager > channel > Identity:\n'Make this channel my own' takes the brand away and keeps the name and all the\nprogramming; rename it and give it your own logo.  Any logo of yours (the image you\npicked, the station folder's, the logo folder's) beats a built-in one.\n\n[B]How the schedule works[/B]\nNothing to compile.  Each channel pulls from your Kodi library (shows, genres,\ndecades, movies, smart playlists) or from folders, and its schedule writes itself\nas time goes by.  'Same show same time every day' channels air a fixed daily\nlineup and series always continue with the next episode.  Time blocks let you put\ncartoons on Saturday mornings or movies in prime time.\n\nEdit a channel and the change applies from its next programme - every show keeps its place.\n\n[B]One channel per show[/B]\nEach TV show has one home channel - the one it fits best (your own picks first,\nthen folders/tags/studios, then its main genre).  A show whose genres are too\nsmall for a channel of their own goes on the biggest genre network.  And the same show is never on two channels at the same time.\nSettings > Channels > 'Shows on more than one channel' changes this.\n\n[B]Menu and tools[/B]\nThe menu keeps to the everyday things: Watch TV, What's on now (tune straight to a\nshow), the Channel manager, the Weekly planner, Holidays & events, Settings and\nHelp.  Lineup tools (build my lineup, move shows, sign-off and prime time, station\nfolders) are in the Channel manager; maintenance (check my videos, refresh schedules,\nstart series over, start over) is on the Tools page in Settings.  In Settings, OK\nsaves and Back cancels; a button row there (a tool, Preview a promo) saves what you changed before it, like OK.\nChanges to settings, channels and station clips apply from\neach channel's next programme on their own: what's on stays on, and every show keeps\nits next episode.  Only Tools > Start series over sends shows back to episode one.\n\n[B]Fine-tuning[/B]\nChannel manager > Lineup tools > 'Move shows between channels': pick a show (say, Good Eats)\nand tick the channels it should air on.\nUnticking hides it there even if the channel's genre includes it.\nEach channel also has 'What's on this channel' - a checklist of everything it airs.\nChannel manager > 'Shows without a good channel' lists shows no channel picks up\nand shows that only just fit where they are, with the reason, so you can move them.\n\n[B]Studio channels[/B]\nAdd programming > 'A studio / network' makes e.g. a Disney channel from every movie\nand show whose studio contains 'Disney'.  Kodi tags work the same way.\n\n[B]Weekly planner[/B]\nEach channel has a 7-day grid (Channel manager > channel > Weekly planner, or\nWeekly planner in the main menu).  Press OK on a half-hour to pin a show there -\ne.g. Seinfeld, Fridays 8:00 PM, one hour, in order: every week it continues with\nthe next episodes.  Pinned slots always start on time; the automatic scheduler\nfills everything else and never runs into them.  You can also paint off-air\nhours, copy a day to other days, or clear a day (Menu button).\nRight past Sunday goes to the next week, Left past Monday to the week before;\nholidays and specials show in their own week, with a star on the day.\n\n[B]Your watch progress[/B]\nCableBox puts back resume points, watched status and last-played dates after it\nairs something, so surfing doesn't fill your 'In progress' list (Settings >\nStart-up & library).  'Clean up my In progress list' on the same page tidies up an older list.\n\n[B]Sign-off and prime time for all channels[/B]\nChannel manager > Lineup tools: overnight sign-off (default 12 AM - 5 AM) and automatic\nprime-time lineups (default 8 - 11 PM) for every channel at once.  Channels that\nalready have off-air hours keep them unless you say otherwise.  Prime-time\nslots appear in the weekly planner; edit any of them and it becomes yours.\n\n[B]Holidays[/B]\nHalloween (October, all-out on the 31st), Thanksgiving Day and Christmas (from the day\nafter Thanksgiving, all-out on the 24th and 25th): each channel mixes in its own holiday\nepisodes and movies (Kodi tags first, then genres such as Horror, then titles) - a few at\nfirst, more as the day gets closer, all day on the day itself.  Optional holiday\ncommercial and bump folders.  The rest of the year Christmas and Thanksgiving episodes\nare saved for their season.  Main menu > Holidays & events > Holiday seasons: each\nseason's dates (Canadian Thanksgiving too), how much in the run-up, tags and genres\nticked from your library, extra title words, and Show what matches.  + Add a\nseason adds any holiday, real or made up (Festivus, Bastille Day, Diwali with\nthe dates you type for each year).\n\n[B]Holidays and specials[/B]\nMain menu > Holidays & events > Calendar (also Channel manager > channel >\nSchedule): a month calendar - OK on a day adds a special\nthere, Menu shows them as a list.  The holiday seasons are shaded on it (big days red,\nrun-up plum) and seasons and specials share one list of holidays: When? > A holiday\nfrom my list, and Holiday episodes work for every holiday.\nA special is a marathon or a holiday lineup on a date - 31 December, the 4th Thursday of\nNovember, Good Friday - on one channel or several, all day or for hours you\nchoose, back every year.  It airs instead of the channel's usual schedule for\nthose hours, and breaks promote it in the days before.\n\n[B]Off the air[/B]\nOff-air hours show a 1950s 'Please stand by' test card (or color bars), with an\noptional sign-off clip (anthem, farewell) and sign-on clip from your own folders.\n\n[B]Station IDs[/B]\nGive a channel a folder of station ID clips (\"You're watching...\") and one plays\nbetween programs, right before the next show starts.\n\n[B]Commercials & bumps[/B]\nPoint Settings at a folder of commercials and (optionally) bumps.  Breaks are cut\ninto shows to fill each half hour, like real cable.  Movie channels play commercials\nbetween films.  Without commercials the gap is filled with an 'Up next' card.\nSettings > Tools > 'Check my videos' shows which clips can't be used.\n\n[B]Promos[/B]\nSettings > Breaks > Promos: breaks now and then include a short promo for\nwhat this channel airs next - the episode's still, the show's logo, the episode\ntitle, a short synopsis when one fits, 'Up next' or the day and time, and the show's\ntheme.mp3, all from your own library (nothing in it is changed).  Your own promo\nclips in a station folder's promos/ come first.  Settings > Breaks > Preview a promo\nplays one channel's next promo (or a later one) straight away.\n\n[B]Files[/B]\nYour lineup lives in userdata/addon_data/script.cablebox42/channels.json if you\nprefer editing it by hand.\n\n[B]Step-by-step guide[/B]\nHOWTO.md in the add-on's folder, or online:\ngithub.com/SeadogMcGrog/script.cablebox42/blob/main/HOWTO.md\n\n[B]About[/B]\nCableBox 42 is designed, tested and maintained by Seadog McGrog.  Much of the code\nwas written with the help of Claude, an AI assistant made by Anthropic.  Anthropic is\nnot affiliated with this project and has not reviewed or endorsed it.\nInspired by FieldStation42 by Shane Mason (no shared code)."
+msgid "[B]Remote control[/B]\nCH+ / CH-, Up / Down, Page Up / Down ... change channel\nNumber keys ...................................... go to channel\nLeft ................................................... last channel\nRight ................................................ what's on now\nOK / Info ........................................... channel banner\nMenu / Context ............ captions, sleep timer & more\nBack / Stop ...................................... turn off the TV\n\nBack takes you to where you switched the TV on: this menu if you chose Watch TV\nhere, otherwise Kodi.  Menu > CableBox menu turns the TV off and opens this menu\nfrom anywhere; Watch TV turns it back on, on the same channel.\n\n[B]Closed captions[/B]\nMain menu > Closed captions, or the Menu button while watching, switches captions\non or off for every programme (like a TV's CC setting).  'Caption options' in that\nmenu picks a track or loads a subtitle file.  To use the remote's subtitle button,\nrun Settings > On screen > Remote CC button once.\n\n[B]Station folders[/B]\nSet a Stations folder (Settings > Channels) and CableBox keeps one folder per channel,\nnamed after the channel (or its call letters, or 'Channel 7'): logo.png, bumps/,\nids/ and commercials/, plus a folder per time-of-day name such as CAM Jr.  Channel\nmanager > channel > Breaks & clips shows the clips the channel really uses and where\nthey come from; Identity > Station folder makes or repairs its folders.  Renaming a\nchannel offers to rename its folder too.\n\n[B]Stations and your own channels[/B]\nA built-in station (Comedy Corner, Chameleon...) is a brand - name, call letters,\nlogo, names by time of day - plus its shows.  Channel manager > channel > Identity:\n'Make this channel my own' takes the brand away and keeps the name and all the\nprogramming; rename it and give it your own logo.  Any logo of yours (the image you\npicked, the station folder's, the logo folder's) beats a built-in one.\n\n[B]How the schedule works[/B]\nNothing to compile.  Each channel pulls from your Kodi library (shows, genres,\ndecades, movies, smart playlists) or from folders, and its schedule writes itself\nas time goes by.  'Same show same time every day' channels air a fixed daily\nlineup and series always continue with the next episode.  Time blocks let you put\ncartoons on Saturday mornings or movies in prime time.\n\nEdit a channel and the change applies from its next programme - every show keeps its place.\n\n[B]One channel per show[/B]\nEach TV show has one home channel - the one it fits best (your own picks first,\nthen folders/tags/studios, then its main genre).  A show whose genres are too\nsmall for a channel of their own goes on the biggest genre network.  And the same show is never on two channels at the same time.\nSettings > Channels > 'Shows on more than one channel' changes this.\n\n[B]Menu and tools[/B]\nThe menu keeps to the everyday things: Watch TV, What's on now (tune straight to a\nshow), the Channel manager, the Weekly planner, Holidays & events, Settings and\nHelp.  Lineup tools (build my lineup, move shows, sign-off and prime time, station\nfolders) are in the Channel manager; maintenance (check my videos, refresh schedules,\nstart series over, start over) is on the Tools page in Settings.  In Settings, OK\nsaves and Back cancels; a button row there (a tool, Preview a promo) saves what you changed before it, like OK.\nChanges to settings, channels and station clips apply from\neach channel's next programme on their own: what's on stays on, and every show keeps\nits next episode.  Only Tools > Start series over sends shows back to episode one.\n\n[B]Fine-tuning[/B]\nChannel manager > Lineup tools > 'Move shows between channels': pick a show (say, Good Eats)\nand tick the channels it should air on.\nUnticking hides it there even if the channel's genre includes it.\nEach channel also has 'What's on this channel' - a checklist of everything it airs.\nChannel manager > 'Shows without a good channel' lists shows no channel picks up\nand shows that only just fit where they are, with the reason, so you can move them.\n\n[B]Studio channels[/B]\nAdd programming > 'A studio / network' makes e.g. a Disney channel from every movie\nand show whose studio contains 'Disney'.  Kodi tags work the same way.\n\n[B]Weekly planner[/B]\nEach channel has a 7-day grid (Channel manager > channel > Weekly planner, or\nWeekly planner in the main menu).  Press OK on a half-hour to pin a show there -\ne.g. Seinfeld, Fridays 8:00 PM, one hour, in order: every week it continues with\nthe next episodes.  Pinned slots always start on time; the automatic scheduler\nfills everything else and never runs into them.  You can also paint off-air\nhours, copy a day to other days, or clear a day (Menu button).\nRight past Sunday goes to the next week, Left past Monday to the week before;\nholidays and specials show in their own week, with a star on the day.\n\n[B]Your watch progress[/B]\nCableBox puts back resume points, watched status and last-played dates after it\nairs something, so surfing doesn't fill your 'In progress' list (Settings >\nStart-up & library).  'Clean up my In progress list' on the same page tidies up an older list.\n\n[B]Sign-off and prime time for all channels[/B]\nChannel manager > Lineup tools: overnight sign-off (default 12 AM - 5 AM) and automatic\nprime-time lineups (default 8 - 11 PM) for every channel at once.  Channels that\nalready have off-air hours keep them unless you say otherwise.  Prime-time\nslots appear in the weekly planner; edit any of them and it becomes yours.\n\n[B]Holidays[/B]\nHalloween (October, all-out on the 31st), Thanksgiving Day and Christmas (from the day\nafter Thanksgiving, all-out on the 24th and 25th): each channel mixes in its own holiday\nepisodes and movies (Kodi tags first, then genres such as Horror, then titles) - a few at\nfirst, more as the day gets closer, all day on the day itself.  Optional holiday\ncommercial and bump folders.  The rest of the year Christmas and Thanksgiving episodes\nare saved for their season.  Main menu > Holidays & events > Holiday seasons: each\nseason's dates (Canadian Thanksgiving too), how much in the run-up, tags and genres\nticked from your library, extra title words, and Show what matches.  + Add a\nseason adds any holiday, real or made up (Festivus, Bastille Day, Diwali with\nthe dates you type for each year).\n\n[B]Holidays and specials[/B]\nMain menu > Holidays & events > Calendar (also Channel manager > channel >\nSchedule): a month calendar - OK on a day adds a special\nthere, Menu shows them as a list.  The holiday seasons are shaded on it (big days red,\nrun-up plum) and seasons and specials share one list of holidays: When? > A holiday\nfrom my list, and Holiday episodes work for every holiday.\nA special is a marathon or a holiday lineup on a date - 31 December, the 4th Thursday of\nNovember, Good Friday - on one channel or several, all day or for hours you\nchoose, back every year.  It airs instead of the channel's usual schedule for\nthose hours, and breaks promote it in the days before.\n\n[B]Off the air[/B]\nOff-air hours show a 1950s 'Please stand by' test card (or color bars), with an\noptional sign-off clip (anthem, farewell) and sign-on clip from your own folders.\n\n[B]Station IDs[/B]\nGive a channel a folder of station ID clips (\"You're watching...\") and one plays\nbetween programs, right before the next show starts.  A channel with no clock\nhas no breaks: switch on Between shows (channel > Schedule) to see them there.\n\n[B]Commercials & bumps[/B]\nPoint Settings at a folder of commercials and (optionally) bumps.  Breaks are cut\ninto shows to fill each half hour, like real cable.  Movie channels play commercials\nbetween films.  Without commercials the gap is filled with an 'Up next' card.\nSettings > Tools > 'Check my videos' shows which clips can't be used.\n\n[B]Promos[/B]\nSettings > Breaks > Promos: breaks now and then include a short promo for\nwhat this channel airs next - the episode's still, the show's logo, the episode\ntitle, a short synopsis when one fits, 'Up next' or the day and time, and the show's\ntheme.mp3, all from your own library (nothing in it is changed).  Your own promo\nclips in a station folder's promos/ come first.  Settings > Breaks > Preview a promo\nplays one channel's next promo (or a later one) straight away.\n\n[B]Files[/B]\nYour lineup lives in userdata/addon_data/script.cablebox42/channels.json if you\nprefer editing it by hand.\n\n[B]Step-by-step guide[/B]\nHOWTO.md in the add-on's folder, or online:\ngithub.com/SeadogMcGrog/script.cablebox42/blob/main/HOWTO.md\n\n[B]About[/B]\nCableBox 42 is designed, tested and maintained by Seadog McGrog.  Much of the code\nwas written with the help of Claude, an AI assistant made by Anthropic.  Anthropic is\nnot affiliated with this project and has not reviewed or endorsed it.\nInspired by FieldStation42 by Shane Mason (no shared code)."
 msgstr ""
 
 msgctxt "#33078"
@@ -7557,15 +7557,15 @@ msgid "What airs where"
 msgstr ""
 
 msgctxt "#34438"
-msgid "Folders"
+msgid "Your own logos and clips (use either or both)"
 msgstr ""
 
 msgctxt "#34439"
-msgid "Stations folder (one folder per channel)"
+msgid "Stations folder (holds a folder for each channel)"
 msgstr ""
 
 msgctxt "#34440"
-msgid "Logo folder (images named like the channel)"
+msgid "Logo folder (one folder of logos for all channels)"
 msgstr ""
 
 msgctxt "#34441"
@@ -8277,4 +8277,303 @@ msgctxt "#34629"
 msgid "Show a volume bar when the volume changes"
 msgstr ""
 
+msgctxt "#34630"
+msgid "Start %s from which episode?"
+msgstr ""
 
+msgctxt "#34631"
+msgid "Continue from %s"
+msgstr ""
+
+msgctxt "#34632"
+msgid "Start from episode 1"
+msgstr ""
+
+msgctxt "#34633"
+msgid "Pick an episode..."
+msgstr ""
+
+msgctxt "#34634"
+msgid "%s has already aired. Where should it start?"
+msgstr ""
+
+msgctxt "#34635"
+msgid "%s starts from %s"
+msgstr ""
+
+msgctxt "#34636"
+msgid "Start the series from a chosen episode..."
+msgstr ""
+
+msgctxt "#34637"
+msgid "This works for a slot with one TV show in it."
+msgstr ""
+
+msgctxt "#34638"
+msgid "Open the CableBox menu"
+msgstr ""
+
+msgctxt "#34639"
+msgid "Shows that never air..."
+msgstr ""
+
+msgctxt "#34640"
+msgid "[B]Shows that never air[/B]  [COLOR grey]kept off every channel's automatic programming[/COLOR]"
+msgstr ""
+
+msgctxt "#34641"
+msgid "Reading your library..."
+msgstr ""
+
+
+msgctxt "#34643"
+msgid "%d shows never air"
+msgstr ""
+
+msgctxt "#34644"
+msgid "Never air '%s' anywhere"
+msgstr ""
+
+msgctxt "#34645"
+msgid "Never air it"
+msgstr ""
+
+msgctxt "#34646"
+msgid "'%s' will not air again (Channel manager > Shows that never air)"
+msgstr ""
+
+msgctxt "#34647"
+msgid "Never air '%s' on any channel?[CR][CR]Pinned slots and marathons you set still air it."
+msgstr ""
+
+msgctxt "#34648"
+msgid "Keep %s off every channel's automatic programming?[CR][CR]This goes on the list of shows that never air (Channel manager > Shows that never air), channels you add later too. Pinned slots in the weekly planner and marathons you set still air it."
+msgstr ""
+
+msgctxt "#34649"
+msgid "Shows that never air"
+msgstr ""
+
+msgctxt "#34650"
+msgid "[I]Pinned slots still air these shows[/I]"
+msgstr ""
+
+msgctxt "#34651"
+msgid "So do the marathons and holidays you set yourself"
+msgstr ""
+
+msgctxt "#34652"
+msgid "Waiting for Kodi's library scan to finish..."
+msgstr ""
+
+msgctxt "#34653"
+msgid "Intros before movies: %s"
+msgstr ""
+
+msgctxt "#34654"
+msgid "A short clip from this folder plays right before every movie on this channel, a different one each time."
+msgstr ""
+
+msgctxt "#34655"
+msgid "Intros before movies"
+msgstr ""
+
+msgctxt "#34656"
+msgid "%d intros in %s"
+msgstr ""
+
+msgctxt "#34658"
+msgid "Intros before its movies (%s)"
+msgstr ""
+
+msgctxt "#34659"
+msgid "the channel's"
+msgstr ""
+
+msgctxt "#34660"
+msgid "Intros before its movies"
+msgstr ""
+
+msgctxt "#34661"
+msgid "Use the channel's intros"
+msgstr ""
+
+msgctxt "#34662"
+msgid "Intros before movies: station folder (%d clips)"
+msgstr ""
+
+msgctxt "#34663"
+msgid "The station folder's intros"
+msgstr ""
+
+msgctxt "#34664"
+msgid "No videos in %s yet. Movies start with an intro once the folder has some."
+msgstr ""
+
+msgctxt "#34665"
+msgid "No clip in %s can play as an intro: %s."
+msgstr ""
+
+msgctxt "#34666"
+msgid "%d in AV1, which this box can't play (re-encode to H.264)"
+msgstr ""
+
+msgctxt "#34667"
+msgid "%d longer than 10 minutes"
+msgstr ""
+
+msgctxt "#34668"
+msgid "%d with an unreadable length"
+msgstr ""
+
+msgctxt "#34669"
+msgid "Wait for me"
+msgstr ""
+
+msgctxt "#34670"
+msgid "Shows on my list"
+msgstr ""
+
+msgctxt "#34671"
+msgid "How much counts as watched"
+msgstr ""
+
+msgctxt "#34672"
+msgid "Half"
+msgstr ""
+
+msgctxt "#34673"
+msgid "Most (about 90%)"
+msgstr ""
+
+msgctxt "#34674"
+msgid "Shows that wait for me..."
+msgstr ""
+
+msgctxt "#34675"
+msgid "[B]Select all[/B]"
+msgstr ""
+
+msgctxt "#34676"
+msgid "The %d shown"
+msgstr ""
+
+msgctxt "#34677"
+msgid "[B]Clear all[/B]"
+msgstr ""
+
+msgctxt "#34678"
+msgid "[B]Shows that wait for me[/B]  [COLOR grey]%s[/COLOR]"
+msgstr ""
+
+msgctxt "#34679"
+msgid "not used: all shows wait"
+msgstr ""
+
+msgctxt "#34680"
+msgid "off now (Settings > Channels)"
+msgstr ""
+
+msgctxt "#34681"
+msgid "%d shows move on only once you've watched them"
+msgstr ""
+
+msgctxt "#34682"
+msgid "1 show moves on only once you've watched it"
+msgstr ""
+
+msgctxt "#34683"
+msgid "[I]All shows wait: this list isn't used[/I]"
+msgstr ""
+
+msgctxt "#34684"
+msgid "It's kept for when you change it back (Settings > Channels > Wait for me)"
+msgstr ""
+
+msgctxt "#34685"
+msgid "[I]Wait for me is off: these shows don't wait yet[/I]"
+msgstr ""
+
+msgctxt "#34686"
+msgid "Settings > Channels > Wait for me"
+msgstr ""
+
+msgctxt "#34687"
+msgid "[I]These shows move on only once you've watched them[/I]"
+msgstr ""
+
+msgctxt "#34688"
+msgid "On every channel, and in pinned slots too"
+msgstr ""
+
+msgctxt "#34689"
+msgid "Shows that wait for me"
+msgstr ""
+
+msgctxt "#34690"
+msgid "Wait for me is off, so the shows on your list don't wait yet.[CR][CR]Turn it on for them?"
+msgstr ""
+
+msgctxt "#34691"
+msgid "Turn it on"
+msgstr ""
+
+msgctxt "#34692"
+msgid "Leave it off"
+msgstr ""
+
+msgctxt "#34693"
+msgid "%d shows wait for you"
+msgstr ""
+
+msgctxt "#34694"
+msgid "1 show waits for you"
+msgstr ""
+
+msgctxt "#34695"
+msgid "Wait for me: all shows wait"
+msgstr ""
+
+msgctxt "#34696"
+msgid "Stop waiting for '%s'"
+msgstr ""
+
+msgctxt "#34697"
+msgid "Wait for me on '%s'"
+msgstr ""
+
+msgctxt "#34698"
+msgid "Wait for me is off, with %d other shows on your list. Turn it on for all of them?"
+msgstr ""
+
+msgctxt "#34699"
+msgid "'%s' waits for you: it moves on once you've watched an episode"
+msgstr ""
+
+msgctxt "#34700"
+msgid "'%s' no longer waits for you"
+msgstr ""
+
+msgctxt "#34701"
+msgid "Wait for me is set to All shows, so your list isn't used"
+msgstr ""
+
+msgctxt "#34702"
+msgid "Between shows: %s"
+msgstr ""
+
+msgctxt "#34703"
+msgid "Station ID only"
+msgstr ""
+
+msgctxt "#34704"
+msgid "Short break (about a minute)"
+msgstr ""
+
+msgctxt "#34705"
+msgid "What airs after each show. Pinned shows still start on time."
+msgstr ""
+
+msgctxt "#34706"
+msgid "Between shows"
+msgstr ""

@@ -20,9 +20,15 @@ def enabled():
 
 
 def snapshot(path):
-    """Current resume/playcount/lastplayed of a file (library item or plain file)."""
-    res = K.rpc("Files.GetFileDetails", {"file": path, "media": "video",
-                                         "properties": ["resume", "playcount", "lastplayed"]})
+    """Current resume/playcount/lastplayed of a file (library item or plain file).
+    None for a file outside Kodi's sources (Kodi answers 'Invalid params': an intro or
+    station clip in a folder of its own); Kodi keeps no resume point there to put back."""
+    res, err = K._rpc_reply("Files.GetFileDetails", {"file": path, "media": "video",
+                                                     "properties": ["resume", "playcount", "lastplayed"]})
+    if err:
+        if not (isinstance(err, dict) and err.get("code") == -32602):
+            K.log_err("JSON-RPC Files.GetFileDetails failed for %s: %s" % (K.no_login(path), err))
+        return None
     d = res.get("filedetails") or {}
     if not d:
         return None
@@ -73,7 +79,7 @@ def fix(snap):
         restore(snap)
         return matches(snap)
     except Exception as exc:
-        K.log_err("progress restore %s: %s" % (snap.get("path"), exc))
+        K.log_err("progress restore %s: %s" % (K.no_login(snap.get("path")), exc))
         return False
 
 

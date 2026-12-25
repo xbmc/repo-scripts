@@ -265,11 +265,11 @@ Main menu → **Watch TV** (picks up on the channel you last watched).
 | Button | What it does |
 |---|---|
 | **CH+ / CH−**, **Up / Down**, **Page Up / Down** | Change channel, with a burst of static |
-| **Number keys** | Go straight to a channel ("CH 1_" while you type) |
+| **Number keys** | Go straight to a channel ("CH 1_" while you type; it tunes as soon as no longer number could be one of your channels) |
 | **Left** | Last channel — flip back and forth |
 | **Right** | What's on now: every channel and its current show; pick one to tune there |
 | **OK / Info** | Show or hide the channel banner |
-| **Menu / Context** | **Closed captions**, caption options, what's on now, last channel, **sleep timer**, *Don't air this show here*, **CableBox menu**, turn off |
+| **Menu / Context** | **Closed captions**, caption options, what's on now, last channel, **sleep timer**, *Don't air this show here*, **CableBox menu**, **Channel manager**, turn off |
 | **Subtitle / CC button** | Captions on or off (after a one-time setup — [section 13](#13-closed-captions)) |
 | **Back / Stop** | Turn the TV off and go back where you came from (the CableBox menu, or Kodi) |
 | **Volume / Mute** | Work as normal |
@@ -305,6 +305,18 @@ out you're left in Kodi, not in a menu.
 **"I don't want this show on this channel":** while it's on, Menu → *Don't air
 '…' on <channel>*. It's gone from that channel's automatic programming
 straight away (bring it back in the channel's *What's on this channel* list).
+*Never air '…' anywhere* in the same menu keeps it off every channel's automatic programming.
+The list is in *Channel manager → Shows that never air* (also *Settings → Channels*); untick a show there to
+bring it back. A pinned planner slot or a marathon you set yourself still airs it.
+
+**"I keep missing episodes of this one":** while it's on, Menu → *Wait for me on
+'…'*. From then on the show moves on to its next episode only after you've
+watched one: more than half of it on screen (*Settings → Channels → How much counts as
+watched* can make that *Most*). Until then every airing shows the same episode
+again, on every channel and in pinned slots. To pick several shows at once, use
+*Channel manager → Shows that wait for me*, then set *Settings → Channels → Wait for me* to *Shows on my
+list* (CableBox offers to when it's off). *Stop waiting for '…'* in the TV menu
+takes a show off again. *Wait for me: All shows* makes every TV show wait.
 
 ---
 
@@ -326,6 +338,12 @@ Three places answer "what did CableBox just do?":
 ---
 
 ## 6. Add, edit, rename and renumber channels
+
+> **Companion editor (experimental).** Prefer a phone or computer to the TV remote?
+> [CableBox 42 Editor](https://github.com/SeadogMcGrog/cablebox42-editor) is a separate,
+> optional add-on that edits your channels, settings and logos in a browser and saves to
+> the box, with a backup first. It is not part of CableBox 42 and not in the Kodi
+> repository; it opens a network port (PIN-protected) only while you have it running.
 
 Main menu → **Channel manager**.
 
@@ -403,7 +421,7 @@ as you go.
 | Row | What it's for |
 |---|---|
 | Name / Number / Call letters | Renaming updates the call letters (unless you typed your own), asks about a station's time-of-day names (*Keep them* / *Remove them*), and offers to rename its station folder too |
-| Logo | Shows the logo in use and where it comes from. Select to choose an image, use the logo folder, or no logo |
+| Logo | Shows the logo in use and where it comes from. Select to choose an image, find one automatically (station folder, then logo folder), or no logo |
 | Names by time of day | Another name and logo for part of the day ([section 8](#8-time-of-day-branding-cam-jr-in-the-morning)) |
 | Station folder | The channel's own folder: look inside, create or repair it, adopt an existing folder ([section 7](#7-give-each-channel-its-own-logo-bumps-ids-and-commercials)) |
 | Built-in station / Use a built-in station... | Give it a built-in station (the question lists what changes: name, call letters, logo, time-of-day names, the shows it adds), or **Make this channel my own**: the station's logo and time-of-day names go, the channel's name and all its programming stay |
@@ -425,6 +443,7 @@ as you go.
 | Break into shows for commercials | Mid-show breaks (off for movie channels by default) |
 | Ad flavour | Which retro ads its house breaks run: *Auto*, *General*, *Kids*, *Sports*, *Movies*, *Late night* |
 | Channel commercials / bumps folder | Folders for this channel only (station folders are usually easier) |
+| Intros before movies | A folder of short intro clips: one plays right before every movie on the channel ([section 14](#intros-before-movies)) |
 
 **Schedule**
 
@@ -435,6 +454,7 @@ as you go.
 | Off-air hours | When this channel signs off |
 | Lineup style | *Same show same time every day*, or *Shuffle* |
 | Programs start on | :00 and :30, the hour, every 15 minutes, or no clock |
+| Between shows | Only with *no clock*: nothing, a station ID, or a short break after each show ([section 14](#a-station-id-or-a-short-break-between-shows-no-clock)) |
 
 **Also**
 
@@ -494,11 +514,12 @@ Stations/
     ids/                station IDs, played between programmes
     commercials/        this channel's own commercials
     promos/             your own promos for its shows (optional)
+    intros/             intros before its movies (optional, section 14)
   Chameleon/
     logo.png
-    bumps/  ids/  commercials/
+    bumps/  ids/  commercials/  intros/
     CAM Jr./            a time block's own folder (section 8)
-      logo.png  bumps/  ids/  commercials/
+      logo.png  bumps/  ids/  commercials/  intros/
 ```
 
 **When do new files show up?** A new or changed **logo** appears within a couple
@@ -521,7 +542,8 @@ So `Disney Showcase 13` will **never** be mistaken for channel 3's folder.
 Time-block folders are more forgiving: `Morning - CAM Jr` counts as *CAM Jr.*
 
 Inside a channel folder, `bumps` may also be called `bumpers`, `ids` may be
-`station ids` or `idents`, and `commercials` may be `ads`.
+`station ids` or `idents`, `commercials` may be `ads`, and `intros` may be
+`intro` or `feature intros`.
 
 ### What wins when there's more than one source
 
@@ -530,6 +552,7 @@ Inside a channel folder, `bumps` may also be called `bumpers`, `ids` may be
 | **Logo** | Time block's own (its folder, its picked image, an image named after it in the logo folder, its built-in logo) | Image you picked in the channel editor | Station folder's `logo.png` | The logo folder, then the built-in station logo |
 | **Bumps / commercials** | Time block's folder | Channel's station folder | Channel's own folder (editor) | Shared folder in Settings |
 | **Station IDs** | Time block's folder | Channel's station folder | Channel's *Station ID clips* folder | — |
+| **Intros before movies** | A marathon's or holiday's own folder (its movies) | The folder set in the channel manager | Time block's folder `intros/` | Channel's station folder `intros/` |
 
 An **empty** folder is skipped, so you can make the folders now and fill them
 later.
@@ -678,7 +701,7 @@ Your own picks are never listed — the Finder only shows CableBox's guesses.
 | **Put it on a channel…** | Channels listed best fit first, each with its reason. It becomes your pick: airs there from now on |
 | **It's fine on <channel>** | Moves it to *Marked as fine* so it stops showing up |
 | **Don't air it on <channel>** | Hidden on that channel; it finds another home |
-| **Don't air it on any channel automatically** | Hidden everywhere. Pinned planner slots still air it; *What's on this channel* brings it back |
+| **Don't air it on any channel automatically** | Adds it to *Shows that never air* (Channel manager): off every channel, also ones you add later. Pinned planner slots and marathons you set still air it; untick it in that list to bring it back |
 
 The top row switches the view: *Needs a look*, *Not on any channel*, *Weak
 matches*, *Marked as fine*.
@@ -692,6 +715,12 @@ matches*, *Marked as fine*.
 *Channel manager → Lineup tools → Move shows between channels*: pick a show, tick every
 channel it should air on. It airs **exactly** there. Unticking hides it even
 where its genre would include it.
+
+A show goes on where it was in its series, so one that has already aired asks once:
+*Continue from S02E05* (the default), *Start from episode 1* or *Pick an episode...*.
+The same question comes when you pin the show in the weekly planner (there *Continue*
+makes the pinned slot go on from where the show is; a pinned slot otherwise keeps its own
+run from episode 1) and when you use *Put it on a channel* in *Shows without a good channel*.
 
 Your choice always beats the automatic sort. Fantasy shares Orbit TV with
 science fiction, for example; if you'd rather have *The Storyteller* on your
@@ -726,7 +755,7 @@ light blue, off-air hours grey; everything else is filled automatically.
 | Arrows | Move around |
 | **Right** past Sunday, **Left** past Monday | Next week, the week before |
 | Page Up / Down, CH+ / CH− | Jump 7 hours |
-| **OK** on a pin | Change show, time, length, days or order; rename; start the series over; remove |
+| **OK** on a pin | Change show, time, length, days or order; rename; start the series over, or from an episode you pick; remove |
 | **Menu** | Copy a day to other days, clear a day, off-air screen and clips, preview |
 | Back | Done (saved as you go). Back in the middle of pinning a show pins nothing |
 
@@ -847,10 +876,61 @@ page) works around a Kodi 21 quirk.
 
 **Getting breaks to fit:** a few dozen clips of mixed lengths (15, 30, 60
 seconds) fill breaks almost exactly. Without commercials, breaks show an *Up
-next* card. Station IDs play between programmes, right before the next show.
+next* card. Station IDs play between programmes, right before the next show. On
+a channel with no clock, switch on *Between shows* to see them (below).
 
 **Clips that won't read** can usually be fixed by remuxing to `.mp4` or `.mkv`
 (no re-encode needed).
+
+**Making your own clips:** save them as H.264, 1080p or lower. A small box such
+as a Raspberry Pi 3B+ plays those smoothly.
+
+### A station ID or a short break between shows (no clock)
+
+A channel with *Programs start on: no clock* plays its shows back to back, so
+your station IDs have no place to air. To give them one:
+
+1. *Channel manager → the channel → Schedule →* **Between shows**.
+2. Pick one:
+   - **Station ID only**: one of your ID clips after each show (the built-in
+     station ID card for 8 seconds if the channel has none).
+   - **Short break (about a minute)**: a retro ad or two, a promo, your station
+     ID and *Up next*. A channel with commercials plays those instead.
+3. Leave the Channel manager. The show that's on stays on; the breaks start
+   after it.
+
+Pinned shows still start on time: the break before one is made to fit. Cartoons
+and other shorts (12 minutes or less) still run back to back, with one break
+after the last. The row isn't there on a channel that's on a clock, which has
+breaks already.
+
+### Intros before movies
+
+Make a movie channel open each film like a premium channel's "feature
+presentation":
+
+1. Put a few short intro clips (a minute or less works best) in a folder of
+   their own.
+2. *Channel manager → the movie channel → Breaks & clips → **Intros before
+   movies*** → *Choose folder...*. CableBox says how many intros it found.
+3. From the next refresh, every movie on that channel starts with one of them,
+   a different one each time, and the movie follows straight on.
+
+Or skip step 2: put the clips in an `intros` folder inside the channel's
+station folder ([section 7](#7-give-each-channel-its-own-logo-bumps-ids-and-commercials)). A folder set in the
+channel manager wins over it.
+
+The guide and the banner still show the movie at its slot time. The intro
+counts as part of the movie's slot, so the break after the movie is a little
+shorter; a movie that no longer fits runs over into the next slot. Episodes
+and shorts get no intro.
+
+**Tip:** keep the intro folder on the same drive as your movies, so a sleeping
+drive doesn't delay the movie.
+
+**For a marathon or holiday:** on the special's page, pick the channel's line
+→ *Intros before its movies* → *Choose folder...* (a Christmas intro, say).
+Its movies use that folder; *Use the channel's intros* goes back.
 
 ### Promos for what's coming up
 
@@ -1135,6 +1215,8 @@ In the days before, breaks promote it (*Thursday, all day*).
 - **Part of a day:** **Which hours?** → *Choose hours…*. An end earlier than
   the start means the next morning: New Year's Eve from 6:00 PM to 6:00 AM
   runs through midnight, and through the channel's sign-off hours.
+- **Its own intros:** for a movie marathon, the channel's line on the
+  special's page → *Intros before its movies* ([section 14](#intros-before-movies)).
 - **Change or remove it:** pick it in the list. Changes are saved as you go.
 
 **Dates for other countries.** Nothing is tied to the US calendar. Pick the
@@ -1171,7 +1253,7 @@ never changed.
 | Static between channels | On/off, with or without sound |
 | Static plays as | **Automatic**; **Quick** (an interface sound over the picture); **Video clip** (most reliable sound — use it on Windows if the static is silent) |
 | CRT effect | Off, Subtle (scanlines, dark corners), Full (curved glass, phosphor mask, rolling hum bar) |
-| Show channel banner for | 3, 6 or 10 seconds |
+| Show channel banner for | Off, 3, 6 or 10 seconds (*Off*: only the number when you flip; the Info key still shows the banner) |
 | Show rating at start of programmes | The *TV-PG* box (and *CC*) top left for a show's first 15 seconds. It needs ratings in your library: Kodi's scrapers fill them in (*Information → MPAA*) |
 
 > If your TV switches refresh rate for each video (*Kodi Settings → Player →
@@ -1305,7 +1387,7 @@ Changes apply from each channel's next programme. *Preview today's schedule*, or
 *Settings → Tools → Refresh schedules*.
 
 **I want a show to start again from episode one.**
-*Settings → Tools → Start series over…* → *One show* → pick it → *Start over*.
+*Settings → Tools → Start series over…* → *One show* → pick it → pick the episode it should start from (the first one is selected for you). The other shows keep their places. In the weekly planner, OK on a pinned show → *Start the series from a chosen episode...* does the same for that slot.
 *One channel* does every show on a channel, *All shows* the whole lineup. Nothing
 else ever moves a show back: changing settings or channels, moving a show to
 another channel, or taking it off and adding it back later all keep its place.

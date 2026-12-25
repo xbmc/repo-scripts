@@ -28,6 +28,8 @@ from . import musicvideos
 from . import ads
 from . import guide
 from . import musictv
+from . import bookmarks
+from . import waiting
 from .kodiutil import _
 
 
@@ -66,8 +68,30 @@ def number_folder():
 
 DIGITS = dict((58 + i, i) for i in range(10))
 DIGITS.update(dict((140 + i, i) for i in range(2, 10)))  # JUMP_SMS2..9 numeric keypads
+# the number keys themselves, whatever a keymap makes of them (Action.getButtonCode)
+DIGIT_KEYS = dict((0xF030 + i, i) for i in range(10))         # a keyboard's top row
+DIGIT_KEYS.update(dict((0xF070 + i, i) for i in range(10)))   # its numpad
+DIGIT_KEYS.update(dict((58 + i, i) for i in range(10)))       # a remote's number buttons (remote.xml)
+KEY_MODIFIERS = 0x003F0000                                    # Ctrl, Shift, Alt, AltGr, Super, Meta
+KEY_STATES = 0x0F000000                                       # held down, Num / Caps / Scroll Lock
+# The skins' invisible controls with the focus.  Kodi tells onAction about every key, but offers a
+# digit no control took to its own player as well: a time to jump to (its seek bar, and OK jumps).
+# A spin control takes Number0-9, a list JumpSMS2-9; no control takes both.
+TAKES_NUMBERS, TAKES_SMS = 9000, 9001
+
+
+def digit_of(action):
+    """The digit an action stands for, or None.  Number5 and JumpSMS5 are 5 from any key; any other
+    action (or none) counts as a digit when a number key sent it, so a keymap can't take channel entry away."""
+    aid = action.getId()
+    if aid in DIGITS:
+        return DIGITS[aid]
+    code = action.getButtonCode()
+    return None if code & KEY_MODIFIERS else DIGIT_KEYS.get(code & ~KEY_STATES)
+
 
 VIDEO_KINDS = ("show", "ad", "bump", "clip")
+_AV1_SKIPPED = set()                     # AV1 files the TV refused, logged once each
 QUEUE_AHEAD = 10.0      # hand Kodi the next item this many seconds before the current one ends
 QUEUE_MAX = 24          # playlist length at which the next item starts a fresh playlist instead
 QUEUE_EARLY = 1.0       # seconds a queued item may run ahead of its slot before we log it
@@ -136,7 +160,7 @@ class Overlay(xbmcgui.WindowXMLDialog):
 
     def onAction(self, action):
         if self.owner:
-            self.owner.onAction(action)
+            self.owner.onAction(action, self)
 
 
 class TVWindow(xbmcgui.WindowXML):
@@ -159,6 +183,7 @@ class TVWindow(xbmcgui.WindowXML):
         self.sub_at = 0
         self.digits = ""
         self.digits_at = 0
+        self.sms_keys = bool(K.load_state().get("sms_keys"))    # the number keys send JumpSMS2-9 (take_digits)
         self.osd_until = 0
         self.vol_seen = None            # Kodi's volume as last read (read only: CableBox never sets it)
         self.vol_until = 0
@@ -183,7 +208,8 @@ class TVWindow(xbmcgui.WindowXML):
         self.started = False
         self.power_on = False        # the turn-on clip is playing
         self.lock = threading.RLock()
-        self.banner_secs = K.setting_int("banner_secs", 6)
+        self.banner_off = K.setting("banner_secs").strip().lower() == "off"    # Off: flipping shows the number only
+        self.banner_secs = 6 if self.banner_off else K.setting_int("banner_secs", 6)
         self.static_on = K.setting_bool("static_effect", True)
         self.static_sound = K.setting_bool("static_sound", True)
         self.guide_music = K.setting("guide_music_path")
@@ -205,6 +231,9 @@ class TVWindow(xbmcgui.WindowXML):
         self.fs_at = 0
         self.fs_retry_at = 0
         self.music = musictv.MusicScreen(self)   # music channels
+        kept = K.load_state().get("wait_seen")   # Wait for me: airings the TV was turned off during
+        self.wait = waiting.Airings(waiting.share(K.setting_int("wait_share", 0)), kept, time.time())
+        self.wait_kept = kept is not None
 
     _props = None
 
@@ -224,6 +253,7 @@ class TVWindow(xbmcgui.WindowXML):
 
     # ----------------------------------------------------------- lifecycle
     def onInit(self):
+        self.focus_digits(self)              # each time the window opens: Kodi goes back to the default control
         if self.started:
             return
         self.started = True
@@ -300,6 +330,7 @@ class TVWindow(xbmcgui.WindowXML):
         self.promo_stop(stop_music=False)    # forget the theme; the player is stopped below
         if self.ch:
             K.update_state({"last_channel": self.ch["number"], "last_channel_id": self.ch["id"]})
+        self.wait_tv_off(time.time())
         self.cc.leave()                  # the file's own caption state back before Kodi saves it
         self.fs_leave(wait=True)         # the turn-off and everything after happen in the TV window
         stopped = time.time()            # when the programme stopped playing
@@ -330,13 +361,16 @@ class TVWindow(xbmcgui.WindowXML):
         library.durations().save()
 
     # ----------------------------------------------------------- remote
-    def onAction(self, action):
+    def onAction(self, action, window=None):
         aid = action.getId()
-        if self.power_on and aid not in EXIT:
+        d = digit_of(action)
+        if d is not None:
+            self.take_digits(window or self, aid)
+        if self.power_on and (d is not None or aid not in EXIT):
             self.end_power_on()          # any button skips the turn-on
             return
-        if aid in DIGITS:
-            self.digit(DIGITS[aid])
+        if d is not None:
+            self.digit(d)
         elif aid in CH_UP:
             self.zap(1)
         elif aid in CH_DOWN:
@@ -366,25 +400,58 @@ class TVWindow(xbmcgui.WindowXML):
                 self.toast(self.cc.toggle() if aid in CC_TOGGLE else self.cc.next_track(), 3)
         # everything else (pause, seek...) is ignored: it's live TV
 
+    def take_digits(self, window, aid):
+        """The focus on the control that takes the digits this viewer's keys send.  0 and 1 say nothing:
+        Kodi's remote.xml has Number0, Number1 and JumpSMS2-9.  Remembered for the next time."""
+        sms = aid >= 142 if aid in DIGITS and aid not in (58, 59) else self.sms_keys
+        if sms != self.sms_keys:
+            self.sms_keys = sms
+            K.update_state({"sms_keys": sms})
+        self.focus_digits(window)
+
+    def focus_digits(self, window):
+        want = TAKES_SMS if self.sms_keys else TAKES_NUMBERS
+        try:
+            if window.getFocusId() == want:
+                return
+        except Exception:
+            pass                             # nothing has the focus
+        try:
+            window.setFocusId(want)
+        except Exception as exc:
+            K.log("number keys: %s" % exc)
+
     def digit(self, d):
         with self.lock:
-            self.digits = (self.digits + str(d))[-3:]
+            self.digits += str(d)
             self.digits_at = time.time()
             if self.digits == self.DEV_CODE and self.dev_code():
                 return                       # Developer tools: a promo now (no "CH 000" on screen)
-            self.show_digits(self.digits.ljust(2, "_") if len(self.digits) < 2 else self.digits)
-            if len(self.digits) >= 3:
-                self.commit_digits()
+            if self.digits_open(self.digits):
+                self.show_digits(self.digits.ljust(2, "_"))
+            else:
+                self.commit_digits()         # no longer number to wait for: a next key starts a new one
+
+    def digits_open(self, typed):
+        """Can more digits still make this a channel of the lineup?  (05 is 5 here: leading zeros up
+        to the longest channel number, two digits at least.)"""
+        if self.dev_code_on() and self.DEV_CODE.startswith(typed) and typed != self.DEV_CODE:
+            return True
+        numbers = [str(c["number"]) for c in self.lineup.channels]
+        width = max([2] + [len(n) for n in numbers])
+        return any(n.zfill(w).startswith(typed) for n in numbers for w in range(len(typed) + 1, width + 1))
 
     def commit_digits(self):
-        n = int(self.digits) if self.digits else 0
-        self.digits = ""
-        ch = self.lineup.by_number(n)
-        if ch:
-            self.tune(ch)
-        else:
-            self.show_digits(str(self.ch["number"]) if self.ch else "")
-            self.toast(_("Channel %d not available") % n, 2.5)
+        with self.lock:
+            typed, self.digits = self.digits, ""
+            if not typed:
+                return                       # a key press got here first
+            ch = self.lineup.by_number(int(typed))
+            if ch:
+                self.tune(ch)
+            else:
+                self.show_digits(str(self.ch["number"]) if self.ch else "")
+                self.toast(_("Channel %d not available") % int(typed), 2.5)
 
     def zap(self, step):
         nxt = self.lineup.neighbour(self.ch, step)
@@ -403,6 +470,7 @@ class TVWindow(xbmcgui.WindowXML):
             if self.ch and ch["id"] != self.ch["id"]:
                 self.prev_ch = self.ch
             self.promo_stop()                # mid-promo: the theme off
+            self.wait.off()
             self.dev_promo_until = 0
             self.cc.leave()                  # before the static clip replaces the programme
             self.music.leave()               # a music channel's screen and queue start afresh
@@ -433,7 +501,7 @@ class TVWindow(xbmcgui.WindowXML):
             self.lineup.schedule(ch)
             self.tick()
             self.update_banner()
-            if not self.power_on:            # after the turn-on clip instead
+            if not self.power_on and not self.banner_off:    # after the turn-on clip instead
                 self.banner_until = time.time() + self.banner_secs
                 self.setProperty("banner", "1")
 
@@ -458,6 +526,7 @@ class TVWindow(xbmcgui.WindowXML):
                     self.lineup.schedule(c)
                 except Exception as exc:
                     K.log_err("background build %s: %s" % (c.get("name"), exc))
+            self.wait_follow()
             library.durations().save()
             self.measure_music_videos()
             if self.guide_pending:
@@ -622,7 +691,8 @@ class TVWindow(xbmcgui.WindowXML):
             return
         # Kodi's skin shows its seek bar in the full-screen player for 3 s after a
         # jump (starting partway in, the CoreELEC rewind): wait until it's past
-        if self.cc.nudge_at or xbmc.getCondVisibility("Player.Seeking | Player.HasPerformedSeek(3)"):
+        if self.cc.nudge_at or xbmc.getCondVisibility(
+                "Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric)"):
             return
         if cur != self.win_id or xbmc.getCondVisibility("System.HasModalDialog"):
             return                           # a menu is open: Kodi would refuse (and beep)
@@ -651,6 +721,7 @@ class TVWindow(xbmcgui.WindowXML):
             self.fs_retry_at = time.time() + 60
             return
         self.fs_state = "on"
+        self.focus_digits(ov)
         K.log("Captions mode: video in Kodi's full-screen player, CableBox overlay on top", xbmc.LOGINFO)
         if self.banner_until:
             self.update_progress(time.time())
@@ -791,10 +862,13 @@ class TVWindow(xbmcgui.WindowXML):
             self.tone_tick(now)
         self.caption_tick(now)
         self.rating_tick(now)
+        self.wait_tick(sched, self.cur_entry, now)
         if e["k"] == "guide":
             self.guide_tick(now)
+            self.bg_tick(now)
         elif e["k"] == "weather":
             self.weather.tick(now)
+            self.bg_tick(now)
         if self.banner_until:
             self.update_progress(now)
 
@@ -841,6 +915,8 @@ class TVWindow(xbmcgui.WindowXML):
         self.uncover()
         self.promo_stop()                    # a promo's theme cut with its card, before anything else plays
         self.cc.leave()
+        if e.get("k") not in ("guide", "weather"):
+            self.bg = None                   # the guide's / weather's music is not refilled elsewhere
         if e.get("k") not in VIDEO_KINDS:
             self.fs_leave()                  # guide, weather and cards live in the TV window
         self.save_sub_position()
@@ -853,7 +929,11 @@ class TVWindow(xbmcgui.WindowXML):
             if key == self.failed_key:
                 self.trouble()
                 return
-            if kind == "show" and (library.is_bad(e["p"]) or (self.sub and self.sub["for"] == e["p"])):
+            if kind != "show" and self.av1_skip(e.get("p")):
+                self.fill_rest(e, now)           # a clip: the next commercial instead
+                return
+            if kind == "show" and (library.is_bad(e["p"]) or (self.sub and self.sub["for"] == e["p"])
+                                   or self.av1_skip(e["p"])):
                 # a programme already known not to open: go straight to the stand-in
                 self.failed_key = key
                 self.sub_at = 0
@@ -911,8 +991,8 @@ class TVWindow(xbmcgui.WindowXML):
                     self.signoff(e, now)
                 else:
                     self.card_for(e, now)
-        if kind == "show":
-            self.update_banner()
+        if kind == "show" or e.get("in"):
+            self.update_banner()             # a movie's intro opens the movie's block
         self.prefetch_promo(e)
 
     # ----------------------------------------------------------- TV rating box
@@ -979,6 +1059,95 @@ class TVWindow(xbmcgui.WindowXML):
         want = "1" if on else ""
         if self.getProperty("mvcap") != want:
             self.setProperty("mvcap", want)
+
+    # ----------------------------------------------------------- Wait for me
+    # Shows that wait for the viewer (waiting.py): how long each episode was on screen,
+    # looked at once a second.  More than the chosen share of it and the show's bookmark
+    # moves to it; airings already planned follow.  Any episode is measured, so a show put
+    # on the list halfway through counts what was seen before; only a waiting show's
+    # airing ("w" on its block) moves anything or says anything in the log.
+    wait_next = 0
+
+    def wait_tick(self, sched, e, now):
+        if now < self.wait_next:
+            return
+        self.wait_next = now + 1.0
+        for a in self.wait.ended(now):
+            self.wait_note(a)
+        b = sched.block_at(e["s"] + 0.001) if e and e.get("k") == "show" else None
+        if b is None or not (b.get("w") or e.get("lb")) or self.sub or self.cur_key == self.failed_key \
+                or self.av_started_token != self.play_token or not self.programme_on():
+            self.wait.off()                  # a break, a stand-in, the picture not up yet
+            return
+        try:
+            pos = self.player.getTime()
+        except Exception:
+            self.wait.off()
+            return
+
+        def details():
+            parts = sum(x["e"] - x["s"] for x in sched.data["entries"] if x.get("k") == "show"
+                        and x.get("p") == e["p"] and b["s"] - 0.01 <= x["s"] < b["e"])
+            return {"len": library.durations().get(e["p"], probe_if_missing=False) or parts, "end": b["e"],
+                    "t": b.get("t") or "", "lb": e.get("lb") or "", "c": self.ch.get("name") or ""}
+        a = self.wait.see((self.ch["id"], b["s"], e["p"]), pos, now, details)
+        a["w"] = b.get("w")
+        if a["w"] and not a["done"] and self.wait.watched(a) and waiting.waits(a["w"], self.lineup.cfg):
+            a["done"] = True
+            self.wait_watched(a, sched, b)
+
+    def wait_watched(self, a, sched, b):
+        """Enough of a waiting show's airing seen: the show moves on to the next episode.  Not when
+        its place has been moved since this airing was planned (watched on another channel up to a
+        later episode, Start series over)."""
+        last = bookmarks.get(a["w"])[1]
+        here = set(x.get("p") for x in sched.data["entries"] if x.get("k") == "show"
+                   and b["s"] - 0.01 <= x["s"] < b["e"])
+        if last != b.get("wa") and last not in here:
+            a["r"] = "watched, but the show's place has been moved since: it stays there"
+            return
+        bookmarks.remember(a["p"], a.get("lb"))
+        bookmarks.put(a["w"], a["p"])
+        a["r"] = "watched: the next airing is the next episode"
+        t = threading.Thread(target=self.wait_follow, name="cablebox42-wait")
+        t.start()
+        self.threads.append(t)
+
+    def wait_follow(self):
+        """Airings already planned go on to the right episode (not on the TV's own thread)."""
+        try:
+            bookmarks.flush()
+            again = self.lineup.follow_waiting()
+        except Exception as exc:
+            K.log_err("Wait for me: %s" % exc)
+            return
+        if again:
+            K.log("Wait for me: %d planned airings on their next episode: %s%s" % (len(again), ", ".join(
+                "%s %s %s" % (name, fmt_time(t), title) for name, t, title in again[:6]),
+                "..." if len(again) > 6 else ""), xbmc.LOGINFO)
+            self.guide_next = 0              # the guide, if it's on: the new episode names
+
+    def wait_note(self, a):
+        """One line in the log for an airing of a waiting show that was on screen."""
+        if not a.get("w") or a.get("said") == int(a["secs"]):
+            return
+        a["said"] = int(a["secs"])
+        K.log("Wait for me: '%s' %s on %s: %d%% on screen (%d:%02d of %d:%02d) - %s" % (
+            a.get("t"), a.get("lb"), a.get("c"), 100 * self.wait.part(a), a["secs"] // 60, a["secs"] % 60,
+            a["len"] // 60, a["len"] % 60, a.get("r") or "not watched: the next airing is this episode again"),
+            xbmc.LOGINFO)
+
+    def wait_tv_off(self, now):
+        """The TV goes off: an airing still on is kept (state.json), so back on before it ends
+        carries on counting."""
+        try:
+            for a in self.wait.items.values():
+                self.wait_note(a)
+            keep = [a for a in self.wait.items.values() if a.get("w") and a["end"] > now]
+            if keep or self.wait_kept:
+                K.update_state({"wait_seen": keep or K.DELETE})
+        except Exception as exc:
+            K.log_err("Wait for me: %s" % exc)
 
     # ----------------------------------------------------------- promos
     # "Channel 7 - Seinfeld: The Contest - Up next": a card from the
@@ -1176,10 +1345,14 @@ class TVWindow(xbmcgui.WindowXML):
     DEV_CODE = "000"
     dev_promo_until = 0
 
+    def dev_code_on(self):
+        """0 0 0 is the cheat code: Developer tools on, and no channel 0 in the lineup."""
+        return K.setting_bool("dev_tools", False) and not self.lineup.by_number(0)
+
     def dev_code(self):
-        """The 0 0 0 cheat code.  False when it isn't one (Developer tools off, or
-        the lineup really has a channel 0): then it's ordinary channel entry."""
-        if not K.setting_bool("dev_tools", False) or self.lineup.by_number(0):
+        """The 0 0 0 cheat code.  False when it isn't one (dev_code_on): then it's
+        ordinary channel entry."""
+        if not self.dev_code_on():
             return False
         self.digits = ""
         self.clear_overlays()                # nothing on screen but the promo
@@ -1283,8 +1456,8 @@ class TVWindow(xbmcgui.WindowXML):
         if now - self.pt_read_at > 60:
             self.pt_read_at = now
             try:
-                on = K.rpc("Settings.GetSettingValue", {"setting": "audiooutput.passthrough"}).get("value")
-                dts = K.rpc("Settings.GetSettingValue", {"setting": "audiooutput.dtspassthrough"}).get("value")
+                on = K.kodi_setting("audiooutput.passthrough", False)       # not on this box: no passthrough
+                dts = K.kodi_setting("audiooutput.dtspassthrough", False)
                 type(self).pt_dts = bool(on) and bool(dts)
             except Exception:
                 type(self).pt_dts = True     # unknown: the safe way costs only a seek
@@ -1320,6 +1493,21 @@ class TVWindow(xbmcgui.WindowXML):
             K.log_err("DTS start: seek failed: %s" % exc)
 
     def play(self, e, now):
+        if self.av1_skip(e.get("p")):
+            # every way into Kodi's player comes through here (the watchdog's retry of the
+            # planned entry too): an AV1 file on a box that can't decode it never opens
+            if not getattr(self, "av1_busy", False):
+                self.av1_busy = True
+                try:
+                    if e.get("k") == "show":
+                        self.failed_key = self.cur_key
+                        self.sub_at = 0
+                        self.play_substitute(e, now)     # the stand-in, as for a file Kodi can't open
+                    elif e.get("k"):
+                        self.fill_rest(e, now)           # a clip: the next commercial instead
+                finally:
+                    self.av1_busy = False
+            return
         self.clear_music()
         self.uncover()
         o, late = float(e.get("o", 0)), now - e["s"]
@@ -1507,7 +1695,7 @@ class TVWindow(xbmcgui.WindowXML):
         if nxt is None or abs(nxt["s"] - e["e"]) > 0.05 or not self.queueable(nxt):
             return
         p = nxt["p"]
-        if (nxt["k"] == "show" and library.is_bad(p)) or self.file_missing(p):
+        if (nxt["k"] == "show" and library.is_bad(p)) or self.file_missing(p) or self.av1_skip(p):
             return
         offset = float(nxt.get("o", 0))
         if offset > 1.0 and self.fs_state != "off":
@@ -1555,7 +1743,7 @@ class TVWindow(xbmcgui.WindowXML):
         except Exception as exc:
             K.log("unqueue: %s" % exc)
         if why:
-            K.log("Queued %s dropped: %s" % (q["e"].get("p"), why), xbmc.LOGINFO)
+            K.log("Queued %s dropped: %s" % (K.no_login(q["e"].get("p")), why), xbmc.LOGINFO)
 
     def take_queued(self, e, key, now):
         """The slot of e has started.  If e is the queued item, Kodi is on it
@@ -1622,6 +1810,12 @@ class TVWindow(xbmcgui.WindowXML):
         """Detect files that never started or ended early."""
         if self.closing:
             return
+        if self.awaiting and self.awaiting[0] == key:
+            # Kodi is about to move on to the queued item by itself: the item before ran
+            # into this slot (it started late).  Not playing for a moment is that move, not
+            # an early stop: reopening here cut across it (1.5 s of black before a movie
+            # after its intro, rig).  check_awaiting plays it if Kodi doesn't move on.
+            return
         since = time.time() - self.play_started_at
         playing = self.player.isPlaying()
         if playing:
@@ -1631,7 +1825,7 @@ class TVWindow(xbmcgui.WindowXML):
             self.retries += 1
             if self.retries <= 1 and not self.file_missing(e.get("p")):
                 K.log("%s stopped %.1f s after it was opened - opening it again" % (
-                    e.get("p"), self.stopped_at - self.play_started_at if self.stopped_at else since), xbmc.LOGINFO)
+                    K.no_login(e.get("p")), self.stopped_at - self.play_started_at if self.stopped_at else since), xbmc.LOGINFO)
                 self.play(e, now)
                 return
             if e.get("k") == "show":
@@ -1805,21 +1999,22 @@ class TVWindow(xbmcgui.WindowXML):
         if t < nxt["s"]:
             self.early_to = (self.ch["id"], nxt)
         K.log("Part of %s ended at its mark (%.2f s) by the picture, %+.2f s from its slot end" % (
-            os.path.basename(e["p"]), mark, t - e["e"]), xbmc.LOGINFO)
+            K.shown_name(e["p"]), mark, t - e["e"]), xbmc.LOGINFO)
         self.start_entry(nxt, (self.ch["id"], nxt["s"]), min(t, nxt["s"]))    # the break's first item from its start
         return True
 
     def fill_rest(self, e, now):
         """The rest of a spot's time: another commercial, or the station ID card."""
         last = self.fill_last if self.fill_last and self.fill_last[0] == e["s"] else (e["s"], e.get("p"))
-        spots = [a for a in self.channel_ads() if not self.file_missing(a["path"])]
+        # (never a commercial in place of a movie's intro: the ID card until the movie)
+        spots = [] if e.get("in") else [a for a in self.channel_ads() if not self.file_missing(a["path"])]
         spots = [a for a in spots if a["path"] != last[1]] or spots     # never the same spot twice in a row
         if spots:
             fit = [a for a in spots if a["dur"] <= e["e"] - now] or spots
             a = random.choice(fit)
             self.fill_last = (e["s"], a["path"])
             K.log("%s ended %.1f s before its slot: filling with %s" % (
-                os.path.basename(e.get("p") or ""), e["e"] - now, a["path"]), xbmc.LOGINFO)
+                K.shown_name(e.get("p")), e["e"] - now, a["path"]), xbmc.LOGINFO)
             self.play({"p": a["path"], "o": 0, "s": now, "t": a.get("title")}, now)
             self.set_mode("video")
         elif self.prop_mode not in ("card", "station", "upnext"):
@@ -1830,6 +2025,25 @@ class TVWindow(xbmcgui.WindowXML):
     fill_last = None             # (slot start, path) of the watchdog's last filler spot
     av_started_q = None
     awaiting = None              # (key, queued, deadline): Kodi is about to move on to the queued item
+
+    @staticmethod
+    def av1_skip(path):
+        """An AV1 file on a box that can't decode AV1 in hardware (library.av1_blocked):
+        never handed to Kodi, whose software decoding froze and crashed the N2.  The
+        planner leaves them out; this catches what was planned before (an older build,
+        the programme on air when the update came)."""
+        if not path or not library.av1_blocked(cached=True):
+            return False
+        try:
+            library.durations().check(path, every=60)      # replaced under the same name?
+            if library.durations().codec(path) != "av1":
+                return False
+        except Exception:
+            return False
+        if path not in _AV1_SKIPPED:
+            _AV1_SKIPPED.add(path)
+            K.log("AV1 file not played (this box can't decode AV1 in hardware): %s" % path, xbmc.LOGINFO)
+        return True
 
     @staticmethod
     def file_missing(path):
@@ -1904,7 +2118,7 @@ class TVWindow(xbmcgui.WindowXML):
                     x["p"] = real["path"]
                     x.pop("cr", None)        # credits were found in the other file
                 K.log("Missing file %s: the library's other file for %s %s airs instead: %s"
-                      % (path, e.get("t", ""), e.get("lb", ""), real["path"]), xbmc.LOGINFO)
+                      % (K.no_login(path), e.get("t", ""), e.get("lb", ""), real["path"]), xbmc.LOGINFO)
             else:
                 need = sum(x["e"] - x["s"] for x in parts)
                 it = self._substitute_pick({path}, need, e)
@@ -1924,12 +2138,14 @@ class TVWindow(xbmcgui.WindowXML):
                         x.pop(k, None)
                     pos += x["e"] - x["s"]
                 b["t"] = it.get("title") or b.get("t", "")
+                b.pop("w", None)             # Wait for me: the stand-in isn't the episode it waits with
+                b.pop("wa", None)
                 for k, v in (("sub", it.get("sub")), ("lb", it.get("label"))):
                     if v:
                         b[k] = v
                     else:
                         b.pop(k, None)
-                K.log("Missing file %s: stand-in for the rest of the slot: %s" % (path, it["path"]),
+                K.log("Missing file %s: stand-in for the rest of the slot: %s" % (K.no_login(path), it["path"]),
                       xbmc.LOGINFO)
             s.save()
             here = s.entry_at(e["s"] + 0.001)
@@ -2028,7 +2244,7 @@ class TVWindow(xbmcgui.WindowXML):
             films = library.extras_programme(K.setting_bool("extras_unrecognised", False))
             return [{"series": [], "singles": [dict(s, title=ch["name"], sub=s["title"])
                                                for f in films for s in f["segs"]]}]
-        full = library.without(library.resolve(ch.get("sources") or []), ch.get("exclude"))
+        full = library.without(library.resolve(ch.get("sources") or []), library.hidden_titles(ch))
         try:
             mine = library.keep_titles(full, scheduler.assign.allowed_fn(self.lineup.assignment, ch["id"]))
         except Exception:
@@ -2049,7 +2265,7 @@ class TVWindow(xbmcgui.WindowXML):
                 genres = []
         if genres:
             pools.append(library.without(library.resolve([{"type": "tvgenre", "value": g} for g in genres]),
-                                         ch.get("exclude")))
+                                         library.hidden_titles(ch)))
         return pools
 
     def _substitute_pick(self, avoid, room, e=None):
@@ -2161,8 +2377,9 @@ class TVWindow(xbmcgui.WindowXML):
         if self.ch:
             self.show_digits(str(self.ch["number"]))
             self.update_banner()
-            self.banner_until = time.time() + self.banner_secs
-            self.setProperty("banner", "1")
+            if not self.banner_off:
+                self.banner_until = time.time() + self.banner_secs
+                self.setProperty("banner", "1")
         self.first_tip()
 
     def first_tip(self):
@@ -2285,6 +2502,7 @@ class TVWindow(xbmcgui.WindowXML):
             pass
 
     def stop_player(self):
+        self.bg = None                         # the guide's / weather's music: no refill after this
         self.tone_off()
         self.unqueue()
         self.cc.leave()
@@ -2317,7 +2535,7 @@ class TVWindow(xbmcgui.WindowXML):
             return
         self.our_files.add(actual)
         self.aliases[actual] = pp[0]
-        K.log("Kodi plays %s as %s" % (pp[0], actual), xbmc.LOGINFO)
+        K.log("Kodi plays %s as %s" % (K.no_login(pp[0]), actual), xbmc.LOGINFO)
 
     # player callbacks (other thread)
     def on_av_started(self):
@@ -2368,7 +2586,7 @@ class TVWindow(xbmcgui.WindowXML):
             self.cc.started(actual)      # captions as the viewer left them, on the next tick
         elif path and self.cur_entry and self.cur_entry.get("k") == "show":
             K.log("Captions: playing %s but the programme on now is %s - not treated as the programme"
-                  % (actual, self.programme_path()), xbmc.LOGINFO)
+                  % (K.no_login(actual), K.no_login(self.programme_path())), xbmc.LOGINFO)
 
     def start_measured(self, path):
         """At AV start of a tune-in partway in: how far behind the real clock the
@@ -2486,7 +2704,7 @@ class TVWindow(xbmcgui.WindowXML):
         channel and a live countdown (upnext_tick).  False if it couldn't be made."""
         try:
             sched = self.lineup.schedule(self.ch, ensure=False)
-            first = sched.entry_at(nb["s"] + 0.5) or {}
+            first = sched.first_entry(nb) or {}
             br = stations.brand(self.ch, nb["s"])
             chlogo = br["logo"]
             if not ads.logo_usable(chlogo):
@@ -2550,7 +2768,7 @@ class TVWindow(xbmcgui.WindowXML):
             if not nb or nb.get("k") == "offair":
                 self.squeeze_checked = now + 60     # nothing to announce: the station signs off
                 return
-            first = sched.entry_at(nb["s"] + 0.5) or {}
+            first = sched.first_entry(nb) or {}
             br = stations.brand(self.ch, nb["s"])
             c = ads.squeeze_card(self.ch, self.ch["number"], br["name"], nb, nb["s"], fmt_time(nb["s"]),
                                  first.get("p") if first.get("k") == "show" else "")
@@ -2861,8 +3079,6 @@ class TVWindow(xbmcgui.WindowXML):
             nfit, name2 = guide.call_fit(call)
             props = {"rt": "ch", "nfit": nfit, "name2": name2,
                      "rowbg": "guide_row_a.png" if len(rows) % 2 == 0 else "guide_row_b.png"}
-            for i, c in enumerate(str(ch["number"])[-3:].rjust(3)):      # the number style's digits
-                props["n%d" % (i + 1)] = "" if c == " " else "%s%s.png" % (number_folder(), c)
             if sched.block_at(now) is None:
                 self.guide_pending = True
                 props["c1"] = _("Updating listings...")
@@ -2931,7 +3147,47 @@ class TVWindow(xbmcgui.WindowXML):
             guide_promos = [_("Thanks for watching CableBox 42"), _("Press OK to pick a channel")]
         self.promos = guide_promos
 
+    # The guide's and the weather channel's music: a shuffled round of at most BG_ROUND files
+    # from the folder, then a fresh round for as long as the viewer stays on the channel.  The
+    # folder is listed once per visit (a network share is slow on a Pi); the next round is added
+    # to the end of the running playlist while the last tracks of this one play, so Kodi moves on
+    # as it does between any two songs.  No repeat mode: that is player state the viewer's own
+    # music playback would inherit.
+    BG_ROUND = 50
+    BG_TOP_UP = 1                # add a round when this many tracks or fewer are left
+    bg = None                    # {"ch", "kind", "folder", "files", "deck", "playing", "at", "fails"}
+
+    def bg_next_round(self):
+        """The next BG_ROUND files: each file once before any comes round again, and a new
+        shuffle of the whole folder once all have been taken (a folder of more than 50 files
+        gets heard in full)."""
+        bg = self.bg
+        want = min(self.BG_ROUND, len(bg["files"]))
+        take = bg["deck"][:want]
+        bg["deck"] = bg["deck"][want:]
+        if len(take) < want:
+            fresh = [f for f in bg["files"] if f not in take]
+            random.shuffle(fresh)
+            need = want - len(take)
+            take += fresh[:need]
+            bg["deck"] = fresh[need:]
+        if len(take) > 1 and take[0] == bg.get("last") and bg["files"]:
+            take.append(take.pop(0))         # not the song that just played, again
+        bg["last"] = take[-1]
+        return take
+
+    def bg_new_deck(self):
+        deck = list(self.bg["files"])
+        random.shuffle(deck)
+        self.bg["deck"] = deck
+
     def background_audio(self, folder):
+        ch = self.ch["id"] if self.ch else ""
+        kind = (self.cur_entry or {}).get("k", "")
+        bg = self.bg
+        if bg and bg["ch"] == ch and bg["kind"] == kind and bg["folder"] == folder and self.playing_ours():
+            return                           # the same visit (the next half hour): the music goes on
+        self.bg = None
         self.tone_off()
         if not folder:
             self.stop_player()
@@ -2940,15 +3196,82 @@ class TVWindow(xbmcgui.WindowXML):
         if not files:
             self.stop_player()
             return
+        self.bg = {"ch": ch, "kind": kind, "folder": folder, "files": files, "deck": [], "last": "",
+                   "playing": False, "at": 0, "fails": 0, "stopped": 0}
+        self.bg_new_deck()
         pl = xbmc.PlayList(getattr(xbmc, "PLAYLIST_MUSIC", 0))
         pl.clear()
-        random.shuffle(files)
-        for f in files[:50]:
+        round1 = self.bg_next_round()
+        for f in round1:
             pl.add(f)
             self.our_files.add(f)
+        self.bg["len"] = len(round1)
         self.play_token += 1
         self.play_started_at = time.time()
+        self.bg["at"] = self.play_started_at
         self.player.play(pl, windowed=True)
+
+    def bg_tick(self, now):
+        """On the guide or weather channel: keep the music going (called every tick there)."""
+        bg = self.bg
+        if not bg:
+            return
+        e = self.cur_entry or {}
+        if self.closing or not self.ch or bg["ch"] != self.ch["id"] or e.get("k") != bg["kind"]:
+            self.bg = None
+            return
+        try:
+            audio = self.player.isPlayingAudio() and not self.player.isPlayingVideo()
+        except Exception:
+            audio = False
+        pl = xbmc.PlayList(getattr(xbmc, "PLAYLIST_MUSIC", 0))
+        if audio and self.playing_ours():
+            bg["playing"] = True
+            bg["stopped"] = 0
+            try:
+                left = pl.size() - pl.getposition() - 1
+            except Exception:
+                return
+            if left <= self.BG_TOP_UP:
+                self.bg_add_round(pl, "added to the running list")
+            return
+        if now - bg["at"] < 8:
+            return                           # still opening (the clip before it may still be playing)
+        if self.player.isPlaying():
+            self.bg = None                   # something else is playing (not ours): leave it alone
+            return
+        if not bg["stopped"]:
+            bg["stopped"] = now
+            return
+        if now - bg["stopped"] < 1.0:
+            return
+        # the list ran out (or Kodi dropped it): a fresh round, played from the top
+        if not bg["playing"]:
+            bg["fails"] += 1
+            if bg["fails"] >= 3:
+                K.log("Guide/weather music: nothing from %s would play - giving up for this visit"
+                      % K.no_login(bg["folder"]), xbmc.LOGINFO)
+                self.bg = None
+                return
+        bg["playing"] = False
+        bg["stopped"] = 0
+        pl.clear()
+        bg["len"] = 0
+        self.bg_add_round(pl, "list had stopped")
+        self.play_token += 1
+        self.play_started_at = now
+        bg["at"] = now
+        self.player.play(pl, windowed=True)
+
+    def bg_add_round(self, pl, why):
+        bg = self.bg
+        more = self.bg_next_round()
+        for f in more:
+            pl.add(f)
+            self.our_files.add(f)
+        bg["len"] = pl.size()
+        K.log("Guide/weather music: another round of %d from %s (%s)" % (len(more), K.no_login(bg["folder"]), why),
+              xbmc.LOGINFO)
 
     # ----------------------------------------------------------- dialogs
     def channel_list(self):
@@ -2992,7 +3315,8 @@ class TVWindow(xbmcgui.WindowXML):
             playing = ""
         e = self.cur_entry or {}
         K.log("Captions: no menu entry - on now: %s %s | playing: %s (as %s) | ours: %s" % (
-            e.get("k"), self.programme_path(), playing, self.requested(playing), self.playing_ours()),
+            e.get("k"), *[K.no_login(p) for p in (self.programme_path(), playing, self.requested(playing))],
+            self.playing_ours()),
             xbmc.LOGINFO)
 
     def cc_menu(self):
@@ -3020,11 +3344,21 @@ class TVWindow(xbmcgui.WindowXML):
             self.log_no_cc()
         if self.extras_waiting():
             opts.append(("measure", _("Look for movie extras")))
-        opts += [("sleep", _("Sleep timer")), ("cablebox", _("CableBox menu")), ("off", _("Turn off TV"))]
+        opts += [("sleep", _("Sleep timer")), ("cablebox", _("CableBox menu")),
+              ("manager", _("Channel manager")), ("off", _("Turn off TV"))]
         b = self.lineup.schedule(self.ch, ensure=False).block_at(time.time()) if self.ch else None
         hide = b["t"] if b and b.get("k") == "show" and self.ch.get("type") not in ("extras", "musicvideos", "music")             else None
         if hide:
             opts.append(("hide", _("Don't air '%s' on %s") % (hide, self.ch["name"])))
+            opts.append(("never", _("Never air '%s' anywhere") % hide))
+        wait = self.wait_title(b) if hide else None
+        if wait:
+            if waiting.mode(self.lineup.cfg) == waiting.ALL:
+                opts.append(("waitall", _("Wait for me: all shows wait")))
+            elif waiting.waits("tv:%s" % wait, self.lineup.cfg):
+                opts.append(("waitstop", _("Stop waiting for '%s'") % wait))
+            else:
+                opts.append(("wait", _("Wait for me on '%s'") % wait))
         i = xbmcgui.Dialog().contextmenu([o[1] for o in opts])
         if i < 0:
             return
@@ -3033,6 +3367,12 @@ class TVWindow(xbmcgui.WindowXML):
             self.look_for_extras()          # chosen from the menu: an explicit choice, no second question
         elif key == "hide":
             self.hide_show(hide)
+        elif key == "never":
+            self.never_show(hide)
+        elif key in ("wait", "waitstop"):
+            self.wait_show(wait, key == "wait")
+        elif key == "waitall":
+            self.toast(_("Wait for me is set to All shows, so your list isn't used"), 5)
         elif key == "now":
             self.channel_list()
         elif key == "last" and self.prev_ch:
@@ -3050,8 +3390,76 @@ class TVWindow(xbmcgui.WindowXML):
                 self.toast(_("Sleep: %s") % labels[j], 3)
         elif key == "cablebox":
             self.shutdown(power_off=True, how="menu")   # a full turn-off; the menu never opens over the TV
+        elif key == "manager":
+            self.shutdown(power_off=True, how="manager")    # TV off first, then the Channel manager opens
         elif key == "off":
             self.shutdown(power_off=True)
+
+    def never_show(self, title):
+        """Keep a show off every channel's automatic programming, right from the couch.  Pinned slots
+        and marathons you set still air it; the one line says so."""
+        if not xbmcgui.Dialog().yesno(K.ADDON_NAME, _("Never air '%s' on any channel?[CR][CR]"
+                                                      "Pinned slots and marathons you set still air it.") % title,
+                                      nolabel=_("Cancel"), yeslabel=_("Never air it")):
+            return
+        library.save_never(library.never_titles() + [title])
+        self.lineup.reload_channels()
+        threading.Thread(target=self.lineup.refresh_assignment, name="cablebox42-assign").start()
+        ch = self.lineup.by_number(self.ch["number"])
+        self.toast(_("'%s' will not air again (Channel manager > Shows that never air)") % title, 4)
+        self.tune(ch)
+
+    def wait_title(self, b):
+        """The library's TV show on air in block b, for the menu's Wait for me entry (None: a movie,
+        a short, a special's marathon...)."""
+        if b.get("w"):
+            return b["w"].split(":", 1)[-1]
+        key = "tv:%s" % b["t"]
+        data = self.lineup.schedule(self.ch, ensure=False).data
+        if not any(e.get("k") == "show" and e.get("lb") and e.get("t") == b["t"] for e in data["entries"]
+                   if b["s"] - 0.01 <= e["s"] < b["e"]):
+            return None
+        own = data["state"]["last"]
+        known = bookmarks.get(key)[0] or any(waiting.series(k) == key for k in own)
+        return b["t"] if known else None
+
+    def wait_show(self, title, on):
+        """Menu > Wait for me on '<show>' / Stop waiting for '<show>': the list, from the couch.  What's
+        on air stays, and what has been seen of it counts; the plans change in the background."""
+        others = [t for t in waiting.titles() if t.lower() != title.lower()]
+        off = waiting.mode(self.lineup.cfg) == waiting.NONE
+        if on and off and others:
+            ask = _("Wait for me is off, with %d other shows on your list. Turn it on for all of them?") % len(others)
+            if not xbmcgui.Dialog().yesno(K.ADDON_NAME, ask, nolabel=_("Cancel"), yeslabel=_("Turn it on")):
+                return
+        ch = self.ch
+
+        def work():
+            try:
+                with self.lineup.lock:
+                    if on and off:
+                        K.set_setting("wait_mode", waiting.LISTED)
+                        self.lineup.cfg["wait"] = waiting.LISTED
+                    waiting.save(others + ([title] if on else []))
+                    now = time.time()
+                    self.lineup.cut_changed(now)         # every plan from the end of what's on air
+                    s = self.lineup.schedule(ch, ensure=False)
+                    if on and s.wait_from_here(now):     # the run being watched is the show's place
+                        s.save()
+                    self.lineup.schedule(ch)
+                for c in list(self.lineup.channels):
+                    if self.closing:
+                        return
+                    self.lineup.schedule(c)
+                self.wait_follow()
+                self.guide_next = 0
+            except Exception as exc:
+                K.log_err("Wait for me: %s" % exc)
+        t = threading.Thread(target=work, name="cablebox42-wait")
+        t.start()
+        self.threads.append(t)
+        self.toast((_("'%s' waits for you: it moves on once you've watched an episode") if on else
+                    _("'%s' no longer waits for you")) % title, 4)
 
     def hide_show(self, title):
         """Remove a show from this channel right from the couch."""
@@ -3077,8 +3485,7 @@ STATIC_AUTO, STATIC_QUICK, STATIC_CLIP = 0, 1, 2
 def refresh_rate_switching():
     """Kodi's 'Adjust display refresh rate' (0 off, 1 on start/stop, 2 always)."""
     try:
-        return int(K.rpc("Settings.GetSettingValue", {"setting": "videoplayer.adjustrefreshrate"})
-                   .get("value") or 0) != 0
+        return int(K.kodi_setting("videoplayer.adjustrefreshrate", 0) or 0) != 0
     except Exception:
         return False
 
@@ -3124,7 +3531,7 @@ class GuiSounds(object):
         if not self.read:
             self.read = True
             try:
-                v = K.rpc("Settings.GetSettingValue", {"setting": self.SETTING}).get("value")
+                v = K.kodi_setting(self.SETTING)
                 self.mode = None if v is None else int(v)
             except Exception:
                 self.mode = None
@@ -3181,7 +3588,8 @@ last_exit = None     # how the last TV session ended (see run())
 def run(channel=None):
     """Turn the TV on until the viewer turns it off.  Returns how it ended:
     "back" (Back / Stop / Turn off TV: return to where it was started from),
-    "menu" (Menu > CableBox menu: open the main menu), "sleep" (the sleep
+    "menu" (Menu > CableBox menu: open the main menu), "manager" (Menu > Channel manager),
+    "sleep" (the sleep
     timer) or "away" (the viewer left the window, or Kodi is closing)."""
     global last_exit
     K.ensure_dirs()

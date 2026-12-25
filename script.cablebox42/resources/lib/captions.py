@@ -28,7 +28,6 @@ The only Kodi setting ever changed is 'Pause when searching for subtitles',
 switched off just while the online search is open (live TV doesn't pause) and
 put back straight after - or at the next start if Kodi closed in between.
 """
-import os
 import time
 
 import xbmc
@@ -133,10 +132,7 @@ def _lang_name(code):
 
 # ------------------------------------------------------------------ Kodi settings (read only)
 def _get_setting(sid):
-    try:
-        return K.rpc("Settings.GetSettingValue", {"setting": sid}).get("value")
-    except Exception:
-        return None
+    return K.kodi_setting(sid)
 
 
 class Captions(object):
@@ -292,7 +288,7 @@ class Captions(object):
         tracks, index, enabled = self.tracks()
         return ("%s | Kodi lists %d subtitle track(s) %s, CableBox sees %d %s | current=%s showing=%s | "
                 "CC choice=%s lang=%s | did: %s" % (
-                    path, len(names), _ascii(names), len(tracks), _ascii([t["label"] for t in tracks]),
+                    K.no_login(path), len(names), _ascii(names), len(tracks), _ascii([t["label"] for t in tracks]),
                     index, enabled, self.on, self.lang or "-", result or "nothing (never touched)"))
 
     def _snap(self):
@@ -739,7 +735,7 @@ class Captions(object):
             start = src[:cut + 1] if cut > 0 else ""                # the programme's own folder
             sub = xbmcgui.Dialog().browse(1, _("Subtitle file"), "files", SUB_FILES, False, False, start)
             if sub and sub != start and self.load_file(video_path, sub):
-                return _("Captions: %s") % os.path.basename(sub)
+                return _("Captions: %s") % K.shown_name(sub)
             return ""
         if what == "search":
             return self.search(video_path)

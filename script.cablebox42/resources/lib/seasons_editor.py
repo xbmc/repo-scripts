@@ -195,8 +195,8 @@ def season_page(sid):
                 ("words", _("Extra title words: %s") % list_text(", ".join(extra)),
                  _("Episode and movie titles with these words count too")),
                 ("match", _("Show what matches"), _("How many episodes and films each channel has for it")),
-                ("ads", _("Commercials folder: %s") % (d.get("ads") or _("none")), _("Optional: plays in its breaks")),
-                ("bumps", _("Bumps folder: %s") % (d.get("bumps") or _("none")), _("Optional: plays in its breaks")),
+                ("ads", _("Commercials folder: %s") % (K.no_login(d.get("ads")) or _("none")), _("Optional: plays in its breaks")),
+                ("bumps", _("Bumps folder: %s") % (K.no_login(d.get("bumps")) or _("none")), _("Optional: plays in its breaks")),
                 ("hold", _("Save its shows for its season: %s") % on_text(hold),
                  _("Keeps its episodes and films off the air the rest of the year"))]
         if sid in S.NAMES:

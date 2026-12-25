@@ -29,10 +29,15 @@ _BRACKETS = re.compile(r"\[[^\]]*\]|\{[^}]*\}")
 _EPISODE = re.compile(r"\b[Ss](\d{1,2}) ?[Ee](\d{1,3})\b")
 _YEAR_END = re.compile(r"^(.*?)\s*\(((?:19|20)\d\d)\)\s*$")
 _BARE_YEAR_END = re.compile(r"^(.*?)\s+((?:19|20)\d\d)$")
+_QUERY = re.compile(r"((?:https?|davs?|plugin)://(?:[^/]*@)?[^?|]*)[?|]", re.I)
 
 
 def basename(path):
-    """The last part of a path, whichever slashes it uses."""
+    """The last part of a path, whichever slashes it uses.  A web address's query and
+    headers (an API key) are no part of the name."""
+    web = _QUERY.match(path or "")
+    if web:
+        path = web.group(1)
     return re.split(r"[\\/]", (path or "").rstrip("/\\"))[-1]
 
 
@@ -201,11 +206,11 @@ def file_title(path, log=None):
     return nfo_title(stem + ".nfo", log) or clean(basename(path))
 
 
-def folder_title(folder, log=None):
-    """A show folder's tvshow.nfo <title>, else its cleaned folder name."""
+def folder_title(folder, log=None, name=""):
+    """A show folder's tvshow.nfo <title>, else its cleaned folder name (or name)."""
     sep = "\\" if "\\" in folder and "/" not in folder else "/"
     nfo = folder.rstrip("/\\") + sep + "tvshow.nfo"
-    return nfo_title(nfo, log) or clean(basename(folder))
+    return nfo_title(nfo, log) or clean(name or basename(folder))
 
 
 def episode_title(path, show, log=None):

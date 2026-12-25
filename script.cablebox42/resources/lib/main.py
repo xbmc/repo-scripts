@@ -18,6 +18,10 @@ def run(args):
         # a button on the Settings > Tools page
         from . import manager
         manager.run_tool(args[1] if len(args) > 1 else "")
+    elif args and args[0] == "menu":
+        # RunScript(script.cablebox42,menu): the main menu, also with Go straight to TV on
+        from . import manager
+        manager.main_menu()
     elif args and args[0] == "preview_promo":
         # Settings > Breaks > Preview a promo, or RunScript(script.cablebox42,preview_promo,<tvshowid>)
         # (",settings": started from Settings, which it opens again when the promo is over)
@@ -33,7 +37,7 @@ def run(args):
         # Menu > CableBox menu opens the main menu
         nums = [a for a in args if a.isdigit()]
         from . import tv
-        if tv.run(int(nums[0]) if nums else None) == "menu":
+        if tv.run(int(nums[0]) if nums else None) in ("menu", "manager"):
             from . import manager
             manager.main_menu()
     elif "wizard" in args:
@@ -44,7 +48,7 @@ def run(args):
             manager.main_menu()
     elif K.setting_bool("skip_menu", False) and os.path.exists(K.CHANNELS_FILE):
         from . import tv
-        if tv.run() == "menu":
+        if tv.run() in ("menu", "manager"):
             from . import manager
             manager.main_menu()
     else:

@@ -43,12 +43,14 @@ hardware video decoding works exactly as it does for the rest of your library.
 
 | | |
 |---|---|
-| ![Changing channel](resources/screenshots/screenshot-01.jpg) | ![Weekly planner](resources/screenshots/screenshot-02.jpg) |
-| *Changing channel: static, "CH 05" and the channel banner* | *The weekly planner: pin shows to fixed times* |
-| ![Off the air](resources/screenshots/screenshot-03.jpg) | ![Weather channel](resources/screenshots/screenshot-04.jpg) |
-| *Off the air: the stand-by test card* | *The weather channel with the Full CRT effect* |
+| ![Changing channel](resources/screenshots/screenshot-01.jpg) | ![The guide channel](resources/screenshots/screenshot-02.jpg) |
+| *Changing channel: static, the Phosphor green number and the channel banner* | *The Guide channel: what's on now and next, crawling by* |
+| ![Weather channel](resources/screenshots/screenshot-03.jpg) | ![Weekly planner](resources/screenshots/screenshot-04.jpg) |
+| *The weather channel: the regional map* | *The weekly planner: pin shows to fixed times* |
+| ![A movie channel's intro](resources/screenshots/screenshot-05.jpg) | ![Off the air](resources/screenshots/screenshot-06.jpg) |
+| *An intro before a movie: the banner already shows the movie* | *Off the air: the stand-by test card* |
 
-*The screenshots are put together from CableBox 42's own screen artwork and layouts.*
+*Screenshots of CableBox 42 1.2.3 in Kodi 21 at 1080p. The shows and movies in them are made up.*
 
 ---
 
@@ -111,6 +113,8 @@ hardware video decoding works exactly as it does for the rest of your library.
 - **The look of a CRT.** Static and a static sound between channels, a steady
   pixel-style "CH 03" channel number (six looks to choose from), and an optional CRT effect: scanlines,
   curved-glass corners, a phosphor mask and a rolling hum bar.
+- **Wait for me.** Put a serial on a list and it moves on to its next episode
+  only after you've watched the one that aired. Off by default.
 - **Fine-tuning.** Move any show between channels, hide shows from a channel,
   and renumber channels with swap or slide.
 - **Searchable pickers** for libraries with thousands of tags, studios or titles.
@@ -195,11 +199,11 @@ without a good channel** and **Move shows between channels**) and the
 | Remote button | What it does |
 |---|---|
 | **CH+ / CH−**, **Up / Down**, **Page Up / Down** | Change channel, with a burst of static |
-| **Number keys** | Go straight to a channel. "CH 1_" shows while you type |
+| **Number keys** | Go straight to a channel. "CH 1_" shows while you type; it tunes as soon as no longer number could be one of your channels |
 | **Left** | Last channel (jump back and forth) |
 | **Right** | "What's on now": every channel and its current show |
 | **OK / Info** | Show or hide the channel banner (now, next, progress) |
-| **Menu / Context** | **Closed captions** and caption options, what's on now, last channel, **sleep timer**, *Don't air this show here*, **CableBox menu** (channels and settings), turn off |
+| **Menu / Context** | **Closed captions** and caption options, what's on now, last channel, **sleep timer**, *Don't air this show here*, *Wait for me on this show*, **CableBox menu** (channels and settings), **Channel manager** (the TV turns off first), turn off |
 | **Subtitle / CC button** | Captions on or off (once *Settings → On screen → Remote CC button* is set up) |
 | **Back / Stop** | Turn off the TV and go back to where you started it: the CableBox menu if you chose *Watch TV* there, otherwise Kodi |
 | **Volume / Mute** | Work as normal |
@@ -256,11 +260,14 @@ What airs when:
 
 - **Programs start on a clock.** The default is :00 and :30, which you can
   change per channel to the hour, every 15 minutes, or no clock (back to back).
+  With no clock you can still have a station ID or a short break
+  [between shows](#between-shows).
 - **The leftover time becomes breaks.** A 22-minute sitcom in a 30-minute slot
   gets about 8 minutes of commercial breaks, spread through the show and at the
   end. Each break ends with a bump, and the last one ends with a station ID if
   the channel has them.
-- **Series play in order.** Each show continues with its next episode.
+- **Series play in order.** Each show continues with its next episode, whether
+  you saw the last one or not, unless it [waits for you](#wait-for-me).
 - **Lineup style:**
   - *Same show same time every day*: weekdays get the same lineup each day, and
     each weekend day has its own.
@@ -288,6 +295,12 @@ sound and other device settings don't touch the schedules. While it works, a box
 in the middle of the screen says *Updating your channels* and what it's doing;
 the menu comes back when it's done. If nothing moves for a minute, *Cancel* gives
 the screen back and a small bar in the corner shows the update until it ends.
+While Kodi is scanning its library, the update waits for the scan to finish
+first (the box says *Waiting for Kodi's library scan to finish...*): both read
+the same drive, and on small boxes with a USB drive the two together could jam
+it. The TV goes on with the schedules it has meanwhile. After Kodi starts,
+CableBox's own update also waits for Kodi's start-up scan (*Update library on
+startup*).
 
 **Your library too:** about 30 seconds after Kodi finishes scanning or cleaning
 the video library, new episodes, movies and shows (on channels whose sources
@@ -343,9 +356,64 @@ on the same episode twice.
 | **Everything on one channel each** | Movies too |
 | **Allow repeats on any channel** | The old behaviour; still never at the same time |
 
+### Wait for me
+
+Live TV doesn't wait: a series moves on to its next episode whether you were
+there or not. That suits sitcoms; a serial loses its thread. A show that
+**waits for you** keeps its slots in the schedule, but every airing shows the
+episode after the last one you **watched on CableBox**. Miss it and the next
+airing shows it again, however many airings go by.
+
+*Settings → Channels → Wait for me*:
+
+| Option | Behaviour |
+|---|---|
+| **None** (default) | Every show moves on as it airs |
+| **Shows on my list** | The shows on your list wait, every other show moves on as it airs |
+| **All shows** | Every TV show waits; the list isn't used |
+
+**Your list:** *Channel manager → Shows that wait for me* (also *Settings →
+Channels*): tick the shows; *Select all* and *Clear all* are at the top (after a
+search they act on the shows it found). Or while a show is on, *Menu → Wait for
+me on '…'* and later *Stop waiting for '…'*. If the setting is None, the TV menu
+turns it on for your list. The list is kept while the setting is None or All
+shows, and an update keeps it.
+
+**How much counts as watched:** *Half* (more than half of the programme, the
+default) or *Most* (more than about 90%). CableBox counts the time the programme was on your screen:
+flipping away and back adds up, commercial breaks don't count, and tuning in for
+the last five minutes isn't enough. Turning the TV off and on again during an
+airing carries on counting. The TV off or Kodi closed: not watched.
+
+Good to know:
+
+- A show that waits has **one place in its series**, on every channel it airs on and
+  in its pinned slots: watched on one, it moves on everywhere. It starts from
+  where the show is on its home channel; put on the list from the TV menu, it
+  starts with the episode you're watching. *Settings → Tools → Start series over →
+  One show* sets another episode.
+- Airings already in the plan switch to the next episode as soon as you've
+  watched this one; the rest of the schedule stays as it was. (An episode that needs a longer
+  or shorter slot moves what follows it on that channel.)
+- On a channel with only a few shows, a waiting show can air the same episode several times
+  a day until you've watched it.
+- Marathons, holidays and specials you set up air as planned and don't count. A
+  show that waits has no [summer reruns](#summer-reruns).
+- The guide shows the episode that will air, with no extra mark.
+- Only CableBox counts: watching the episode from Kodi's library doesn't move the
+  show on, and CableBox doesn't read or change Kodi's watched marks or resume
+  points for this. Kodi's log has one line for each airing you saw some of (*Wait for me: ...*),
+  with how much of it was on screen.
+
 ---
 
 ## Building and editing channels
+
+> **Companion editor (experimental).** Prefer a phone or computer to the TV remote?
+> [CableBox 42 Editor](https://github.com/SeadogMcGrog/cablebox42-editor) is a separate,
+> optional add-on that edits your channels, settings and logos in a browser and saves to
+> the box, with a backup first. It is not part of CableBox 42 and not in the Kodi
+> repository; it opens a network port (PIN-protected) only while you have it running.
 
 ### Main menu
 
@@ -370,7 +438,7 @@ Everything that works on the whole lineup rather than one channel.
 | Tool | What it's for |
 |---|---|
 | **Build my lineup** | Create a lineup from your library: replace yours, or add to it. Channels it adds get overnight sign-off; channels you already have keep their own off-air hours |
-| **Move shows between channels** | Pick a show or movie, then tick the channels it should air on. It airs exactly there |
+| **Move shows between channels** | Pick a show or movie, then tick the channels it should air on. It airs exactly there. A show that has already aired asks once where it goes on from: *Continue from S02E05*, *Start from episode 1* or *Pick an episode...* (the same question when you pin it in the weekly planner and when you use *Put it on a channel* in *Shows without a good channel*) |
 | **Shows without a good channel** | See below |
 | **Sign-off and prime time for all channels** | Overnight sign-off hours on or off, and prime-time lineups built or removed, with your choice of hours. If some channels already sign off at times of their own it asks: *Replace their hours* / *Only the others* / *Cancel* |
 | **Station folders** | Makes what's missing of each channel's folder (bumps, ids, commercials, time blocks) - an existing folder is reused, never copied - then shows which folder every channel uses, what's in it, and folders no channel uses |
@@ -388,7 +456,7 @@ under *Schedules*, *Check* and *Reset*. *Holidays & events* is in the main menu 
 | Tool | What it's for |
 |---|---|
 | **Refresh schedules (keep my place)** | The same refresh CableBox does by itself when something changes: from each channel's next programme, what's on air keeps playing, every show keeps its next episode. No question asked |
-| **Start series over…** | The only thing that sends shows back to their first episode: *All shows*, *One channel* (the shows it's home to, its own runs and pinned slots) or *One show*, then *Cancel* / *Start over* (Cancel has the focus) |
+| **Start series over…** | The only thing that sends shows back to their first episode: *All shows*, *One channel* (the shows it's home to, its own runs and pinned slots) or *One show* (a list of its episodes, the first one selected: pick any episode and the show goes on from there, the other shows keep their places), then *Cancel* / *Start over* (Cancel has the focus) for the other two |
 | **Check my videos** | Lists commercials, bumps and videos that can't be used, and why |
 | **Check extras** | Every movie's `Extras` folder (next to the movie's file, or in `VIDEO_TS` / `BDMV`): each video's cleaned-up title, length and *Air* or *Skipped* with the reason, plus totals at the top. Making-of pieces, documentaries, featurettes, interviews and other readably named videos air; deleted/extended/alternate scenes, bloopers, trailers and promos, galleries, music videos, short films, commentaries, anything under a minute and names like `title_t03` are skipped. Everything in an `Extras` subfolder named *Behind the scenes*, *Making of*, *Interviews*, *Featurettes* or *Documentaries* airs. CableBox lists and measures these folders in the background while the TV is off and never changes them. The summary shows *Lengths measured: X of Y*; while some are still to do, **Look now** (*Look for movie extras*) does the rest straight away (progress bar, *Cancel* keeps what's found so far) and says how much there is to air when it finishes. After the list it offers to look for the rest, or to add a Behind the scenes channel when there's enough and you have none. Videos whose length can't be read don't air |
 | **Check chapters** | *Chapters read: X of Y*, with *Read now* (Cancel keeps what's read). Every TV show with how many episodes have act breaks, scene chapters, automatic chapters or none, and how many aren't read yet. Pick a show for *Automatic* (default), *Always use chapters* or *Never use chapters*, or its episodes with where their breaks (and end credits) are |
@@ -404,7 +472,7 @@ automatic list of shows whose genres were too small for a channel, or a show
 moved so a small channel has enough to air. Each comes with its reason, for
 example *Western (main genre) → Tumbleweed TV* or *No channel's programming
 includes it*. Pick a show to put it on a channel (best fits listed first),
-mark it as fine, or keep it off a channel or off the air. Your own picks are
+mark it as fine, or keep it off a channel or off every channel (that adds it to *Shows that never air*, and it is no longer listed here). Your own picks are
 never listed. (Movies are included when Settings → Channels gives every
 movie one channel.)
 
@@ -498,14 +566,19 @@ Open a channel in the **Channel manager**. The editor has four groups, plus
 |---|---|
 | **Identity** | Name, number (numbers can be **swapped** or **slid**, see below), call letters, logo (the row says where the logo comes from), **names by time of day**, its station folder, and *Use a built-in station...* / *Make this channel my own* |
 | **Programming** | Type, the channel's sources, and **What's on this channel**: a checklist of every show and movie it airs. Untick what doesn't belong |
-| **Breaks & clips** | The commercials, bumps and station IDs the channel really uses and where they come from (select *Commercials* or *Bumps* to switch them on or off; *Station IDs* to choose its own folder of "You're watching…" clips), *Break into shows for commercials*, **Ad flavour** (which retro ads its house breaks run: *Auto*, *General*, *Kids*, *Sports*, *Movies*, *Late night*), and the channel's own commercials and bumps folders |
-| **Schedule** | **Weekly planner** (pinned shows, painted off-air hours), **Holidays and specials** (this channel's specials), time blocks (different programming at certain times, e.g. *Prime Time 8–11 PM: movies*), off-air hours (sign-off times, the off-air screen, sign-off and sign-on clips), lineup style (same show same time every day, or shuffle) and *Programs start on* (:00 and :30, the hour, every 15 minutes, or no clock) |
+| **Breaks & clips** | The commercials, bumps and station IDs the channel really uses and where they come from (select *Commercials* or *Bumps* to switch them on or off; *Station IDs* to choose its own folder of "You're watching…" clips), *Break into shows for commercials*, **Ad flavour** (which retro ads its house breaks run: *Auto*, *General*, *Kids*, *Sports*, *Movies*, *Late night*), the channel's own commercials and bumps folders, and **Intros before movies** (a folder of clips, one before every movie: [Intros before movies](#intros-before-movies)) |
+| **Schedule** | **Weekly planner** (pinned shows, painted off-air hours), **Holidays and specials** (this channel's specials), time blocks (different programming at certain times, e.g. *Prime Time 8–11 PM: movies*), off-air hours (sign-off times, the off-air screen, sign-off and sign-on clips), lineup style (same show same time every day, or shuffle) *Programs start on* (:00 and :30, the hour, every 15 minutes, or no clock) and, with no clock, [**Between shows**](#between-shows) (nothing, a station ID, or a short break) |
 
 **Fine-tuning tips:**
 
 - *Good Eats* landing on the Comedy Channel? Use *Lineup tools →* **Move shows
   between channels**, pick *Good Eats* and tick only the channels it belongs on.
-- While watching: **Menu → Don't air '…' on this channel**.
+- While watching: **Menu → Don't air '…' on this channel**, or **Never air '…' anywhere**.
+- A show you never want on any channel (channels you add later too): *Channel manager* → **Shows that never air**
+  (also *Settings → Channels → Shows that never air...*). Tick the shows. They stay off every channel's
+  automatic programming; a pinned slot in the weekly planner and a marathon or holiday you set yourself still
+  air them. A channel's own hides (*What's on this channel*) are separate and stay as they are. The list is
+  kept in the add-on's profile (`never_air.json`), so an update keeps it, and nothing of yours is touched.
 
 **Renumbering:** give a channel a number that's already taken, and CableBox
 offers to **swap** the two or **slide** the channels in between along by one.
@@ -563,7 +636,7 @@ automatically.
 | **Right** past Sunday, **Left** past Monday | The next week, the week before |
 | Page Up / Down, CH+ / CH− | Jump 7 hours |
 | **OK** on an empty slot | *Pin a show here* or *Make off-air from here* |
-| **OK** on a pinned show | Change the show, start time, length, days or order; rename; **start the series over from episode 1**; remove it from one day or every day |
+| **OK** on a pinned show | Change the show, start time, length, days or order; rename; **start the series over from episode 1**, or **from a chosen episode**; remove it from one day or every day |
 | **OK** on a special's block | *Edit this special* (opens it, then comes back to the planner) |
 | **Menu** | Copy a day's pins to other days, clear a day, off-air screen and clips, preview what airs next |
 | Back | Done (changes are saved as you go) |
@@ -621,6 +694,7 @@ USB disks or network shares.
 | **Station IDs** | Per channel | Right before each new program ("You're watching…") |
 | **Sign-off clips** | Per channel → Schedule → Off-air hours | When the channel signs off (anthem, farewell), instead of the built-in sign-off card |
 | **Sign-on clips** | Per channel → Schedule → Off-air hours | When the channel comes back on the air |
+| **Intros before movies** | Per channel → Breaks & clips (a marathon or holiday can have its own) | Right before every movie, at the start of its slot |
 | **Guide / weather music** | Settings | Behind the guide and weather channels |
 | **Promos** | Station folder `promos/` (optional) | In breaks, with *Promos* on (see below) |
 
@@ -633,6 +707,30 @@ Tips:
   and FLV.
 - **Check my videos** lists clips whose length can't be read (remux them to
   .mp4 or .mkv) and AV1 clips your device can't decode.
+- **Making your own clips?** Save them as H.264, 1080p or lower. That's what a
+  small box such as a Raspberry Pi 3B+ plays smoothly.
+
+### Between shows
+
+On a channel with *Programs start on: no clock*, shows follow each other with
+nothing between them. *Channel manager → channel → Schedule →* **Between shows**
+changes that:
+
+| Choice | What airs after each show |
+|---|---|
+| **Off** (default) | Nothing: the next show starts at once |
+| **Station ID only** | One of the channel's station ID clips. A channel without any gets the built-in station ID card for 8 seconds |
+| **Short break** (about a minute) | A [house break](#house-breaks) with the station ID and *Up next* at the end. A channel with commercials runs those instead |
+
+- **Pinned shows and specials still start on time.** The break before one gets
+  shorter or longer to fit, and a show is never cut short for a break. The other
+  shows start later by the length of the breaks.
+- **Short programmes** (12 minutes or less) still run back to back, with one
+  break after the last of them. When a channel airs nothing else, a break comes
+  about every half hour.
+- Nothing ever airs inside a show or movie on these channels.
+- The row is there only with *no clock*: channels on a clock have their breaks
+  already.
 
 ### Promos
 
@@ -806,6 +904,38 @@ off-air screen, not the card. A **sign-on clip** plays just before programming
 resumes. A show that's still running at sign-off time finishes first, as on
 real TV.
 
+### Intros before movies
+
+A premium movie channel opened every film with a short "feature presentation"
+clip. Give a channel a folder of them (*Channel manager → a channel → Breaks &
+clips → Intros before movies*) and every movie on that channel starts with one,
+picked at random each time; the movie follows with no gap. Episodes and shorts
+(12 minutes or less) get none, and a channel with no folder is unchanged.
+
+- **The intro is part of the movie's slot.** The slot starts on the clock with
+  the intro, so the break *after* the movie is shorter by the intro's length.
+  A movie that no longer fits its slot runs over into the next one, as long
+  movies always do. Before a pinned show, or a special's start or end, only a
+  movie that fits together with its intro is picked, so it plays to its end. A
+  movie you picked by name (*Specific movies*), for a pinned slot or a special,
+  airs where you put it: without the intro when there's no room for both, and
+  cut off only if the movie alone is too long. A pinned slot that picks a movie
+  itself (a genre, a folder) keeps the intro, and the movie is cut off if the
+  time runs out.
+- **The guide, *What's on now* and the banner show the movie** from the slot's
+  start; the intro is never listed. Tuning in during the intro joins it partway.
+- **Marathons and holidays** (Holidays and specials) can have intros of their
+  own: on the special's page, pick the channel's programming → *Intros before
+  its movies*. Its movies use those instead of the channel's.
+- Clips of 10 minutes or less are used, as for commercials; AV1 clips are left
+  out on boxes that can't decode them.
+- **From the station folder:** with no folder set in the channel manager, the
+  channel's station folder `intros/` is used (a time block's own `intros/`
+  first), like its bumps and commercials. A folder set in the channel manager
+  wins, and a marathon's or holiday's own folder wins for its movies.
+- **Tip:** keep the intro folder on the same drive as your movies, so a
+  sleeping drive doesn't delay the movie.
+
 ---
 
 ## Holidays
@@ -954,7 +1084,7 @@ The last screen sums it up: *Cancel* / *Add special*. The special's page opens
 at once; the channels are planned again in the background.
 
 A special's page has its name, date and repeat, each channel's programming
-(OK: change the hours, what airs or the order, or remove the channel), *Add
+(OK: change the hours, what airs or the order, its movies' intros, or remove the channel), *Add
 another channel*, **Preview the day** (what will air, channel by channel) and
 *Remove this special*.
 
@@ -1114,8 +1244,9 @@ Stations/
   Chameleon/
     logo.png
     bumps/   ids/   commercials/        used all day
+    intros/                             intros before its movies
     CAM Jr./                            a time block's own folder
-      logo.png   bumps/   ids/   commercials/
+      logo.png   bumps/   ids/   commercials/   intros/
 ```
 
 **Channel manager → Lineup tools → Station folders** makes this for every channel in one go,
@@ -1271,7 +1402,7 @@ Subtle.
 The **CH 03** channel number is never touched by the CRT effect and does not flicker: it
 is a sharp, steady picture whatever *CRT effect* says. Pick its look in *Settings → On screen →
 Channel number style*: *Amber pixel*, *Ice pixel*, *Mono box*, *Lime tube*, *Phosphor green*
-(the default) or *Neon magenta*. The same digits number the channels in the guide.
+(the default) or *Neon magenta*. The guide's own list keeps its plain text numbers.
 
 **The volume bar.** When you change the volume (or mute) with the remote while the TV is on, a
 retro bar appears bottom left, lettered in your *Channel number style*: *VOLUME*, a tick for each
@@ -1293,6 +1424,7 @@ drawn by CableBox but the volume is always Kodi's own: CableBox never sets it. T
 | Action | Opens |
 |---|---|
 | `RunScript(script.cablebox42)` | The CableBox menu |
+| `RunScript(script.cablebox42,menu)` | The CableBox menu, also with *Go straight to TV when opened* on |
 | `RunScript(script.cablebox42,watch)` | The TV, on the last channel |
 | `RunScript(script.cablebox42,watch,5)` | The TV, on channel 5 |
 | `RunScript(script.cablebox42,wizard)` | The lineup builder |
@@ -1345,16 +1477,20 @@ Each category is in the order Settings shows it, under the same headings.
 | Shows on more than one channel | TV shows on one channel each | Or everything on one channel each, or allow repeats |
 | Short programmes (under 12 min) | Pack several into one time slot | Back-to-back like a cartoon block (next episodes of the same series, or several short films), a break after each. Or *only where I pinned them* (skipped by the automatic schedule while anything longer is available), or *one per time slot* |
 | Skip episodes shorter than | 5 min | Off, 2, 5 or 10 min. A TV episode shorter than this (an intro, trailer or recap filed as an episode) is passed over and its series goes on to the next real episode. Not for series whose usual episode is that short (7-minute cartoons still air, packed), not for episodes of unknown length, never movies, short films, music videos or extras, and a pinned slot airs what you pinned. Files are never moved or hidden. *Tools → Check skipped episodes* lists them |
-| *Folders* | | |
-| Stations folder (one folder per channel) | – | Each channel's folder holds its logo, bumps, ids, commercials, and time-block subfolders (see [Stations and logos](#stations-and-logos)) |
-| Logo folder (images named like the channel) | – | Images named after each channel's name, call letters or number. Beats a built-in station logo |
+| Shows that never air... | | Your list of shows kept off every channel's automatic programming ([Channel options](#channel-options)) |
+| Wait for me | None | Or *Shows on my list*, or *All shows*: a show moves on to its next episode only after you've watched the one that aired ([Wait for me](#wait-for-me)) |
+| How much counts as watched | Half | More than half of the programme on screen, or *Most (about 90%)*. Greyed when Wait for me is None |
+| Shows that wait for me... | | The list (also in the Channel manager) |
+| *Your own logos and clips (use either or both)* | | |
+| Stations folder (holds a folder for each channel) | – | Each channel's folder holds its logo, bumps, ids, commercials, and time-block subfolders (see [Stations and logos](#stations-and-logos)) |
+| Logo folder (one folder of logos for all channels) | – | Images named after each channel's name, call letters or number. Beats a built-in station logo |
 
 **On screen**
 
 | Setting | Default | |
 |---|---|---|
 | *Banner, logo and rating* | | |
-| Show channel banner for | 6 s | 3, 6 or 10 seconds |
+| Show channel banner for | 6 s | Off, 3, 6 or 10 seconds. *Off*: changing channel shows only the channel number; the Info / OK key still shows the banner |
 | Show the logo in the channel banner | On | Replaces the call letters |
 | Station logo in the corner during programmes | On | Only shows when a channel has a logo |
 | Corner / Logo opacity | Bottom right / 50% | Greyed when the corner logo is off |
@@ -1400,7 +1536,7 @@ Each category is in the order Settings shows it, under the same headings.
 |---|---|---|
 | *Start-up* | | |
 | Start on channel | 0 | 0 means the last channel watched (so does a number no channel has) |
-| Go straight to TV when opened | Off | Skip the CableBox menu |
+| Go straight to TV when opened | Off | Skip the CableBox menu. To get to it anyway: *Settings → Tools → Open the CableBox menu*, `RunScript(script.cablebox42,menu)`, or Menu → *CableBox menu* / *Channel manager* while watching |
 | Turn the TV on when Kodi starts | Off | Only right after Kodi starts, and never if you've already started watching something else |
 | *Sleep* | | |
 | Sleep timer also puts the TV in standby (CEC) | Off | |
@@ -1436,12 +1572,17 @@ hardware. Kodi then falls back to the CPU, which can stutter, freeze or crash.
 Videos downloaded from YouTube are very often AV1.
 
 - With *AV1 videos: Automatic*, CableBox asks the Amlogic video driver (on
-  CoreELEC) whether it can decode AV1, and **skips AV1 files** if it can't.
-  Other devices are assumed to cope; choose **Always skip** if yours doesn't.
+  CoreELEC) whether it can decode AV1, and **skips AV1 files** if it can't
+  (the ODROID N2's driver says so in its list; Kodi's log says what was
+  decided, once: *AV1 videos: skipped ...*). That covers channels, commercials,
+  bumps, Extras promos and the Behind the scenes channel, and the TV never
+  plays an AV1 file planned before. Other devices are assumed to cope; choose
+  **Always skip** if yours doesn't.
 - The codec comes from Kodi's library information or, for folders and clips,
   from the file's headers.
 - **Check my videos** lists every AV1 file being skipped, per channel and per
-  clip folder. Re-encode them to H.264 or H.265 to use them.
+  clip folder. Re-encode them to H.264 or H.265 to use them. The new file can
+  keep the old name: CableBox sees that it changed and reads it again.
 
 ---
 
@@ -1465,6 +1606,8 @@ Everything lives in the add-on's data folder,
 | `schedules/<id>.json` | Each channel's rolling schedule and episode bookmarks (rebuilt automatically) |
 | `durations.json`, `codecs.json` | Cached running times and video codecs of files |
 | `musicvideos.json` | What CableBox read from each music video: length, frame rate, audio track, tags |
+| `never_air.json`, `wait_for_me.json` | Your lists *Shows that never air* and *Shows that wait for me*: `{"titles": [...]}`. No file until you use one |
+| `series.json` | Where each show is in its series |
 | `state.json` | Last channel watched, weather location lookup |
 
 **Example channel in `channels.json`:**
@@ -1499,6 +1642,8 @@ Everything lives in the add-on's data folder,
   `signoff_mode` is `"card"` (the built-in sign-off card, the default),
   `"none"` or `"folder"` (a clip from `signoff_path`; a channel with only a
   `signoff_path` counts as `"folder"`).
+- **Between shows:** `"between": "id"` (Station ID only) or `"break"` (Short
+  break), only used with `"slot": 0` (no clock). Leave it out for Off.
 - **Source types:** `tvshow`, `tvgenre`, `tvdecade`, `movies` (with `genre`,
   `years`, `set`, `tag`), `folder` (with `path` and `mode`: `shows`, `random`
   or `sequential`), `playlist`, `studio`, `tag`, `keyword`, `movie`.

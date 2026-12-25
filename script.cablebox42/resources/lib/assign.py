@@ -113,7 +113,7 @@ def compute(channels, md=None, explain=False):
     explicit = {}
     for ch in progs:
         cid = ch["id"]
-        excluded = set(x.lower() for x in ch.get("exclude", []))
+        excluded = set(x.lower() for x in library.hidden_titles(ch))
         for src in ch.get("sources", []):
             pool = library.resolve([src])
             titles = [(s["title"].lower(), False) for s in pool["series"]] + \

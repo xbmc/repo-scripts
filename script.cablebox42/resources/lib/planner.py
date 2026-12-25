@@ -145,6 +145,11 @@ def typical_minutes(sources, slot):
     return int(-(-(med + 0.5) // step) * step)
 
 
+def pin_name(r, none=""):
+    """A pinned show's name for the screen: one pinned from a folder is named after its path."""
+    return K.no_login(r.get("label")) or none
+
+
 def source_label(src):
     v = src.get("value")
     if isinstance(v, list) and len(v) == 1:
@@ -278,7 +283,7 @@ class Planner(xbmcgui.WindowXMLDialog):
             for st, L in rule_spans(r):
                 if covers(st, L, w):
                     first = (w - st) % WEEK < STEP
-                    return "pin", i, (r.get("label") or "?") if first else "", first
+                    return "pin", i, pin_name(r, "?") if first else "", first
         for i, win in enumerate(self.ch.get("offair", [])):
             for st, L in window_spans(win):
                 if covers(st, L, w):
@@ -332,12 +337,12 @@ class Planner(xbmcgui.WindowXMLDialog):
             under = self.cell(self.col, m, marks=False)
             return u"%s:  [B]\u2605 %s[/B]  -  %s, %s: %s" % (
                 where, sp["name"], E.date_text(date), E.hours_text(blk), E.source_text(blk)) + (
-                    _("  (instead of %s)") % self.ch["slots"][under[1]].get("label", "?") if under[0] == "pin" else "")
+                    _("  (instead of %s)") % pin_name(self.ch["slots"][under[1]], "?") if under[0] == "pin" else "")
         if kind == "pin":
             r = self.ch["slots"][idx]
             order = _("in order") if r.get("order", "inorder") == "inorder" else _("random episodes")
             return _("%s:  [B]%s[/B]  -  %s at %s, %s, %s") % (
-                where, r.get("label", ""), days_text(r.get("days")), clock(mins(r["start"])),
+                where, pin_name(r), days_text(r.get("days")), clock(mins(r["start"])),
                 length_text(int(r.get("minutes", 30))), order) + (_("  (automatic prime time)") if r.get("auto") else "")
         if kind == "off":
             w = self.ch["offair"][idx]
@@ -466,7 +471,7 @@ class Planner(xbmcgui.WindowXMLDialog):
                 clashes.append((i, bad))
         if not clashes:
             return True
-        names = ", ".join(self.ch["slots"][i].get("label", "?") for i, _b in clashes)
+        names = ", ".join(pin_name(self.ch["slots"][i], "?") for i, _b in clashes)
         if not M.confirm_remove(_("This overlaps %s.[CR]Replace it on the overlapping days?") % names, _("Replace")):
             return False
         for i, bad in clashes:
@@ -493,9 +498,15 @@ class Planner(xbmcgui.WindowXMLDialog):
                 "days": days, "order": order, "sources": [src]}
         if not self.resolve_conflicts(rule):
             return
+        shows = src.get("value") if src.get("type") == "tvshow" else None
+        title = shows[0] if isinstance(shows, list) and len(shows) == 1 else (shows if isinstance(shows, str) else "")
+        pos = M.ask_start_position(title, pinned=True) if title else None     # already part-way through?
         self.ch.setdefault("slots", []).append(rule)
         self.save()
-        M.D.notification(_("Pinned: %s") % rule["label"], _("%s at %s") % (days_text(days), clock(m)),
+        if pos:
+            from . import scheduler
+            scheduler.Lineup(K.schedule_cfg()).seed_slot(self.ch["id"], rule["id"], title, pos[1])
+        M.D.notification(_("Pinned: %s") % pin_name(rule), _("%s at %s") % (days_text(days), clock(m)),
                          time=3000)
 
     def edit_rule(self, idx):
@@ -504,8 +515,9 @@ class Planner(xbmcgui.WindowXMLDialog):
         opts = [_("Change the show"), _("Change start time"), _("Change length (%s)") % length_text(int(r.get("minutes", 30))),
                 _("Change days (%s)") % days_text(r.get("days")),
                 _("Order: %s") % (_("in order") if order == "inorder" else _("random")),
-                _("Start the series over from the first episode"), _("Rename"), _("Remove")]
-        j = M.D.select(r.get("label", ""), opts)
+                _("Start the series over from the first episode"),
+                _("Start the series from a chosen episode..."), _("Rename"), _("Remove")]
+        j = M.D.select(pin_name(r), opts)
         new = json.loads(json.dumps(r))
         if j == 0:
             src = M.pick_source()
@@ -532,18 +544,21 @@ class Planner(xbmcgui.WindowXMLDialog):
             new["order"] = "random" if order == "inorder" else "inorder"
         elif j == 5:
             self.restart_series(r)
-            M.D.notification(K.ADDON_NAME, _("%s starts from episode 1 next time") % r.get("label", ""), time=3000)
+            M.D.notification(K.ADDON_NAME, _("%s starts from episode 1 next time") % pin_name(r), time=3000)
             return
         elif j == 6:
-            v = M.D.input(_("Name"), r.get("label", ""))
+            self.start_from_episode(r)
+            return
+        elif j == 7:
+            v = M.D.input(_("Name"), pin_name(r))
             if not v:
                 return
             new["label"] = v
-        elif j == 7:
+        elif j == 8:
             days = norm_days(r.get("days"))
             start_day = self.start_day(r)
             if len(days) > 1:
-                k = M.D.select(_("Remove %s") % r.get("label", ""),
+                k = M.D.select(_("Remove %s") % pin_name(r),
                                [_("Only on %ss") % day_names(False)[start_day], _("Every day it airs (%s)") % days_text(days),
                                 _("Cancel")])
                 if k not in (0, 1):
@@ -553,7 +568,7 @@ class Planner(xbmcgui.WindowXMLDialog):
                     r["days"] = compact_days(left)
                     self.save()
                     return
-            elif not M.confirm_remove(_("Remove %s?") % r.get("label", "")):
+            elif not M.confirm_remove(_("Remove %s?") % pin_name(r)):
                 return
             del self.ch["slots"][idx]
             self.save()
@@ -567,6 +582,25 @@ class Planner(xbmcgui.WindowXMLDialog):
         r.update(new)
         self.save()
 
+    def start_from_episode(self, rule):
+        """A pinned single-show slot goes on from an episode the viewer picks (its own run only)."""
+        from . import scheduler
+        src = (rule.get("sources") or [{}])[0]
+        shows = src.get("value") if src.get("type") == "tvshow" else None
+        title = shows[0] if isinstance(shows, list) and len(shows) == 1 else (shows if isinstance(shows, str) else "")
+        eps = scheduler.show_episodes(title) if title else []
+        if not eps:
+            M.D.ok(K.ADDON_NAME, _("This works for a slot with one TV show in it."))
+            return
+        path = M.pick_episode(title, eps, preselect=0)
+        if not path:
+            return
+        self.restart_series(rule)
+        scheduler.Lineup(K.schedule_cfg()).seed_slot(self.ch["id"], rule.get("id", ""), title,
+                                                     None if path == eps[0]["path"] else path)
+        M.D.notification(K.ADDON_NAME, _("%s starts from %s") % (pin_name(rule), M.file_text(eps, path=path)),
+                         time=3000)
+
     def start_day(self, rule):
         """Day the airing under the cursor started (it may have begun the night before)."""
         w = self.col * 1440 + self.row * STEP
@@ -579,7 +613,7 @@ class Planner(xbmcgui.WindowXMLDialog):
         """This pinned slot's series from the first episode again, from the end of
         what's on air (the slot keeps its own bookmark; other airings of the show
         are not affected)."""
-        from . import scheduler
+        from . import bookmarks, scheduler, waiting
         lineup = scheduler.Lineup(K.schedule_cfg())
         ch = next((c for c in lineup.channels if c["id"] == self.ch["id"]), None)
         if ch is None:
@@ -587,6 +621,9 @@ class Planner(xbmcgui.WindowXMLDialog):
         s = lineup.schedule(ch, ensure=False)
         with lineup.lock:
             s.cut()                          # first: the cut puts back what the plan moved
+            for ser in library.resolve(rule.get("sources") or [])["series"]:
+                if waiting.waits(ser["key"], lineup.cfg):    # a show that waits has one place, this slot's too
+                    bookmarks.put(ser["key"], None)
             rid = "rule:%s" % rule.get("id", "")
             st = s.data["state"]
             st["last"] = dict((k, v) for k, v in st.get("last", {}).items() if not k.startswith(rid))
