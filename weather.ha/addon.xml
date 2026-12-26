@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="weather.ha" name="Home Assistant Weather" version="0.0.7.1" provider-name="eugeniusz.gienek">
+<addon id="weather.ha" name="Home Assistant Weather" version="0.0.7.8" provider-name="eugeniusz.gienek">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests" version="2.27.1"/>

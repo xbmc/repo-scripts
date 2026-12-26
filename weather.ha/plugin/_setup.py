@@ -5,6 +5,7 @@ until the weather works or the user presses Back. So setting up from scratch and
 that broke are the same path, and the user is only ever asked what can't be found out automatically.
 Every question is one short line; the first / default choice is always the right one for a beginner.
 """
+import traceback
 import urllib.parse
 from enum import IntEnum
 from typing import Optional
@@ -15,12 +16,14 @@ import xbmcvfs
 
 from lib.homeassistant import (
     Diagnosis, Finding, KodiLogin, LoginError, PhoneLogin, TokenError, clean_server_url, clean_token, diagnose,
-    find_home_assistants, is_home_assistant, list_kodi_logins, local_ip_towards, probe, remove_logins,
-    unique_token_name,
+    find_home_assistants, is_home_assistant, list_kodi_logins, local_ip_towards, loses_encryption, probe,
+    remove_logins, unique_token_name,
 )
+from lib.homeassistant._closing import closing
 from lib.homeassistant._http import certificate_fingerprint, readable_fingerprint
 from lib.homeassistant._websocket import WebSocketError
 from lib.kodi import KodiLogLevel
+from ._closing import hang_up_when_kodi_closes
 from ._kodi_adapter import _HomeAssistantWeatherPluginStrings as Messages
 from ._kodi_adapter import _KodiHomeAssistantWeatherPluginAdapter
 from ._phone_dialog import wait_for_phone
@@ -75,6 +78,7 @@ class Texts(IntEnum):
     CERT_CHANGED = 30358
     FINGERPRINT = 30359
     TRUST_IT = 30360
+    ONLY_UNENCRYPTED = 30378
     CANCEL = 222            # Kodi's own "Cancel"
 
 
@@ -142,6 +146,11 @@ class SetupWizard:
         self.kodi.log("Trusting the certificate %s" % fingerprint, level=KodiLogLevel.INFO)
         return True
 
+    def encryption_settled(self, old_url: str, new_url: str) -> bool:
+        """From https to http only if the user says so: everything, the login too, goes unencrypted then."""
+        return not loses_encryption(old_url, new_url) or self.dialog.yesno(
+            self.kodi.addon_name, self.text(Texts.ONLY_UNENCRYPTED))
+
     # -- the whole thing -------------------------------------------------------------------------
     def run(self) -> bool:
         # an open settings dialog would write its old values back over what we save
@@ -171,6 +180,10 @@ class SetupWizard:
     def repair(self, result: Diagnosis) -> bool:
         previous = None
         for _ in range(self.MAX_ROUNDS):
+            if closing():
+                return False
+            if not self.encryption_settled(result.url_given, result.url):
+                return False
             if result.url_changed:                      # e.g. http typed, HA speaks https: fix it quietly
                 self.kodi.move_home_assistant(result.url)
             finding = result.finding
@@ -180,6 +193,8 @@ class SetupWizard:
             if finding in (Finding.BAD_URL, Finding.UNREACHABLE, Finding.NOT_HOME_ASSISTANT):
                 if not self.find_home_assistant():
                     return False
+            elif finding == Finding.NOT_ENCRYPTED:
+                pass                                    # they just agreed to it: check again, now with http
             elif finding == Finding.CERTIFICATE:
                 if not self.trust_certificate(result.url):
                     return False
@@ -247,7 +262,7 @@ class SetupWizard:
             found = find_home_assistants([self.kodi.home_assistant_url_raw], check_ssl=self.kodi.get_check_ssl)
         finally:
             progress.close()
-        if len(found) == 1 and not always_ask:
+        if len(found) == 1 and not always_ask and not self.kodi.is_another_home_assistant(found[0].uuid):
             chosen = found[0]
         elif found:
             labels = ["%s  -  %s" % (f.name or "Home Assistant", f.url) for f in found] + [self.text(Texts.TYPE_ADDRESS)]
@@ -259,7 +274,10 @@ class SetupWizard:
             chosen = found[index]
         else:
             return self.type_address()
-        self.kodi.use_home_assistant(chosen.url, chosen.uuid)  # uuid '' if it didn't announce itself
+        if not self.encryption_settled(self.kodi.home_assistant_url, chosen.url):
+            return False
+        # uuid '' if it didn't announce itself
+        self.kodi.use_home_assistant(chosen.url, chosen.uuid, typed=self.kodi.home_assistant_url_raw)
         self.kodi.log("Using Home Assistant %r at %s (uuid %s)" % (chosen.name, chosen.url, chosen.uuid or "?"),
                       level=KodiLogLevel.INFO)
         return True
@@ -285,7 +303,9 @@ class SetupWizard:
             finally:
                 progress.close()
             if finding in _FOUND_HA:
-                self.kodi.use_home_assistant(url, "")       # which HA it is gets learned later
+                if not self.encryption_settled(clean_server_url(typed), url):
+                    continue
+                self.kodi.use_home_assistant(url, "", typed=typed)      # which HA it is gets learned later
                 return True
             self.tell(_FINDING_MESSAGES.get(finding, Messages.HOMEASSISTANT_CANT_REACH))
 
@@ -351,7 +371,8 @@ class SetupWizard:
             finally:
                 f.close()
         except Exception as e:      # network shares can fail in many ways
-            self.kodi.log("Token file %r unreadable: %r" % (path, e), level=KodiLogLevel.WARNING)
+            # only the kind of problem: the exception itself can have the file's content in it
+            self.kodi.log("Token file unreadable: %s" % type(e).__name__, level=KodiLogLevel.WARNING)
             content = ""
         token = clean_token(content if isinstance(content, str) else content.decode("utf-8", "replace"))
         if not token:
@@ -450,5 +471,11 @@ class SetupWizard:
 
 
 def run_setup(fix: bool = False) -> bool:
-    wizard = SetupWizard()
-    return wizard.fix() if fix else wizard.run()
+    with hang_up_when_kodi_closes():
+        wizard = SetupWizard()
+        try:
+            return wizard.fix() if fix else wizard.run()
+        except Exception:
+            wizard.kodi.log("Unexpected problem in the setup, please report it with this log:\n"
+                            + traceback.format_exc(), level=KodiLogLevel.ERROR)
+            return False

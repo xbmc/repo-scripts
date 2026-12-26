@@ -1,3 +1,4 @@
+[![Build App](https://github.com/Eugeniusz-Gienek/kodi_weather_ha/actions/workflows/checks.yml/badge.svg)](https://github.com/Eugeniusz-Gienek/kodi_weather_ha/actions/workflows/checks.yml)
 # KODI weather forecast from HomeAssistant
 
 Shows the weather from Your Home Assistant in Kodi. Needs Kodi 19 or newer.
@@ -18,3 +19,6 @@ If something stops working later - HA got a new IP, the login was removed, the c
 Address and token can still be typed in by hand, switch the settings level to Expert for that. A token is made in Home Assistant under Your profile -> Security -> Long-lived access tokens -> Create token.
 
 HA with a self-signed certificate or Your own CA: no need to switch off certificate checking anymore, the setup button can trust exactly that one certificate.
+
+## Weather on Your phone
+The official Kodi remote app Kore doesn't have a weather page. If You'd like one, have a look at [Kinopilot](https://github.com/Eugeniusz-Gienek/kinopilot) - my fork of Kore. It shows the weather from Kodi's weather add-on (this one, or any other) and lets You switch the provider and location right from the phone. And some other useful bits on top, e.g. no more replaced playlist after one careless tap in Files, or live technical details of what's playing.

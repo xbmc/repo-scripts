@@ -76,6 +76,9 @@ class KodiWeatherPluginAdapter:
 
     def _set_setting(self, setting: KodiPluginSetting, value: _Setting_Type) -> None:
         addon_id = setting.setting_id
+        # Kodi's Addon object keeps the settings it has read once and saves them all together. An old one would
+        # undo what the user, the setup or the service have changed since.
+        self._kodi_addon = xbmcaddon.Addon()
         try:
             if setting.setting_type == bool:
                 self._kodi_addon.setSettingBool(id=addon_id, value=bool(value))
@@ -120,16 +123,19 @@ class KodiWeatherPluginAdapter:
         return result.get("result") is True
 
     def become_weather_provider_and_refresh(self) -> bool:
-        """Makes Kodi use this add-on for its weather and fetch it NOW. Kodi only re-fetches by itself
+        """Only for the setup, where the user asked for it (and is asked first if another weather add-on is in use).
+        Makes Kodi use this add-on for its weather and fetch it NOW. Kodi only re-fetches by itself
         every 30 minutes, and its Weather.Refresh builtin does nothing until the weather window was
         opened once - but changing this setting always makes it refresh."""
         if self.weather_provider == self.addon_id:
             self._set_weather_provider("")
         return self._set_weather_provider(self.addon_id)
 
-    def refresh_weather_if_ours(self) -> bool:
-        """After a quiet fix: fetch the weather now - but only if Kodi uses this add-on for it."""
-        return self.weather_provider == self.addon_id and self.become_weather_provider_and_refresh()
+    def ask_for_fresh_weather(self) -> None:
+        """After a quiet fix. No Kodi setting gets touched here, nobody was asked: if the weather window
+        wasn't opened yet Kodi ignores this and fetches the weather with its next update."""
+        if self.weather_provider == self.addon_id:
+            xbmc.executebuiltin("Weather.Refresh")
 
     # -- which Kodi is this? -------------------------------------------------------------------
     _INSTALLATION_FILE = "installation.json"
@@ -183,7 +189,11 @@ class KodiWeatherPluginAdapter:
     def log(self, message: str, level: KodiLogLevel = KodiLogLevel.DEBUG):
         # problems always go to the log - otherwise a user's log never shows what went wrong
         if self._allow_logging or level in (KodiLogLevel.WARNING, KodiLogLevel.ERROR, KodiLogLevel.CRITICAL):
-            xbmc.log(msg=f"[{self.__addon_id}] {message}", level=level.value)
+            xbmc.log(msg=f"[{self.__addon_id}] {self.without_secrets(message)}", level=level.value)
+
+    def without_secrets(self, text: str) -> str:
+        """Everything that gets logged goes through here: people post their logs publicly."""
+        return text
 
     @abstractmethod
     def required_settings_done(self) -> bool:
@@ -661,7 +671,7 @@ class KodiWeatherPluginAdapter:
         )
         self._set_window_property(
             key=_KodiWeatherProperties.GENERAL.WEATHER_PROVIDER_LOGO,
-            value=xbmcvfs.translatePath(os.path.join(self.cwd, "resources", "banner.jpg"))
+            value=xbmcvfs.translatePath(os.path.join(self.cwd, "resources", "banner_no_bg.png"))
         )
         self._set_window_property(
             key=_KodiWeatherProperties.GENERAL.WEATHER_IS_FETCHED,

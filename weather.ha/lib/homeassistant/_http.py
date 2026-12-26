@@ -15,7 +15,9 @@ import warnings
 from typing import Dict, Optional, Union
 
 import requests
-from requests.adapters import HTTPAdapter
+from requests.adapters import HTTPAdapter, PoolManager
+
+from . import _closing
 
 CheckSsl = Union[bool, str]
 _FINGERPRINT = re.compile(r"^[0-9a-f]{64}$")
@@ -25,7 +27,33 @@ def is_pinned(check_ssl: CheckSsl) -> bool:
     return isinstance(check_ssl, str) and bool(_FINGERPRINT.match(check_ssl))
 
 
-class _PinnedAdapter(HTTPAdapter):
+def _watched(pool_class):
+    """urllib3's own connections, only that they can be ended when Kodi closes."""
+    class Connection(pool_class.ConnectionCls):
+        def connect(self):
+            super().connect()
+            _closing.watch(self.sock)
+
+    class Pool(pool_class):
+        ConnectionCls = Connection
+    return Pool
+
+
+_POOLS = {scheme: _watched(pool_class) for scheme, pool_class in PoolManager().pool_classes_by_scheme.items()}
+
+
+class _Adapter(HTTPAdapter):
+    def init_poolmanager(self, *args, **kwargs):
+        super().init_poolmanager(*args, **kwargs)
+        self.poolmanager.pool_classes_by_scheme = _POOLS
+
+    def proxy_manager_for(self, *args, **kwargs):
+        manager = super().proxy_manager_for(*args, **kwargs)
+        manager.pool_classes_by_scheme = _POOLS
+        return manager
+
+
+class _PinnedAdapter(_Adapter):
     def __init__(self, fingerprint: str):
         self.fingerprint = fingerprint
         super().__init__()
@@ -43,18 +71,31 @@ def _pinned_session(fingerprint: str) -> requests.Session:
     if session is None:
         session = requests.Session()
         session.trust_env = False       # an environment CA bundle must not override the pin
+        session.mount("http://", _Adapter())
         session.mount("https://", _PinnedAdapter(fingerprint))
         _sessions[fingerprint] = session
     return session
 
 
 def request(method: str, url: str, check_ssl: CheckSsl, **kwargs) -> requests.Response:
+    if _closing.closing():
+        raise requests.exceptions.ConnectionError("Kodi is closing")
+    response = _request(method, url, check_ssl, **kwargs)
+    if _closing.closing():              # the answer may have been cut off in the middle
+        raise requests.exceptions.ConnectionError("Kodi is closing")
+    return response
+
+
+def _request(method: str, url: str, check_ssl: CheckSsl, **kwargs) -> requests.Response:
     if is_pinned(check_ssl):
         with warnings.catch_warnings():
             # urllib3 warns about "unverified" requests - but the fingerprint IS the verification
             warnings.simplefilter("ignore")
             return _pinned_session(check_ssl).request(method, url, verify=False, **kwargs)
-    return requests.request(method, url, verify=bool(check_ssl), **kwargs)
+    with requests.Session() as session:
+        session.mount("http://", _Adapter())
+        session.mount("https://", _Adapter())
+        return session.request(method, url, verify=bool(check_ssl), **kwargs)
 
 
 def get(url: str, check_ssl: CheckSsl, **kwargs) -> requests.Response:
@@ -65,10 +106,10 @@ def post(url: str, check_ssl: CheckSsl, **kwargs) -> requests.Response:
     return request("POST", url, check_ssl, **kwargs)
 
 
-def certificate_fingerprint(url: str, timeout: float = 10) -> Optional[str]:
+def certificate_fingerprint(url: str, timeout: float = 5) -> Optional[str]:
     """SHA-256 of the certificate the server at an https:// address shows, None if there is none."""
     parts = urllib.parse.urlsplit(url)
-    if parts.scheme != "https" or not parts.hostname:
+    if parts.scheme != "https" or not parts.hostname or _closing.closing():
         return None
     context = ssl.create_default_context()
     context.check_hostname = False
