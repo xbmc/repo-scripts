@@ -413,7 +413,7 @@ class ApiMdblist(RatingSource):
                 cached = self.get_cached_data(media_type, cache_key)
                 if cached:
                     results[str(item_id)] = cached
-                else:
+                elif str(item_id) not in id_map:
                     ids_to_fetch.append(str(item_id))
                     id_map[str(item_id)] = cache_key
 

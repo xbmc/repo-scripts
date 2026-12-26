@@ -5,7 +5,7 @@ import re
 import urllib.parse
 from typing import Final, List
 
-from lib.kodi.client import decode_image_url
+from lib.kodi.client import decode_image_url, redact
 
 # a textviewer lays out every line before it opens
 _REPORT_URL_LIMIT: Final = 500
@@ -87,8 +87,8 @@ def is_library_artwork_url(url: str) -> bool:
 
 
 def report_url_lines(urls: List[str]) -> List[str]:
-    """Report lines for the first few hundred URLs, then a count of the rest."""
-    lines = list(urls[:_REPORT_URL_LIMIT])
+    """Report lines for the first few hundred URLs, logins redacted, then a count of the rest."""
+    lines = [redact(url) for url in urls[:_REPORT_URL_LIMIT]]
     if len(urls) > _REPORT_URL_LIMIT:
         lines.append(f"...and {len(urls) - _REPORT_URL_LIMIT} more")
     return lines

@@ -23,7 +23,7 @@ _ONLINE_KEYS = (
     "Artist.Bio", "Artist.FanArt", "Artist.FanArt.Count",
     "Artist.Thumb", "Artist.Clearlogo", "Artist.Banner",
     "Track.Wiki", "Track.Tags", "Track.Listeners", "Track.Playcount",
-    "Album.Wiki", "Album.Tags", "Album.Label",
+    "Album.Wiki", "Album.Tags", "Album.Label", "Album.Year",
 )
 
 
@@ -113,7 +113,9 @@ class MusicVideoFocusHandler:
             if title:
                 fill_track_online_props(props, ONLINE_PREFIX, artist, title, abort_flag=token)
             if album:
-                fill_album_online_props(props, ONLINE_PREFIX, artist, album, abort_flag=token)
+                fill_album_online_props(props, ONLINE_PREFIX, artist, album,
+                                        artist_mbid=result.mbid if result else "",
+                                        abort_flag=token)
 
             if token.is_requested() or self._token is not token:
                 return

@@ -5,7 +5,7 @@ msgstr ""
 "POT-Creation-Date: 2024-10-23 00:00+0000\n"
 "PO-Revision-Date: 2026-08-18 05:54+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Norwegian Bokmål <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-skin-info-service/nb_no/>\n"
+"Language-Team: Norwegian Bokmål <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-skin-info-service/nb/>\n"
 "Language: nb_no\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -2512,7 +2512,15 @@ msgid "Online Service"
 msgstr ""
 
 msgctxt "#32977"
-msgid "Language for online metadata from TMDb, Last.fm, and TheAudioDB"
+msgid "Language for online metadata from TMDb, Wikipedia, and TheAudioDB"
+msgstr ""
+
+msgctxt "#32978"
+msgid "Include Actor Images"
+msgstr ""
+
+msgctxt "#32979"
+msgid "Download actor images too when downloading a movie or TV show's artwork from the context menu"
 msgstr ""
 
 #. Actor image download feature (context menu)

@@ -238,10 +238,15 @@ _LETTERS: Final = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'
 _LETTER_GRID: Final = 16384
 _GRID_LEVELS = _LETTER_GRID.bit_length()
 
-_ALPHA_SORT_METHODS = (1, 7, 10, 29, 57)
+_ALPHA_SORT_METHODS = (1, 4, 7, 10, 11, 12, 29, 57)
 
 # below this a sweep is cheaper
 _SWEEP_MAX_ITEMS: Final = 256
+
+# must divide _LETTER_GRID, the search reads the same indexes
+_SAMPLE_STEP: Final = 128
+
+_PAST_Z: Final = 27
 
 
 def _letter_rank(letter: str) -> int:
@@ -249,9 +254,27 @@ def _letter_rank(letter: str) -> int:
     return 0 if letter == '#' else ord(letter) - ord('A') + 1
 
 
-def _sorts_before(letter: str, target_letter: str, descending: bool) -> bool:
-    """True when one folded letter sorts earlier than another in the container's order."""
-    rank, target_rank = _letter_rank(letter), _letter_rank(target_letter)
+def _probe_ranks(probed: dict[int, str], descending: bool) -> dict[int, int]:
+    """Rank of each probed item's letter; a non-ASCII one Kodi sorts after Z ranks past it."""
+    side = -1 if descending else 1
+    latin = [index * side for index, value in probed.items()
+             if value.isascii() and value.isalpha()]
+    edge = max(latin, default=0)
+    edge_rank = _letter_rank(_fold_letter(probed[edge * side])) if latin else 0
+
+    ranks = {}
+    for index, value in probed.items():
+        rank = _letter_rank(_fold_letter(value))
+        if latin:
+            past = index * side > edge and rank < edge_rank
+        else:
+            past = rank == 0 and value.isalpha()
+        ranks[index] = _PAST_Z if past and not value.isascii() else rank
+    return ranks
+
+
+def _sorts_before(rank: int, target_rank: int, descending: bool) -> bool:
+    """True when one rank sorts earlier than another in the container's order."""
     return rank > target_rank if descending else rank < target_rank
 
 
@@ -262,31 +285,30 @@ def _alphabetic_sort(target: str) -> bool:
     )
 
 
-def _container_too_large(target: str) -> bool:
-    """True when the container holds more items than the probe grid can address."""
+def _container_scannable(target: str) -> bool:
+    """True when the item count is readable, which a dialog on top prevents, and fits the grid."""
     label = f'Container({target}).NumAllItems'
-    try:
-        count = int(read_labels((label,))[label] or 0)
-    except ValueError:
+    count = read_labels((label,))[label]
+    if not count.isdigit():
         return False
-    if count > _LETTER_GRID:
+    if int(count) > _LETTER_GRID:
         log('SkinUtils', f'letter_jump: {count} items exceed the probe grid; plain bar',
             xbmc.LOGINFO)
-        return True
-    return False
+        return False
+    return True
 
 
-def _probe_letters(target: str, indexes: list) -> dict:
-    """Folded letter at each absolute index, from one batched `GetInfoLabels` call."""
+def _probe_letters(target: str, indexes: list) -> dict[int, str]:
+    """Sort letter at each absolute index that has one, from one batched `GetInfoLabels` call."""
     labels = [f'Container({target}).ListItemAbsolute({i}).SortLetter' for i in indexes]
     result = read_labels(labels)
-    return {index: _fold_letter(result[label]) for index, label in zip(indexes, labels)}
+    return {index: result[label] for index, label in zip(indexes, labels) if result[label]}
 
 
 def _sweep_letters(target: str, start_index: int, all_count: int) -> set[str]:
     """Every folded letter in a small container, reading each item in one batch."""
     at = _probe_letters(target, list(range(start_index, all_count)))
-    return {letter for letter in at.values() if letter}
+    return {_fold_letter(value) for value in at.values()}
 
 
 def _available_sort_letters(target: str, descending: bool) -> set[str]:
@@ -307,7 +329,8 @@ def _available_sort_letters(target: str, descending: bool) -> set[str]:
     low = {letter: start_index for letter in _LETTERS}
     high = {letter: _LETTER_GRID for letter in _LETTERS}
     active = set(_LETTERS)
-    found: set[str] = set()
+    samples = {start_index, *range(_SAMPLE_STEP, all_count, _SAMPLE_STEP), all_count - 1}
+    probed = _probe_letters(target, sorted(samples))
 
     for _ in range(_GRID_LEVELS):
         probes = {}
@@ -319,34 +342,28 @@ def _available_sort_letters(target: str, descending: bool) -> set[str]:
         if not probes:
             break
 
-        at = _probe_letters(target, sorted(set(probes.values())))
-        found.update(value for value in at.values() if value)
+        unread = {mid for mid in probes.values() if mid < all_count} - probed.keys()
+        if unread:
+            probed.update(_probe_letters(target, sorted(unread)))
+        ranks = _probe_ranks(probed, descending)
 
         for letter, mid in probes.items():
-            seen = at.get(mid, '')
-            if seen and _sorts_before(seen, letter, descending):
+            if mid in ranks and _sorts_before(ranks[mid], _letter_rank(letter), descending):
                 low[letter] = mid + 1
             else:
                 high[letter] = mid
 
-    # unseen letter present only at its lower bound
-    missing = [letter for letter in _LETTERS
-               if letter not in found and low[letter] < all_count]
-    if missing:
-        at = _probe_letters(target, sorted({low[letter] for letter in missing}))
-        found.update(letter for letter in missing if at.get(low[letter], '') == letter)
-
-    return found
+    return {_fold_letter(value) for value in probed.values()}
 
 
 def handle_letter_jump_list(handle: int, params: dict) -> None:
-    """Plugin entry for the letter-jump bar: A-Z plus '#', marking letters the container lacks."""
+    """Plugin entry for the letter-jump bar: A-Z plus '#', can mark or drop empty letters."""
     from urllib.parse import quote
     target = params.get('target', ['50'])[0]
     showall = params.get('showall', ['true'])[0].lower() != 'false'
     want_available = params.get('available', ['false'])[0].lower() == 'true' or not showall
 
-    if want_available and (_container_too_large(target) or not _alphabetic_sort(target)):
+    if want_available and not (_container_scannable(target) and _alphabetic_sort(target)):
         want_available = False
         showall = True  # the bar can't be compacted or dimmed without the scan
 

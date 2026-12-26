@@ -41,6 +41,17 @@ def _wiki_lang(lang: str) -> str:
     return _WIKI_LANG_MAP.get(lang, lang)
 
 
+def _is_other_kind(description: str, context: str) -> bool:
+    """True when a search hit reads as another kind of page, with no word for the kind wanted."""
+    if context == 'track':
+        other, wanted = _NON_SONG_HINTS, _SONG_HINTS
+    elif context == 'album':
+        other, wanted = _NON_ALBUM_HINTS, _ALBUM_HINTS
+    else:
+        return False
+    return bool(other.search(description)) and not wanted.search(description)
+
+
 class ApiWikipedia:
     """Wikipedia API client for music track and album summaries."""
 
@@ -147,7 +158,7 @@ class ApiWikipedia:
     def _validate_result(
         self, page: dict, item_name: str, artist: str, context: str = 'track',
     ) -> bool:
-        """Validate that a page is this artist's song or album, not a same-named article."""
+        """Validate that a search hit is the song or album asked for, not a same-named article."""
         title = page.get('title', '')
         title_clean = _SMART_QUOTES.sub('', title).lower().strip()
         item_lower = item_name.lower().strip()
@@ -155,14 +166,9 @@ class ApiWikipedia:
         if not title_clean.startswith(item_lower):
             return False
 
-        description = page.get('description', '')
-        if description:
-            if context == 'track':
-                if _NON_SONG_HINTS.search(description) and not _SONG_HINTS.search(description):
-                    return False
-            elif context == 'album':
-                if _NON_ALBUM_HINTS.search(description) and not _ALBUM_HINTS.search(description):
-                    return False
+        description = page.get('description') or ''
+        if description and _is_other_kind(description, context):
+            return False
 
         artist_lower = artist.lower()
         if artist_lower in title.lower():

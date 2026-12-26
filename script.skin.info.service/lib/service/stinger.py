@@ -56,7 +56,7 @@ TMDB_KEYWORD_DURING: Final = "duringcreditsstinger"
 TMDB_KEYWORD_AFTER: Final = "aftercreditsstinger"
 
 # fullscreen video window, so the properties survive focus changes elsewhere
-FULLSCREEN_VIDEO_WINDOW_ID: Final = 12901
+FULLSCREEN_VIDEO_WINDOW_ID: Final = 12005
 
 
 def _skin_override(key: str) -> str:

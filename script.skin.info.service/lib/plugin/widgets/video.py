@@ -1649,7 +1649,8 @@ def handle_recommended(handle: int, params: dict) -> None:
         xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
         return
 
-    total_weight = sum(w for _, w, _ in watched_sets)
+    # recency=0 weighs only the latest watch, which may have no genres
+    total_weight = max(sum(w for _, w, _ in watched_sets), 1e-9)
     preferred_mpaa = set(mpaa_counts.keys())
     median_year = sorted(years)[len(years) // 2] if years else 0
     favorite_directors = {d for d, w in directors.items() if w >= 1.5}

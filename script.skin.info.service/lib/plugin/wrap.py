@@ -22,7 +22,7 @@ def handle_wrap(handle: int, params: dict) -> None:
 
     enable_debug = KodiSettings.debug_enabled()
     if enable_debug:
-        log("Plugin", f"Path Wrapper: Wrapping path: {path}", xbmc.LOGDEBUG)
+        log("Plugin", f"Path Wrapper: Wrapping path: {path.split('?')[0]}", xbmc.LOGDEBUG)
 
     json_request = json.dumps({
         'jsonrpc': '2.0',

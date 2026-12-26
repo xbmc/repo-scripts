@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: script.skin.info.service\n"
 "POT-Creation-Date: 2024-10-23 00:00+0000\n"
-"PO-Revision-Date: 2026-09-24 14:16+0000\n"
+"PO-Revision-Date: 2026-12-23 13:16+0000\n"
 "Last-Translator: Alfonso Cachero <alfonso.cachero@gmail.com>\n"
 "Language-Team: Spanish (Spain) <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-skin-info-service/es_es/>\n"
 "Language: es_es\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 msgctxt "Addon Summary"
 msgid "Provides rich media info and artwork to skins."
@@ -19,11 +19,11 @@ msgstr "Provee información enriquecida del contenido y arte a las skins."
 
 msgctxt "Addon Description"
 msgid "Skin Info Service provides skins with rich metadata and artwork beyond what Kodi exposes by default. It adds extra properties such as ratings from multiple sources, artwork, stream details, and cast and plot information for movies, TV shows, episodes, sets, music videos, artists, and albums, drawing on both your library and online data. It also includes a tool to find and add animated GIF posters to your library."
-msgstr "Skin Info Service provee skins con metadata enriquecida y mejor arte de lo que expone Kodi por defecto. Añade propiedades extra como las valoraciones desde distintas fuentes, arte, detalles de la emisión, elenco y argumento de las películas, programas de TV, episodios, sagas, vídeos musicales, intérpretes y álbumes, pintándolo todo en la colección y datos online. Incluye tambien una herramietna para buscar y añadir carteles de GIF animados para la colección."
+msgstr "Skin Info Service proporciona a las skins metadatos enriquecidos y arte más allá de lo que Kodi expone por defecto. Añade propiedades extra como valoraciones de distintas fuentes, arte, detalles del stream, elenco y argumento de películas, programas de TV, episodios, sagas, vídeos musicales, artistas y álbumes, a partir de la colección y de datos online. Incluye también una herramienta para buscar y añadir carteles GIF animados a la colección."
 
 msgctxt "Addon Disclaimer"
 msgid "This add-on uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB."
-msgstr ""
+msgstr "Este Addon usa TMDB y las API de TMDB, pero no está respaldado, certificado ni aprobado de ningún otro modo por TMDB."
 
 msgctxt "#32000"
 msgid "Animated Art"
@@ -31,7 +31,7 @@ msgstr "Arte Animado"
 
 msgctxt "#32001"
 msgid "Key was not saved, please try again"
-msgstr "La clave no se guardado. Inténtelo de nuevo"
+msgstr "La clave no se ha guardado, volver a intentarlo"
 
 msgctxt "#32002"
 msgid "Gif filename patterns (exact/suffix)"
@@ -39,7 +39,7 @@ msgstr "Patrones de nombre de archivo Gif (exacto/sufijo)"
 
 msgctxt "#32003"
 msgid "Comma-separated list of gif filename patterns. Matches exact filenames (e.g., 'poster.gif') or files ending with the pattern (e.g., 'movie.poster.gif')"
-msgstr "Lista de patrones de nombre de archivo gif separados por coma. Selecciona nombres exactos (p.ej. 'poster.gif') o que terminen con el patrón (p.ej. 'movie.poster.gif')"
+msgstr "Lista de patrones de nombre de archivo gif separados por coma. Coincide con nombres exactos (p.ej. 'poster.gif') o que terminen con el patrón (p.ej. 'movie.poster.gif')"
 
 msgctxt "#32004"
 msgid "Artwork"
@@ -48,7 +48,7 @@ msgstr "Arte"
 #. Error shown when an edited rating is not a number in range; 7.3 is an example value
 msgctxt "#32005"
 msgid "Rating must be a number from 0 to 10, such as 7.3"
-msgstr "La valoración debe ser entre 0 y 10, como 7.3"
+msgstr "La valoración debe ser un número entre 0 y 10, como 7.3"
 
 #. Label for language dropdown in settings (used for both metadata and artwork language selection)
 msgctxt "#32006"
@@ -57,7 +57,7 @@ msgstr "Idioma preferido"
 
 msgctxt "#32007"
 msgid "Artwork in this language is prioritized for posters, logos, and other language-sensitive art."
-msgstr "El idioma para el Arte se prioriza para carteles, logos y otro arte sensible al idioma."
+msgstr "Se prioriza el arte en este idioma para carteles, logos y otro arte sensible al idioma."
 
 msgctxt "#32008"
 msgid "Prefer fanart in selected language"
@@ -81,7 +81,7 @@ msgstr "No hay imágenes seleccionadas"
 
 msgctxt "#32013"
 msgid "Downloaded {0} files"
-msgstr "Descargando {0} archivos"
+msgstr "Descargados {0} archivos"
 
 msgctxt "#32014"
 msgid "{0} files"
@@ -110,7 +110,7 @@ msgstr "Añadir opción 'Descargar' para el arte que falte y precaché"
 
 msgctxt "#32020"
 msgid "Show additional menu options to download artwork to filesystem during review and pre-cache operations"
-msgstr "Muestra opciones adicionales en el menú para descargar arte durante las operaciones de revisión y precaché"
+msgstr "Muestra opciones adicionales en el menú para descargar arte al sistema de archivos durante las operaciones de revisión y precaché"
 
 #. Error shown when an edited runtime is not a whole number of minutes in range
 msgctxt "#32021"
@@ -144,7 +144,7 @@ msgstr "Usar Nombre de Archivo de la Película como Prefijo"
 
 msgctxt "#32028"
 msgid "Save as 'Avatar-poster.jpg' instead of 'poster.jpg' in movie folder"
-msgstr "Guarda el archivo como 'Avatar-poster.jpg' en lugar de 'poster.jpg'"
+msgstr "Guarda el archivo como 'Avatar-poster.jpg' en lugar de 'poster.jpg' en la carpeta de la película"
 
 msgctxt "#32029"
 msgid "Export to NFO"
@@ -156,7 +156,7 @@ msgstr "Guardado archivo NFO"
 
 msgctxt "#32031"
 msgid "Could not write NFO file"
-msgstr "No se puede guardar el archivo NFO"
+msgstr "No se ha podido guardar el archivo NFO"
 
 msgctxt "#32032"
 msgid "Processing cancelled"
@@ -217,11 +217,11 @@ msgstr "Descargados:"
 
 msgctxt "#32046"
 msgid "Configure TMDB API Key"
-msgstr "Configurar clave de API TMDB"
+msgstr "Configurar Clave de API TMDB"
 
 msgctxt "#32047"
 msgid "Get your API key from https://www.themoviedb.org/settings/api"
-msgstr "Obtén la clave de API en https://www.themoviedb.org/settings/api"
+msgstr "Obtener la clave de API en https://www.themoviedb.org/settings/api"
 
 msgctxt "#32048"
 msgid "Test Connection"
@@ -241,7 +241,7 @@ msgstr "Configurar Clave API MDBList"
 
 msgctxt "#32052"
 msgid "Get your API key from https://mdblist.com/preferences/"
-msgstr "Obtén la clave de API en https://mdblist.com/preferences/"
+msgstr "Obtener la clave de API en https://mdblist.com/preferences/"
 
 msgctxt "#32053"
 msgid "OMDb"
@@ -253,11 +253,11 @@ msgstr "Configurar Clave API OMDb"
 
 msgctxt "#32055"
 msgid "Get your API key from http://www.omdbapi.com/apikey.aspx"
-msgstr "Obtén la clave de API en http://www.omdbapi.com/apikey.aspx"
+msgstr "Obtener la clave de API en http://www.omdbapi.com/apikey.aspx"
 
 msgctxt "#32056"
 msgid "Fanart.tv · fanart.tv/get-an-api-key[CR]No key: 7 days · Personal: 2 days · VIP: immediate"
-msgstr "Fanart.tv · fanart.tv/get-an-api-key[CR]Sin clave: 7 días · Personal: 2 días · VIP: Inmediato"
+msgstr "Fanart.tv · fanart.tv/get-an-api-key[CR]Sin clave: 7 días · Personal: 2 días · VIP: inmediato"
 
 msgctxt "#32057"
 msgid "Configure Fanart.tv API Key"
@@ -265,7 +265,7 @@ msgstr "Configurar Clave API Fanart.tv"
 
 msgctxt "#32058"
 msgid "Filmography"
-msgstr ""
+msgstr "Filmografía"
 
 msgctxt "#32059"
 msgid "Trakt"
@@ -277,7 +277,7 @@ msgstr "Autorizar Trakt"
 
 msgctxt "#32061"
 msgid "Authorize this addon to access your Trakt account"
-msgstr "Autoriza a este addon para acceder a tu cuenta Trakt"
+msgstr "Autorizar a este Addon para acceder a la cuenta de Trakt"
 
 msgctxt "#32062"
 msgid "Test Trakt Connection"
@@ -297,32 +297,32 @@ msgstr "No configurado"
 
 msgctxt "#32066"
 msgid "Stopped early: downloads stalled"
-msgstr "Detención temprana: Descargas paradas"
+msgstr "Detenido antes de tiempo: descargas atascadas"
 
 msgctxt "#32067"
 msgid "No progress for over {0} seconds. Run it again to finish the rest."
-msgstr "No hay progreso en los últimos {0} segundos. Lánzalo otra vez para terminar el resto."
+msgstr "No hay progreso en los últimos {0} segundos. Ejecutar de nuevo para terminar el resto."
 
 msgctxt "#32068"
 msgid "Press OK to read biography"
-msgstr ""
+msgstr "Pulsar OK para leer la biografía"
 
 msgctxt "#32069"
 msgid "Birthplace"
-msgstr ""
+msgstr "Lugar de nacimiento"
 
 #. Follows a person's age, as in "53 years old"
 msgctxt "#32070"
 msgid "years old"
-msgstr ""
+msgstr "años"
 
 msgctxt "#32071"
 msgid "Upcoming Episodes"
-msgstr ""
+msgstr "Próximos Episodios"
 
 msgctxt "#32072"
 msgid "Processing Artwork Queue"
-msgstr "Cola de Procesamiento de Arte"
+msgstr "Procesando Cola de Arte"
 
 msgctxt "#32073"
 msgid "Cache is empty"
@@ -347,12 +347,12 @@ msgstr "TMDB"
 #. "Info" is the remote and keyboard button
 msgctxt "#32078"
 msgid "Info: view full size"
-msgstr ""
+msgstr "Info: ver a tamaño completo"
 
 #. "match" is the movie or TV show found for a programme, not a sports match
 msgctxt "#32079"
 msgid "Fix match"
-msgstr ""
+msgstr "Corregir coincidencia"
 
 msgctxt "#32080"
 msgid "API Key"
@@ -368,51 +368,51 @@ msgstr "Gestor de Caché de Texturas"
 
 msgctxt "#32083"
 msgid "Pre-Cache Library Artwork"
-msgstr ""
+msgstr "Precachear Arte de la Colección"
 
 msgctxt "#32084"
 msgid "Trakt Watchlist"
-msgstr ""
+msgstr "Lista de Seguimiento de Trakt"
 
 msgctxt "#32085"
 msgid "Statistics & Info"
-msgstr ""
+msgstr "Estadísticas e Información"
 
 msgctxt "#32086"
 msgid "View Last Report"
-msgstr ""
+msgstr "Ver Último Informe"
 
 msgctxt "#32087"
 msgid "Cleanup Textures"
-msgstr ""
+msgstr "Limpiar Texturas"
 
 msgctxt "#32088"
 msgid "Library Artwork Orphans"
-msgstr ""
+msgstr "Arte Huérfano de la Colección"
 
 msgctxt "#32089"
 msgid "By Age (Older Than...)"
-msgstr ""
+msgstr "Por Antigüedad (Más Antiguas Que...)"
 
 msgctxt "#32090"
 msgid "Identifying uncached artwork..."
-msgstr ""
+msgstr "Identificando arte sin caché..."
 
 msgctxt "#32091"
 msgid "Finding orphaned textures..."
-msgstr ""
+msgstr "Buscando texturas huérfanas..."
 
 msgctxt "#32092"
 msgid "Removing {0} orphaned textures..."
-msgstr ""
+msgstr "Eliminando {0} texturas huérfanas..."
 
 msgctxt "#32093"
 msgid "Enter {0} API Key"
-msgstr ""
+msgstr "Introducir Clave API de {0}"
 
 msgctxt "#32094"
 msgid "Are you sure you want to clear the {0} API key?"
-msgstr ""
+msgstr "¿Seguro que se desea borrar la clave API de {0}?"
 
 msgctxt "#32095"
 msgid ""
@@ -420,10 +420,13 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
+"Error al probar la conexión:\n"
+"\n"
+"{0}"
 
 msgctxt "#32096"
 msgid "Failed to get device code from Trakt."
-msgstr ""
+msgstr "No se ha podido obtener el código de dispositivo de Trakt."
 
 msgctxt "#32097"
 msgid ""
@@ -431,6 +434,9 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
+"Error:\n"
+"\n"
+"{0}"
 
 msgctxt "#32098"
 msgid ""
@@ -438,31 +444,34 @@ msgid ""
 "\n"
 "You will need to re-authorize to use Trakt ratings."
 msgstr ""
+"¿Seguro que se desea revocar la autorización de Trakt?\n"
+"\n"
+"Será necesario volver a autorizar para usar las valoraciones de Trakt."
 
 msgctxt "#32099"
 msgid "Downloaded {0} files ({1} MB)"
-msgstr ""
+msgstr "Descargados {0} archivos ({1} MB)"
 
 #. Context menu item and settings group - opens artwork browser for selected item
 msgctxt "#32100"
 msgid "Manage Artwork"
-msgstr ""
+msgstr "Gestionar Arte"
 
 msgctxt "#32101"
 msgid "Update Ratings"
-msgstr ""
+msgstr "Actualizar Valoraciones"
 
 msgctxt "#32102"
 msgid "Skin Info Tools"
-msgstr ""
+msgstr "Herramientas de Skin Info"
 
 msgctxt "#32103"
 msgid "Edit Metadata"
-msgstr ""
+msgstr "Editar Metadatos"
 
 msgctxt "#32104"
 msgid "{0} - Connection Test"
-msgstr ""
+msgstr "{0} - Prueba de Conexión"
 
 msgctxt "#32105"
 msgid ""
@@ -470,6 +479,9 @@ msgid ""
 "\n"
 "API key is valid and working."
 msgstr ""
+"¡Conexión correcta!\n"
+"\n"
+"La clave API es válida y funciona."
 
 msgctxt "#32106"
 msgid ""
@@ -477,14 +489,17 @@ msgid ""
 "\n"
 "Please check your API key."
 msgstr ""
+"Error de conexión.\n"
+"\n"
+"Comprobar la clave API."
 
 msgctxt "#32107"
 msgid "Trakt Authorization Failed"
-msgstr ""
+msgstr "Error de Autorización de Trakt"
 
 msgctxt "#32108"
 msgid "Trakt - Connection Test"
-msgstr ""
+msgstr "Trakt - Prueba de Conexión"
 
 msgctxt "#32109"
 msgid ""
@@ -492,6 +507,9 @@ msgid ""
 "\n"
 "Trakt is now connected."
 msgstr ""
+"¡Autorización correcta!\n"
+"\n"
+"Trakt está conectado."
 
 msgctxt "#32110"
 msgid ""
@@ -499,22 +517,25 @@ msgid ""
 "\n"
 "Please try again."
 msgstr ""
+"Tiempo de autorización agotado.\n"
+"\n"
+"Volver a intentarlo."
 
 msgctxt "#32111"
 msgid "Context Menu Items"
-msgstr ""
+msgstr "Elementos del Menú Contextual"
 
 msgctxt "#32112"
 msgid "Show Manage Artwork"
-msgstr ""
+msgstr "Mostrar Gestionar Arte"
 
 msgctxt "#32113"
 msgid "Show Update Ratings"
-msgstr ""
+msgstr "Mostrar Actualizar Valoraciones"
 
 msgctxt "#32114"
 msgid "Show Edit Metadata"
-msgstr ""
+msgstr "Mostrar Editar Metadatos"
 
 msgctxt "#32115"
 msgid ""
@@ -522,6 +543,9 @@ msgid ""
 "\n"
 "Trakt is authorized and working."
 msgstr ""
+"¡Conexión correcta!\n"
+"\n"
+"Trakt está autorizado y funciona."
 
 msgctxt "#32116"
 msgid ""
@@ -529,1572 +553,1575 @@ msgid ""
 "\n"
 "Please authorize Trakt first."
 msgstr ""
+"Error de conexión.\n"
+"\n"
+"Autorizar Trakt primero."
 
 msgctxt "#32117"
 msgid "Show Download Artwork"
-msgstr ""
+msgstr "Mostrar Descargar Arte"
 
 msgctxt "#32118"
 msgid "Nothing to download. Artwork for these {0} library items is already local."
-msgstr ""
+msgstr "Nada que descargar. El arte de estos {0} elementos de la colección ya es local."
 
 msgctxt "#32119"
 msgid "Overwrite Mode Warning"
-msgstr ""
+msgstr "Aviso de Modo Sobrescritura"
 
 msgctxt "#32120"
 msgid "Change Language"
-msgstr ""
+msgstr "Cambiar Idioma"
 
 msgctxt "#32121"
 msgid "Download Complete"
-msgstr ""
+msgstr "Descarga Completada"
 
 msgctxt "#32122"
 msgid "Text-free / Untagged"
-msgstr ""
+msgstr "Sin Texto / Sin Etiquetar"
 
 msgctxt "#32123"
 msgid "Trakt History"
-msgstr ""
+msgstr "Historial de Trakt"
 
 msgctxt "#32124"
 msgid "Trakt In Progress"
-msgstr ""
+msgstr "Trakt En Curso"
 
 msgctxt "#32125"
 msgid "Trakt Most Played"
-msgstr ""
+msgstr "Trakt Más Reproducido"
 
 msgctxt "#32126"
 msgid "Select Country"
-msgstr ""
+msgstr "Seleccionar País"
 
 msgctxt "#32127"
 msgid "Country for the TMDB Now Playing and Upcoming lists"
-msgstr ""
+msgstr "País para las listas En Cartelera y Próximamente de TMDB"
 
 msgctxt "#32128"
 msgid "Skip"
-msgstr ""
+msgstr "Saltar"
 
 msgctxt "#32129"
 msgid "Failed to load the country list"
-msgstr ""
+msgstr "No se ha podido cargar la lista de países"
 
 msgctxt "#32130"
 msgid "Multi-Art..."
-msgstr ""
+msgstr "Multi-Arte..."
 
 msgctxt "#32131"
 msgid "Found {0} orphaned textures to remove.[CR][CR]Continue with removal?"
-msgstr ""
+msgstr "Encontradas {0} texturas huérfanas para eliminar.[CR][CR]¿Continuar con la eliminación?"
 
 msgctxt "#32132"
 msgid "Source: All"
-msgstr ""
+msgstr "Fuente: Todas"
 
 msgctxt "#32133"
 msgid "Source: TMDB"
-msgstr ""
+msgstr "Fuente: TMDB"
 
 msgctxt "#32134"
 msgid "Source: Fanart.tv"
-msgstr ""
+msgstr "Fuente: Fanart.tv"
 
 msgctxt "#32135"
 msgid "IMDb Ratings"
-msgstr ""
+msgstr "Valoraciones IMDb"
 
 msgctxt "#32136"
 msgid "Auto-update"
-msgstr ""
+msgstr "Actualización automática"
 
 msgctxt "#32137"
 msgid "Automatically update IMDb ratings in your library"
-msgstr ""
+msgstr "Actualizar automáticamente las valoraciones IMDb de la colección"
 
 msgctxt "#32138"
 msgid "Recommended"
-msgstr ""
+msgstr "Recomendado"
 
 msgctxt "#32139"
 msgid "After library scan"
-msgstr ""
+msgstr "Tras escanear la colección"
 
 msgctxt "#32140"
 msgid "When new ratings available"
-msgstr ""
+msgstr "Cuando haya nuevas valoraciones disponibles"
 
 msgctxt "#32141"
 msgid "Both"
-msgstr ""
+msgstr "Ambos"
 
 msgctxt "#32142"
 msgid "Scope"
-msgstr ""
+msgstr "Alcance"
 
 msgctxt "#32143"
 msgid "Which media types to include in auto-updates"
-msgstr ""
+msgstr "Tipos de contenido a incluir en las actualizaciones automáticas"
 
 msgctxt "#32144"
 msgid "All (Movies, TV Shows, Episodes)"
-msgstr ""
+msgstr "Todo (Películas, Programas de TV, Episodios)"
 
 msgctxt "#32145"
 msgid "Movies and TV Shows only"
-msgstr ""
+msgstr "Solo Películas y Programas de TV"
 
 msgctxt "#32146"
 msgid "Movies only"
-msgstr ""
+msgstr "Solo películas"
 
 msgctxt "#32150"
 msgid "Stinger Detection"
-msgstr ""
+msgstr "Detección de Escenas Postcréditos"
 
 msgctxt "#32151"
 msgid "Enable stinger detection"
-msgstr ""
+msgstr "Activar detección de escenas postcréditos"
 
 msgctxt "#32152"
 msgid "Notify about post-credits scenes during movie playback"
-msgstr ""
+msgstr "Notificar las escenas postcréditos durante la reproducción de películas"
 
 msgctxt "#32156"
 msgid "Minutes before end"
-msgstr ""
+msgstr "Minutos antes del final"
 
 msgctxt "#32157"
 msgid "For movies without chapters, notify this many minutes before the end"
-msgstr ""
+msgstr "En películas sin capítulos, notificar estos minutos antes del final"
 
 msgctxt "#32158"
 msgid "Notification duration (seconds)"
-msgstr ""
+msgstr "Duración de la notificación (segundos)"
 
 msgctxt "#32159"
 msgid "How long to display the notification"
-msgstr ""
+msgstr "Tiempo que se muestra la notificación"
 
 msgctxt "#32162"
 msgid "Wait For It..."
-msgstr ""
+msgstr "Aún Hay Más..."
 
 msgctxt "#32163"
 msgid "Stay for scene during credits"
-msgstr ""
+msgstr "Hay una escena durante los créditos"
 
 msgctxt "#32164"
 msgid "Stay for scene after credits"
-msgstr ""
+msgstr "Hay una escena tras los créditos"
 
 msgctxt "#32165"
 msgid "Stay for scenes during and after credits"
-msgstr ""
+msgstr "Hay escenas durante y tras los créditos"
 
 msgctxt "#32170"
 msgid "Operation failed"
-msgstr ""
+msgstr "Operación fallida"
 
 msgctxt "#32171"
 msgid "No items to display"
-msgstr ""
+msgstr "No hay elementos que mostrar"
 
 msgctxt "#32172"
 msgid "Task Already Running"
-msgstr ""
+msgstr "Tarea Ya en Ejecución"
 
 msgctxt "#32173"
 msgid "Found {0} library artwork URLs"
-msgstr ""
+msgstr "Encontradas {0} URL de arte de la colección"
 
 msgctxt "#32180"
 msgid "Texture Cache Statistics"
-msgstr ""
+msgstr "Estadísticas de la Caché de Texturas"
 
 msgctxt "#32181"
 msgid "Failed to gather statistics"
-msgstr ""
+msgstr "No se han podido recopilar las estadísticas"
 
 msgctxt "#32182"
 msgid "No textures found in cache"
-msgstr ""
+msgstr "No se han encontrado texturas en la caché"
 
 msgctxt "#32183"
 msgid "Orphaned Textures Report"
-msgstr ""
+msgstr "Informe de Texturas Huérfanas"
 
 msgctxt "#32184"
 msgid "Analysis Failed"
-msgstr ""
+msgstr "Análisis Fallido"
 
 msgctxt "#32190"
 msgid "Art Fetcher Report"
-msgstr ""
+msgstr "Informe del Conseguidor de Arte"
 
 msgctxt "#32191"
 msgid "Art Fetcher - Detailed Report"
-msgstr ""
+msgstr "Conseguidor de Arte - Informe Detallado"
 
 msgctxt "#32192"
 msgid "Animated Art Scanner"
-msgstr ""
+msgstr "Escáner de Arte Animado"
 
 msgctxt "#32200"
 msgid "graphic"
-msgstr ""
+msgstr "contenido explícito de"
 
 msgctxt "#32201"
 msgid "a lot of"
-msgstr ""
+msgstr "gran cantidad de"
 
 msgctxt "#32202"
 msgid "some"
-msgstr ""
+msgstr "algo de"
 
 msgctxt "#32203"
 msgid "a little"
-msgstr ""
+msgstr "un poco de"
 
 msgctxt "#32204"
 msgid "very little"
-msgstr ""
+msgstr "muy poco de"
 
 msgctxt "#32210"
 msgid "violence or scares"
-msgstr ""
+msgstr "violencia o sustos"
 
 msgctxt "#32211"
 msgid "sexual content"
-msgstr ""
+msgstr "contenido sexual"
 
 #. Content advisory category - profanity/swearing (e.g., "Rated R for graphic language")
 msgctxt "#32212"
 msgid "language"
-msgstr ""
+msgstr "lenguaje malsonante"
 
 msgctxt "#32213"
 msgid "substance use or smoking"
-msgstr ""
+msgstr "consumo de sustancias o tabaco"
 
 msgctxt "#32220"
 msgid "Rated {0}+ for {1}"
-msgstr ""
+msgstr "Clasificación {0}+ por {1}"
 
 #. Conjunction between content advisory items - spaces are intentional (e.g., "violence and language")
 msgctxt "#32221"
 msgid " and "
-msgstr ""
+msgstr " y "
 
 msgctxt "#32250"
 msgid "Unsupported field type"
-msgstr ""
+msgstr "Tipo de campo no soportado"
 
 msgctxt "#32251"
 msgid "Failed to save"
-msgstr ""
+msgstr "Error al guardar"
 
 msgctxt "#32252"
 msgid "Rating Source (e.g., imdb, tmdb)"
-msgstr ""
+msgstr "Fuente de Valoración (p.ej. imdb, tmdb)"
 
 msgctxt "#32253"
 msgid "Vote Count"
-msgstr ""
+msgstr "Número de Votos"
 
 msgctxt "#32254"
 msgid "Invalid Value"
-msgstr ""
+msgstr "Valor No Válido"
 
 msgctxt "#32255"
 msgid "Invalid Date"
-msgstr ""
+msgstr "Fecha No Válida"
 
 msgctxt "#32256"
 msgid "Invalid Rating"
-msgstr ""
+msgstr "Valoración No Válida"
 
 msgctxt "#32257"
 msgid "Already Exists"
-msgstr ""
+msgstr "Ya Existe"
 
 #. Notification title for metadata editor operations
 msgctxt "#32258"
 msgid "Editor"
-msgstr ""
+msgstr "Editor"
 
 msgctxt "#32259"
 msgid "No valid item selected"
-msgstr ""
+msgstr "No se ha seleccionado ningún elemento válido"
 
 msgctxt "#32260"
 msgid "Fix Library IDs"
-msgstr ""
+msgstr "Corregir IDs de la Colección"
 
 msgctxt "#32261"
 msgid "All IDs are valid"
-msgstr ""
+msgstr "Todos los IDs son válidos"
 
 msgctxt "#32262"
 msgid "Failed to load item"
-msgstr ""
+msgstr "Error al cargar el elemento"
 
 msgctxt "#32263"
 msgid "Unsupported type: {0}"
-msgstr ""
+msgstr "Tipo no soportado: {0}"
 
 msgctxt "#32270"
 msgid "No path provided"
-msgstr ""
+msgstr "No se ha proporcionado ninguna ruta"
 
 msgctxt "#32271"
 msgid "No items found in directory"
-msgstr ""
+msgstr "No se han encontrado elementos en el directorio"
 
 msgctxt "#32272"
 msgid "Select Actor"
-msgstr ""
+msgstr "Seleccionar Actor"
 
 #. Menu title and feature name - scans library for items without artwork
 msgctxt "#32273"
 msgid "Missing Artwork"
-msgstr ""
+msgstr "Arte Faltante"
 
 msgctxt "#32274"
 msgid "Scan failed"
-msgstr ""
+msgstr "Error en el escaneo"
 
 msgctxt "#32275"
 msgid "Select Artwork"
-msgstr ""
+msgstr "Seleccionar Arte"
 
 msgctxt "#32276"
 msgid "Loading artwork for {0}..."
-msgstr ""
+msgstr "Cargando arte de {0}..."
 
 msgctxt "#32277"
 msgid "Preparing library scan..."
-msgstr ""
+msgstr "Preparando escaneo de la colección..."
 
 msgctxt "#32278"
 msgid "Initializing..."
-msgstr ""
+msgstr "Inicializando..."
 
 msgctxt "#32279"
 msgid "Processing complete!"
-msgstr ""
+msgstr "¡Procesamiento completado!"
 
 msgctxt "#32280"
 msgid "Art Fetcher"
-msgstr ""
+msgstr "Conseguidor de Arte"
 
 msgctxt "#32281"
 msgid "Art Fetcher - Complete"
-msgstr ""
+msgstr "Conseguidor de Arte - Completado"
 
 msgctxt "#32282"
 msgid "View Report"
-msgstr ""
+msgstr "Ver Informe"
 
 msgctxt "#32284"
 msgid "Processed: {0} items"
-msgstr ""
+msgstr "Procesados: {0} elementos"
 
 msgctxt "#32285"
 msgid "Auto-applied: {0}"
-msgstr ""
+msgstr "Aplicados automáticamente: {0}"
 
 msgctxt "#32286"
 msgid "Skipped: {0}"
-msgstr ""
+msgstr "Omitidos: {0}"
 
 msgctxt "#32287"
 msgid "Errors: {0}"
-msgstr ""
+msgstr "Errores: {0}"
 
 msgctxt "#32288"
 msgid "Found {0} TV shows. Checking which are not cached..."
-msgstr ""
+msgstr "Encontrados {0} programas de TV. Comprobando cuáles no están en caché..."
 
 msgctxt "#32289"
 msgid "All TV shows are already cached."
-msgstr ""
+msgstr "Todos los programas de TV ya están en caché."
 
 msgctxt "#32290"
 msgid "Download Artwork"
-msgstr ""
+msgstr "Descargar Arte"
 
 msgctxt "#32291"
 msgid "Preparing..."
-msgstr ""
+msgstr "Preparando..."
 
 msgctxt "#32292"
 msgid "Scanning library..."
-msgstr ""
+msgstr "Escaneando colección..."
 
 msgctxt "#32293"
 msgid "Building download list from {0} items..."
-msgstr ""
+msgstr "Creando lista de descargas a partir de {0} elementos..."
 
 msgctxt "#32294"
 msgid "Starting download of {0} artwork files..."
-msgstr ""
+msgstr "Iniciando la descarga de {0} archivos de arte..."
 
 msgctxt "#32295"
 msgid "Scan complete. No missing artwork found."
-msgstr ""
+msgstr "Escaneo completado. No falta arte."
 
 msgctxt "#32296"
 msgid "No remote artwork to download"
-msgstr ""
+msgstr "No hay arte remoto para descargar"
 
 msgctxt "#32297"
 msgid "Preparing download..."
-msgstr ""
+msgstr "Preparando descarga..."
 
 msgctxt "#32298"
 msgid "Downloading artwork..."
-msgstr ""
+msgstr "Descargando arte..."
 
 msgctxt "#32299"
 msgid "Loading seasons and episodes..."
-msgstr ""
+msgstr "Cargando temporadas y episodios..."
 
 msgctxt "#32300"
 msgid "Ratings Updater"
-msgstr ""
+msgstr "Actualizador de Valoraciones"
 
 msgctxt "#32301"
 msgid "Remove Rating?"
-msgstr ""
+msgstr "¿Eliminar Valoración?"
 
 msgctxt "#32302"
 msgid "Remove {0} rating?"
-msgstr ""
+msgstr "¿Eliminar la valoración de {0}?"
 
 msgctxt "#32304"
 msgid "Updating {0} {1}s..."
-msgstr ""
+msgstr "Actualizando {1}: {0}..."
 
 msgctxt "#32305"
 msgid "Downloading IMDb dataset..."
-msgstr ""
+msgstr "Descargando conjunto de datos de IMDb..."
 
 msgctxt "#32306"
 msgid "Updating: {0}/{1} - {2}"
-msgstr ""
+msgstr "Actualizando: {0}/{1} - {2}"
 
 msgctxt "#32307"
 msgid "Updating: {0}/{1} items"
-msgstr ""
+msgstr "Actualizando: {0}/{1} elementos"
 
 msgctxt "#32308"
 msgid "Finalizing: {0}/{1}"
-msgstr ""
+msgstr "Finalizando: {0}/{1}"
 
 msgctxt "#32309"
 msgid "Finalizing: {0}/{1} items"
-msgstr ""
+msgstr "Finalizando: {0}/{1} elementos"
 
 msgctxt "#32310"
 msgid "Retrying failed items..."
-msgstr ""
+msgstr "Reintentando elementos fallidos..."
 
 msgctxt "#32311"
 msgid "Retrying: {0}/{1}"
-msgstr ""
+msgstr "Reintentando: {0}/{1}"
 
 msgctxt "#32312"
 msgid "Updating episode data..."
-msgstr ""
+msgstr "Actualizando datos de episodios..."
 
 msgctxt "#32313"
 msgid "{0} - Rate Limit"
-msgstr ""
+msgstr "{0} - Límite de Peticiones"
 
 msgctxt "#32314"
 msgid "Waiting to retry..."
-msgstr ""
+msgstr "Esperando para reintentar..."
 
 msgctxt "#32315"
 msgid "Waiting {0}s before retry..."
-msgstr ""
+msgstr "Esperando {0}s antes de reintentar..."
 
 msgctxt "#32316"
 msgid "Ratings Updated - {0}"
-msgstr ""
+msgstr "Valoraciones Actualizadas - {0}"
 
 msgctxt "#32317"
 msgid "Ratings Updater - Complete"
-msgstr ""
+msgstr "Actualizador de Valoraciones - Completado"
 
 msgctxt "#32318"
 msgid "IMDb Ratings Update"
-msgstr ""
+msgstr "Actualización de Valoraciones IMDb"
 
 msgctxt "#32319"
 msgid "{0} IMDb ratings updated"
-msgstr ""
+msgstr "{0} valoraciones IMDb actualizadas"
 
 msgctxt "#32320"
 msgid "IMDb ratings up to date"
-msgstr ""
+msgstr "Valoraciones IMDb al día"
 
 msgctxt "#32321"
 msgid "{0} rate limited, resuming in {1}s"
-msgstr ""
+msgstr "{0} ha alcanzado el límite de peticiones; se reanudará en {1}s"
 
 msgctxt "#32323"
 msgid "Stopped: no sources reachable"
-msgstr ""
+msgstr "Detenido: no hay fuentes accesibles"
 
 msgctxt "#32324"
 msgid "Trakt will fetch {0} movies."
-msgstr ""
+msgstr "Trakt obtendrá {0} películas."
 
 msgctxt "#32325"
 msgid "Trakt will fetch {0} seasons."
-msgstr ""
+msgstr "Trakt obtendrá {0} temporadas."
 
 msgctxt "#32326"
 msgid "Trakt will fetch {0} shows."
-msgstr ""
+msgstr "Trakt obtendrá {0} programas."
 
 msgctxt "#32327"
 msgid "Trakt allows 500 requests every 5 minutes."
-msgstr ""
+msgstr "Trakt permite 500 peticiones cada 5 minutos."
 
 msgctxt "#32328"
 msgid "Include Trakt in this update?"
-msgstr ""
+msgstr "¿Incluir Trakt en esta actualización?"
 
 msgctxt "#32329"
 msgid "Include"
-msgstr ""
+msgstr "Incluir"
 
 msgctxt "#32330"
 msgid "Analyzing Textures"
-msgstr ""
+msgstr "Analizando Texturas"
 
 msgctxt "#32331"
 msgid "Scanning texture cache..."
-msgstr ""
+msgstr "Escaneando caché de texturas..."
 
 msgctxt "#32332"
 msgid "Analyzing {0} textures..."
-msgstr ""
+msgstr "Analizando {0} texturas..."
 
 msgctxt "#32333"
 msgid "Cleanup Textures by Age"
-msgstr ""
+msgstr "Limpiar Texturas por Antigüedad"
 
 msgctxt "#32334"
 msgid "Clean Orphaned Textures"
-msgstr ""
+msgstr "Limpiar Texturas Huérfanas"
 
 msgctxt "#32335"
 msgid "Starting cleanup..."
-msgstr ""
+msgstr "Iniciando limpieza..."
 
 msgctxt "#32336"
 msgid "Starting..."
-msgstr ""
+msgstr "Iniciando..."
 
 msgctxt "#32350"
 msgid "Loading library..."
-msgstr ""
+msgstr "Cargando colección..."
 
 msgctxt "#32351"
 msgid "Loading TV shows..."
-msgstr ""
+msgstr "Cargando programas de TV..."
 
 msgctxt "#32352"
 msgid "Loading episodes..."
-msgstr ""
+msgstr "Cargando episodios..."
 
 msgctxt "#32353"
 msgid "Analyzing library..."
-msgstr ""
+msgstr "Analizando colección..."
 
 msgctxt "#32354"
 msgid "Downloading IMDb episode data..."
-msgstr ""
+msgstr "Descargando datos de episodios de IMDb..."
 
 msgctxt "#32355"
 msgid "Matching episodes (IMDb dataset)... {0}/{1}"
-msgstr ""
+msgstr "Emparejando episodios (conjunto de datos IMDb)... {0}/{1}"
 
 msgctxt "#32356"
 msgid "Fetching episodes (TMDB)... {0}/{1}"
-msgstr ""
+msgstr "Obteniendo episodios (TMDB)... {0}/{1}"
 
 msgctxt "#32357"
 msgid "Fixing TMDB IDs... {0}/{1}"
-msgstr ""
+msgstr "Corrigiendo IDs de TMDB... {0}/{1}"
 
 msgctxt "#32358"
 msgid "Fetching {0}... {1}/{2}"
-msgstr ""
+msgstr "Obteniendo {0}... {1}/{2}"
 
 msgctxt "#32359"
 msgid "No IDs could be fixed"
-msgstr ""
+msgstr "No se ha podido corregir ningún ID"
 
 msgctxt "#32370"
 msgid "Testing {0}"
-msgstr ""
+msgstr "Probando {0}"
 
 msgctxt "#32371"
 msgid "Connecting to API..."
-msgstr ""
+msgstr "Conectando con la API..."
 
 msgctxt "#32372"
 msgid "Trakt Authorization"
-msgstr ""
+msgstr "Autorización de Trakt"
 
 msgctxt "#32373"
 msgid "Requesting device code..."
-msgstr ""
+msgstr "Solicitando código de dispositivo..."
 
 msgctxt "#32374"
 msgid "Testing Trakt"
-msgstr ""
+msgstr "Probando Trakt"
 
 msgctxt "#32390"
 msgid "No Library Values"
-msgstr ""
+msgstr "Sin Valores en la Colección"
 
 #. Displayed when user rating is 0 (no rating given by user)
 msgctxt "#32391"
 msgid "Not Rated"
-msgstr ""
+msgstr "Sin Valorar"
 
 #. Placeholder shown when a field has no value
 msgctxt "#32392"
 msgid "(Not Set)"
-msgstr ""
+msgstr "(Sin Definir)"
 
 msgctxt "#32393"
 msgid "Save Changes"
-msgstr ""
+msgstr "Guardar Cambios"
 
 msgctxt "#32394"
 msgid "Add {0}"
-msgstr ""
+msgstr "Añadir {0}"
 
 msgctxt "#32395"
 msgid "Quick Edit: {0}"
-msgstr ""
+msgstr "Edición Rápida: {0}"
 
 msgctxt "#32396"
 msgid "Select from Library"
-msgstr ""
+msgstr "Seleccionar de la Colección"
 
 msgctxt "#32397"
 msgid "Add/Remove Items"
-msgstr ""
+msgstr "Añadir/Quitar Elementos"
 
 msgctxt "#32399"
 msgid "Edit {0} (comma-separated)"
-msgstr ""
+msgstr "Editar {0} (separados por comas)"
 
 msgctxt "#32400"
 msgid "No rating sources available. Please configure API keys in settings."
-msgstr ""
+msgstr "No hay fuentes de valoraciones disponibles. Configurar las claves API en los ajustes."
 
 msgctxt "#32401"
 msgid "{0} not found"
-msgstr ""
+msgstr "{0} no encontrado"
 
 msgctxt "#32402"
 msgid "Updating ratings..."
-msgstr ""
+msgstr "Actualizando valoraciones..."
 
 msgctxt "#32403"
 msgid "No changes needed"
-msgstr ""
+msgstr "No se necesitan cambios"
 
 msgctxt "#32404"
 msgid "Item skipped (no IDs or rate limit)"
-msgstr ""
+msgstr "Elemento omitido (sin IDs o límite de peticiones)"
 
 msgctxt "#32405"
 msgid "Failed to update ratings"
-msgstr ""
+msgstr "Error al actualizar las valoraciones"
 
 msgctxt "#32406"
 msgid "Update Movies"
-msgstr ""
+msgstr "Actualizar Películas"
 
 msgctxt "#32407"
 msgid "Update TV Shows"
-msgstr ""
+msgstr "Actualizar Programas de TV"
 
 msgctxt "#32408"
 msgid "Update Episodes"
-msgstr ""
+msgstr "Actualizar Episodios"
 
 msgctxt "#32409"
 msgid "Update All"
-msgstr ""
+msgstr "Actualizar Todo"
 
 msgctxt "#32410"
 msgid "Run Mode"
-msgstr ""
+msgstr "Modo de Ejecución"
 
 msgctxt "#32411"
 msgid "Show progress dialog (Foreground)"
-msgstr ""
+msgstr "Mostrar diálogo de progreso (Primer plano)"
 
 msgctxt "#32412"
 msgid "Run in background"
-msgstr ""
+msgstr "Ejecutar en segundo plano"
 
 msgctxt "#32413"
 msgid "No {0}s found in library"
-msgstr ""
+msgstr "No se han encontrado elementos de tipo {0} en la colección"
 
 msgctxt "#32414"
 msgid "Fetching ratings batch {0}/{1}..."
-msgstr ""
+msgstr "Obteniendo lote de valoraciones {0}/{1}..."
 
 msgctxt "#32415"
 msgid "Retry Failed Items"
-msgstr ""
+msgstr "Reintentar Elementos Fallidos"
 
 msgctxt "#32416"
 msgid "{0} item(s) had temporary network issues."
-msgstr ""
+msgstr "{0} elemento(s) han tenido problemas temporales de red."
 
 msgctxt "#32417"
 msgid "Retry these items now?"
-msgstr ""
+msgstr "¿Reintentar estos elementos ahora?"
 
 msgctxt "#32418"
 msgid "Network Issues"
-msgstr ""
+msgstr "Problemas de Red"
 
 msgctxt "#32419"
 msgid "Items with network issues"
-msgstr ""
+msgstr "Elementos con problemas de red"
 
 msgctxt "#32420"
 msgid "Retry: {0}/{1} succeeded"
-msgstr ""
+msgstr "Reintento: {0}/{1} correctos"
 
 msgctxt "#32421"
 msgid "IMDb ID Corrections"
-msgstr ""
+msgstr "Correcciones de IDs de IMDb"
 
 msgctxt "#32422"
 msgid "{0} item(s) have outdated IMDb ID(s) (redirects)."
-msgstr ""
+msgstr "{0} elemento(s) tienen IDs de IMDb obsoletos (redirecciones)."
 
 msgctxt "#32423"
 msgid "Correct them in your library?"
-msgstr ""
+msgstr "¿Corregirlos en la colección?"
 
 msgctxt "#32424"
 msgid "No ratings update history found."
-msgstr ""
+msgstr "No hay historial de actualizaciones de valoraciones."
 
 msgctxt "#32425"
 msgid "Calculating disk usage..."
-msgstr ""
+msgstr "Calculando uso de disco..."
 
 msgctxt "#32426"
 msgid "Complete"
-msgstr ""
+msgstr "Completado"
 
 #. Button label meaning "display/reveal" (not TV Show)
 msgctxt "#32427"
 msgid "Show"
-msgstr ""
+msgstr "Mostrar"
 
 msgctxt "#32429"
 msgid "Retry"
-msgstr ""
+msgstr "Reintentar"
 
 msgctxt "#32430"
 msgid "Ratings Update Report"
-msgstr ""
+msgstr "Informe de Actualización de Valoraciones"
 
 msgctxt "#32440"
 msgid "Pre-Cache + Download"
-msgstr ""
+msgstr "Precaché + Descarga"
 
 msgctxt "#32441"
 msgid "Pre-Cache Artwork - Select Scope"
-msgstr ""
+msgstr "Precachear Arte - Seleccionar Alcance"
 
 msgctxt "#32451"
 msgid "Pre-Cache + Download - Select Scope"
-msgstr ""
+msgstr "Precaché + Descarga - Seleccionar Alcance"
 
 msgctxt "#32455"
 msgid "Pre-Cache Artwork"
-msgstr ""
+msgstr "Precachear Arte"
 
 msgctxt "#32457"
 msgid "[B]{0}[/B] is currently running."
-msgstr ""
+msgstr "[B]{0}[/B] está en ejecución."
 
 msgctxt "#32458"
 msgid "Cannot start another background task."
-msgstr ""
+msgstr "No se puede iniciar otra tarea en segundo plano."
 
 msgctxt "#32459"
 msgid "Pre-Cache Cancelled"
-msgstr ""
+msgstr "Precaché Cancelada"
 
 msgctxt "#32460"
 msgid "Pre-Cache Complete"
-msgstr ""
+msgstr "Precaché Completada"
 
 msgctxt "#32461"
 msgid "Cleanup Cancelled"
-msgstr ""
+msgstr "Limpieza Cancelada"
 
 msgctxt "#32462"
 msgid "Cleanup Complete"
-msgstr ""
+msgstr "Limpieza Completada"
 
 msgctxt "#32463"
 msgid "Total: {0}"
-msgstr ""
+msgstr "Total: {0}"
 
 msgctxt "#32464"
 msgid "Cached: {0}"
-msgstr ""
+msgstr "En caché: {0}"
 
 msgctxt "#32465"
 msgid "Downloaded: {0} ({1:.1f} MB)"
-msgstr ""
+msgstr "Descargados: {0} ({1:.1f} MB)"
 
 msgctxt "#32467"
 msgid "Failed: {0} cache, {1} download"
-msgstr ""
+msgstr "Fallidos: {0} de caché, {1} de descarga"
 
 msgctxt "#32468"
 msgid "Already Cached: {0}"
-msgstr ""
+msgstr "Ya en Caché: {0}"
 
 msgctxt "#32469"
 msgid "Newly Cached: {0}"
-msgstr ""
+msgstr "Nuevos en Caché: {0}"
 
 msgctxt "#32470"
 msgid "Failed: {0}"
-msgstr ""
+msgstr "Fallidos: {0}"
 
 msgctxt "#32471"
 msgid "Status: Cancelled"
-msgstr ""
+msgstr "Estado: Cancelado"
 
 msgctxt "#32472"
 msgid "Gathering statistics..."
-msgstr ""
+msgstr "Recopilando estadísticas..."
 
 msgctxt "#32473"
 msgid "Remove textures not used in..."
-msgstr ""
+msgstr "Eliminar texturas no usadas en..."
 
 msgctxt "#32474"
 msgid "30 days"
-msgstr ""
+msgstr "30 días"
 
 msgctxt "#32475"
 msgid "60 days"
-msgstr ""
+msgstr "60 días"
 
 msgctxt "#32476"
 msgid "90 days"
-msgstr ""
+msgstr "90 días"
 
 msgctxt "#32477"
 msgid "180 days"
-msgstr ""
+msgstr "180 días"
 
 msgctxt "#32478"
 msgid "365 days (1 year)"
-msgstr ""
+msgstr "365 días (1 año)"
 
 msgctxt "#32479"
 msgid "No Old Textures"
-msgstr ""
+msgstr "No Hay Texturas Antiguas"
 
 msgctxt "#32480"
 msgid "No textures found older than {0} days."
-msgstr ""
+msgstr "No se han encontrado texturas con más de {0} días."
 
 msgctxt "#32481"
 msgid "Total textures checked: {0}"
-msgstr ""
+msgstr "Total de texturas comprobadas: {0}"
 
 msgctxt "#32482"
 msgid "Confirm Cleanup"
-msgstr ""
+msgstr "Confirmar Limpieza"
 
 msgctxt "#32483"
 msgid "Remove {0} textures older than {1} days?"
-msgstr ""
+msgstr "¿Eliminar {0} texturas con más de {1} días?"
 
 msgctxt "#32484"
 msgid "Total: {0} | Oldest: {1}"
-msgstr ""
+msgstr "Total: {0} | Más Antigua: {1}"
 
 msgctxt "#32485"
 msgid "Failed to analyze textures"
-msgstr ""
+msgstr "Error al analizar las texturas"
 
 msgctxt "#32486"
 msgid "Overwrite mode is enabled"
-msgstr ""
+msgstr "El modo sobrescritura está activado"
 
 #. {0} is a list such as "Movies: filename prefix"
 msgctxt "#32487"
 msgid "Filename pattern: {0}"
-msgstr ""
+msgstr "Patrón de nombre de archivo: {0}"
 
 msgctxt "#32488"
 msgid "Texture Cache - Last Run"
-msgstr ""
+msgstr "Caché de Texturas - Última Ejecución"
 
 msgctxt "#32489"
 msgid "No previous operations found."
-msgstr ""
+msgstr "No se han encontrado operaciones anteriores."
 
 msgctxt "#32490"
 msgid "Fetching texture database..."
-msgstr ""
+msgstr "Obteniendo base de datos de texturas..."
 
 msgctxt "#32492"
 msgid "Removing {0} old textures..."
-msgstr ""
+msgstr "Eliminando {0} texturas antiguas..."
 
 msgctxt "#32493"
 msgid "Checked: {0} textures"
-msgstr ""
+msgstr "Comprobadas: {0} texturas"
 
 msgctxt "#32494"
 msgid "Older than {0} days: {1}"
-msgstr ""
+msgstr "Con más de {0} días: {1}"
 
 msgctxt "#32495"
 msgid "Removed: {0}"
-msgstr ""
+msgstr "Eliminadas: {0}"
 
 msgctxt "#32496"
 msgid "Total Cached: {0} | Library: {1}"
-msgstr ""
+msgstr "Total en Caché: {0} | Colección: {1}"
 
 msgctxt "#32497"
 msgid "Orphaned Found: {0} | Removed: {1}"
-msgstr ""
+msgstr "Huérfanas Encontradas: {0} | Eliminadas: {1}"
 
 msgctxt "#32498"
 msgid "{0} artwork files not found on disk.[CR]These are stale library entries pointing to missing files.[CR][CR]View the list?"
-msgstr ""
+msgstr "No se han encontrado {0} archivos de arte en el disco.[CR]Son entradas obsoletas de la colección que apuntan a archivos inexistentes.[CR][CR]¿Ver la lista?"
 
 msgctxt "#32499"
 msgid "Missing Artwork Files"
-msgstr ""
+msgstr "Archivos de Arte Faltantes"
 
 msgctxt "#32500"
 msgid "Session Report"
-msgstr ""
+msgstr "Informe de la Sesión"
 
 msgctxt "#32501"
 msgid "Mismatches found: {0} files"
-msgstr ""
+msgstr "Discrepancias encontradas: {0} archivos"
 
 msgctxt "#32502"
 msgid "Select Missing Artwork"
-msgstr ""
+msgstr "Seleccionar Arte Faltante"
 
 msgctxt "#32503"
 msgid "Select + Download Missing Artwork"
-msgstr ""
+msgstr "Seleccionar + Descargar Arte Faltante"
 
 msgctxt "#32504"
 msgid "Auto-Apply Missing Artwork"
-msgstr ""
+msgstr "Aplicar Automáticamente Arte Faltante"
 
 msgctxt "#32505"
 msgid "View Session History"
-msgstr ""
+msgstr "Ver Historial de Sesiones"
 
 msgctxt "#32507"
 msgid "Browse & Choose Artwork - Select Library"
-msgstr ""
+msgstr "Explorar y Elegir Arte - Seleccionar Colección"
 
 msgctxt "#32508"
 msgid "Browse & Choose + Download - Select Library"
-msgstr ""
+msgstr "Explorar y Elegir + Descargar - Seleccionar Colección"
 
 msgctxt "#32509"
 msgid "Auto-Fill Missing Artwork - Select Library"
-msgstr ""
+msgstr "Autocompletar Arte Faltante - Seleccionar Colección"
 
 msgctxt "#32510"
 msgid "Last Session (any library)"
-msgstr ""
+msgstr "Última Sesión (cualquier colección)"
 
 msgctxt "#32511"
 msgid "Original artwork will be [B]deleted[/B] after a successful download."
-msgstr ""
+msgstr "El arte original se [B]eliminará[/B] tras una descarga correcta."
 
 msgctxt "#32512"
 msgid "Session History"
-msgstr ""
+msgstr "Historial de Sesiones"
 
 #. {0} is a library section such as "Movies"
 msgctxt "#32513"
 msgid "{0}: filename prefix"
-msgstr ""
+msgstr "{0}: prefijo de nombre de archivo"
 
 #. {0} is a library section such as "Movies"
 msgctxt "#32514"
 msgid "{0}: no prefix"
-msgstr ""
+msgstr "{0}: sin prefijo"
 
 #. {0} is a library section such as "Movies"
 msgctxt "#32515"
 msgid "Loading {0}..."
-msgstr ""
+msgstr "Cargando {0}..."
 
 msgctxt "#32520"
 msgid "Artwork Download Report"
-msgstr ""
+msgstr "Informe de Descarga de Arte"
 
 msgctxt "#32522"
 msgid "Download Artwork to Filesystem"
-msgstr ""
+msgstr "Descargar Arte al Sistema de Archivos"
 
 msgctxt "#32523"
 msgid "Download Artwork - Select Scope"
-msgstr ""
+msgstr "Descargar Arte - Seleccionar Alcance"
 
 msgctxt "#32530"
 msgid "Tools"
-msgstr ""
+msgstr "Herramientas"
 
 msgctxt "#32532"
 msgid "Add/Fix IMDb & TMDB IDs"
-msgstr ""
+msgstr "Añadir/Corregir IDs de IMDb y TMDB"
 
 msgctxt "#32540"
 msgid "Scan for Animated Posters"
-msgstr ""
+msgstr "Escanear Carteles Animados"
 
 msgctxt "#32541"
 msgid "View Cache Statistics"
-msgstr ""
+msgstr "Ver Estadísticas de la Caché"
 
 msgctxt "#32542"
 msgid "Reset GIF Cache"
-msgstr ""
+msgstr "Restablecer Caché de GIF"
 
 msgctxt "#32543"
 msgid "GIF Scanner - Last Run"
-msgstr ""
+msgstr "Escáner de GIF - Última Ejecución"
 
 msgctxt "#32544"
 msgid "GIF Cache Statistics"
-msgstr ""
+msgstr "Estadísticas de la Caché de GIF"
 
 msgctxt "#32546"
 msgid "Clear {0} cached GIF entries?[CR][CR]Use this to troubleshoot cache issues.[CR][CR]Tip: Use 'Full Rescan' mode instead to re-process GIFs."
-msgstr ""
+msgstr "¿Borrar {0} entradas de GIF en caché?[CR][CR]Usar esta opción para solucionar problemas de la caché.[CR][CR]Consejo: Usar el modo 'Reescaneo Completo' para volver a procesar los GIF."
 
 msgctxt "#32547"
 msgid "GIF Cache"
-msgstr ""
+msgstr "Caché de GIF"
 
 msgctxt "#32548"
 msgid "Reset complete - cleared {0} entries"
-msgstr ""
+msgstr "Restablecimiento completado - {0} entradas borradas"
 
 msgctxt "#32549"
 msgid "Cache is already empty"
-msgstr ""
+msgstr "La caché ya está vacía"
 
 msgctxt "#32550"
 msgid "Auto-Applied Artwork Report"
-msgstr ""
+msgstr "Informe de Arte Aplicado Automáticamente"
 
 msgctxt "#32551"
 msgid "Skipped Items Report"
-msgstr ""
+msgstr "Informe de Elementos Omitidos"
 
 msgctxt "#32552"
 msgid "Scan for GIF Posters"
-msgstr ""
+msgstr "Escanear Carteles GIF"
 
 msgctxt "#32553"
 msgid "Select scan mode"
-msgstr ""
+msgstr "Seleccionar modo de escaneo"
 
 msgctxt "#32554"
 msgid "Select Language"
-msgstr ""
+msgstr "Seleccionar Idioma"
 
 msgctxt "#32555"
 msgid "Select Artwork Type - {0}"
-msgstr ""
+msgstr "Seleccionar Tipo de Arte - {0}"
 
 msgctxt "#32556"
 msgid "Select {0}"
-msgstr ""
+msgstr "Seleccionar {0}"
 
 msgctxt "#32557"
 msgid "Edit {0}"
-msgstr ""
+msgstr "Editar {0}"
 
 msgctxt "#32560"
 msgid "Edit: {0}"
-msgstr ""
+msgstr "Editar: {0}"
 
 msgctxt "#32561"
 msgid "Dialog Error"
-msgstr ""
+msgstr "Error de Diálogo"
 
 msgctxt "#32562"
 msgid "File not found: {0}"
-msgstr ""
+msgstr "Archivo no encontrado: {0}"
 
 msgctxt "#32563"
 msgid "Failed to read file: {0}"
-msgstr ""
+msgstr "Error al leer el archivo: {0}"
 
 msgctxt "#32564"
 msgid "Rating source '{0}' already exists."
-msgstr ""
+msgstr "La fuente de valoración '{0}' ya existe."
 
 msgctxt "#32565"
 msgid "Rating (0-10)"
-msgstr ""
+msgstr "Valoración (0-10)"
 
 msgctxt "#32566"
 msgid "Continue"
-msgstr ""
+msgstr "Continuar"
 
 msgctxt "#32567"
 msgid "Auto-Fill"
-msgstr ""
+msgstr "Autocompletar"
 
 msgctxt "#32569"
 msgid "Yes, Cancel It"
-msgstr ""
+msgstr "Sí, Cancelar"
 
 msgctxt "#32570"
 msgid "No, Keep Running"
-msgstr ""
+msgstr "No, Seguir Ejecutando"
 
 msgctxt "#32571"
 msgid "Cancel Running Task?"
-msgstr ""
+msgstr "¿Cancelar Tarea en Ejecución?"
 
 msgctxt "#32574"
 msgid "Cancel to resume later"
-msgstr ""
+msgstr "Cancelar para reanudar más tarde"
 
 msgctxt "#32575"
 msgid "Invalid scope: {0}"
-msgstr ""
+msgstr "Alcance no válido: {0}"
 
 msgctxt "#32576"
 msgid "Invalid scan mode: {0}"
-msgstr ""
+msgstr "Modo de escaneo no válido: {0}"
 
 msgctxt "#32577"
 msgid "Resuming scan..."
-msgstr ""
+msgstr "Reanudando escaneo..."
 
 msgctxt "#32579"
 msgid "All (Movies + TV Shows)"
-msgstr ""
+msgstr "Todo (Películas + Programas de TV)"
 
 msgctxt "#32580"
 msgid "Movies Only"
-msgstr ""
+msgstr "Solo Películas"
 
 msgctxt "#32581"
 msgid "TV Shows Only"
-msgstr ""
+msgstr "Solo Programas de TV"
 
 msgctxt "#32582"
 msgid "Incremental Scan"
-msgstr ""
+msgstr "Escaneo Incremental"
 
 msgctxt "#32583"
 msgid "Skip unchanged GIFs, detect new/modified ones"
-msgstr ""
+msgstr "Omitir GIF sin cambios, detectar nuevos/modificados"
 
 msgctxt "#32584"
 msgid "Full Rescan"
-msgstr ""
+msgstr "Reescaneo Completo"
 
 msgctxt "#32585"
 msgid "Rescan all items, rebuild cache from scratch"
-msgstr ""
+msgstr "Reescanear todos los elementos, reconstruir la caché desde cero"
 
 msgctxt "#32586"
 msgid "{0} GIFs cached"
-msgstr ""
+msgstr "{0} GIF en caché"
 
 msgctxt "#32587"
 msgid "no cache"
-msgstr ""
+msgstr "sin caché"
 
 msgctxt "#32588"
 msgid "Total Cached GIFs: {0}"
-msgstr ""
+msgstr "Total de GIF en Caché: {0}"
 
 msgctxt "#32589"
 msgid "Recently Scanned (Last {0}):"
-msgstr ""
+msgstr "Escaneados Recientemente (Últimos {0}):"
 
 msgctxt "#32590"
 msgid "... and {0} more"
-msgstr ""
+msgstr "... y {0} más"
 
 msgctxt "#32595"
 msgid "Automatically update IMDb Top 250 rankings in your library"
-msgstr ""
+msgstr "Actualizar automáticamente las posiciones del Top 250 de IMDb en la colección"
 
 msgctxt "#32600"
 msgid "IMDb Top 250"
-msgstr ""
+msgstr "IMDb Top 250"
 
 msgctxt "#32601"
 msgid "Fetching Top 250 from Trakt..."
-msgstr ""
+msgstr "Obteniendo Top 250 de Trakt..."
 
 msgctxt "#32602"
 msgid "Loading library..."
-msgstr ""
+msgstr "Cargando colección..."
 
 msgctxt "#32603"
 msgid "Matching movies..."
-msgstr ""
+msgstr "Emparejando películas..."
 
 msgctxt "#32604"
 msgid "Updating: {0}/{1}"
-msgstr ""
+msgstr "Actualizando: {0}/{1}"
 
 msgctxt "#32605"
 msgid "Top 250 Update Complete"
-msgstr ""
+msgstr "Actualización del Top 250 Completada"
 
 msgctxt "#32606"
 msgid "Updated: {0} | Cleared: {1} | Already correct: {2}"
-msgstr ""
+msgstr "Actualizados: {0} | Borrados: {1} | Ya correctos: {2}"
 
 msgctxt "#32607"
 msgid "Failed to fetch Top 250 list from Trakt."
-msgstr ""
+msgstr "No se ha podido obtener la lista Top 250 de Trakt."
 
 msgctxt "#32608"
 msgid "No movies found in library."
-msgstr ""
+msgstr "No se han encontrado películas en la colección."
 
 msgctxt "#32609"
 msgid "Update IMDb Top 250?"
-msgstr ""
+msgstr "¿Actualizar IMDb Top 250?"
 
 msgctxt "#32610"
 msgid "Set/update: {0} movies[CR]Clear: {1} movies[CR]Already correct: {2} movies[CR][CR]This will overwrite existing Top 250 values."
-msgstr ""
+msgstr "Definir/actualizar: {0} películas[CR]Borrar: {1} películas[CR]Ya correctas: {2} películas[CR][CR]Esto sobrescribirá los valores existentes del Top 250."
 
 msgctxt "#32611"
 msgid "Cancelled. Updated: {0} | Cleared: {1} before cancellation."
-msgstr ""
+msgstr "Cancelado. Actualizados: {0} | Borrados: {1} antes de la cancelación."
 
 msgctxt "#32612"
 msgid "Trakt Not Signed In"
-msgstr ""
+msgstr "Sin Sesión en Trakt"
 
 msgctxt "#32613"
 msgid "Sign in to Trakt or remove this widget"
-msgstr ""
+msgstr "Iniciar sesión en Trakt o quitar este widget"
 
 msgctxt "#32614"
 msgid "Search"
-msgstr ""
+msgstr "Buscar"
 
 msgctxt "#32615"
 msgid "Widgets"
-msgstr ""
+msgstr "Widgets"
 
 msgctxt "#32616"
 msgid "Search Movies"
-msgstr ""
+msgstr "Buscar Películas"
 
 msgctxt "#32617"
 msgid "Search TV Shows"
-msgstr ""
+msgstr "Buscar Programas de TV"
 
 msgctxt "#32618"
 msgid "Search People"
-msgstr ""
+msgstr "Buscar Personas"
 
 msgctxt "#32619"
 msgid "Discover"
-msgstr ""
+msgstr "Descubrir"
 
 msgctxt "#32620"
 msgid "Next Up"
-msgstr ""
+msgstr "Siguiente"
 
 msgctxt "#32621"
 msgid "Recent Episodes"
-msgstr ""
+msgstr "Episodios Recientes"
 
 msgctxt "#32622"
 msgid "Seasonal"
-msgstr ""
+msgstr "De Temporada"
 
 msgctxt "#32623"
 msgid "Recommended Movies"
-msgstr ""
+msgstr "Películas Recomendadas"
 
 msgctxt "#32624"
 msgid "Recommended TV Shows"
-msgstr ""
+msgstr "Programas de TV Recomendados"
 
 msgctxt "#32625"
 msgid "Movies"
-msgstr ""
+msgstr "Películas"
 
 msgctxt "#32626"
 msgid "TV Shows"
-msgstr ""
+msgstr "Programas de TV"
 
 msgctxt "#32627"
 msgid "TMDB Trending"
-msgstr ""
+msgstr "TMDB Tendencias"
 
 msgctxt "#32628"
 msgid "TMDB Popular"
-msgstr ""
+msgstr "TMDB Populares"
 
 msgctxt "#32629"
 msgid "TMDB Top Rated"
-msgstr ""
+msgstr "TMDB Mejor Valoradas"
 
 msgctxt "#32630"
 msgid "TMDB Now Playing"
-msgstr ""
+msgstr "TMDB En Cartelera"
 
 msgctxt "#32631"
 msgid "TMDB Upcoming"
-msgstr ""
+msgstr "TMDB Próximamente"
 
 msgctxt "#32632"
 msgid "TMDB Airing Today"
-msgstr ""
+msgstr "TMDB Emitiéndose Hoy"
 
 msgctxt "#32633"
 msgid "TMDB On The Air"
-msgstr ""
+msgstr "TMDB En Emisión"
 
 msgctxt "#32634"
 msgid "Trakt Trending"
-msgstr ""
+msgstr "Trakt Tendencias"
 
 msgctxt "#32635"
 msgid "Trakt Popular"
-msgstr ""
+msgstr "Trakt Populares"
 
 msgctxt "#32636"
 msgid "Trakt Anticipated"
-msgstr ""
+msgstr "Trakt Más Esperadas"
 
 msgctxt "#32637"
 msgid "Trakt Most Watched"
-msgstr ""
+msgstr "Trakt Más Vistas"
 
 msgctxt "#32638"
 msgid "Trakt Most Collected"
-msgstr ""
+msgstr "Trakt Más Coleccionadas"
 
 msgctxt "#32639"
 msgid "Trakt Box Office"
-msgstr ""
+msgstr "Trakt Taquilla"
 
 msgctxt "#32640"
 msgid "Trakt Recommendations"
-msgstr ""
+msgstr "Trakt Recomendaciones"
 
 msgctxt "#32641"
 msgid "(OAuth)"
-msgstr ""
+msgstr "(OAuth)"
 
 msgctxt "#32642"
 msgid "Christmas"
-msgstr ""
+msgstr "Navidad"
 
 msgctxt "#32643"
 msgid "Halloween"
-msgstr ""
+msgstr "Halloween"
 
 msgctxt "#32644"
 msgid "Valentine's Day"
-msgstr ""
+msgstr "San Valentín"
 
 msgctxt "#32645"
 msgid "Thanksgiving"
-msgstr ""
+msgstr "Acción de Gracias"
 
 msgctxt "#32646"
 msgid "Star Wars Day"
-msgstr ""
+msgstr "Día de Star Wars"
 
 msgctxt "#32647"
 msgid "Star Trek"
-msgstr ""
+msgstr "Star Trek"
 
 msgctxt "#32648"
 msgid "New Year"
-msgstr ""
+msgstr "Año Nuevo"
 
 msgctxt "#32649"
 msgid "Easter"
-msgstr ""
+msgstr "Semana Santa"
 
 msgctxt "#32650"
 msgid "Independence Day"
-msgstr ""
+msgstr "Día de la Independencia"
 
 # Recommended widget label, single-seed mode. {0} = seed title -> "Recommended based on Avatar"
 msgctxt "#32651"
 msgid "Recommended based on {0}"
-msgstr ""
+msgstr "Recomendado según {0}"
 
 msgctxt "#32652"
 msgid "Recommended based on recent watches"
-msgstr ""
+msgstr "Recomendado según lo visto recientemente"
 
 # Artwork selection dialogs
 msgctxt "#32653"
 msgid "Current Extra Art (Click to Remove)"
-msgstr ""
+msgstr "Arte Extra Actual (Clic para Quitar)"
 
 msgctxt "#32654"
 msgid "Available Art (Click to Add)"
-msgstr ""
+msgstr "Arte Disponible (Clic para Añadir)"
 
 msgctxt "#32655"
 msgid "Clear Selection"
-msgstr ""
+msgstr "Borrar Selección"
 
 msgctxt "#32656"
 msgid "Apply"
-msgstr ""
+msgstr "Aplicar"
 
 msgctxt "#32657"
 msgid "Sort: Popularity"
-msgstr ""
+msgstr "Ordenar: Popularidad"
 
 msgctxt "#32658"
 msgid "Sort: Resolution"
-msgstr ""
+msgstr "Ordenar: Resolución"
 
 # Colour picker dialog
 msgctxt "#32659"
 msgid "Colour Manager"
-msgstr ""
+msgstr "Gestor de Colores"
 
 msgctxt "#32660"
 msgid "Alpha"
-msgstr ""
+msgstr "Alfa"
 
 msgctxt "#32661"
 msgid "Enter Hex"
-msgstr ""
+msgstr "Introducir Hex"
 
 # Metadata editor, unique IDs
 msgctxt "#32663"
 msgid "Add ID"
-msgstr ""
+msgstr "Añadir ID"
 
 msgctxt "#32664"
 msgid "ID type (imdb, tmdb, tvdb...)"
-msgstr ""
+msgstr "Tipo de ID (imdb, tmdb, tvdb...)"
 
 # {0} = id type, e.g. tmdb -> "tmdb ID (leave empty to remove)"
 msgctxt "#32665"
 msgid "{0} ID (leave empty to remove)"
-msgstr ""
+msgstr "ID de {0} (dejar vacío para eliminar)"
 
 msgctxt "#32666"
 msgid "Kodi won't remove the default ID. Change its value, or set another ID as default first."
-msgstr ""
+msgstr "Kodi no eliminará el ID por defecto. Cambiar su valor o establecer primero otro ID por defecto."
 
 # {0} = id type, e.g. tmdb -> "Remove the tmdb ID?"
 msgctxt "#32667"
 msgid "Remove the {0} ID?"
-msgstr ""
+msgstr "¿Eliminar el ID de {0}?"
 
 msgctxt "#32668"
 msgid "User Rating"
-msgstr ""
+msgstr "Valoración del Usuario"
 
 msgctxt "#32669"
 msgid "External Ratings"
-msgstr ""
+msgstr "Valoraciones Externas"
 
 msgctxt "#32670"
 msgid "Display Artist"
-msgstr ""
+msgstr "Artista Mostrado"
 
 msgctxt "#32671"
 msgid "Sort Artist"
-msgstr ""
+msgstr "Artista para Ordenación"
 
 msgctxt "#32672"
 msgid "Record Label"
-msgstr ""
+msgstr "Sello Discográfico"
 
 msgctxt "#32673"
 msgid "Album Type"
-msgstr ""
+msgstr "Tipo de Álbum"
 
 msgctxt "#32674"
 msgid "Sort Name"
-msgstr ""
+msgstr "Nombre para Ordenación"
 
 # Info dialog section headers with no Kodi core string
 msgctxt "#32675"
 msgid "Top Movies"
-msgstr ""
+msgstr "Mejores Películas"
 
 msgctxt "#32676"
 msgid "Top TV Shows"
-msgstr ""
+msgstr "Mejores Programas de TV"
 
 msgctxt "#32677"
 msgid "In Your Library - Movies"
-msgstr ""
+msgstr "En la Colección - Películas"
 
 msgctxt "#32678"
 msgid "In Your Library - TV Shows"
-msgstr ""
+msgstr "En la Colección - Programas de TV"
 
 msgctxt "#32679"
 msgid "All Credits"
-msgstr ""
+msgstr "Todos los Créditos"
 
 msgctxt "#32680"
 msgid "Crew Credits"
-msgstr ""
+msgstr "Créditos del Equipo"
 
 msgctxt "#32681"
 msgid "Images"
-msgstr ""
+msgstr "Imágenes"
 
 msgctxt "#32682"
 msgid "Recommendations"
@@ -2147,11 +2174,11 @@ msgstr "Portada del álbum"
 
 msgctxt "#32694"
 msgid "Artist thumb"
-msgstr "Miniatura de Intérprete"
+msgstr "Miniatura de artista"
 
 msgctxt "#32695"
 msgid "Ratings sources to check (IMDb always on)"
-msgstr "Origen de valoraciones (IMDb siempre está activo)"
+msgstr "Fuentes de valoraciones a comprobar (IMDb siempre activo)"
 
 msgctxt "#32696"
 msgid "Continue Watching"
@@ -2159,24 +2186,24 @@ msgstr "Seguir Viendo"
 
 msgctxt "#32697"
 msgid "Similar Artists"
-msgstr ""
+msgstr "Artistas Similares"
 
 msgctxt "#32698"
 msgid "Wait 60s and Retry"
-msgstr ""
+msgstr "Esperar 60s y Reintentar"
 
 msgctxt "#32699"
 msgid "Retry Tomorrow"
-msgstr ""
+msgstr "Reintentar Mañana"
 
 msgctxt "#32700"
 msgid "Stop All Updates"
-msgstr ""
+msgstr "Detener Todas las Actualizaciones"
 
 #. {0} is the provider name, e.g. TRAKT
 msgctxt "#32701"
 msgid "Continue Without {0}"
-msgstr ""
+msgstr "Continuar Sin {0}"
 
 #. {0} is a web address, {1} a short code the user types there, {2} the seconds left
 msgctxt "#32702"
@@ -2187,204 +2214,209 @@ msgid ""
 "\n"
 "Waiting for authorization... ({2}s remaining)"
 msgstr ""
+"1. Visitar: {0}\n"
+"2. Introducir el código: [B]{1}[/B]\n"
+"3. Hacer clic en Autorizar en el sitio web\n"
+"\n"
+"Esperando autorización... ({2}s restantes)"
 
 msgctxt "#32703"
 msgid "Person Info"
-msgstr ""
+msgstr "Información de la Persona"
 
 msgctxt "#32704"
 msgid "Scanning {0}"
-msgstr ""
+msgstr "Escaneando {0}"
 
 msgctxt "#32705"
 msgid "ETA {0}"
-msgstr ""
+msgstr "Faltan {0}"
 
 msgctxt "#32706"
 msgid "Queued: {0}"
-msgstr ""
+msgstr "En cola: {0}"
 
 msgctxt "#32707"
 msgid "Found: {0} | Cached: {1} | Existing: {2}"
-msgstr ""
+msgstr "Encontrados: {0} | En Caché: {1} | Existentes: {2}"
 
 msgctxt "#32708"
 msgid "Option {0}"
-msgstr ""
+msgstr "Opción {0}"
 
 #. {2} is a language name
 msgctxt "#32709"
 msgid "{0} of {1} available ({2})"
-msgstr ""
+msgstr "{0} de {1} disponibles ({2})"
 
 msgctxt "#32710"
 msgid "{0} available"
-msgstr ""
+msgstr "{0} disponibles"
 
 #. {0} is an art type such as Fanart or Poster
 msgctxt "#32711"
 msgid "Multi-Art {0}"
-msgstr ""
+msgstr "Multi-Arte {0}"
 
 #. {0} is a media type, {1} a list of art types
 msgctxt "#32712"
 msgid "Art type not supported for {0}: {1}"
-msgstr ""
+msgstr "Tipo de arte no soportado para {0}: {1}"
 
 msgctxt "#32713"
 msgid "No MusicBrainz ID for this artist"
-msgstr ""
+msgstr "No hay ID de MusicBrainz para este artista"
 
 msgctxt "#32714"
 msgid "No MusicBrainz ID for this album"
-msgstr ""
+msgstr "No hay ID de MusicBrainz para este álbum"
 
 msgctxt "#32715"
 msgid "Failed to fetch artwork"
-msgstr ""
+msgstr "Error al obtener el arte"
 
 #. {0} is a list of art types
 msgctxt "#32716"
 msgid "No {0} artwork found"
-msgstr ""
+msgstr "No se ha encontrado arte de {0}"
 
 msgctxt "#32717"
 msgid "Artwork updated"
-msgstr ""
+msgstr "Arte actualizado"
 
 msgctxt "#32718"
 msgid "Applied: {0} | Skipped: {1} | Auto-skipped: {2}"
-msgstr ""
+msgstr "Aplicados: {0} | Omitidos: {1} | Omitidos Automáticamente: {2}"
 
 #. {0} is a library name such as Movies
 msgctxt "#32719"
 msgid "{0} - Select Action"
-msgstr ""
+msgstr "{0} - Seleccionar Acción"
 
 #. {0} is a library name such as Movies
 msgctxt "#32720"
 msgid "No report available for {0}"
-msgstr ""
+msgstr "No hay informe disponible para {0}"
 
 msgctxt "#32721"
 msgid "No reports available"
-msgstr ""
+msgstr "No hay informes disponibles"
 
 #. {0} is a library name such as Movies
 msgctxt "#32722"
 msgid "Auto-Fill {0}"
-msgstr ""
+msgstr "Autocompletar {0}"
 
 msgctxt "#32723"
 msgid "Automatically applies missing artwork without review.[CR]Only fills in missing artwork, won't replace existing.[CR]View results afterwards in Session History.[CR][CR]Continue?"
-msgstr ""
+msgstr "Aplica automáticamente el arte que falta sin revisión.[CR]Solo completa el arte que falta, no reemplaza el existente.[CR]Los resultados se pueden ver después en Historial de Sesiones.[CR][CR]¿Continuar?"
 
 msgctxt "#32724"
 msgid "Enter the date as YYYY-MM-DD"
-msgstr ""
+msgstr "Introducir la fecha como AAAA-MM-DD"
 
 msgctxt "#32725"
 msgid "That date cannot exist"
-msgstr ""
+msgstr "Esa fecha no puede existir"
 
 #. {0} is a field name such as Genre
 msgctxt "#32726"
 msgid "No existing {0} found in library.[CR]Use Quick Edit or Add/Remove instead."
-msgstr ""
+msgstr "No se ha encontrado ningún valor de {0} en la colección.[CR]Usar Edición Rápida o Añadir/Quitar en su lugar."
 
 msgctxt "#32727"
 msgid "{0} votes"
-msgstr ""
+msgstr "{0} votos"
 
 #. {0} is a field name such as Genre
 msgctxt "#32728"
 msgid "{0} updated"
-msgstr ""
+msgstr "{0} actualizado"
 
 #. {0} is how many more values are not shown
 msgctxt "#32729"
 msgid "(+{0} more)"
-msgstr ""
+msgstr "(+{0} más)"
 
 #. {0} is the name of the running task
 msgctxt "#32730"
 msgid "Cancel Current Task: {0}"
-msgstr ""
+msgstr "Cancelar Tarea Actual: {0}"
 
 #. {0} is the name of the running task
 msgctxt "#32731"
 msgid "[B]Currently Running:[/B] {0}"
-msgstr ""
+msgstr "[B]En Ejecución:[/B] {0}"
 
 #. {0} is a time such as 5m 3s
 msgctxt "#32732"
 msgid "[B]Duration:[/B] {0}"
-msgstr ""
+msgstr "[B]Duración:[/B] {0}"
 
 #. {0} is a time such as 5m 3s
 msgctxt "#32733"
 msgid "[B]Last Activity:[/B] {0} ago"
-msgstr ""
+msgstr "[B]Última Actividad:[/B] hace {0}"
 
 #. {0} is the name of the task about to start
 msgctxt "#32734"
 msgid "[B]New Task:[/B] {0}"
-msgstr ""
+msgstr "[B]Nueva Tarea:[/B] {0}"
 
 msgctxt "#32735"
 msgid "Cancelling will stop the current task safely."
-msgstr ""
+msgstr "Al cancelar, la tarea actual se detendrá de forma segura."
 
 msgctxt "#32736"
 msgid "Not set in Kodi's settings. This folder holds the artwork for movie sets.[CR][CR]Select a folder now?"
-msgstr ""
+msgstr "No está definida en los ajustes de Kodi. Esta carpeta contiene el arte de las sagas.[CR][CR]¿Seleccionar una carpeta ahora?"
 
 msgctxt "#32737"
 msgid "Not set in Kodi's settings. This folder holds the artwork and metadata for artists.[CR][CR]Select a folder now?"
-msgstr ""
+msgstr "No está definida en los ajustes de Kodi. Esta carpeta contiene el arte y los metadatos de los artistas.[CR][CR]¿Seleccionar una carpeta ahora?"
 
 msgctxt "#32738"
 msgid "Folder saved"
-msgstr ""
+msgstr "Carpeta guardada"
 
 msgctxt "#32739"
 msgid "Could not save the setting. Set the folder in Kodi's settings instead."
-msgstr ""
+msgstr "No se ha podido guardar el ajuste. Definir la carpeta en los ajustes de Kodi."
 
 #. {0} is the image's position in the list
 msgctxt "#32740"
 msgid "Profile Image {0}"
-msgstr ""
+msgstr "Imagen de Perfil {0}"
 
 #. {0} is a list of counts, such as "12 Movies, 3 TV shows"
 msgctxt "#32741"
 msgid "Missing IMDb IDs: {0}"
-msgstr ""
+msgstr "IDs de IMDb que Faltan: {0}"
 
 #. {0} is a list of counts, such as "12 Movies, 3 TV shows"
 msgctxt "#32742"
 msgid "Invalid TMDB IDs: {0}"
-msgstr ""
+msgstr "IDs de TMDB No Válidos: {0}"
 
 msgctxt "#32743"
 msgid "Fix these issues?"
-msgstr ""
+msgstr "¿Corregir estos problemas?"
 
 msgctxt "#32744"
 msgid "Added {0} IMDb IDs"
-msgstr ""
+msgstr "Añadidos {0} IDs de IMDb"
 
 msgctxt "#32745"
 msgid "Fixed {0} TMDB IDs"
-msgstr ""
+msgstr "Corregidos {0} IDs de TMDB"
 
 msgctxt "#32746"
 msgid "Creator"
-msgstr ""
+msgstr "Creador"
 
 msgctxt "#32747"
 msgid "Enter 6 or 8 hex digits, as RRGGBB or AARRGGBB"
-msgstr ""
+msgstr "Introducir 6 u 8 dígitos hexadecimales, como RRGGBB o AARRGGBB"
 
 msgctxt "#32901"
 msgid "Enable Debug Output"
@@ -2452,142 +2484,154 @@ msgstr "Japonés"
 
 msgctxt "#32950"
 msgid "Advanced API Configuration"
-msgstr ""
+msgstr "Configuración Avanzada de API"
 
 msgctxt "#32951"
 msgid "Use Custom TMDb API Key"
-msgstr ""
+msgstr "Usar Clave API de TMDb Personalizada"
 
 msgctxt "#32952"
 msgid "A built-in TMDb API key is provided and works for most users. Enable this only if you need higher rate limits or want to use your own dedicated quota."
-msgstr ""
+msgstr "Se incluye una clave API de TMDb integrada que funciona para la mayoría de usuarios. Activar esta opción solo si se necesitan límites de peticiones más altos o se desea usar una cuota propia."
 
 msgctxt "#32960"
 msgid "Missing Artwork Types"
-msgstr ""
+msgstr "Tipos de Arte Faltante"
 
 msgctxt "#32963"
 msgid "Clearlogo"
-msgstr ""
+msgstr "Clearlogo"
 
 msgctxt "#32964"
 msgid "Clearart"
-msgstr ""
+msgstr "Clearart"
 
 msgctxt "#32965"
 msgid "Thumb"
-msgstr ""
+msgstr "Miniatura"
 
 msgctxt "#32966"
 msgid "Landscape"
-msgstr ""
+msgstr "Landscape"
 
 msgctxt "#32967"
 msgid "Discart"
-msgstr ""
+msgstr "Discart"
 
 msgctxt "#32968"
 msgid "Keyart"
-msgstr ""
+msgstr "Keyart"
 
 msgctxt "#32969"
 msgid "Characterart"
-msgstr ""
+msgstr "Characterart"
 
 msgctxt "#32970"
 msgid "Auto-download after Manage Artwork"
-msgstr ""
+msgstr "Descarga automática tras Gestionar Arte"
 
 msgctxt "#32971"
 msgid "Automatically download selected artwork to filesystem after selection in Manage Artwork"
-msgstr ""
+msgstr "Descargar automáticamente al sistema de archivos el arte seleccionado en Gestionar Arte"
 
 msgctxt "#32974"
 msgid "Download Settings"
-msgstr ""
+msgstr "Ajustes de Descarga"
 
 #. Settings group - language for data from online APIs (TMDb titles, plots, etc.)
 msgctxt "#32976"
 msgid "Online Service"
-msgstr ""
+msgstr "Servicio Online"
 
 msgctxt "#32977"
-msgid "Language for online metadata from TMDb, Last.fm, and TheAudioDB"
-msgstr ""
+msgid "Language for online metadata from TMDb, Wikipedia, and TheAudioDB"
+msgstr "Idioma de los metadatos online de TMDb, Wikipedia y TheAudioDB"
+
+msgctxt "#32978"
+msgid "Include Actor Images"
+msgstr "Incluir Imágenes de Actores"
+
+msgctxt "#32979"
+msgid "Download actor images too when downloading a movie or TV show's artwork from the context menu"
+msgstr "Descargar también las imágenes de los actores al descargar el arte de una película o programa de TV desde el menú contextual"
 
 #. Actor image download feature (context menu)
 msgctxt "#32981"
 msgid "Downloading actor images..."
-msgstr ""
+msgstr "Descargando imágenes de actores..."
 
 msgctxt "#32982"
 msgid "{0} actors"
-msgstr ""
+msgstr "{0} actores"
 
 msgctxt "#32983"
 msgid "Include TV Episode Guest Stars"
-msgstr ""
+msgstr "Incluir Estrellas Invitadas de Episodios de TV"
 
 msgctxt "#32984"
 msgid "Download guest star images from TV show episodes (increases API calls)"
-msgstr ""
+msgstr "Descargar imágenes de las estrellas invitadas de los episodios de programas de TV (aumenta las llamadas a la API)"
 
 msgctxt "#32985"
 msgid "Include Episode Thumbnails"
-msgstr ""
+msgstr "Incluir Miniaturas de Episodios"
 
 msgctxt "#32986"
 msgid "Download episode thumbnail artwork during bulk operations"
-msgstr ""
+msgstr "Descargar el arte de miniaturas de episodios durante las operaciones masivas"
 
 msgctxt "#32987"
 msgid "Text too long to fully display"
-msgstr ""
+msgstr "Texto demasiado largo para mostrarse completo"
 
 msgctxt "#32988"
 msgid "Sync TV Show Metadata"
-msgstr ""
+msgstr "Sincronizar Metadatos de Programas de TV"
 
 msgctxt "#32989"
 msgid "Updates online metadata for every TV show in your library. Large libraries may take significantly longer."
-msgstr ""
+msgstr "Actualiza los metadatos online de todos los programas de TV de la colección. Las colecciones grandes pueden tardar bastante más."
 
 msgctxt "#32990"
 msgid "Fetching {0:d} of {1:d}"
-msgstr ""
+msgstr "Obteniendo {0:d} de {1:d}"
 
 msgctxt "#32991"
 msgid "Updated: {0:d}[CR]Skipped: {1:d}[CR]Failed: {2:d}"
-msgstr ""
+msgstr "Actualizados: {0:d}[CR]Omitidos: {1:d}[CR]Fallidos: {2:d}"
 
 msgctxt "#32992"
 msgid "Library Maintenance"
-msgstr ""
+msgstr "Mantenimiento de la Colección"
 
 msgctxt "#32993"
 msgid "NFO Files"
-msgstr ""
+msgstr "Archivos NFO"
 
 msgctxt "#32994"
 msgid "Write metadata changes to NFO files"
-msgstr ""
+msgstr "Escribir los cambios de metadatos en archivos NFO"
 
 msgctxt "#32995"
 msgid "When you edit metadata, also write the change to the item's local NFO file so it survives a library refresh or rescrape."
-msgstr ""
+msgstr "Al editar metadatos, escribir también el cambio en el archivo NFO local del elemento para que se conserve tras actualizar o volver a scrapear la colección."
 
 msgctxt "#32996"
 msgid "Create an NFO file when none exists"
-msgstr ""
+msgstr "Crear un archivo NFO cuando no exista"
 
 msgctxt "#32997"
 msgid "If the item has no NFO file yet, create one. When off, only existing NFO files are updated."
-msgstr ""
+msgstr "Si el elemento aún no tiene archivo NFO, se crea uno. Si está desactivado, solo se actualizan los archivos NFO existentes."
 
 msgctxt "#32998"
 msgid "Include watched state in NFO files"
-msgstr ""
+msgstr "Incluir estado de visto en los archivos NFO"
 
 msgctxt "#32999"
 msgid "Write playcount and last-played date to NFO files. Turn off to keep watched state out of your NFO files."
-msgstr ""
+msgstr "Escribir el número de reproducciones y la fecha de última reproducción en los archivos NFO. Desactivar para no incluir el estado de visto en los archivos NFO."
+
+#~ msgctxt "#32977"
+#~ msgid "Language for online metadata from TMDb, Last.fm, and TheAudioDB"
+#~ msgstr "Idioma de los metadatos online de TMDb, Last.fm y TheAudioDB"

@@ -4,6 +4,7 @@ from __future__ import annotations
 import threading
 import time
 from dataclasses import dataclass
+from functools import partial
 from typing import Dict, List, Optional, Tuple, TYPE_CHECKING, Final
 
 import xbmc
@@ -34,6 +35,7 @@ class _Mode:
 class _State:
     """Playback state for one mode."""
     key: Optional[str] = None
+    mbid: str = ""
     part_key: Optional[Tuple[str, str]] = None
     thread: Optional[threading.Thread] = None
     thread_key: Optional[Tuple[str, Tuple[str, str]]] = None
@@ -135,7 +137,7 @@ class MusicPlayerHandler:
         return self._content_match
 
     def _process(self, mode: _Mode, state: _State) -> None:
-        """Start a fetch thread when this player's artist, album or track changes."""
+        """Start a fetch thread when this player's song changes, or reset once it stops."""
         if not self._mode_active(mode):
             self._reset(mode, state)
             return
@@ -155,6 +157,7 @@ class MusicPlayerHandler:
         state.key = artist_name
         state.part_key = part_key
         if artist_changed:
+            state.mbid = ""
             self._fanart_urls = []
             self._fanart_index = 0
 
@@ -177,21 +180,20 @@ class MusicPlayerHandler:
             if self._service.abort_flag.is_requested():
                 return
 
-            album, title = part_key[0] or None, part_key[1] or None
-
             if not fetch_artist:
                 if artist_name == state.key and part_key == state.part_key:
-                    self._apply_parts(mode, artist_name, title, album)
+                    self._apply_parts(mode, state)
                 return
 
             from lib.data.music import fetch_artist_online_data
 
+            album, title = part_key
             mbids = get_playing_artist_mbids() if mode.fetch_mbids else None
             result = fetch_artist_online_data(
                 artist_name,
                 mbids=mbids or None,
-                album=album,
-                track=title,
+                album=album or None,
+                track=title or None,
                 abort_flag=self._service.capped_abort_flag,
             )
 
@@ -199,18 +201,19 @@ class MusicPlayerHandler:
                 return
             if not result:
                 clear_group(mode.prefix)
-                self._apply_parts(mode, artist_name, title, album)
+                self._apply_parts(mode, state)
                 return
 
-            self._apply(mode, artist_name, result, title, album)
+            state.mbid = result.mbid
+            self._apply(mode, state, artist_name, result)
             self._apply_lists(mode, state, artist_name, result.mbid)
 
         except Exception as e:
             log("Service", f"{mode.log_label} online fetch error: {e}", xbmc.LOGWARNING)
 
-    def _apply(self, mode: _Mode, artist_name: str, result: 'MusicOnlineResult',
-               track: Optional[str], album: Optional[str]) -> None:
-        """Publish artist, track and album properties under this mode's prefix."""
+    def _apply(self, mode: _Mode, state: _State, artist_name: str,
+               result: 'MusicOnlineResult') -> None:
+        """Apply the artist's properties, restart its fanart rotation, then apply the song's."""
         from lib.data.music import fill_artist_online_props
 
         self._fanart_urls = result.fanart_urls
@@ -222,36 +225,37 @@ class MusicPlayerHandler:
         fill_artist_online_props(artist_props, mode.prefix, result, name=artist_name)
         batch_set_props(artist_props)
 
-        self._apply_parts(mode, artist_name, track, album)
+        self._apply_parts(mode, state)
 
-    def _apply_parts(self, mode: _Mode, artist_name: str,
-                     track: Optional[str], album: Optional[str]) -> None:
-        """Publish the track and album properties for whatever is playing now."""
+    def _apply_parts(self, mode: _Mode, state: _State) -> None:
+        """Fetch and apply the song's track and album properties, stopping once it changes."""
         from lib.data.music import fill_track_online_props, fill_album_online_props
 
-        if track:
-            track_props: Dict[str, Optional[str]] = {}
-            fill_track_online_props(track_props, mode.prefix, artist_name, track,
-                                    abort_flag=self._service.capped_abort_flag)
-            if track_props:
-                batch_set_props(track_props)
-
-        if album:
-            album_props: Dict[str, Optional[str]] = {}
-            fill_album_online_props(album_props, mode.prefix, artist_name, album,
-                                    abort_flag=self._service.capped_abort_flag)
-            if album_props:
-                batch_set_props(album_props)
+        artist_name, part_key = state.key, state.part_key
+        if not artist_name or not part_key:
+            return
+        album, track = part_key
+        fill_album = partial(fill_album_online_props, artist_mbid=state.mbid)
+        for fill, name in ((fill_track_online_props, track), (fill_album, album)):
+            props: Dict[str, Optional[str]] = {}
+            fill(props, mode.prefix, artist_name, name, abort_flag=self._service.capped_abort_flag)
+            if (state.key, state.part_key) != (artist_name, part_key):
+                return
+            batch_set_props(props)
 
     def _apply_lists(self, mode: _Mode, state: _State, artist_name: str, mbid: str) -> None:
-        """Fetch and apply the artist's studio albums and similar artists if still playing."""
-        from lib.data.music import fetch_artist_lists, fill_artist_lists
+        """Fetch and apply the artist's albums, similar artists and album year if still playing."""
+        from lib.data.music import extract_album_properties, fetch_artist_lists, fill_artist_lists
 
         albums, similar = fetch_artist_lists(mbid, abort_flag=self._service.capped_abort_flag)
         if artist_name != state.key:
             return
         props: Dict[str, Optional[str]] = {}
         fill_artist_lists(props, mode.prefix, albums, similar)
+        # the year prefers the studio album list, cached only now
+        album = state.part_key[0] if state.part_key else ""
+        found = extract_album_properties(artist_name, album, artist_mbid=mbid)
+        props[f"{mode.prefix}Album.Year"] = found.get("Year", "")
         batch_set_props(props)
 
     def _reset(self, mode: _Mode, state: _State) -> None:

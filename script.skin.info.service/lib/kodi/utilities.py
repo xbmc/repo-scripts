@@ -7,7 +7,6 @@ import xbmc
 import xbmcgui
 from datetime import datetime
 from typing import Any, Dict, Final, Iterable, List, Optional, Tuple
-from collections import OrderedDict
 
 from lib.kodi.settings import KodiSettings
 from lib.kodi.client import ADDON, log, request
@@ -95,8 +94,8 @@ def int_param(params: dict, name: str, default: int) -> int:
 
 _CACHE_LOCK = threading.RLock()
 
-_PREV_PROPS: OrderedDict[str, str] = OrderedDict()
-_PREV_PROPS_MAX_SIZE: Final = 500
+# the only record of a group's names; clear_group clears no others
+_PREV_PROPS: Dict[str, str] = {}
 
 _DATE_FORMAT_CACHE: Dict[str, str] = {}
 
@@ -219,31 +218,16 @@ def get_preferred_language_code() -> str:
     return DEFAULT_LANGUAGE
 
 
-def _enforce_props_size_limit() -> None:
-    """Evict oldest entries from `_PREV_PROPS` once it exceeds the size cap."""
-    while len(_PREV_PROPS) > _PREV_PROPS_MAX_SIZE:
-        _PREV_PROPS.popitem(last=False)
-
-
 def set_prop(key: str, val: Optional[str]) -> None:
     """Set a home-window property, skipping the write when this process last set the same value."""
     sval = "" if val is None else str(val)
-
-    needs_update = False
     with _CACHE_LOCK:
-        existing = _PREV_PROPS.get(key)
-        if existing != sval:
-            needs_update = True
-        elif existing is not None:
-            _PREV_PROPS.move_to_end(key)
+        if _PREV_PROPS.get(key) == sval:
+            return
 
-    if needs_update:
-        HOME.setProperty(key, sval)
-
-        with _CACHE_LOCK:
-            _PREV_PROPS[key] = sval
-            _PREV_PROPS.move_to_end(key)
-            _enforce_props_size_limit()
+    HOME.setProperty(key, sval)
+    with _CACHE_LOCK:
+        _PREV_PROPS[key] = sval
 
 
 def get_prop(key: str) -> str:
@@ -257,21 +241,15 @@ def batch_set_props(props: Dict[str, Optional[str]]) -> None:
     with _CACHE_LOCK:
         for key, val in props.items():
             sval = "" if val is None else str(val)
-            existing = _PREV_PROPS.get(key)
-            if existing != sval:
+            if _PREV_PROPS.get(key) != sval:
                 props_to_set.append((key, sval))
-            elif existing is not None:
-                _PREV_PROPS.move_to_end(key)
 
     for key, sval in props_to_set:
         HOME.setProperty(key, sval)
 
     if props_to_set:
         with _CACHE_LOCK:
-            for key, sval in props_to_set:
-                _PREV_PROPS[key] = sval
-                _PREV_PROPS.move_to_end(key)
-            _enforce_props_size_limit()
+            _PREV_PROPS.update(props_to_set)
 
 
 def set_window_prop(key: str, value: object, window: str = 'home') -> None:

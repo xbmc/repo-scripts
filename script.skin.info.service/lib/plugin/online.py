@@ -184,10 +184,12 @@ def _handle_online_musicvideo(handle: int, params: dict) -> None:
     album = details.get("album") or None
 
     props: dict[str, str] = {}
+    artist_mbid = ""
 
     if artist_name:
         result = fetch_artist_online_data(artist_name, album=album, track=title)
         if result:
+            artist_mbid = result.mbid
             if result.bio:
                 props["Artist.Bio"] = result.bio
             props["Artist.FanArt.Count"] = str(len(result.fanart_urls))
@@ -208,7 +210,7 @@ def _handle_online_musicvideo(handle: int, params: dict) -> None:
 
     if artist_name and album:
         fetch_album_online_data(artist_name, album)
-        album_props = extract_album_properties(artist_name, album)
+        album_props = extract_album_properties(artist_name, album, artist_mbid=artist_mbid)
         if album_props:
             for k, v in album_props.items():
                 props[f"Album.{k}"] = v

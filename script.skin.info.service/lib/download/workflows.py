@@ -18,7 +18,7 @@ from lib.infrastructure.paths import (
 from lib.infrastructure.tasks import TaskContext
 from lib.infrastructure.workers import STALL_TIMEOUT_SECONDS
 from lib.artwork.config import REVIEW_MEDIA_FILTERS, scope_label
-from lib.kodi.client import log, ADDON, is_inherited_art
+from lib.kodi.client import log, redact, ADDON, is_inherited_art
 from lib.kodi.settings import KodiSettings
 from lib.data.database import workflow as db_workflow
 
@@ -71,7 +71,7 @@ def _rotate_log_files() -> None:
 
 
 def write_download_log(report_text: str, scope: str, stats: Dict) -> Optional[str]:
-    """Write the download report to disk, keeping the previous run's log; its path, or None."""
+    """Write the download report, redacted, to disk, keeping the last run's; its path, or None."""
     try:
         _ensure_log_directory()
         _rotate_log_files()
@@ -117,7 +117,7 @@ def write_download_log(report_text: str, scope: str, stats: Dict) -> Optional[st
                         full_text = header + report_text
 
         with xbmcvfs.File(LOG_FILE, 'w') as f:
-            f.write(full_text.encode('utf-8'))
+            f.write(redact(full_text).encode('utf-8'))
 
         return LOG_FILE
 
@@ -525,12 +525,12 @@ def download_scope_artwork(scope: str, media_filter: Optional[List[str]] = None,
 
 
 def format_folder_section(folder_stats: Optional[Dict[str, int]]) -> List[str]:
-    """Format the per-folder download breakdown, or [] when there is none."""
+    """Format the per-folder download breakdown, logins redacted, or [] when there is none."""
     if not folder_stats:
         return []
     lines = ["", _FOLDER_HEADING, ""]
     for folder_path, count in sorted(folder_stats.items(), key=lambda x: x[0]):
-        lines.append(f"{count} files - {folder_path}")
+        lines.append(f"{count} files - {redact(folder_path)}")
     return lines
 
 

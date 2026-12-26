@@ -7,8 +7,9 @@ import xbmcgui
 from typing import Optional, List, Sequence, Final
 
 from lib.data.database import queue as db_queue
-from lib.data.database.queue import QueueEntry
-from lib.kodi.client import request, KODI_SET_DETAILS_METHODS
+from lib.data.database.queue import ArtItemEntry, QueueEntry
+from lib.kodi.client import (
+    decode_art_dict, get_item_details, request, KODI_SET_DETAILS_METHODS)
 from lib.kodi.settings import KodiSettings
 from lib.kodi.utilities import get_preferred_language_code, normalize_language_tag
 from lib.artwork.utilities import compare_art_quality, sort_artwork_by_popularity
@@ -168,14 +169,28 @@ class ArtworkAuto:
         except Exception as e:
             log("Artwork", f"Slideshow pool reconcile failed: {str(e)}", xbmc.LOGWARNING)
 
+    def _missing_art_items(self, media_type: str, dbid: int) -> List[ArtItemEntry]:
+        """Queued art types the item still lacks in Kodi, skipping any picked since the scan."""
+        details = get_item_details(media_type, dbid, ['art'])
+        if not isinstance(details, dict):
+            raise ValueError(f"Kodi returned no art for {media_type} {dbid}")
+        current_art = decode_art_dict(details.get('art') or {})
+        return [item for item in db_queue.get_art_items_for_queue(media_type, dbid)
+                if item.review_mode == db_queue.ARTITEM_REVIEW_MISSING
+                and not current_art.get(item.art_type)]
+
     def _process_item(self, queue_item: QueueEntry) -> None:
-        """Process one item's art types, marking it completed or skipped with a reason."""
+        """Process an item's missing art, marking it completed, skipped with a reason, or error."""
         try:
             media_type = queue_item.media_type
             dbid = queue_item.dbid
             title = queue_item.title
 
-            art_items = db_queue.get_art_items_for_queue(media_type, dbid)
+            art_items = self._missing_art_items(media_type, dbid)
+            if not art_items:
+                db_queue.update_queue_status(media_type, dbid, 'completed')
+                self.stats['processed'] += 1
+                return
 
             all_available_art = self.source_fetcher.fetch_all(media_type, dbid, bulk=True)
 
@@ -186,12 +201,6 @@ class ArtworkAuto:
 
             for art_item in art_items:
                 art_type = art_item.art_type
-                review_mode = art_item.review_mode or db_queue.ARTITEM_REVIEW_MISSING
-
-                # auto-process must never overwrite existing artwork
-                if review_mode != db_queue.ARTITEM_REVIEW_MISSING:
-                    continue
-
                 available = all_available_art.get(art_type, [])
 
                 if not available:

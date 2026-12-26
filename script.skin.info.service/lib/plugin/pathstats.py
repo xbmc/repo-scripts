@@ -100,7 +100,8 @@ def handle_path_stats(handle: int, params: dict) -> None:
         xbmcplugin.endOfDirectory(handle, succeeded=False)
         return
 
-    log("Plugin", f"Path Statistics: Calculating statistics for path: {path}", xbmc.LOGDEBUG)
+    log("Plugin", f"Path Statistics: Calculating statistics for path: {path.split('?')[0]}",
+        xbmc.LOGDEBUG)
 
     stats = get_path_statistics(path)
 

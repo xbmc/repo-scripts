@@ -384,9 +384,16 @@
 					<default>true</default>
 					<control type="toggle" />
 				</setting>
+				<setting id="download.include_actor_images" type="boolean" label="32978" help="32979">
+					<default>true</default>
+					<control type="toggle" />
+				</setting>
 				<setting id="download.include_guest_stars" type="boolean" label="32983" help="32984">
 					<default>false</default>
 					<control type="toggle" />
+					<dependencies>
+						<dependency type="enable" setting="download.include_actor_images">true</dependency>
+					</dependencies>
 				</setting>
 				<setting id="download.include_episode_thumbs" type="boolean" label="32985" help="32986">
 					<default>false</default>

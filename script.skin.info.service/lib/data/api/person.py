@@ -394,8 +394,7 @@ def _search_with_dialog(name: str, api: ApiTmdb) -> Optional[int]:
         )
         return None
     if len(results) == 1:
-        log("Person", f"Single search result for '{name}' (person_id={results[0]['id']})",
-            xbmc.LOGDEBUG)
+        log("Person", f"Single search result (person_id={results[0]['id']})", xbmc.LOGDEBUG)
         return results[0]['id']
 
     items = []
@@ -417,7 +416,7 @@ def _search_with_dialog(name: str, api: ApiTmdb) -> Optional[int]:
     selected = dialog.select(ADDON.getLocalizedString(32272), items, useDetails=True)
 
     if selected < 0:
-        log("Person", f"User cancelled person selection for '{name}'", xbmc.LOGDEBUG)
+        log("Person", "User cancelled person selection", xbmc.LOGDEBUG)
         return None
 
     person_id = results[selected]['id']

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, NamedTuple, Optional, Tuple, List, Callable, overload, Final
 from time import monotonic
+import re
 import threading
 
 import xbmc
@@ -11,6 +12,15 @@ from lib.kodi.settings import KodiSettings
 
 # Kodi reloads only the first Addon() per id on a settings save
 ADDON = xbmcaddon.Addon()
+
+# plain, or percent-encoded once per layer of image:// and zip:// around it
+_URL_LOGIN: Final = re.compile(
+    r"(://)[^/:\s'\"]*:[^/\s'\"]*@"
+    r"|(%((?:25)*)3a%\3(?:2f)%\3(?:2f))(?:(?!%\3(?:2f|3a))[^/\s'\"])*%\3(?:3a)"
+    r"(?:(?!%\3(?:2f))[^/\s'\"])*%\3(?:40)", re.IGNORECASE)
+_URL_SECRET: Final = re.compile(
+    r"((?:api_?key|token|password|secret|authorization)\w{0,20}(?:=|%(?:25)*3d))"
+    r"(?:(?!%(?:25)*26)[^&|,;\s'\"<>)\]])+", re.IGNORECASE)
 
 CACHE_DEFAULT_TTL: Final = 30
 CACHE_CLEANUP_INTERVAL: Final = 60
@@ -378,8 +388,8 @@ def is_inherited_art(media_type: str, art_type: str) -> bool:
     return False
 
 
-def _decode_art_dict(art: Dict[str, str]) -> Dict[str, str]:
-    """Decode URLs in an art dict, dropping entries that decode to `image://video@...` wrappers."""
+def decode_art_dict(art: Dict[str, str]) -> Dict[str, str]:
+    """Decode URLs in an art dict, dropping generated images (`image://<type>@...` wrappers)."""
     if not art:
         return art
 
@@ -448,7 +458,7 @@ def get_library_items(media_types: List[str], properties: List[str], *,
                     item['dbid'] = dbid
 
                 if decode_urls and 'art' in item and isinstance(item['art'], dict):
-                    item['art'] = _decode_art_dict(item['art'])
+                    item['art'] = decode_art_dict(item['art'])
 
                 if filter_func and not filter_func(item):
                     continue
@@ -483,7 +493,7 @@ def get_library_items(media_types: List[str], properties: List[str], *,
                                 season['dbid'] = season_id
 
                             if decode_urls and 'art' in season and isinstance(season['art'], dict):
-                                season['art'] = _decode_art_dict(season['art'])
+                                season['art'] = decode_art_dict(season['art'])
 
                             if filter_func and not filter_func(season):
                                 continue
@@ -554,12 +564,18 @@ def format_item_label(item: Dict, media_type: str) -> str:
     return item.get("title", "")
 
 
+def redact(text: str) -> str:
+    """Redact URL logins and `name=value` API keys, tokens and passwords."""
+    text = _URL_LOGIN.sub(lambda m: f"{m[1] or m[2]}USERNAME:PASSWORD@", text)
+    return _URL_SECRET.sub(r"\1***", text)
+
+
 def log(category: str, message: str, level: int = xbmc.LOGDEBUG) -> None:
-    """Log a categorized message; DEBUG escalates to INFO when the debug setting is on."""
+    """Log a categorized message, redacted; DEBUG becomes INFO when the debug setting is on."""
     if level == xbmc.LOGDEBUG:
         try:
             if KodiSettings.debug_enabled():
                 level = xbmc.LOGINFO
         except Exception:
             pass
-    xbmc.log(f"script.skin.info.service: [{category}] {message}", level)
+    xbmc.log(f"script.skin.info.service: [{category}] {redact(message)}", level)
