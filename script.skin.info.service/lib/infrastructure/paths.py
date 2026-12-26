@@ -428,7 +428,7 @@ class PathBuilder:
                 return vfs_join(movie_root, artwork_type)
 
         elif media_type == 'tvshow':
-            return vfs_join(dir_path, artwork_type)
+            return vfs_join(media_file, artwork_type)
 
         elif media_type == 'season':
             if season_number is None:
@@ -437,7 +437,7 @@ class PathBuilder:
                 season_str = f"season{season_number:02d}"
             else:
                 season_str = "season-specials"
-            return vfs_join(dir_path, season_str + '-' + artwork_type)
+            return vfs_join(media_file, season_str + '-' + artwork_type)
 
         elif media_type == 'episode':
             if use_basename and filename:

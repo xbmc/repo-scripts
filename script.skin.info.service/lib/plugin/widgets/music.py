@@ -237,7 +237,7 @@ def _create_musicvideo_listitem(mv: dict) -> xbmcgui.ListItem:
 
 
 def handle_similar_artists(handle: int, params: dict) -> None:
-    """Plugin entry for library artists Last.fm lists as similar to the given artist."""
+    """Plugin entry for library artists ListenBrainz lists as similar to the given artist."""
     artist_name = _resolve_artist_name(params)
     if not artist_name:
         log("Plugin", "similar_artists: Could not resolve artist name", xbmc.LOGWARNING)

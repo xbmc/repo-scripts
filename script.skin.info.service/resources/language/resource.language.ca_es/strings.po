@@ -3,416 +3,416 @@ msgid ""
 msgstr ""
 "Project-Id-Version: script.skin.info.service\n"
 "POT-Creation-Date: 2024-10-23 00:00+0000\n"
-"PO-Revision-Date: 2026-08-18 05:44+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"PO-Revision-Date: 2026-12-23 13:16+0000\n"
+"Last-Translator: Xean <xeanhort007@gmail.com>\n"
 "Language-Team: Catalan (Spain) <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-skin-info-service/ca_es/>\n"
 "Language: ca_es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 msgctxt "Addon Summary"
 msgid "Provides rich media info and artwork to skins."
-msgstr ""
+msgstr "Proporciona informació multimèdia i imatges detallades a les aparences."
 
 msgctxt "Addon Description"
 msgid "Skin Info Service provides skins with rich metadata and artwork beyond what Kodi exposes by default. It adds extra properties such as ratings from multiple sources, artwork, stream details, and cast and plot information for movies, TV shows, episodes, sets, music videos, artists, and albums, drawing on both your library and online data. It also includes a tool to find and add animated GIF posters to your library."
-msgstr ""
+msgstr "Skin Info Service proporciona a les aparences metadades i imatges detallades més enllà del que Kodi ofereix per defecte. Afegeix propietats addicionals, com ara valoracions de diverses fonts, imatges, detalls de les pistes i informació del repartiment i de l'argument de pel·lícules, sèries, episodis, col·leccions, vídeos musicals, artistes i àlbums, a partir tant de la vostra biblioteca com de dades en línia. També inclou una eina per trobar pòsters GIF animats i afegir-los a la biblioteca."
 
 msgctxt "Addon Disclaimer"
 msgid "This add-on uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB."
-msgstr ""
+msgstr "Aquest complement utilitza TMDB i les API de TMDB, però TMDB no l'avala, no el certifica ni l'aprova de cap altra manera."
 
 msgctxt "#32000"
 msgid "Animated Art"
-msgstr ""
+msgstr "Imatges animades"
 
 msgctxt "#32001"
 msgid "Key was not saved, please try again"
-msgstr ""
+msgstr "No s'ha desat la clau. Torneu-ho a provar."
 
 msgctxt "#32002"
 msgid "Gif filename patterns (exact/suffix)"
-msgstr ""
+msgstr "Patrons de nom de fitxer GIF (exacte/sufix)"
 
 msgctxt "#32003"
 msgid "Comma-separated list of gif filename patterns. Matches exact filenames (e.g., 'poster.gif') or files ending with the pattern (e.g., 'movie.poster.gif')"
-msgstr ""
+msgstr "Llista de patrons de nom de fitxer GIF separats per comes. Coincideix amb noms de fitxer exactes (p. ex. «poster.gif») o amb fitxers que acaben amb el patró (p. ex. «movie.poster.gif»)"
 
 msgctxt "#32004"
 msgid "Artwork"
-msgstr ""
+msgstr "Imatges"
 
 #. Error shown when an edited rating is not a number in range; 7.3 is an example value
 msgctxt "#32005"
 msgid "Rating must be a number from 0 to 10, such as 7.3"
-msgstr ""
+msgstr "La valoració ha de ser un nombre del 0 al 10, com ara 7.3"
 
 #. Label for language dropdown in settings (used for both metadata and artwork language selection)
 msgctxt "#32006"
 msgid "Preferred language"
-msgstr ""
+msgstr "Idioma preferit"
 
 msgctxt "#32007"
 msgid "Artwork in this language is prioritized for posters, logos, and other language-sensitive art."
-msgstr ""
+msgstr "Les imatges en aquest idioma tenen prioritat per als pòsters, els logotips i altres imatges que depenen de l'idioma."
 
 msgctxt "#32008"
 msgid "Prefer fanart in selected language"
-msgstr ""
+msgstr "Prefereix el fanart en l'idioma seleccionat"
 
 msgctxt "#32009"
 msgid "No artwork available from scrapers"
-msgstr ""
+msgstr "Els raspadors no ofereixen cap imatge"
 
 msgctxt "#32010"
 msgid "No artwork matched language preferences"
-msgstr ""
+msgstr "Cap imatge no coincideix amb les preferències d'idioma"
 
 msgctxt "#32011"
 msgid "Needs manual review"
-msgstr ""
+msgstr "Requereix revisió manual"
 
 msgctxt "#32012"
 msgid "No images selected"
-msgstr ""
+msgstr "No s'ha seleccionat cap imatge"
 
 msgctxt "#32013"
 msgid "Downloaded {0} files"
-msgstr ""
+msgstr "S'han baixat {0} fitxers"
 
 msgctxt "#32014"
 msgid "{0} files"
-msgstr ""
+msgstr "{0} fitxers"
 
 msgctxt "#32015"
 msgid "{0} image(s) selected"
-msgstr ""
+msgstr "Imatges seleccionades: {0}"
 
 msgctxt "#32016"
 msgid "{0} seasons"
-msgstr ""
+msgstr "{0} temporades"
 
 msgctxt "#32017"
 msgid "{0} episodes"
-msgstr ""
+msgstr "{0} episodis"
 
 #. Error shown when an edited year falls outside the accepted range
 msgctxt "#32018"
 msgid "Year must be between 1800 and 2100"
-msgstr ""
+msgstr "L'any ha d'estar entre 1800 i 2100"
 
 msgctxt "#32019"
 msgid "Add 'Download' option to missing artwork and pre-cache"
-msgstr ""
+msgstr "Afegeix l'opció «Baixa» a les imatges que falten i a la precàrrega"
 
 msgctxt "#32020"
 msgid "Show additional menu options to download artwork to filesystem during review and pre-cache operations"
-msgstr ""
+msgstr "Mostra opcions de menú addicionals per baixar les imatges al sistema de fitxers durant la revisió i la precàrrega"
 
 #. Error shown when an edited runtime is not a whole number of minutes in range
 msgctxt "#32021"
 msgid "Runtime must be 0 to 10080 minutes"
-msgstr ""
+msgstr "La durada ha de ser de 0 a 10080 minuts"
 
 msgctxt "#32022"
 msgid "When File Already Exists"
-msgstr ""
+msgstr "Quan el fitxer ja existeix"
 
 msgctxt "#32023"
 msgid "What to do when artwork file already exists on filesystem"
-msgstr ""
+msgstr "Què cal fer quan el fitxer d'imatge ja existeix al sistema de fitxers"
 
 msgctxt "#32024"
 msgid "Skip (don't download)"
-msgstr ""
+msgstr "Omet (no el baixis)"
 
 msgctxt "#32025"
 msgid "Overwrite existing file"
-msgstr ""
+msgstr "Sobreescriu el fitxer existent"
 
 #. Error shown when an edited Top 250 position falls outside the accepted range
 msgctxt "#32026"
 msgid "Top 250 must be 0-250"
-msgstr ""
+msgstr "La posició als 250 millors ha d'estar entre 0 i 250"
 
 msgctxt "#32027"
 msgid "Use Movie Filename Prefix"
-msgstr ""
+msgstr "Utilitza el nom de fitxer de la pel·lícula com a prefix"
 
 msgctxt "#32028"
 msgid "Save as 'Avatar-poster.jpg' instead of 'poster.jpg' in movie folder"
-msgstr ""
+msgstr "Desa com a «Avatar-poster.jpg» en lloc de «poster.jpg» a la carpeta de la pel·lícula"
 
 msgctxt "#32029"
 msgid "Export to NFO"
-msgstr ""
+msgstr "Exporta a NFO"
 
 msgctxt "#32030"
 msgid "NFO file written"
-msgstr ""
+msgstr "S'ha escrit el fitxer NFO"
 
 msgctxt "#32031"
 msgid "Could not write NFO file"
-msgstr ""
+msgstr "No s'ha pogut escriure el fitxer NFO"
 
 msgctxt "#32032"
 msgid "Processing cancelled"
-msgstr ""
+msgstr "S'ha cancel·lat el processament"
 
 msgctxt "#32033"
 msgid "Art Fetcher - Cancelled"
-msgstr ""
+msgstr "Cercador d'imatges - Cancel·lat"
 
 #. Error shown when an edited duration is not a MM:SS time
 msgctxt "#32034"
 msgid "Duration must be in MM:SS format"
-msgstr ""
+msgstr "La durada ha de tenir el format MM:SS"
 
 msgctxt "#32035"
 msgid "Always Ask"
-msgstr ""
+msgstr "Pregunta sempre"
 
 msgctxt "#32036"
 msgid "GIF Scanner Mode"
-msgstr ""
+msgstr "Mode d'exploració de GIF"
 
 msgctxt "#32037"
 msgid "Scan mode for animated art scanner"
-msgstr ""
+msgstr "Mode d'exploració de les imatges animades"
 
 msgctxt "#32038"
 msgid "Incremental"
-msgstr ""
+msgstr "Incremental"
 
 msgctxt "#32039"
 msgid "Full Scan"
-msgstr ""
+msgstr "Exploració completa"
 
 msgctxt "#32040"
 msgid "Download Report"
-msgstr ""
+msgstr "Informe de baixades"
 
 msgctxt "#32041"
 msgid "No download history found."
-msgstr ""
+msgstr "No s'ha trobat cap historial de baixades."
 
 msgctxt "#32042"
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancel·lat"
 
 msgctxt "#32043"
 msgid "No valid media types to download."
-msgstr ""
+msgstr "No hi ha cap tipus de mitjà vàlid per baixar."
 
 msgctxt "#32044"
 msgid "API Keys"
-msgstr ""
+msgstr "Claus d'API"
 
 msgctxt "#32045"
 msgid "Downloaded:"
-msgstr ""
+msgstr "Baixats:"
 
 msgctxt "#32046"
 msgid "Configure TMDB API Key"
-msgstr ""
+msgstr "Configura la clau d'API de TMDB"
 
 msgctxt "#32047"
 msgid "Get your API key from https://www.themoviedb.org/settings/api"
-msgstr ""
+msgstr "Obteniu la clau d'API a https://www.themoviedb.org/settings/api"
 
 msgctxt "#32048"
 msgid "Test Connection"
-msgstr ""
+msgstr "Prova la connexió"
 
 msgctxt "#32049"
 msgid "Clear API Key"
-msgstr ""
+msgstr "Esborra la clau d'API"
 
 msgctxt "#32050"
 msgid "MDBList"
-msgstr ""
+msgstr "MDBList"
 
 msgctxt "#32051"
 msgid "Configure MDBList API Key"
-msgstr ""
+msgstr "Configura la clau d'API de MDBList"
 
 msgctxt "#32052"
 msgid "Get your API key from https://mdblist.com/preferences/"
-msgstr ""
+msgstr "Obteniu la clau d'API a https://mdblist.com/preferences/"
 
 msgctxt "#32053"
 msgid "OMDb"
-msgstr ""
+msgstr "OMDb"
 
 msgctxt "#32054"
 msgid "Configure OMDb API Key"
-msgstr ""
+msgstr "Configura la clau d'API d'OMDb"
 
 msgctxt "#32055"
 msgid "Get your API key from http://www.omdbapi.com/apikey.aspx"
-msgstr ""
+msgstr "Obteniu la clau d'API a http://www.omdbapi.com/apikey.aspx"
 
 msgctxt "#32056"
 msgid "Fanart.tv · fanart.tv/get-an-api-key[CR]No key: 7 days · Personal: 2 days · VIP: immediate"
-msgstr ""
+msgstr "Fanart.tv · fanart.tv/get-an-api-key[CR]Sense clau: 7 dies · Personal: 2 dies · VIP: immediat"
 
 msgctxt "#32057"
 msgid "Configure Fanart.tv API Key"
-msgstr ""
+msgstr "Configura la clau d'API de Fanart.tv"
 
 msgctxt "#32058"
 msgid "Filmography"
-msgstr ""
+msgstr "Filmografia"
 
 msgctxt "#32059"
 msgid "Trakt"
-msgstr ""
+msgstr "Trakt"
 
 msgctxt "#32060"
 msgid "Authorize Trakt"
-msgstr ""
+msgstr "Autoritza Trakt"
 
 msgctxt "#32061"
 msgid "Authorize this addon to access your Trakt account"
-msgstr ""
+msgstr "Autoritzeu aquest complement perquè accedeixi al vostre compte de Trakt"
 
 msgctxt "#32062"
 msgid "Test Trakt Connection"
-msgstr ""
+msgstr "Prova la connexió amb Trakt"
 
 msgctxt "#32063"
 msgid "Revoke Authorization"
-msgstr ""
+msgstr "Revoca l'autorització"
 
 msgctxt "#32064"
 msgid "Ratings"
-msgstr ""
+msgstr "Valoracions"
 
 msgctxt "#32065"
 msgid "Not configured"
-msgstr ""
+msgstr "No configurat"
 
 msgctxt "#32066"
 msgid "Stopped early: downloads stalled"
-msgstr ""
+msgstr "S'ha aturat abans d'hora: les baixades s'han encallat"
 
 msgctxt "#32067"
 msgid "No progress for over {0} seconds. Run it again to finish the rest."
-msgstr ""
+msgstr "No hi ha hagut cap progrés durant més de {0} segons. Torneu-ho a executar per acabar la resta."
 
 msgctxt "#32068"
 msgid "Press OK to read biography"
-msgstr ""
+msgstr "Premeu «D'acord» per llegir la biografia"
 
 msgctxt "#32069"
 msgid "Birthplace"
-msgstr ""
+msgstr "Lloc de naixement"
 
 #. Follows a person's age, as in "53 years old"
 msgctxt "#32070"
 msgid "years old"
-msgstr ""
+msgstr "anys"
 
 msgctxt "#32071"
 msgid "Upcoming Episodes"
-msgstr ""
+msgstr "Propers episodis"
 
 msgctxt "#32072"
 msgid "Processing Artwork Queue"
-msgstr ""
+msgstr "S'està processant la cua d'imatges"
 
 msgctxt "#32073"
 msgid "Cache is empty"
-msgstr ""
+msgstr "La memòria cau és buida"
 
 msgctxt "#32074"
 msgid "Default ratings source"
-msgstr ""
+msgstr "Origen de valoracions per defecte"
 
 msgctxt "#32075"
 msgid "Primary source to display when multiple ratings are available"
-msgstr ""
+msgstr "Origen principal que es mostra quan hi ha diverses valoracions disponibles"
 
 msgctxt "#32076"
 msgid "IMDb"
-msgstr ""
+msgstr "IMDb"
 
 msgctxt "#32077"
 msgid "TMDB"
-msgstr ""
+msgstr "TMDB"
 
 #. "Info" is the remote and keyboard button
 msgctxt "#32078"
 msgid "Info: view full size"
-msgstr ""
+msgstr "Info: mostra a mida completa"
 
 #. "match" is the movie or TV show found for a programme, not a sports match
 msgctxt "#32079"
 msgid "Fix match"
-msgstr ""
+msgstr "Corregeix la coincidència"
 
 msgctxt "#32080"
 msgid "API Key"
-msgstr ""
+msgstr "Clau d'API"
 
 msgctxt "#32081"
 msgid "Status: Authorized"
-msgstr ""
+msgstr "Estat: autoritzat"
 
 msgctxt "#32082"
 msgid "Texture Cache Manager"
-msgstr ""
+msgstr "Gestor de la memòria cau de textures"
 
 msgctxt "#32083"
 msgid "Pre-Cache Library Artwork"
-msgstr ""
+msgstr "Precarrega les imatges de la biblioteca a la memòria cau"
 
 msgctxt "#32084"
 msgid "Trakt Watchlist"
-msgstr ""
+msgstr "Llista de seguiment de Trakt"
 
 msgctxt "#32085"
 msgid "Statistics & Info"
-msgstr ""
+msgstr "Estadístiques i informació"
 
 msgctxt "#32086"
 msgid "View Last Report"
-msgstr ""
+msgstr "Mostra l'últim informe"
 
 msgctxt "#32087"
 msgid "Cleanup Textures"
-msgstr ""
+msgstr "Neteja les textures"
 
 msgctxt "#32088"
 msgid "Library Artwork Orphans"
-msgstr ""
+msgstr "Imatges orfes de la biblioteca"
 
 msgctxt "#32089"
 msgid "By Age (Older Than...)"
-msgstr ""
+msgstr "Per antiguitat (més antigues que...)"
 
 msgctxt "#32090"
 msgid "Identifying uncached artwork..."
-msgstr ""
+msgstr "S'estan identificant les imatges que no són a la memòria cau..."
 
 msgctxt "#32091"
 msgid "Finding orphaned textures..."
-msgstr ""
+msgstr "S'estan cercant les textures òrfenes..."
 
 msgctxt "#32092"
 msgid "Removing {0} orphaned textures..."
-msgstr ""
+msgstr "S'estan eliminant {0} textures òrfenes..."
 
 msgctxt "#32093"
 msgid "Enter {0} API Key"
-msgstr ""
+msgstr "Introduïu la clau d'API de {0}"
 
 msgctxt "#32094"
 msgid "Are you sure you want to clear the {0} API key?"
-msgstr ""
+msgstr "Segur que voleu esborrar la clau d'API de {0}?"
 
 msgctxt "#32095"
 msgid ""
@@ -420,10 +420,13 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
+"S'ha produït un error en provar la connexió:\n"
+"\n"
+"{0}"
 
 msgctxt "#32096"
 msgid "Failed to get device code from Trakt."
-msgstr ""
+msgstr "No s'ha pogut obtenir el codi de dispositiu de Trakt."
 
 msgctxt "#32097"
 msgid ""
@@ -431,6 +434,9 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
+"Error:\n"
+"\n"
+"{0}"
 
 msgctxt "#32098"
 msgid ""
@@ -438,31 +444,34 @@ msgid ""
 "\n"
 "You will need to re-authorize to use Trakt ratings."
 msgstr ""
+"Segur que voleu revocar l'autorització de Trakt?\n"
+"\n"
+"Haureu de tornar a autoritzar-lo per utilitzar les valoracions de Trakt."
 
 msgctxt "#32099"
 msgid "Downloaded {0} files ({1} MB)"
-msgstr ""
+msgstr "S'han baixat {0} fitxers ({1} MB)"
 
 #. Context menu item and settings group - opens artwork browser for selected item
 msgctxt "#32100"
 msgid "Manage Artwork"
-msgstr ""
+msgstr "Gestiona les imatges"
 
 msgctxt "#32101"
 msgid "Update Ratings"
-msgstr ""
+msgstr "Actualitza les valoracions"
 
 msgctxt "#32102"
 msgid "Skin Info Tools"
-msgstr ""
+msgstr "Eines de Skin Info"
 
 msgctxt "#32103"
 msgid "Edit Metadata"
-msgstr ""
+msgstr "Edita les metadades"
 
 msgctxt "#32104"
 msgid "{0} - Connection Test"
-msgstr ""
+msgstr "{0} - Prova de connexió"
 
 msgctxt "#32105"
 msgid ""
@@ -470,6 +479,9 @@ msgid ""
 "\n"
 "API key is valid and working."
 msgstr ""
+"La connexió s'ha fet correctament.\n"
+"\n"
+"La clau d'API és vàlida i funciona."
 
 msgctxt "#32106"
 msgid ""
@@ -477,14 +489,17 @@ msgid ""
 "\n"
 "Please check your API key."
 msgstr ""
+"La connexió ha fallat.\n"
+"\n"
+"Comproveu la clau d'API."
 
 msgctxt "#32107"
 msgid "Trakt Authorization Failed"
-msgstr ""
+msgstr "Ha fallat l'autorització de Trakt"
 
 msgctxt "#32108"
 msgid "Trakt - Connection Test"
-msgstr ""
+msgstr "Trakt - Prova de connexió"
 
 msgctxt "#32109"
 msgid ""
@@ -492,6 +507,9 @@ msgid ""
 "\n"
 "Trakt is now connected."
 msgstr ""
+"L'autorització s'ha fet correctament.\n"
+"\n"
+"Trakt ja està connectat."
 
 msgctxt "#32110"
 msgid ""
@@ -499,22 +517,25 @@ msgid ""
 "\n"
 "Please try again."
 msgstr ""
+"S'ha esgotat el temps d'espera de l'autorització.\n"
+"\n"
+"Torneu-ho a provar."
 
 msgctxt "#32111"
 msgid "Context Menu Items"
-msgstr ""
+msgstr "Elements del menú contextual"
 
 msgctxt "#32112"
 msgid "Show Manage Artwork"
-msgstr ""
+msgstr "Mostra «Gestiona les imatges»"
 
 msgctxt "#32113"
 msgid "Show Update Ratings"
-msgstr ""
+msgstr "Mostra «Actualitza les valoracions»"
 
 msgctxt "#32114"
 msgid "Show Edit Metadata"
-msgstr ""
+msgstr "Mostra «Edita les metadades»"
 
 msgctxt "#32115"
 msgid ""
@@ -522,6 +543,9 @@ msgid ""
 "\n"
 "Trakt is authorized and working."
 msgstr ""
+"La connexió s'ha fet correctament.\n"
+"\n"
+"Trakt està autoritzat i funciona."
 
 msgctxt "#32116"
 msgid ""
@@ -529,1654 +553,1657 @@ msgid ""
 "\n"
 "Please authorize Trakt first."
 msgstr ""
+"La connexió ha fallat.\n"
+"\n"
+"Primer autoritzeu Trakt."
 
 msgctxt "#32117"
 msgid "Show Download Artwork"
-msgstr ""
+msgstr "Mostra «Baixa les imatges»"
 
 msgctxt "#32118"
 msgid "Nothing to download. Artwork for these {0} library items is already local."
-msgstr ""
+msgstr "No hi ha res per baixar. Les imatges d'aquests {0} elements de la biblioteca ja són locals."
 
 msgctxt "#32119"
 msgid "Overwrite Mode Warning"
-msgstr ""
+msgstr "Avís del mode de sobreescriptura"
 
 msgctxt "#32120"
 msgid "Change Language"
-msgstr ""
+msgstr "Canvia l'idioma"
 
 msgctxt "#32121"
 msgid "Download Complete"
-msgstr ""
+msgstr "Baixada completada"
 
 msgctxt "#32122"
 msgid "Text-free / Untagged"
-msgstr ""
+msgstr "Sense text / Sense etiquetar"
 
 msgctxt "#32123"
 msgid "Trakt History"
-msgstr ""
+msgstr "Historial de Trakt"
 
 msgctxt "#32124"
 msgid "Trakt In Progress"
-msgstr ""
+msgstr "En curs a Trakt"
 
 msgctxt "#32125"
 msgid "Trakt Most Played"
-msgstr ""
+msgstr "Més reproduïts a Trakt"
 
 msgctxt "#32126"
 msgid "Select Country"
-msgstr ""
+msgstr "Selecciona el país"
 
 msgctxt "#32127"
 msgid "Country for the TMDB Now Playing and Upcoming lists"
-msgstr ""
+msgstr "País per a les llistes «A la cartellera» i «Properes estrenes» de TMDB"
 
 msgctxt "#32128"
 msgid "Skip"
-msgstr ""
+msgstr "Omet"
 
 msgctxt "#32129"
 msgid "Failed to load the country list"
-msgstr ""
+msgstr "No s'ha pogut carregar la llista de països"
 
 msgctxt "#32130"
 msgid "Multi-Art..."
-msgstr ""
+msgstr "Imatges múltiples..."
 
 msgctxt "#32131"
 msgid "Found {0} orphaned textures to remove.[CR][CR]Continue with removal?"
-msgstr ""
+msgstr "S'han trobat {0} textures òrfenes per eliminar.[CR][CR]Voleu continuar amb l'eliminació?"
 
 msgctxt "#32132"
 msgid "Source: All"
-msgstr ""
+msgstr "Origen: tots"
 
 msgctxt "#32133"
 msgid "Source: TMDB"
-msgstr ""
+msgstr "Origen: TMDB"
 
 msgctxt "#32134"
 msgid "Source: Fanart.tv"
-msgstr ""
+msgstr "Origen: Fanart.tv"
 
 msgctxt "#32135"
 msgid "IMDb Ratings"
-msgstr ""
+msgstr "Valoracions d'IMDb"
 
 msgctxt "#32136"
 msgid "Auto-update"
-msgstr ""
+msgstr "Actualització automàtica"
 
 msgctxt "#32137"
 msgid "Automatically update IMDb ratings in your library"
-msgstr ""
+msgstr "Actualitza automàticament les valoracions d'IMDb de la biblioteca"
 
 msgctxt "#32138"
 msgid "Recommended"
-msgstr ""
+msgstr "Recomanat"
 
 msgctxt "#32139"
 msgid "After library scan"
-msgstr ""
+msgstr "Després d'explorar la biblioteca"
 
 msgctxt "#32140"
 msgid "When new ratings available"
-msgstr ""
+msgstr "Quan hi hagi valoracions noves"
 
 msgctxt "#32141"
 msgid "Both"
-msgstr ""
+msgstr "Ambdós"
 
 msgctxt "#32142"
 msgid "Scope"
-msgstr ""
+msgstr "Abast"
 
 msgctxt "#32143"
 msgid "Which media types to include in auto-updates"
-msgstr ""
+msgstr "Tipus de contingut que s'inclouen a les actualitzacions automàtiques"
 
 msgctxt "#32144"
 msgid "All (Movies, TV Shows, Episodes)"
-msgstr ""
+msgstr "Tot (pel·lícules, sèries, episodis)"
 
 msgctxt "#32145"
 msgid "Movies and TV Shows only"
-msgstr ""
+msgstr "Només pel·lícules i sèries"
 
 msgctxt "#32146"
 msgid "Movies only"
-msgstr ""
+msgstr "Només pel·lícules"
 
 msgctxt "#32150"
 msgid "Stinger Detection"
-msgstr ""
+msgstr "Detecció d'escenes postcrèdits"
 
 msgctxt "#32151"
 msgid "Enable stinger detection"
-msgstr ""
+msgstr "Habilita la detecció d'escenes postcrèdits"
 
 msgctxt "#32152"
 msgid "Notify about post-credits scenes during movie playback"
-msgstr ""
+msgstr "Avisa de les escenes postcrèdits durant la reproducció de pel·lícules"
 
 msgctxt "#32156"
 msgid "Minutes before end"
-msgstr ""
+msgstr "Minuts abans del final"
 
 msgctxt "#32157"
 msgid "For movies without chapters, notify this many minutes before the end"
-msgstr ""
+msgstr "En les pel·lícules sense capítols, avisa aquests minuts abans del final"
 
 msgctxt "#32158"
 msgid "Notification duration (seconds)"
-msgstr ""
+msgstr "Durada de la notificació (segons)"
 
 msgctxt "#32159"
 msgid "How long to display the notification"
-msgstr ""
+msgstr "Quant de temps es mostra la notificació"
 
 msgctxt "#32162"
 msgid "Wait For It..."
-msgstr ""
+msgstr "No marxeu encara..."
 
 msgctxt "#32163"
 msgid "Stay for scene during credits"
-msgstr ""
+msgstr "Quedeu-vos: hi ha una escena durant els crèdits"
 
 msgctxt "#32164"
 msgid "Stay for scene after credits"
-msgstr ""
+msgstr "Quedeu-vos: hi ha una escena després dels crèdits"
 
 msgctxt "#32165"
 msgid "Stay for scenes during and after credits"
-msgstr ""
+msgstr "Quedeu-vos: hi ha escenes durant i després dels crèdits"
 
 msgctxt "#32170"
 msgid "Operation failed"
-msgstr ""
+msgstr "L'operació ha fallat"
 
 msgctxt "#32171"
 msgid "No items to display"
-msgstr ""
+msgstr "No hi ha cap element per mostrar"
 
 msgctxt "#32172"
 msgid "Task Already Running"
-msgstr ""
+msgstr "La tasca ja s'està executant"
 
 msgctxt "#32173"
 msgid "Found {0} library artwork URLs"
-msgstr ""
+msgstr "S'han trobat {0} URL d'imatges de la biblioteca"
 
 msgctxt "#32180"
 msgid "Texture Cache Statistics"
-msgstr ""
+msgstr "Estadístiques de la memòria cau de textures"
 
 msgctxt "#32181"
 msgid "Failed to gather statistics"
-msgstr ""
+msgstr "No s'han pogut recollir les estadístiques"
 
 msgctxt "#32182"
 msgid "No textures found in cache"
-msgstr ""
+msgstr "No s'ha trobat cap textura a la memòria cau"
 
 msgctxt "#32183"
 msgid "Orphaned Textures Report"
-msgstr ""
+msgstr "Informe de textures orfes"
 
 msgctxt "#32184"
 msgid "Analysis Failed"
-msgstr ""
+msgstr "L'anàlisi ha fallat"
 
 msgctxt "#32190"
 msgid "Art Fetcher Report"
-msgstr ""
+msgstr "Informe del cercador d'imatges"
 
 msgctxt "#32191"
 msgid "Art Fetcher - Detailed Report"
-msgstr ""
+msgstr "Cercador d'imatges - Informe detallat"
 
 msgctxt "#32192"
 msgid "Animated Art Scanner"
-msgstr ""
+msgstr "Explorador d'imatges animades"
 
 msgctxt "#32200"
 msgid "graphic"
-msgstr ""
+msgstr "presència explícita de"
 
 msgctxt "#32201"
 msgid "a lot of"
-msgstr ""
+msgstr "gran quantitat de"
 
 msgctxt "#32202"
 msgid "some"
-msgstr ""
+msgstr "força"
 
 msgctxt "#32203"
 msgid "a little"
-msgstr ""
+msgstr "una mica de"
 
 msgctxt "#32204"
 msgid "very little"
-msgstr ""
+msgstr "una quantitat molt petita de"
 
 msgctxt "#32210"
 msgid "violence or scares"
-msgstr ""
+msgstr "violència o ensurts"
 
 msgctxt "#32211"
 msgid "sexual content"
-msgstr ""
+msgstr "contingut sexual"
 
 #. Content advisory category - profanity/swearing (e.g., "Rated R for graphic language")
 msgctxt "#32212"
 msgid "language"
-msgstr ""
+msgstr "llenguatge malsonant"
 
 msgctxt "#32213"
 msgid "substance use or smoking"
-msgstr ""
+msgstr "consum de substàncies o tabac"
 
 msgctxt "#32220"
 msgid "Rated {0}+ for {1}"
-msgstr ""
+msgstr "No recomanada per a menors de {0} anys per {1}"
 
 #. Conjunction between content advisory items - spaces are intentional (e.g., "violence and language")
 msgctxt "#32221"
 msgid " and "
-msgstr ""
+msgstr " i "
 
 msgctxt "#32250"
 msgid "Unsupported field type"
-msgstr ""
+msgstr "Tipus de camp no admès"
 
 msgctxt "#32251"
 msgid "Failed to save"
-msgstr ""
+msgstr "No s'ha pogut desar"
 
 msgctxt "#32252"
 msgid "Rating Source (e.g., imdb, tmdb)"
-msgstr ""
+msgstr "Origen de la valoració (p. ex. imdb, tmdb)"
 
 msgctxt "#32253"
 msgid "Vote Count"
-msgstr ""
+msgstr "Nombre de vots"
 
 msgctxt "#32254"
 msgid "Invalid Value"
-msgstr ""
+msgstr "Valor no vàlid"
 
 msgctxt "#32255"
 msgid "Invalid Date"
-msgstr ""
+msgstr "Data no vàlida"
 
 msgctxt "#32256"
 msgid "Invalid Rating"
-msgstr ""
+msgstr "Valoració no vàlida"
 
 msgctxt "#32257"
 msgid "Already Exists"
-msgstr ""
+msgstr "Ja existeix"
 
 #. Notification title for metadata editor operations
 msgctxt "#32258"
 msgid "Editor"
-msgstr ""
+msgstr "Editor"
 
 msgctxt "#32259"
 msgid "No valid item selected"
-msgstr ""
+msgstr "No s'ha seleccionat cap element vàlid"
 
 msgctxt "#32260"
 msgid "Fix Library IDs"
-msgstr ""
+msgstr "Corregeix els ID de la biblioteca"
 
 msgctxt "#32261"
 msgid "All IDs are valid"
-msgstr ""
+msgstr "Tots els ID són vàlids"
 
 msgctxt "#32262"
 msgid "Failed to load item"
-msgstr ""
+msgstr "No s'ha pogut carregar l'element"
 
 msgctxt "#32263"
 msgid "Unsupported type: {0}"
-msgstr ""
+msgstr "Tipus no admès: {0}"
 
 msgctxt "#32270"
 msgid "No path provided"
-msgstr ""
+msgstr "No s'ha indicat cap camí"
 
 msgctxt "#32271"
 msgid "No items found in directory"
-msgstr ""
+msgstr "No s'ha trobat cap element al directori"
 
 msgctxt "#32272"
 msgid "Select Actor"
-msgstr ""
+msgstr "Seleccioneu un actor"
 
 #. Menu title and feature name - scans library for items without artwork
 msgctxt "#32273"
 msgid "Missing Artwork"
-msgstr ""
+msgstr "Imatges que falten"
 
 msgctxt "#32274"
 msgid "Scan failed"
-msgstr ""
+msgstr "L'exploració ha fallat"
 
 msgctxt "#32275"
 msgid "Select Artwork"
-msgstr ""
+msgstr "Seleccioneu imatges"
 
 msgctxt "#32276"
 msgid "Loading artwork for {0}..."
-msgstr ""
+msgstr "S'estan carregant les imatges de {0}..."
 
 msgctxt "#32277"
 msgid "Preparing library scan..."
-msgstr ""
+msgstr "S'està preparant l'exploració de la biblioteca..."
 
 msgctxt "#32278"
 msgid "Initializing..."
-msgstr ""
+msgstr "S'està inicialitzant..."
 
 msgctxt "#32279"
 msgid "Processing complete!"
-msgstr ""
+msgstr "S'ha completat el processament."
 
 msgctxt "#32280"
 msgid "Art Fetcher"
-msgstr ""
+msgstr "Cercador d'imatges"
 
 msgctxt "#32281"
 msgid "Art Fetcher - Complete"
-msgstr ""
+msgstr "Cercador d'imatges - Completat"
 
 msgctxt "#32282"
 msgid "View Report"
-msgstr ""
+msgstr "Mostra l'informe"
 
 msgctxt "#32284"
 msgid "Processed: {0} items"
-msgstr ""
+msgstr "Processats: {0} elements"
 
 msgctxt "#32285"
 msgid "Auto-applied: {0}"
-msgstr ""
+msgstr "Aplicats automàticament: {0}"
 
 msgctxt "#32286"
 msgid "Skipped: {0}"
-msgstr ""
+msgstr "Omesos: {0}"
 
 msgctxt "#32287"
 msgid "Errors: {0}"
-msgstr ""
+msgstr "Errors: {0}"
 
 msgctxt "#32288"
 msgid "Found {0} TV shows. Checking which are not cached..."
-msgstr ""
+msgstr "S'han trobat {0} sèries. S'està comprovant quines no són a la memòria cau..."
 
 msgctxt "#32289"
 msgid "All TV shows are already cached."
-msgstr ""
+msgstr "Totes les sèries ja són a la memòria cau."
 
 msgctxt "#32290"
 msgid "Download Artwork"
-msgstr ""
+msgstr "Baixa les imatges"
 
 msgctxt "#32291"
 msgid "Preparing..."
-msgstr ""
+msgstr "S'està preparant..."
 
 msgctxt "#32292"
 msgid "Scanning library..."
-msgstr ""
+msgstr "S'està explorant la biblioteca..."
 
 msgctxt "#32293"
 msgid "Building download list from {0} items..."
-msgstr ""
+msgstr "S'està creant la llista de baixades a partir de {0} elements..."
 
 msgctxt "#32294"
 msgid "Starting download of {0} artwork files..."
-msgstr ""
+msgstr "S'està començant la baixada de {0} fitxers d'imatge..."
 
 msgctxt "#32295"
 msgid "Scan complete. No missing artwork found."
-msgstr ""
+msgstr "S'ha completat l'exploració. No falta cap imatge."
 
 msgctxt "#32296"
 msgid "No remote artwork to download"
-msgstr ""
+msgstr "No hi ha cap imatge remota per baixar"
 
 msgctxt "#32297"
 msgid "Preparing download..."
-msgstr ""
+msgstr "S'està preparant la baixada..."
 
 msgctxt "#32298"
 msgid "Downloading artwork..."
-msgstr ""
+msgstr "S'estan baixant les imatges..."
 
 msgctxt "#32299"
 msgid "Loading seasons and episodes..."
-msgstr ""
+msgstr "S'estan carregant les temporades i els episodis..."
 
 msgctxt "#32300"
 msgid "Ratings Updater"
-msgstr ""
+msgstr "Actualitzador de valoracions"
 
 msgctxt "#32301"
 msgid "Remove Rating?"
-msgstr ""
+msgstr "Voleu eliminar la valoració?"
 
 msgctxt "#32302"
 msgid "Remove {0} rating?"
-msgstr ""
+msgstr "Voleu eliminar la valoració de {0}?"
 
 msgctxt "#32304"
 msgid "Updating {0} {1}s..."
-msgstr ""
+msgstr "S'estan actualitzant {0} {1}..."
 
 msgctxt "#32305"
 msgid "Downloading IMDb dataset..."
-msgstr ""
+msgstr "S'està baixant el conjunt de dades d'IMDb..."
 
 msgctxt "#32306"
 msgid "Updating: {0}/{1} - {2}"
-msgstr ""
+msgstr "S'està actualitzant: {0}/{1} - {2}"
 
 msgctxt "#32307"
 msgid "Updating: {0}/{1} items"
-msgstr ""
+msgstr "S'està actualitzant: {0}/{1} elements"
 
 msgctxt "#32308"
 msgid "Finalizing: {0}/{1}"
-msgstr ""
+msgstr "S'està finalitzant: {0}/{1}"
 
 msgctxt "#32309"
 msgid "Finalizing: {0}/{1} items"
-msgstr ""
+msgstr "S'està finalitzant: {0}/{1} elements"
 
 msgctxt "#32310"
 msgid "Retrying failed items..."
-msgstr ""
+msgstr "S'estan tornant a provar els elements que han fallat..."
 
 msgctxt "#32311"
 msgid "Retrying: {0}/{1}"
-msgstr ""
+msgstr "S'està tornant a provar: {0}/{1}"
 
 msgctxt "#32312"
 msgid "Updating episode data..."
-msgstr ""
+msgstr "S'estan actualitzant les dades dels episodis..."
 
 msgctxt "#32313"
 msgid "{0} - Rate Limit"
-msgstr ""
+msgstr "{0} - Límit de peticions"
 
 msgctxt "#32314"
 msgid "Waiting to retry..."
-msgstr ""
+msgstr "S'està esperant per tornar-ho a provar..."
 
 msgctxt "#32315"
 msgid "Waiting {0}s before retry..."
-msgstr ""
+msgstr "S'està esperant {0} s abans de tornar-ho a provar..."
 
 msgctxt "#32316"
 msgid "Ratings Updated - {0}"
-msgstr ""
+msgstr "Valoracions actualitzades - {0}"
 
 msgctxt "#32317"
 msgid "Ratings Updater - Complete"
-msgstr ""
+msgstr "Actualitzador de valoracions - Completat"
 
 msgctxt "#32318"
 msgid "IMDb Ratings Update"
-msgstr ""
+msgstr "Actualització de les valoracions d'IMDb"
 
 msgctxt "#32319"
 msgid "{0} IMDb ratings updated"
-msgstr ""
+msgstr "S'han actualitzat {0} valoracions d'IMDb"
 
 msgctxt "#32320"
 msgid "IMDb ratings up to date"
-msgstr ""
+msgstr "Les valoracions d'IMDb estan al dia"
 
 msgctxt "#32321"
 msgid "{0} rate limited, resuming in {1}s"
-msgstr ""
+msgstr "{0} ha limitat la freqüència de sol·licituds; es reprèn d'aquí a {1}s"
 
 msgctxt "#32323"
 msgid "Stopped: no sources reachable"
-msgstr ""
+msgstr "S'ha aturat: no es pot accedir a cap font"
 
 msgctxt "#32324"
 msgid "Trakt will fetch {0} movies."
-msgstr ""
+msgstr "Trakt obtindrà {0} pel·lícules."
 
 msgctxt "#32325"
 msgid "Trakt will fetch {0} seasons."
-msgstr ""
+msgstr "Trakt obtindrà {0} temporades."
 
 msgctxt "#32326"
 msgid "Trakt will fetch {0} shows."
-msgstr ""
+msgstr "Trakt obtindrà {0} sèries."
 
 msgctxt "#32327"
 msgid "Trakt allows 500 requests every 5 minutes."
-msgstr ""
+msgstr "Trakt permet 500 sol·licituds cada 5 minuts."
 
 msgctxt "#32328"
 msgid "Include Trakt in this update?"
-msgstr ""
+msgstr "Voleu incloure Trakt en aquesta actualització?"
 
 msgctxt "#32329"
 msgid "Include"
-msgstr ""
+msgstr "Inclou"
 
 msgctxt "#32330"
 msgid "Analyzing Textures"
-msgstr ""
+msgstr "S'estan analitzant les textures"
 
 msgctxt "#32331"
 msgid "Scanning texture cache..."
-msgstr ""
+msgstr "S'està explorant la memòria cau de textures..."
 
 msgctxt "#32332"
 msgid "Analyzing {0} textures..."
-msgstr ""
+msgstr "S'estan analitzant {0} textures..."
 
 msgctxt "#32333"
 msgid "Cleanup Textures by Age"
-msgstr ""
+msgstr "Neteja les textures per antiguitat"
 
 msgctxt "#32334"
 msgid "Clean Orphaned Textures"
-msgstr ""
+msgstr "Neteja les textures orfes"
 
 msgctxt "#32335"
 msgid "Starting cleanup..."
-msgstr ""
+msgstr "S'està començant la neteja..."
 
 msgctxt "#32336"
 msgid "Starting..."
-msgstr ""
+msgstr "S'està començant..."
 
 msgctxt "#32350"
 msgid "Loading library..."
-msgstr ""
+msgstr "S'està carregant la biblioteca..."
 
 msgctxt "#32351"
 msgid "Loading TV shows..."
-msgstr ""
+msgstr "S'estan carregant les sèries..."
 
 msgctxt "#32352"
 msgid "Loading episodes..."
-msgstr ""
+msgstr "S'estan carregant els episodis..."
 
 msgctxt "#32353"
 msgid "Analyzing library..."
-msgstr ""
+msgstr "S'està analitzant la biblioteca..."
 
 msgctxt "#32354"
 msgid "Downloading IMDb episode data..."
-msgstr ""
+msgstr "S'estan baixant les dades d'episodis d'IMDb..."
 
 msgctxt "#32355"
 msgid "Matching episodes (IMDb dataset)... {0}/{1}"
-msgstr ""
+msgstr "S'estan aparellant els episodis (conjunt de dades d'IMDb)... {0}/{1}"
 
 msgctxt "#32356"
 msgid "Fetching episodes (TMDB)... {0}/{1}"
-msgstr ""
+msgstr "S'estan obtenint els episodis (TMDB)... {0}/{1}"
 
 msgctxt "#32357"
 msgid "Fixing TMDB IDs... {0}/{1}"
-msgstr ""
+msgstr "S'estan corregint els ID de TMDB... {0}/{1}"
 
 msgctxt "#32358"
 msgid "Fetching {0}... {1}/{2}"
-msgstr ""
+msgstr "S'està obtenint {0}... {1}/{2}"
 
 msgctxt "#32359"
 msgid "No IDs could be fixed"
-msgstr ""
+msgstr "No s'ha pogut corregir cap ID"
 
 msgctxt "#32370"
 msgid "Testing {0}"
-msgstr ""
+msgstr "S'està provant {0}"
 
 msgctxt "#32371"
 msgid "Connecting to API..."
-msgstr ""
+msgstr "S'està connectant a l'API..."
 
 msgctxt "#32372"
 msgid "Trakt Authorization"
-msgstr ""
+msgstr "Autorització de Trakt"
 
 msgctxt "#32373"
 msgid "Requesting device code..."
-msgstr ""
+msgstr "S'està sol·licitant el codi de dispositiu..."
 
 msgctxt "#32374"
 msgid "Testing Trakt"
-msgstr ""
+msgstr "S'està provant Trakt"
 
 msgctxt "#32390"
 msgid "No Library Values"
-msgstr ""
+msgstr "No hi ha valors a la biblioteca"
 
 #. Displayed when user rating is 0 (no rating given by user)
 msgctxt "#32391"
 msgid "Not Rated"
-msgstr ""
+msgstr "Sense valorar"
 
 #. Placeholder shown when a field has no value
 msgctxt "#32392"
 msgid "(Not Set)"
-msgstr ""
+msgstr "(No definit)"
 
 msgctxt "#32393"
 msgid "Save Changes"
-msgstr ""
+msgstr "Desa els canvis"
 
 msgctxt "#32394"
 msgid "Add {0}"
-msgstr ""
+msgstr "Afegeix {0}"
 
 msgctxt "#32395"
 msgid "Quick Edit: {0}"
-msgstr ""
+msgstr "Edició ràpida: {0}"
 
 msgctxt "#32396"
 msgid "Select from Library"
-msgstr ""
+msgstr "Selecciona de la biblioteca"
 
 msgctxt "#32397"
 msgid "Add/Remove Items"
-msgstr ""
+msgstr "Afegeix/elimina elements"
 
 msgctxt "#32399"
 msgid "Edit {0} (comma-separated)"
-msgstr ""
+msgstr "Edita {0} (separats per comes)"
 
 msgctxt "#32400"
 msgid "No rating sources available. Please configure API keys in settings."
-msgstr ""
+msgstr "No hi ha cap origen de valoracions disponible. Configureu les claus d'API a la configuració."
 
 msgctxt "#32401"
 msgid "{0} not found"
-msgstr ""
+msgstr "No s'ha trobat {0}"
 
 msgctxt "#32402"
 msgid "Updating ratings..."
-msgstr ""
+msgstr "S'estan actualitzant les valoracions..."
 
 msgctxt "#32403"
 msgid "No changes needed"
-msgstr ""
+msgstr "No cal fer cap canvi"
 
 msgctxt "#32404"
 msgid "Item skipped (no IDs or rate limit)"
-msgstr ""
+msgstr "S'ha omès l'element (sense ID o límit de peticions)"
 
 msgctxt "#32405"
 msgid "Failed to update ratings"
-msgstr ""
+msgstr "No s'han pogut actualitzar les valoracions"
 
 msgctxt "#32406"
 msgid "Update Movies"
-msgstr ""
+msgstr "Actualitza les pel·lícules"
 
 msgctxt "#32407"
 msgid "Update TV Shows"
-msgstr ""
+msgstr "Actualitza les sèries"
 
 msgctxt "#32408"
 msgid "Update Episodes"
-msgstr ""
+msgstr "Actualitza els episodis"
 
 msgctxt "#32409"
 msgid "Update All"
-msgstr ""
+msgstr "Actualitza-ho tot"
 
 msgctxt "#32410"
 msgid "Run Mode"
-msgstr ""
+msgstr "Mode d'execució"
 
 msgctxt "#32411"
 msgid "Show progress dialog (Foreground)"
-msgstr ""
+msgstr "Mostra el diàleg de progrés (primer pla)"
 
 msgctxt "#32412"
 msgid "Run in background"
-msgstr ""
+msgstr "Executa en segon pla"
 
 msgctxt "#32413"
 msgid "No {0}s found in library"
-msgstr ""
+msgstr "No s'ha trobat cap {0} a la biblioteca"
 
 msgctxt "#32414"
 msgid "Fetching ratings batch {0}/{1}..."
-msgstr ""
+msgstr "S'està obtenint el lot de valoracions {0}/{1}..."
 
 msgctxt "#32415"
 msgid "Retry Failed Items"
-msgstr ""
+msgstr "Torna a provar els elements que han fallat"
 
 msgctxt "#32416"
 msgid "{0} item(s) had temporary network issues."
-msgstr ""
+msgstr "{0} elements han tingut problemes temporals de xarxa."
 
 msgctxt "#32417"
 msgid "Retry these items now?"
-msgstr ""
+msgstr "Voleu tornar a provar aquests elements ara?"
 
 msgctxt "#32418"
 msgid "Network Issues"
-msgstr ""
+msgstr "Problemes de xarxa"
 
 msgctxt "#32419"
 msgid "Items with network issues"
-msgstr ""
+msgstr "Elements amb problemes de xarxa"
 
 msgctxt "#32420"
 msgid "Retry: {0}/{1} succeeded"
-msgstr ""
+msgstr "Reintent: {0}/{1} correctes"
 
 msgctxt "#32421"
 msgid "IMDb ID Corrections"
-msgstr ""
+msgstr "Correccions d'ID d'IMDb"
 
 msgctxt "#32422"
 msgid "{0} item(s) have outdated IMDb ID(s) (redirects)."
-msgstr ""
+msgstr "Hi ha {0} element(s) amb ID d'IMDb obsolets (redireccions)."
 
 msgctxt "#32423"
 msgid "Correct them in your library?"
-msgstr ""
+msgstr "Voleu corregir-los a la biblioteca?"
 
 msgctxt "#32424"
 msgid "No ratings update history found."
-msgstr ""
+msgstr "No s'ha trobat cap historial d'actualitzacions de valoracions."
 
 msgctxt "#32425"
 msgid "Calculating disk usage..."
-msgstr ""
+msgstr "S'està calculant l'ús del disc..."
 
 msgctxt "#32426"
 msgid "Complete"
-msgstr ""
+msgstr "Completat"
 
 #. Button label meaning "display/reveal" (not TV Show)
 msgctxt "#32427"
 msgid "Show"
-msgstr ""
+msgstr "Mostra"
 
 msgctxt "#32429"
 msgid "Retry"
-msgstr ""
+msgstr "Torna-ho a provar"
 
 msgctxt "#32430"
 msgid "Ratings Update Report"
-msgstr ""
+msgstr "Informe d'actualització de valoracions"
 
 msgctxt "#32440"
 msgid "Pre-Cache + Download"
-msgstr ""
+msgstr "Precàrrega + baixada"
 
 msgctxt "#32441"
 msgid "Pre-Cache Artwork - Select Scope"
-msgstr ""
+msgstr "Precarrega les imatges - Selecciona l'abast"
 
 msgctxt "#32451"
 msgid "Pre-Cache + Download - Select Scope"
-msgstr ""
+msgstr "Precàrrega + baixada - Selecciona l'abast"
 
 msgctxt "#32455"
 msgid "Pre-Cache Artwork"
-msgstr ""
+msgstr "Precarrega les imatges"
 
 msgctxt "#32457"
 msgid "[B]{0}[/B] is currently running."
-msgstr ""
+msgstr "[B]{0}[/B] s'està executant."
 
 msgctxt "#32458"
 msgid "Cannot start another background task."
-msgstr ""
+msgstr "No es pot iniciar una altra tasca en segon pla."
 
 msgctxt "#32459"
 msgid "Pre-Cache Cancelled"
-msgstr ""
+msgstr "Precàrrega cancel·lada"
 
 msgctxt "#32460"
 msgid "Pre-Cache Complete"
-msgstr ""
+msgstr "Precàrrega completada"
 
 msgctxt "#32461"
 msgid "Cleanup Cancelled"
-msgstr ""
+msgstr "Neteja cancel·lada"
 
 msgctxt "#32462"
 msgid "Cleanup Complete"
-msgstr ""
+msgstr "Neteja completada"
 
 msgctxt "#32463"
 msgid "Total: {0}"
-msgstr ""
+msgstr "Total: {0}"
 
 msgctxt "#32464"
 msgid "Cached: {0}"
-msgstr ""
+msgstr "A la memòria cau: {0}"
 
 msgctxt "#32465"
 msgid "Downloaded: {0} ({1:.1f} MB)"
-msgstr ""
+msgstr "Baixats: {0} ({1:.1f} MB)"
 
 msgctxt "#32467"
 msgid "Failed: {0} cache, {1} download"
-msgstr ""
+msgstr "Errors: {0} de memòria cau, {1} de baixada"
 
 msgctxt "#32468"
 msgid "Already Cached: {0}"
-msgstr ""
+msgstr "Ja a la memòria cau: {0}"
 
 msgctxt "#32469"
 msgid "Newly Cached: {0}"
-msgstr ""
+msgstr "Afegits a la memòria cau: {0}"
 
 msgctxt "#32470"
 msgid "Failed: {0}"
-msgstr ""
+msgstr "Errors: {0}"
 
 msgctxt "#32471"
 msgid "Status: Cancelled"
-msgstr ""
+msgstr "Estat: cancel·lat"
 
 msgctxt "#32472"
 msgid "Gathering statistics..."
-msgstr ""
+msgstr "S'estan recopilant les estadístiques..."
 
 msgctxt "#32473"
 msgid "Remove textures not used in..."
-msgstr ""
+msgstr "Elimina les textures no utilitzades en..."
 
 msgctxt "#32474"
 msgid "30 days"
-msgstr ""
+msgstr "30 dies"
 
 msgctxt "#32475"
 msgid "60 days"
-msgstr ""
+msgstr "60 dies"
 
 msgctxt "#32476"
 msgid "90 days"
-msgstr ""
+msgstr "90 dies"
 
 msgctxt "#32477"
 msgid "180 days"
-msgstr ""
+msgstr "180 dies"
 
 msgctxt "#32478"
 msgid "365 days (1 year)"
-msgstr ""
+msgstr "365 dies (1 any)"
 
 msgctxt "#32479"
 msgid "No Old Textures"
-msgstr ""
+msgstr "No hi ha textures antigues"
 
 msgctxt "#32480"
 msgid "No textures found older than {0} days."
-msgstr ""
+msgstr "No s'ha trobat cap textura de més de {0} dies."
 
 msgctxt "#32481"
 msgid "Total textures checked: {0}"
-msgstr ""
+msgstr "Total de textures comprovades: {0}"
 
 msgctxt "#32482"
 msgid "Confirm Cleanup"
-msgstr ""
+msgstr "Confirmació de la neteja"
 
 msgctxt "#32483"
 msgid "Remove {0} textures older than {1} days?"
-msgstr ""
+msgstr "Voleu eliminar {0} textures de més de {1} dies?"
 
 msgctxt "#32484"
 msgid "Total: {0} | Oldest: {1}"
-msgstr ""
+msgstr "Total: {0} | Més antiga: {1}"
 
 msgctxt "#32485"
 msgid "Failed to analyze textures"
-msgstr ""
+msgstr "No s'han pogut analitzar les textures"
 
 msgctxt "#32486"
 msgid "Overwrite mode is enabled"
-msgstr ""
+msgstr "El mode de sobreescriptura està habilitat"
 
 #. {0} is a list such as "Movies: filename prefix"
 msgctxt "#32487"
 msgid "Filename pattern: {0}"
-msgstr ""
+msgstr "Patró del nom de fitxer: {0}"
 
 msgctxt "#32488"
 msgid "Texture Cache - Last Run"
-msgstr ""
+msgstr "Memòria cau de textures - Última execució"
 
 msgctxt "#32489"
 msgid "No previous operations found."
-msgstr ""
+msgstr "No s'ha trobat cap operació anterior."
 
 msgctxt "#32490"
 msgid "Fetching texture database..."
-msgstr ""
+msgstr "S'està obtenint la base de dades de textures..."
 
 msgctxt "#32492"
 msgid "Removing {0} old textures..."
-msgstr ""
+msgstr "S'estan eliminant {0} textures antigues..."
 
 msgctxt "#32493"
 msgid "Checked: {0} textures"
-msgstr ""
+msgstr "Comprovades: {0} textures"
 
 msgctxt "#32494"
 msgid "Older than {0} days: {1}"
-msgstr ""
+msgstr "De més de {0} dies: {1}"
 
 msgctxt "#32495"
 msgid "Removed: {0}"
-msgstr ""
+msgstr "Eliminades: {0}"
 
 msgctxt "#32496"
 msgid "Total Cached: {0} | Library: {1}"
-msgstr ""
+msgstr "Total a la memòria cau: {0} | Biblioteca: {1}"
 
 msgctxt "#32497"
 msgid "Orphaned Found: {0} | Removed: {1}"
-msgstr ""
+msgstr "Orfes trobats: {0} | Eliminats: {1}"
 
 msgctxt "#32498"
 msgid "{0} artwork files not found on disk.[CR]These are stale library entries pointing to missing files.[CR][CR]View the list?"
-msgstr ""
+msgstr "Hi ha {0} fitxers d'imatge que no es troben al disc.[CR]Són entrades obsoletes de la biblioteca que apunten a fitxers inexistents.[CR][CR]Voleu veure'n la llista?"
 
 msgctxt "#32499"
 msgid "Missing Artwork Files"
-msgstr ""
+msgstr "Fitxers d'imatge que falten"
 
 msgctxt "#32500"
 msgid "Session Report"
-msgstr ""
+msgstr "Informe de la sessió"
 
 msgctxt "#32501"
 msgid "Mismatches found: {0} files"
-msgstr ""
+msgstr "Discrepàncies trobades: {0} fitxers"
 
 msgctxt "#32502"
 msgid "Select Missing Artwork"
-msgstr ""
+msgstr "Selecciona les imatges que falten"
 
 msgctxt "#32503"
 msgid "Select + Download Missing Artwork"
-msgstr ""
+msgstr "Selecciona i baixa les imatges que falten"
 
 msgctxt "#32504"
 msgid "Auto-Apply Missing Artwork"
-msgstr ""
+msgstr "Aplica automàticament les imatges que falten"
 
 msgctxt "#32505"
 msgid "View Session History"
-msgstr ""
+msgstr "Mostra l'historial de sessions"
 
 msgctxt "#32507"
 msgid "Browse & Choose Artwork - Select Library"
-msgstr ""
+msgstr "Navega i tria les imatges - Selecciona la biblioteca"
 
 msgctxt "#32508"
 msgid "Browse & Choose + Download - Select Library"
-msgstr ""
+msgstr "Navega, tria i baixa - Selecciona la biblioteca"
 
 msgctxt "#32509"
 msgid "Auto-Fill Missing Artwork - Select Library"
-msgstr ""
+msgstr "Emplena automàticament les imatges que falten - Selecciona la biblioteca"
 
 msgctxt "#32510"
 msgid "Last Session (any library)"
-msgstr ""
+msgstr "Última sessió (qualsevol biblioteca)"
 
 msgctxt "#32511"
 msgid "Original artwork will be [B]deleted[/B] after a successful download."
-msgstr ""
+msgstr "Les imatges originals se [B]suprimiran[/B] després d'una baixada correcta."
 
 msgctxt "#32512"
 msgid "Session History"
-msgstr ""
+msgstr "Historial de sessions"
 
 #. {0} is a library section such as "Movies"
 msgctxt "#32513"
 msgid "{0}: filename prefix"
-msgstr ""
+msgstr "{0}: prefix del nom de fitxer"
 
 #. {0} is a library section such as "Movies"
 msgctxt "#32514"
 msgid "{0}: no prefix"
-msgstr ""
+msgstr "{0}: sense prefix"
 
 #. {0} is a library section such as "Movies"
 msgctxt "#32515"
 msgid "Loading {0}..."
-msgstr ""
+msgstr "S'està carregant {0}..."
 
 msgctxt "#32520"
 msgid "Artwork Download Report"
-msgstr ""
+msgstr "Informe de baixada d'imatges"
 
 msgctxt "#32522"
 msgid "Download Artwork to Filesystem"
-msgstr ""
+msgstr "Baixa les imatges al sistema de fitxers"
 
 msgctxt "#32523"
 msgid "Download Artwork - Select Scope"
-msgstr ""
+msgstr "Baixa les imatges - Selecciona l'abast"
 
 msgctxt "#32530"
 msgid "Tools"
-msgstr ""
+msgstr "Eines"
 
 msgctxt "#32532"
 msgid "Add/Fix IMDb & TMDB IDs"
-msgstr ""
+msgstr "Afegeix/corregeix els ID d'IMDb i TMDB"
 
 msgctxt "#32540"
 msgid "Scan for Animated Posters"
-msgstr ""
+msgstr "Cerca pòsters animats"
 
 msgctxt "#32541"
 msgid "View Cache Statistics"
-msgstr ""
+msgstr "Mostra les estadístiques de la memòria cau"
 
 msgctxt "#32542"
 msgid "Reset GIF Cache"
-msgstr ""
+msgstr "Restableix la memòria cau de GIF"
 
 msgctxt "#32543"
 msgid "GIF Scanner - Last Run"
-msgstr ""
+msgstr "Explorador de GIF - Última execució"
 
 msgctxt "#32544"
 msgid "GIF Cache Statistics"
-msgstr ""
+msgstr "Estadístiques de la memòria cau de GIF"
 
 msgctxt "#32546"
 msgid "Clear {0} cached GIF entries?[CR][CR]Use this to troubleshoot cache issues.[CR][CR]Tip: Use 'Full Rescan' mode instead to re-process GIFs."
-msgstr ""
+msgstr "Voleu buidar {0} entrades de GIF de la memòria cau?[CR][CR]Utilitzeu-ho per resoldre problemes de la memòria cau.[CR][CR]Consell: per tornar a processar els GIF, utilitzeu el mode «Reexploració completa»."
 
 msgctxt "#32547"
 msgid "GIF Cache"
-msgstr ""
+msgstr "Memòria cau de GIF"
 
 msgctxt "#32548"
 msgid "Reset complete - cleared {0} entries"
-msgstr ""
+msgstr "Restabliment completat: s'han buidat {0} entrades"
 
 msgctxt "#32549"
 msgid "Cache is already empty"
-msgstr ""
+msgstr "La memòria cau ja és buida"
 
 msgctxt "#32550"
 msgid "Auto-Applied Artwork Report"
-msgstr ""
+msgstr "Informe d'imatges aplicades automàticament"
 
 msgctxt "#32551"
 msgid "Skipped Items Report"
-msgstr ""
+msgstr "Informe d'elements omesos"
 
 msgctxt "#32552"
 msgid "Scan for GIF Posters"
-msgstr ""
+msgstr "Cerca pòsters GIF"
 
 msgctxt "#32553"
 msgid "Select scan mode"
-msgstr ""
+msgstr "Selecciona el mode d'exploració"
 
 msgctxt "#32554"
 msgid "Select Language"
-msgstr ""
+msgstr "Selecciona l'idioma"
 
 msgctxt "#32555"
 msgid "Select Artwork Type - {0}"
-msgstr ""
+msgstr "Selecciona el tipus d'imatge - {0}"
 
 msgctxt "#32556"
 msgid "Select {0}"
-msgstr ""
+msgstr "Selecciona {0}"
 
 msgctxt "#32557"
 msgid "Edit {0}"
-msgstr ""
+msgstr "Edita {0}"
 
 msgctxt "#32560"
 msgid "Edit: {0}"
-msgstr ""
+msgstr "Edita: {0}"
 
 msgctxt "#32561"
 msgid "Dialog Error"
-msgstr ""
+msgstr "Error del diàleg"
 
 msgctxt "#32562"
 msgid "File not found: {0}"
-msgstr ""
+msgstr "No s'ha trobat el fitxer: {0}"
 
 msgctxt "#32563"
 msgid "Failed to read file: {0}"
-msgstr ""
+msgstr "No s'ha pogut llegir el fitxer: {0}"
 
 msgctxt "#32564"
 msgid "Rating source '{0}' already exists."
-msgstr ""
+msgstr "La font de valoració «{0}» ja existeix."
 
 msgctxt "#32565"
 msgid "Rating (0-10)"
-msgstr ""
+msgstr "Valoració (0-10)"
 
 msgctxt "#32566"
 msgid "Continue"
-msgstr ""
+msgstr "Continua"
 
 msgctxt "#32567"
 msgid "Auto-Fill"
-msgstr ""
+msgstr "Emplena automàticament"
 
 msgctxt "#32569"
 msgid "Yes, Cancel It"
-msgstr ""
+msgstr "Sí, cancel·la-la"
 
 msgctxt "#32570"
 msgid "No, Keep Running"
-msgstr ""
+msgstr "No, continua executant-la"
 
 msgctxt "#32571"
 msgid "Cancel Running Task?"
-msgstr ""
+msgstr "Voleu cancel·lar la tasca en curs?"
 
 msgctxt "#32574"
 msgid "Cancel to resume later"
-msgstr ""
+msgstr "Cancel·leu-ho per reprendre-ho més tard"
 
 msgctxt "#32575"
 msgid "Invalid scope: {0}"
-msgstr ""
+msgstr "Abast no vàlid: {0}"
 
 msgctxt "#32576"
 msgid "Invalid scan mode: {0}"
-msgstr ""
+msgstr "Mode d'exploració no vàlid: {0}"
 
 msgctxt "#32577"
 msgid "Resuming scan..."
-msgstr ""
+msgstr "S'està reprenent l'exploració..."
 
 msgctxt "#32579"
 msgid "All (Movies + TV Shows)"
-msgstr ""
+msgstr "Tot (pel·lícules + sèries)"
 
 msgctxt "#32580"
 msgid "Movies Only"
-msgstr ""
+msgstr "Només pel·lícules"
 
 msgctxt "#32581"
 msgid "TV Shows Only"
-msgstr ""
+msgstr "Només sèries"
 
 msgctxt "#32582"
 msgid "Incremental Scan"
-msgstr ""
+msgstr "Exploració incremental"
 
 msgctxt "#32583"
 msgid "Skip unchanged GIFs, detect new/modified ones"
-msgstr ""
+msgstr "Omet els GIF sense canvis i detecta els nous o modificats"
 
 msgctxt "#32584"
 msgid "Full Rescan"
-msgstr ""
+msgstr "Reexploració completa"
 
 msgctxt "#32585"
 msgid "Rescan all items, rebuild cache from scratch"
-msgstr ""
+msgstr "Torna a explorar tots els elements i reconstrueix la memòria cau des de zero"
 
 msgctxt "#32586"
 msgid "{0} GIFs cached"
-msgstr ""
+msgstr "{0} GIF a la memòria cau"
 
 msgctxt "#32587"
 msgid "no cache"
-msgstr ""
+msgstr "sense memòria cau"
 
 msgctxt "#32588"
 msgid "Total Cached GIFs: {0}"
-msgstr ""
+msgstr "Total de GIF a la memòria cau: {0}"
 
 msgctxt "#32589"
 msgid "Recently Scanned (Last {0}):"
-msgstr ""
+msgstr "Explorats recentment (últims {0}):"
 
 msgctxt "#32590"
 msgid "... and {0} more"
-msgstr ""
+msgstr "... i {0} més"
 
 msgctxt "#32595"
 msgid "Automatically update IMDb Top 250 rankings in your library"
-msgstr ""
+msgstr "Actualitza automàticament les posicions dels 250 millors d'IMDb a la biblioteca"
 
 msgctxt "#32600"
 msgid "IMDb Top 250"
-msgstr ""
+msgstr "250 millors d'IMDb"
 
 msgctxt "#32601"
 msgid "Fetching Top 250 from Trakt..."
-msgstr ""
+msgstr "S'estan obtenint les 250 millors de Trakt..."
 
 msgctxt "#32602"
 msgid "Loading library..."
-msgstr ""
+msgstr "S'està carregant la biblioteca..."
 
 msgctxt "#32603"
 msgid "Matching movies..."
-msgstr ""
+msgstr "S'estan aparellant les pel·lícules..."
 
 msgctxt "#32604"
 msgid "Updating: {0}/{1}"
-msgstr ""
+msgstr "S'està actualitzant: {0}/{1}"
 
 msgctxt "#32605"
 msgid "Top 250 Update Complete"
-msgstr ""
+msgstr "Actualització de les 250 millors completada"
 
 msgctxt "#32606"
 msgid "Updated: {0} | Cleared: {1} | Already correct: {2}"
-msgstr ""
+msgstr "Actualitzades: {0} | Esborrades: {1} | Ja correctes: {2}"
 
 msgctxt "#32607"
 msgid "Failed to fetch Top 250 list from Trakt."
-msgstr ""
+msgstr "No s'ha pogut obtenir la llista de les 250 millors de Trakt."
 
 msgctxt "#32608"
 msgid "No movies found in library."
-msgstr ""
+msgstr "No s'ha trobat cap pel·lícula a la biblioteca."
 
 msgctxt "#32609"
 msgid "Update IMDb Top 250?"
-msgstr ""
+msgstr "Voleu actualitzar les 250 millors d'IMDb?"
 
 msgctxt "#32610"
 msgid "Set/update: {0} movies[CR]Clear: {1} movies[CR]Already correct: {2} movies[CR][CR]This will overwrite existing Top 250 values."
-msgstr ""
+msgstr "Per establir/actualitzar: {0} pel·lícules[CR]Per esborrar: {1} pel·lícules[CR]Ja correctes: {2} pel·lícules[CR][CR]Se sobreescriuran els valors existents de les 250 millors."
 
 msgctxt "#32611"
 msgid "Cancelled. Updated: {0} | Cleared: {1} before cancellation."
-msgstr ""
+msgstr "Cancel·lat. Actualitzades: {0} | Esborrades: {1} abans de la cancel·lació."
 
 msgctxt "#32612"
 msgid "Trakt Not Signed In"
-msgstr ""
+msgstr "No s'ha iniciat la sessió a Trakt"
 
 msgctxt "#32613"
 msgid "Sign in to Trakt or remove this widget"
-msgstr ""
+msgstr "Inicieu la sessió a Trakt o elimineu aquest giny"
 
 msgctxt "#32614"
 msgid "Search"
-msgstr ""
+msgstr "Cerca"
 
 msgctxt "#32615"
 msgid "Widgets"
-msgstr ""
+msgstr "Ginys"
 
 msgctxt "#32616"
 msgid "Search Movies"
-msgstr ""
+msgstr "Cerca pel·lícules"
 
 msgctxt "#32617"
 msgid "Search TV Shows"
-msgstr ""
+msgstr "Cerca sèries"
 
 msgctxt "#32618"
 msgid "Search People"
-msgstr ""
+msgstr "Cerca persones"
 
 msgctxt "#32619"
 msgid "Discover"
-msgstr ""
+msgstr "Descobreix"
 
 msgctxt "#32620"
 msgid "Next Up"
-msgstr ""
+msgstr "A continuació"
 
 msgctxt "#32621"
 msgid "Recent Episodes"
-msgstr ""
+msgstr "Episodis recents"
 
 msgctxt "#32622"
 msgid "Seasonal"
-msgstr ""
+msgstr "De temporada"
 
 msgctxt "#32623"
 msgid "Recommended Movies"
-msgstr ""
+msgstr "Pel·lícules recomanades"
 
 msgctxt "#32624"
 msgid "Recommended TV Shows"
-msgstr ""
+msgstr "Sèries recomanades"
 
 msgctxt "#32625"
 msgid "Movies"
-msgstr ""
+msgstr "Pel·lícules"
 
 msgctxt "#32626"
 msgid "TV Shows"
-msgstr ""
+msgstr "Sèries"
 
 msgctxt "#32627"
 msgid "TMDB Trending"
-msgstr ""
+msgstr "TMDB: en tendència"
 
 msgctxt "#32628"
 msgid "TMDB Popular"
-msgstr ""
+msgstr "TMDB: populars"
 
 msgctxt "#32629"
 msgid "TMDB Top Rated"
-msgstr ""
+msgstr "TMDB: més ben valorades"
 
 msgctxt "#32630"
 msgid "TMDB Now Playing"
-msgstr ""
+msgstr "TMDB: en cartellera"
 
 msgctxt "#32631"
 msgid "TMDB Upcoming"
-msgstr ""
+msgstr "TMDB: properes estrenes"
 
 msgctxt "#32632"
 msgid "TMDB Airing Today"
-msgstr ""
+msgstr "TMDB: s'emeten avui"
 
 msgctxt "#32633"
 msgid "TMDB On The Air"
-msgstr ""
+msgstr "TMDB: en emissió"
 
 msgctxt "#32634"
 msgid "Trakt Trending"
-msgstr ""
+msgstr "Trakt: en tendència"
 
 msgctxt "#32635"
 msgid "Trakt Popular"
-msgstr ""
+msgstr "Trakt: populars"
 
 msgctxt "#32636"
 msgid "Trakt Anticipated"
-msgstr ""
+msgstr "Trakt: més esperades"
 
 msgctxt "#32637"
 msgid "Trakt Most Watched"
-msgstr ""
+msgstr "Trakt: més vistes"
 
 msgctxt "#32638"
 msgid "Trakt Most Collected"
-msgstr ""
+msgstr "Trakt: més col·leccionades"
 
 msgctxt "#32639"
 msgid "Trakt Box Office"
-msgstr ""
+msgstr "Trakt: taquilla"
 
 msgctxt "#32640"
 msgid "Trakt Recommendations"
-msgstr ""
+msgstr "Trakt: recomanacions"
 
 msgctxt "#32641"
 msgid "(OAuth)"
-msgstr ""
+msgstr "(OAuth)"
 
 msgctxt "#32642"
 msgid "Christmas"
-msgstr ""
+msgstr "Nadal"
 
 msgctxt "#32643"
 msgid "Halloween"
-msgstr ""
+msgstr "Halloween"
 
 msgctxt "#32644"
 msgid "Valentine's Day"
-msgstr ""
+msgstr "Sant Valentí"
 
 msgctxt "#32645"
 msgid "Thanksgiving"
-msgstr ""
+msgstr "Acció de Gràcies"
 
 msgctxt "#32646"
 msgid "Star Wars Day"
-msgstr ""
+msgstr "Dia de Star Wars"
 
 msgctxt "#32647"
 msgid "Star Trek"
-msgstr ""
+msgstr "Star Trek"
 
 msgctxt "#32648"
 msgid "New Year"
-msgstr ""
+msgstr "Any Nou"
 
 msgctxt "#32649"
 msgid "Easter"
-msgstr ""
+msgstr "Pasqua"
 
 msgctxt "#32650"
 msgid "Independence Day"
-msgstr ""
+msgstr "Dia de la Independència"
 
 # Recommended widget label, single-seed mode. {0} = seed title -> "Recommended based on Avatar"
 msgctxt "#32651"
 msgid "Recommended based on {0}"
-msgstr ""
+msgstr "Recomanacions basades en {0}"
 
 msgctxt "#32652"
 msgid "Recommended based on recent watches"
-msgstr ""
+msgstr "Recomanacions basades en el que heu vist recentment"
 
 # Artwork selection dialogs
 msgctxt "#32653"
 msgid "Current Extra Art (Click to Remove)"
-msgstr ""
+msgstr "Imatges addicionals actuals (feu clic per eliminar-les)"
 
 msgctxt "#32654"
 msgid "Available Art (Click to Add)"
-msgstr ""
+msgstr "Imatges disponibles (feu clic per afegir-les)"
 
 msgctxt "#32655"
 msgid "Clear Selection"
-msgstr ""
+msgstr "Esborra la selecció"
 
 msgctxt "#32656"
 msgid "Apply"
-msgstr ""
+msgstr "Aplica"
 
 msgctxt "#32657"
 msgid "Sort: Popularity"
-msgstr ""
+msgstr "Ordena: popularitat"
 
 msgctxt "#32658"
 msgid "Sort: Resolution"
-msgstr ""
+msgstr "Ordena: resolució"
 
 # Colour picker dialog
 msgctxt "#32659"
 msgid "Colour Manager"
-msgstr ""
+msgstr "Gestor de colors"
 
 msgctxt "#32660"
 msgid "Alpha"
-msgstr ""
+msgstr "Alfa"
 
 msgctxt "#32661"
 msgid "Enter Hex"
-msgstr ""
+msgstr "Introdueix el valor hexadecimal"
 
 # Metadata editor, unique IDs
 msgctxt "#32663"
 msgid "Add ID"
-msgstr ""
+msgstr "Afegeix un ID"
 
 msgctxt "#32664"
 msgid "ID type (imdb, tmdb, tvdb...)"
-msgstr ""
+msgstr "Tipus d'ID (imdb, tmdb, tvdb...)"
 
 # {0} = id type, e.g. tmdb -> "tmdb ID (leave empty to remove)"
 msgctxt "#32665"
 msgid "{0} ID (leave empty to remove)"
-msgstr ""
+msgstr "ID de {0} (deixeu-lo buit per eliminar-lo)"
 
 msgctxt "#32666"
 msgid "Kodi won't remove the default ID. Change its value, or set another ID as default first."
-msgstr ""
+msgstr "Kodi no eliminarà l'ID per defecte. Canvieu-ne el valor o definiu primer un altre ID per defecte."
 
 # {0} = id type, e.g. tmdb -> "Remove the tmdb ID?"
 msgctxt "#32667"
 msgid "Remove the {0} ID?"
-msgstr ""
+msgstr "Voleu eliminar l'ID de {0}?"
 
 msgctxt "#32668"
 msgid "User Rating"
-msgstr ""
+msgstr "Valoració de l'usuari"
 
 msgctxt "#32669"
 msgid "External Ratings"
-msgstr ""
+msgstr "Valoracions externes"
 
 msgctxt "#32670"
 msgid "Display Artist"
-msgstr ""
+msgstr "Artista mostrat"
 
 msgctxt "#32671"
 msgid "Sort Artist"
-msgstr ""
+msgstr "Artista per a l'ordenació"
 
 msgctxt "#32672"
 msgid "Record Label"
-msgstr ""
+msgstr "Segell discogràfic"
 
 msgctxt "#32673"
 msgid "Album Type"
-msgstr ""
+msgstr "Tipus d'àlbum"
 
 msgctxt "#32674"
 msgid "Sort Name"
-msgstr ""
+msgstr "Nom per a l'ordenació"
 
 # Info dialog section headers with no Kodi core string
 msgctxt "#32675"
 msgid "Top Movies"
-msgstr ""
+msgstr "Pel·lícules més destacades"
 
 msgctxt "#32676"
 msgid "Top TV Shows"
-msgstr ""
+msgstr "Sèries més destacades"
 
 msgctxt "#32677"
 msgid "In Your Library - Movies"
-msgstr ""
+msgstr "A la biblioteca - Pel·lícules"
 
 msgctxt "#32678"
 msgid "In Your Library - TV Shows"
-msgstr ""
+msgstr "A la biblioteca - Sèries"
 
 msgctxt "#32679"
 msgid "All Credits"
-msgstr ""
+msgstr "Tots els crèdits"
 
 msgctxt "#32680"
 msgid "Crew Credits"
-msgstr ""
+msgstr "Crèdits de l'equip tècnic"
 
 msgctxt "#32681"
 msgid "Images"
-msgstr ""
+msgstr "Imatges"
 
 msgctxt "#32682"
 msgid "Recommendations"
-msgstr ""
+msgstr "Recomanacions"
 
 msgctxt "#32683"
 msgid "Similar in Library"
-msgstr ""
+msgstr "Semblants a la biblioteca"
 
 msgctxt "#32684"
 msgid "Crew"
-msgstr ""
+msgstr "Equip tècnic"
 
 msgctxt "#32685"
 msgid "Next Up (Favourites)"
-msgstr ""
+msgstr "A continuació (preferits)"
 
 msgctxt "#32686"
 msgid "Recent Videos"
-msgstr ""
+msgstr "Vídeos recents"
 
 msgctxt "#32687"
 msgid "Favourite Movies"
-msgstr ""
+msgstr "Pel·lícules preferides"
 
 msgctxt "#32688"
 msgid "Favourite TV Shows"
-msgstr ""
+msgstr "Sèries preferides"
 
 msgctxt "#32689"
 msgid "Favourite Episodes"
-msgstr ""
+msgstr "Episodis preferits"
 
 msgctxt "#32690"
 msgid "Favourite Music Videos"
-msgstr ""
+msgstr "Vídeos musicals preferits"
 
 msgctxt "#32691"
 msgid "Music video thumb source"
-msgstr ""
+msgstr "Origen de la miniatura dels vídeos musicals"
 
 #. Options for which image fills an empty music video thumb during automatic fetching
 msgctxt "#32692"
 msgid "Video screenshots"
-msgstr ""
+msgstr "Captures del vídeo"
 
 msgctxt "#32693"
 msgid "Album cover"
-msgstr ""
+msgstr "Portada de l'àlbum"
 
 msgctxt "#32694"
 msgid "Artist thumb"
-msgstr ""
+msgstr "Miniatura de l'artista"
 
 msgctxt "#32695"
 msgid "Ratings sources to check (IMDb always on)"
-msgstr ""
+msgstr "Fonts de valoracions per comprovar (IMDb sempre activat)"
 
 msgctxt "#32696"
 msgid "Continue Watching"
-msgstr ""
+msgstr "Continua mirant"
 
 msgctxt "#32697"
 msgid "Similar Artists"
-msgstr ""
+msgstr "Artistes semblants"
 
 msgctxt "#32698"
 msgid "Wait 60s and Retry"
-msgstr ""
+msgstr "Espera 60 s i torna-ho a provar"
 
 msgctxt "#32699"
 msgid "Retry Tomorrow"
-msgstr ""
+msgstr "Torna-ho a provar demà"
 
 msgctxt "#32700"
 msgid "Stop All Updates"
-msgstr ""
+msgstr "Atura totes les actualitzacions"
 
 #. {0} is the provider name, e.g. TRAKT
 msgctxt "#32701"
 msgid "Continue Without {0}"
-msgstr ""
+msgstr "Continua sense {0}"
 
 #. {0} is a web address, {1} a short code the user types there, {2} the seconds left
 msgctxt "#32702"
@@ -2187,407 +2214,424 @@ msgid ""
 "\n"
 "Waiting for authorization... ({2}s remaining)"
 msgstr ""
+"1. Visiteu: {0}\n"
+"2. Introduïu el codi: [B]{1}[/B]\n"
+"3. Feu clic a «Authorize» al lloc web\n"
+"\n"
+"S'està esperant l'autorització... (queden {2}s)"
 
 msgctxt "#32703"
 msgid "Person Info"
-msgstr ""
+msgstr "Informació de la persona"
 
 msgctxt "#32704"
 msgid "Scanning {0}"
-msgstr ""
+msgstr "S'està escanejant {0}"
 
 msgctxt "#32705"
 msgid "ETA {0}"
-msgstr ""
+msgstr "Temps restant: {0}"
 
 msgctxt "#32706"
 msgid "Queued: {0}"
-msgstr ""
+msgstr "A la cua: {0}"
 
 msgctxt "#32707"
 msgid "Found: {0} | Cached: {1} | Existing: {2}"
-msgstr ""
+msgstr "Trobats: {0} | A la memòria cau: {1} | Existents: {2}"
 
 msgctxt "#32708"
 msgid "Option {0}"
-msgstr ""
+msgstr "Opció {0}"
 
 #. {2} is a language name
 msgctxt "#32709"
 msgid "{0} of {1} available ({2})"
-msgstr ""
+msgstr "{0} de {1} disponibles ({2})"
 
 msgctxt "#32710"
 msgid "{0} available"
-msgstr ""
+msgstr "{0} disponibles"
 
 #. {0} is an art type such as Fanart or Poster
 msgctxt "#32711"
 msgid "Multi-Art {0}"
-msgstr ""
+msgstr "{0} múltiple"
 
 #. {0} is a media type, {1} a list of art types
 msgctxt "#32712"
 msgid "Art type not supported for {0}: {1}"
-msgstr ""
+msgstr "Tipus d'imatge no compatible per a {0}: {1}"
 
 msgctxt "#32713"
 msgid "No MusicBrainz ID for this artist"
-msgstr ""
+msgstr "No hi ha cap ID de MusicBrainz per a aquest artista"
 
 msgctxt "#32714"
 msgid "No MusicBrainz ID for this album"
-msgstr ""
+msgstr "No hi ha cap ID de MusicBrainz per a aquest àlbum"
 
 msgctxt "#32715"
 msgid "Failed to fetch artwork"
-msgstr ""
+msgstr "No s'han pogut obtenir les imatges"
 
 #. {0} is a list of art types
 msgctxt "#32716"
 msgid "No {0} artwork found"
-msgstr ""
+msgstr "No s'han trobat imatges de tipus {0}"
 
 msgctxt "#32717"
 msgid "Artwork updated"
-msgstr ""
+msgstr "S'han actualitzat les imatges"
 
 msgctxt "#32718"
 msgid "Applied: {0} | Skipped: {1} | Auto-skipped: {2}"
-msgstr ""
+msgstr "Aplicades: {0} | Omeses: {1} | Omeses automàticament: {2}"
 
 #. {0} is a library name such as Movies
 msgctxt "#32719"
 msgid "{0} - Select Action"
-msgstr ""
+msgstr "{0} - Selecciona una acció"
 
 #. {0} is a library name such as Movies
 msgctxt "#32720"
 msgid "No report available for {0}"
-msgstr ""
+msgstr "No hi ha cap informe disponible per a {0}"
 
 msgctxt "#32721"
 msgid "No reports available"
-msgstr ""
+msgstr "No hi ha informes disponibles"
 
 #. {0} is a library name such as Movies
 msgctxt "#32722"
 msgid "Auto-Fill {0}"
-msgstr ""
+msgstr "Emplena automàticament {0}"
 
 msgctxt "#32723"
 msgid "Automatically applies missing artwork without review.[CR]Only fills in missing artwork, won't replace existing.[CR]View results afterwards in Session History.[CR][CR]Continue?"
-msgstr ""
+msgstr "Aplica automàticament les imatges que falten sense revisar-les.[CR]Només emplena les imatges que falten; no substitueix les existents.[CR]Després podeu veure'n els resultats a «Historial de sessions».[CR][CR]Voleu continuar?"
 
 msgctxt "#32724"
 msgid "Enter the date as YYYY-MM-DD"
-msgstr ""
+msgstr "Introduïu la data en format AAAA-MM-DD"
 
 msgctxt "#32725"
 msgid "That date cannot exist"
-msgstr ""
+msgstr "Aquesta data no existeix"
 
 #. {0} is a field name such as Genre
 msgctxt "#32726"
 msgid "No existing {0} found in library.[CR]Use Quick Edit or Add/Remove instead."
-msgstr ""
+msgstr "No s'ha trobat cap valor de {0} a la biblioteca.[CR]Utilitzeu «Edició ràpida» o «Afegeix/treu»."
 
 msgctxt "#32727"
 msgid "{0} votes"
-msgstr ""
+msgstr "{0} vots"
 
 #. {0} is a field name such as Genre
 msgctxt "#32728"
 msgid "{0} updated"
-msgstr ""
+msgstr "S'ha actualitzat el camp {0}"
 
 #. {0} is how many more values are not shown
 msgctxt "#32729"
 msgid "(+{0} more)"
-msgstr ""
+msgstr "(+{0} més)"
 
 #. {0} is the name of the running task
 msgctxt "#32730"
 msgid "Cancel Current Task: {0}"
-msgstr ""
+msgstr "Cancel·la la tasca actual: {0}"
 
 #. {0} is the name of the running task
 msgctxt "#32731"
 msgid "[B]Currently Running:[/B] {0}"
-msgstr ""
+msgstr "[B]En execució:[/B] {0}"
 
 #. {0} is a time such as 5m 3s
 msgctxt "#32732"
 msgid "[B]Duration:[/B] {0}"
-msgstr ""
+msgstr "[B]Durada:[/B] {0}"
 
 #. {0} is a time such as 5m 3s
 msgctxt "#32733"
 msgid "[B]Last Activity:[/B] {0} ago"
-msgstr ""
+msgstr "[B]Última activitat:[/B] fa {0}"
 
 #. {0} is the name of the task about to start
 msgctxt "#32734"
 msgid "[B]New Task:[/B] {0}"
-msgstr ""
+msgstr "[B]Tasca nova:[/B] {0}"
 
 msgctxt "#32735"
 msgid "Cancelling will stop the current task safely."
-msgstr ""
+msgstr "Si cancel·leu, la tasca actual s'aturarà de manera segura."
 
 msgctxt "#32736"
 msgid "Not set in Kodi's settings. This folder holds the artwork for movie sets.[CR][CR]Select a folder now?"
-msgstr ""
+msgstr "No està definida a la configuració de Kodi. Aquesta carpeta conté les imatges de les col·leccions de pel·lícules.[CR][CR]Voleu seleccionar una carpeta ara?"
 
 msgctxt "#32737"
 msgid "Not set in Kodi's settings. This folder holds the artwork and metadata for artists.[CR][CR]Select a folder now?"
-msgstr ""
+msgstr "No està definida a la configuració de Kodi. Aquesta carpeta conté les imatges i les metadades dels artistes.[CR][CR]Voleu seleccionar una carpeta ara?"
 
 msgctxt "#32738"
 msgid "Folder saved"
-msgstr ""
+msgstr "S'ha desat la carpeta"
 
 msgctxt "#32739"
 msgid "Could not save the setting. Set the folder in Kodi's settings instead."
-msgstr ""
+msgstr "No s'ha pogut desar la configuració. Definiu la carpeta a la configuració de Kodi."
 
 #. {0} is the image's position in the list
 msgctxt "#32740"
 msgid "Profile Image {0}"
-msgstr ""
+msgstr "Imatge de perfil {0}"
 
 #. {0} is a list of counts, such as "12 Movies, 3 TV shows"
 msgctxt "#32741"
 msgid "Missing IMDb IDs: {0}"
-msgstr ""
+msgstr "Falten ID d'IMDb: {0}"
 
 #. {0} is a list of counts, such as "12 Movies, 3 TV shows"
 msgctxt "#32742"
 msgid "Invalid TMDB IDs: {0}"
-msgstr ""
+msgstr "ID de TMDB no vàlids: {0}"
 
 msgctxt "#32743"
 msgid "Fix these issues?"
-msgstr ""
+msgstr "Voleu corregir aquests problemes?"
 
 msgctxt "#32744"
 msgid "Added {0} IMDb IDs"
-msgstr ""
+msgstr "S'han afegit {0} ID d'IMDb"
 
 msgctxt "#32745"
 msgid "Fixed {0} TMDB IDs"
-msgstr ""
+msgstr "S'han corregit {0} ID de TMDB"
 
 msgctxt "#32746"
 msgid "Creator"
-msgstr ""
+msgstr "Creador"
 
 msgctxt "#32747"
 msgid "Enter 6 or 8 hex digits, as RRGGBB or AARRGGBB"
-msgstr ""
+msgstr "Introduïu 6 o 8 dígits hexadecimals, en format RRGGBB o AARRGGBB"
 
 msgctxt "#32901"
 msgid "Enable Debug Output"
-msgstr ""
+msgstr "Habilita la sortida de depuració"
 
 msgctxt "#32930"
 msgid "English"
-msgstr ""
+msgstr "Anglès"
 
 msgctxt "#32931"
 msgid "Spanish"
-msgstr ""
+msgstr "Espanyol"
 
 msgctxt "#32932"
 msgid "Portuguese (Brazil)"
-msgstr ""
+msgstr "Portuguès (Brasil)"
 
 msgctxt "#32933"
 msgid "Portuguese (Portugal)"
-msgstr ""
+msgstr "Portuguès (Portugal)"
 
 msgctxt "#32934"
 msgid "French"
-msgstr ""
+msgstr "Francès"
 
 msgctxt "#32935"
 msgid "German"
-msgstr ""
+msgstr "Alemany"
 
 msgctxt "#32936"
 msgid "Chinese (Simplified)"
-msgstr ""
+msgstr "Xinès (simplificat)"
 
 msgctxt "#32937"
 msgid "Chinese (Traditional)"
-msgstr ""
+msgstr "Xinès (tradicional)"
 
 msgctxt "#32938"
 msgid "Italian"
-msgstr ""
+msgstr "Italià"
 
 msgctxt "#32939"
 msgid "Polish"
-msgstr ""
+msgstr "Polonès"
 
 msgctxt "#32940"
 msgid "Russian"
-msgstr ""
+msgstr "Rus"
 
 msgctxt "#32941"
 msgid "Dutch"
-msgstr ""
+msgstr "Neerlandès"
 
 msgctxt "#32942"
 msgid "Swedish"
-msgstr ""
+msgstr "Suec"
 
 msgctxt "#32943"
 msgid "Korean"
-msgstr ""
+msgstr "Coreà"
 
 msgctxt "#32944"
 msgid "Japanese"
-msgstr ""
+msgstr "Japonès"
 
 msgctxt "#32950"
 msgid "Advanced API Configuration"
-msgstr ""
+msgstr "Configuració avançada de l'API"
 
 msgctxt "#32951"
 msgid "Use Custom TMDb API Key"
-msgstr ""
+msgstr "Utilitza una clau d'API de TMDb personalitzada"
 
 msgctxt "#32952"
 msgid "A built-in TMDb API key is provided and works for most users. Enable this only if you need higher rate limits or want to use your own dedicated quota."
-msgstr ""
+msgstr "Es proporciona una clau d'API de TMDb integrada que funciona per a la majoria d'usuaris. Habiliteu aquesta opció només si necessiteu límits de freqüència més alts o voleu utilitzar la vostra pròpia quota dedicada."
 
 msgctxt "#32960"
 msgid "Missing Artwork Types"
-msgstr ""
+msgstr "Tipus d'imatges que falten"
 
 msgctxt "#32963"
 msgid "Clearlogo"
-msgstr ""
+msgstr "Clearlogo"
 
 msgctxt "#32964"
 msgid "Clearart"
-msgstr ""
+msgstr "Clearart"
 
 msgctxt "#32965"
 msgid "Thumb"
-msgstr ""
+msgstr "Miniatura"
 
 msgctxt "#32966"
 msgid "Landscape"
-msgstr ""
+msgstr "Apaïsat"
 
 msgctxt "#32967"
 msgid "Discart"
-msgstr ""
+msgstr "Discart"
 
 msgctxt "#32968"
 msgid "Keyart"
-msgstr ""
+msgstr "Keyart"
 
 msgctxt "#32969"
 msgid "Characterart"
-msgstr ""
+msgstr "Characterart"
 
 msgctxt "#32970"
 msgid "Auto-download after Manage Artwork"
-msgstr ""
+msgstr "Baixa automàticament després de gestionar les imatges"
 
 msgctxt "#32971"
 msgid "Automatically download selected artwork to filesystem after selection in Manage Artwork"
-msgstr ""
+msgstr "Baixa automàticament les imatges seleccionades al sistema de fitxers després de seleccionar-les a «Gestiona les imatges»"
 
 msgctxt "#32974"
 msgid "Download Settings"
-msgstr ""
+msgstr "Configuració de baixades"
 
 #. Settings group - language for data from online APIs (TMDb titles, plots, etc.)
 msgctxt "#32976"
 msgid "Online Service"
-msgstr ""
+msgstr "Servei en línia"
 
 msgctxt "#32977"
-msgid "Language for online metadata from TMDb, Last.fm, and TheAudioDB"
-msgstr ""
+msgid "Language for online metadata from TMDb, Wikipedia, and TheAudioDB"
+msgstr "Idioma de les metadades en línia de TMDb, Wikipedia i TheAudioDB"
+
+msgctxt "#32978"
+msgid "Include Actor Images"
+msgstr "Inclou les imatges dels actors"
+
+msgctxt "#32979"
+msgid "Download actor images too when downloading a movie or TV show's artwork from the context menu"
+msgstr "Baixa també les imatges dels actors quan es baixen les imatges d'una pel·lícula o una sèrie des del menú contextual"
 
 #. Actor image download feature (context menu)
 msgctxt "#32981"
 msgid "Downloading actor images..."
-msgstr ""
+msgstr "S'estan baixant les imatges dels actors..."
 
 msgctxt "#32982"
 msgid "{0} actors"
-msgstr ""
+msgstr "{0} actors"
 
 msgctxt "#32983"
 msgid "Include TV Episode Guest Stars"
-msgstr ""
+msgstr "Inclou les estrelles convidades dels episodis de sèries"
 
 msgctxt "#32984"
 msgid "Download guest star images from TV show episodes (increases API calls)"
-msgstr ""
+msgstr "Baixa les imatges de les estrelles convidades dels episodis de sèries (augmenta les crides a l'API)"
 
 msgctxt "#32985"
 msgid "Include Episode Thumbnails"
-msgstr ""
+msgstr "Inclou les miniatures dels episodis"
 
 msgctxt "#32986"
 msgid "Download episode thumbnail artwork during bulk operations"
-msgstr ""
+msgstr "Baixa les miniatures dels episodis durant les operacions massives"
 
 msgctxt "#32987"
 msgid "Text too long to fully display"
-msgstr ""
+msgstr "El text és massa llarg per mostrar-lo sencer"
 
 msgctxt "#32988"
 msgid "Sync TV Show Metadata"
-msgstr ""
+msgstr "Sincronitza les metadades de les sèries"
 
 msgctxt "#32989"
 msgid "Updates online metadata for every TV show in your library. Large libraries may take significantly longer."
-msgstr ""
+msgstr "Actualitza les metadades en línia de totes les sèries de la biblioteca. Les biblioteques grans poden trigar força més."
 
 msgctxt "#32990"
 msgid "Fetching {0:d} of {1:d}"
-msgstr ""
+msgstr "S'està obtenint {0:d} de {1:d}"
 
 msgctxt "#32991"
 msgid "Updated: {0:d}[CR]Skipped: {1:d}[CR]Failed: {2:d}"
-msgstr ""
+msgstr "Actualitzats: {0:d}[CR]Omesos: {1:d}[CR]Errors: {2:d}"
 
 msgctxt "#32992"
 msgid "Library Maintenance"
-msgstr ""
+msgstr "Manteniment de la biblioteca"
 
 msgctxt "#32993"
 msgid "NFO Files"
-msgstr ""
+msgstr "Fitxers NFO"
 
 msgctxt "#32994"
 msgid "Write metadata changes to NFO files"
-msgstr ""
+msgstr "Escriu els canvis de metadades als fitxers NFO"
 
 msgctxt "#32995"
 msgid "When you edit metadata, also write the change to the item's local NFO file so it survives a library refresh or rescrape."
-msgstr ""
+msgstr "Quan editeu metadades, el canvi també s'escriu al fitxer NFO local de l'element perquè es conservi quan s'actualitzi la biblioteca o es torni a obtenir la informació amb el raspador."
 
 msgctxt "#32996"
 msgid "Create an NFO file when none exists"
-msgstr ""
+msgstr "Crea un fitxer NFO si no n'hi ha cap"
 
 msgctxt "#32997"
 msgid "If the item has no NFO file yet, create one. When off, only existing NFO files are updated."
-msgstr ""
+msgstr "Si l'element encara no té fitxer NFO, se'n crea un. Si està desactivat, només s'actualitzen els fitxers NFO existents."
 
 msgctxt "#32998"
 msgid "Include watched state in NFO files"
-msgstr ""
+msgstr "Inclou l'estat de vist als fitxers NFO"
 
 msgctxt "#32999"
 msgid "Write playcount and last-played date to NFO files. Turn off to keep watched state out of your NFO files."
-msgstr ""
+msgstr "Escriu el comptador de reproduccions i la data de l'última reproducció als fitxers NFO. Desactiveu-ho per no incloure l'estat de vist als fitxers NFO."
+
+#~ msgctxt "#32977"
+#~ msgid "Language for online metadata from TMDb, Last.fm, and TheAudioDB"
+#~ msgstr "Idioma de les metadades en línia de TMDb, Last.fm i TheAudioDB"

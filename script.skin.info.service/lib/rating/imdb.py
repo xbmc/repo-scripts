@@ -232,6 +232,22 @@ def update_changed_imdb_ratings(
     return stats
 
 
+def _items_with_imdb_id(
+    items: List[Dict], media_type: str, dataset, monitor: Optional[xbmc.Monitor]
+) -> Tuple[List[Dict], List[str]]:
+    """The items an IMDb id resolves for, and their ids; both empty on abort."""
+    found: List[Dict] = []
+    imdb_ids: List[str] = []
+    for item in items:
+        if monitor and monitor.abortRequested():
+            return [], []
+        imdb_id = resolve_imdb_id(item, media_type, dataset)
+        if imdb_id:
+            found.append(item)
+            imdb_ids.append(imdb_id)
+    return found, imdb_ids
+
+
 def _collect_new_library_items(
     media_type: str, monitor: Optional[xbmc.Monitor] = None,
     wanted_titles: Optional[Set[Tuple[str, int]]] = None
@@ -270,22 +286,14 @@ def _collect_new_library_items(
             if len(unsynced_shows) > 30:
                 prefetch_tvshow_uniqueids(unsynced_shows)
 
-        new_items = []
-        imdb_ids_needed: List[str] = []
         for item in items:
             dbid = item.get(id_key)
-            if not dbid:
-                continue
-            if wanted_titles and (mtype, dbid) in wanted_titles:
+            if dbid and wanted_titles and (mtype, dbid) in wanted_titles:
                 title_map[(mtype, dbid)] = format_item_label(item, mtype)
-            if dbid in synced_dbids:
-                continue
-            imdb_id = resolve_imdb_id(item, mtype, dataset)
-            if not imdb_id:
-                continue
-            new_items.append(item)
-            imdb_ids_needed.append(imdb_id)
 
+        unsynced = [item for item in items
+                    if item.get(id_key) and item[id_key] not in synced_dbids]
+        new_items, imdb_ids_needed = _items_with_imdb_id(unsynced, mtype, dataset, monitor)
         if not new_items:
             continue
 
@@ -351,7 +359,7 @@ def run_imdb_batch(
     processed_ids: Set[int],
     gated: bool = False,
 ) -> None:
-    """Run the IMDb dataset batch update, filling the results and processed ids in place."""
+    """Run the IMDb dataset batch update, recording outcomes and handled items for the caller."""
 
     def _should_abort() -> bool:
         return ctx.abort_flag.is_requested() or monitor.abortRequested()
@@ -447,6 +455,9 @@ def run_imdb_batch(
             })
             items_to_update.append(prepared)
 
+        if unchanged_syncs:
+            db.update_synced_ratings_batch(unchanged_syncs)
+
         if results.get("cancelled"):
             break
 
@@ -497,9 +508,6 @@ def run_imdb_batch(
 
             if results.get("cancelled"):
                 break
-
-        if unchanged_syncs:
-            db.update_synced_ratings_batch(unchanged_syncs)
 
         ctx.mark_progress()
         _update_progress()

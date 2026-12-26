@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="script.skin.info.service"
 	   name="Skin Info Service"
-	   version="2.0.3"
+	   version="2.0.4"
 	   provider-name="MikeSiLVO">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
@@ -36,41 +36,59 @@
 			<fanart>fanart.jpg</fanart>
 		</assets>
 		<news>
-2.0.3
-- Discovery widget items not in the library open the add-on's own video info dialog
-- Estuary video info: Director and Writer work on episodes
-- Estuary video info: person clicks work for online movies and shows
-- Favourites widget keeps shows favourited from genre or in-progress lists
+2.0.4
+- Letter bar shows which letters are available when sorted by Album, File or Artist / Year
+- Letter bar no longer disables letters that have items, in large lists or when it loads behind a dialog
+- Last.fm replaced by ListenBrainz (similar artists, play counts) and TheAudioDB (tags). Property names are the same, only a Last.fm logo or label in a skin needs changing
+- New setting to leave out actor images when downloading artwork from the context menu
+- New Album.Year property in the online music info, the year an album first came out
+- Online music info is now found for albums with endings like (Remastered) or (Deluxe Edition)
+- Music details no longer stay blank for days after a failed online lookup
+- Cancel in manual artwork review always ends the review, unfinished titles come back next time
+- Auto-Fill Missing Artwork no longer replaces artwork picked in a manual review
+- TV show artwork downloads to the right folder when the folder name has a dot, like Mr. Robot
+- Artwork downloads keep going for other sites when one site is too busy
+- A failed or canceled artwork download no longer deletes the picture it was replacing
+- Online album and track info from one song no longer stays on the next in playlists and streams
+- Large movie sets no longer leave their info behind on the next item
+- API keys, tokens and logins no longer show up in the Kodi log
 		</news>
+		<summary lang="ca_ES">Proporciona informació multimèdia i imatges detallades a les aparences.</summary>
 		<summary lang="cs_CZ">Poskytuje vzhledům podrobné informace o médiích a grafiku.</summary>
+		<summary lang="de_DE">Stellt Skins umfangreiche Medieninformationen und Artwork bereit.</summary>
 		<summary lang="en_GB">Provides rich media info and artwork to skins.</summary>
 		<summary lang="en_US">Provides rich media info and artwork to skins.</summary>
 		<summary lang="es_ES">Provee información enriquecida del contenido y arte a las skins.</summary>
 		<summary lang="fr_FR">Fournit aux habillages des informations enrichies sur les médias ainsi que leurs visuels.</summary>
 		<summary lang="hu_HU">Médiainformációkat és grafikákat biztosít a felszínekhez.</summary>
-		<summary lang="it_IT">Fornisce informazioni sui media e artwork di alta qualità alle skin.</summary>
+		<summary lang="it_IT">Fornisce alle skin informazioni multimediali e artwork avanzati.</summary>
 		<summary lang="pl_PL">Dostarcza bogatych informacji o mediach i grafiki dla skór.</summary>
 		<summary lang="ru_RU">Предоставляет обложкам подробную информацию о медиа и иллюстрации.</summary>
 		<summary lang="sv_SE">Ger skal omfattande medieinformation och bilder.</summary>
 		<summary lang="zh_CN">为皮肤提供丰富的媒体信息和艺术图。</summary>
+		<description lang="ca_ES">Skin Info Service proporciona a les aparences metadades i imatges detallades més enllà del que Kodi ofereix per defecte. Afegeix propietats addicionals, com ara valoracions de diverses fonts, imatges, detalls de les pistes i informació del repartiment i de l&apos;argument de pel·lícules, sèries, episodis, col·leccions, vídeos musicals, artistes i àlbums, a partir tant de la vostra biblioteca com de dades en línia. També inclou una eina per trobar pòsters GIF animats i afegir-los a la biblioteca.</description>
 		<description lang="cs_CZ">Služba Skin Info Service poskytuje vzhledům podrobná metadata a grafiku nad rámec toho, co Kodi standardně zpřístupňuje. Přidává další vlastnosti, například hodnocení z více zdrojů, grafiku, podrobnosti o streamu a informace o obsazení a ději filmů, seriálů, epizod, sbírek filmů, hudebních videoklipů, interpretů a alb; využívá přitom knihovnu i online data. Obsahuje také nástroj pro vyhledání animovaných plakátů GIF a jejich přidání do knihovny.</description>
+		<description lang="de_DE">Skin Info Service stellt Skins umfangreiche Metadaten und Artwork zur Verfügung, die über das hinausgehen, was Kodi standardmäßig bereitstellt. Es fügt zusätzliche Eigenschaften wie Bewertungen aus mehreren Quellen, Artwork, Stream-Details sowie Besetzungs- und Handlungsangaben für Filme, Serien, Episoden, Reihen, Musikvideos, Interpreten und Alben hinzu und nutzt dabei sowohl deine Bibliothek als auch Online-Daten. Zudem enthält es ein Werkzeug zum Suchen und Hinzufügen animierter GIF-Poster zu deiner Bibliothek.</description>
 		<description lang="en_GB">Skin Info Service provides skins with rich metadata and artwork beyond what Kodi exposes by default. It adds extra properties such as ratings from multiple sources, artwork, stream details, and cast and plot information for movies, TV shows, episodes, sets, music videos, artists, and albums, drawing on both your library and online data. It also includes a tool to find and add animated GIF posters to your library.</description>
 		<description lang="en_US">Skin Info Service provides skins with rich metadata and artwork beyond what Kodi exposes by default. It adds extra properties such as ratings from multiple sources, artwork, stream details, and cast and plot information for movies, TV shows, episodes, sets, music videos, artists, and albums, drawing on both your library and online data. It also includes a tool to find and add animated GIF posters to your library.</description>
-		<description lang="es_ES">Skin Info Service provee skins con metadata enriquecida y mejor arte de lo que expone Kodi por defecto. Añade propiedades extra como las valoraciones desde distintas fuentes, arte, detalles de la emisión, elenco y argumento de las películas, programas de TV, episodios, sagas, vídeos musicales, intérpretes y álbumes, pintándolo todo en la colección y datos online. Incluye tambien una herramietna para buscar y añadir carteles de GIF animados para la colección.</description>
+		<description lang="es_ES">Skin Info Service proporciona a las skins metadatos enriquecidos y arte más allá de lo que Kodi expone por defecto. Añade propiedades extra como valoraciones de distintas fuentes, arte, detalles del stream, elenco y argumento de películas, programas de TV, episodios, sagas, vídeos musicales, artistas y álbumes, a partir de la colección y de datos online. Incluye también una herramienta para buscar y añadir carteles GIF animados a la colección.</description>
 		<description lang="fr_FR">Skin Info Service fournit des informations supplémentaires telles que les notes, les illustrations et les détails de flux pour les films, les séries, les sagas, les artistes et les albums. Comprend un outil de recherche d&apos;affiches GIF pour trouver et ajouter automatiquement des affiches GIF animées à votre médiathèque.</description>
 		<description lang="hu_HU">A Skin Info Service gazdag metaadatokkal és grafikákkal látja el a felszíneket, amelyek túlmutatnak azon, amit a Kodi alapértelmezés szerint megjelenít. Extra tulajdonságokat ad hozzá, például értékeléseket több forrásból, grafikákat, streamelési részleteket, valamint szereplő- és cselekményinformációkat filmekhez, tévéműsorokhoz, epizódokhoz, díszletekhez, videoklipekhez, előadókhoz és albumokhoz, mind a médiatárad, mind az online adatok felhasználásával. Tartalmaz egy eszközt is, amellyel animált GIF-posztereket kereshetsz és adhatsz hozzá a médiatáradhoz.</description>
 		<description lang="it_IT">Skin Info Service fornisce alle skin metadati e artwork avanzati, oltre a quanto Kodi mostra di default. Aggiunge proprietà extra come le valutazioni da più fonti, artwork, dettagli del flusso e informazioni su cast e trama per film, serie TV, episodi, saghe cinematografiche, video musicali, artisti e album, attingendo sia dalla libreria che dai dati online. Include anche uno strumento per trovare e aggiungere poster GIF animati alla libreria.</description>
 		<description lang="pl_PL">Skin Info Service dostarcza skórom bogate metadane i grafikę, wykraczając daleko poza to, co Kodi udostępnia domyślnie. Dodaje dodatkowe właściwości, takie jak oceny z wielu źródeł, grafikę, szczegóły techniczne mediów oraz informacje o obsadzie i fabule filmów, seriali, odcinków, kolekcji filmowych, teledysków, wykonawców i albumów, korzystając zarówno z Twojej biblioteki, jak i danych online. Zawiera również narzędzie do wyszukiwania i dodawania animowanych plakatów GIF do Twojej biblioteki.</description>
 		<description lang="ru_RU">Skin Info Service предоставляет обложкам расширенные метаданные и иллюстрации, выходящие за рамки стандартных возможностей Kodi. Он добавляет дополнительные свойства, такие как рейтинги из нескольких источников, иллюстрации, сведения о потоках, а также информацию об актёрах и сюжете для фильмов, сериалов, серий, киноциклов, музыкальных клипов, исполнителей и альбомов, используя как вашу медиатеку, так и данные из интернета. Также включает инструмент для поиска и добавления в медиатеку анимированных постеров в формате GIF.</description>
 		<description lang="sv_SE">Skin Info Service ger skal omfattande metadata och bilder utöver det som Kodi visar som standard. Tillägget lägger till extra egenskaper, till exempel betyg från flera källor, bilder, strömningsinformation samt uppgifter om medverkande och handling för filmer, tv-serier, avsnitt, samlingar, musikvideor, artister och album, med data från både ditt bibliotek och nätet. Det innehåller även ett verktyg för att hitta och lägga till animerade GIF-affischer i ditt bibliotek.</description>
-		<description lang="zh_CN">皮肤信息服务为皮肤提供超出 Kodi 默认范围的丰富元数据和艺术图。它添加了多种额外属性,例如来自多个来源的评分、艺术图、流媒体详情,以及电影、电视剧、剧集、合集、音乐视频、艺术家和专辑的演员阵容和剧情信息,数据来源包括您的媒体库和在线数据。它还包含一个工具,用于查找并向您的媒体库添加动画 GIF 海报。</description>
+		<description lang="zh_CN">皮肤信息服务为皮肤提供超出 Kodi 默认范围的丰富元数据和艺术图。它添加了多种额外属性，例如来自多个来源的评分、艺术图、流媒体详情，以及电影、电视剧、剧集、合集、音乐视频、艺术家和专辑的演员阵容和剧情信息，数据来源包括您的媒体库和在线数据。它还包含一个工具，用于查找并向您的媒体库添加动画 GIF 海报。</description>
+		<disclaimer lang="ca_ES">Aquest complement utilitza TMDB i les API de TMDB, però TMDB no l&apos;avala, no el certifica ni l&apos;aprova de cap altra manera.</disclaimer>
 		<disclaimer lang="cs_CZ">Tento doplněk využívá službu TMDb a její rozhraní API, ale nemá od TMDb oficiální podporu, certifikaci ani jiné schválení.</disclaimer>
+		<disclaimer lang="de_DE">Dieses Addon verwendet TMDB und die TMDB-APIs, ist jedoch nicht von TMDB empfohlen, zertifiziert oder anderweitig genehmigt.</disclaimer>
 		<disclaimer lang="en_GB">This add-on uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</disclaimer>
 		<disclaimer lang="en_US">This add-on uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</disclaimer>
+		<disclaimer lang="es_ES">Este Addon usa TMDB y las API de TMDB, pero no está respaldado, certificado ni aprobado de ningún otro modo por TMDB.</disclaimer>
 		<disclaimer lang="it_IT">Questo add-on usa TMDB e le API di TMDB, ma non è approvato, certificato o altrimenti autorizzato da TMDB.</disclaimer>
 		<disclaimer lang="pl_PL">Ten dodatek korzysta z serwisu TMDB i interfejsów API TMDB, ale nie jest zatwierdzony, certyfikowany ani w żaden inny sposób wspierany przez TMDB.</disclaimer>
 		<disclaimer lang="ru_RU">Это дополнение использует TMDB и API TMDB, но не одобрено, не сертифицировано и иным образом не поддержано TMDB.</disclaimer>
 		<disclaimer lang="sv_SE">Detta tillägg använder TMDB och TMDB:s API:er, men är inte rekommenderat, certifierat eller på annat sätt godkänt av TMDB.</disclaimer>
-		<disclaimer lang="zh_CN">本插件使用 TMDB 及 TMDB API，但未获得 TMDB 的认可、认证或以其他方式批准。</disclaimer>
+		<disclaimer lang="zh_CN">本插件使用 TMDb 及 TMDb API，但未获得 TMDb 的认可、认证或以其他方式批准。</disclaimer>
 	</extension>
 </addon>

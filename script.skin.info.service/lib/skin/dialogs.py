@@ -38,6 +38,15 @@ def _parse_int(value: str, default: int = 0) -> int:
         return default
 
 
+def _parse_seconds(value: str, default: float) -> float:
+    """Parse a wait in seconds, the default for zero, a negative or anything but a number."""
+    try:
+        seconds = float(value)
+    except (ValueError, TypeError):
+        return default
+    return seconds if seconds > 0 else default
+
+
 def _execute_builtin_list(builtins: str) -> None:
     """Execute pipe-separated builtins, splitting only on pipes outside parentheses and quotes."""
     if not builtins:
@@ -58,7 +67,7 @@ def _execute_builtin_list(builtins: str) -> None:
     parts.append(current)
     for builtin in (part.strip() for part in parts):
         if builtin:
-            log('Dialogs', f"Executing builtin: {builtin}", xbmc.LOGDEBUG)
+            log('Dialogs', f"Executing builtin (length={len(builtin)})", xbmc.LOGDEBUG)
             xbmc.executebuiltin(builtin)
 
 
@@ -644,7 +653,7 @@ def dialog_progress(
     message = _resolve_infolabel(message) or 'Please wait...'
     max_val = _parse_int(max_value, 100)
     timeout_cycles = _parse_int(timeout, 200)
-    poll_interval = float(polling) if polling else 0.1
+    poll_interval = _parse_seconds(polling, 0.1)
     is_background = _parse_bool(background, False)
 
     if not progress_info:
@@ -684,7 +693,7 @@ def dialog_progress(
             dynamic_message = reads.get(message_info, '') if message_info else message
 
             if is_background and dialog_bg:
-                dialog_bg.update(percentage, dynamic_message)
+                dialog_bg.update(percentage, message=dynamic_message)
             elif dialog_normal:
                 dialog_normal.update(percentage, dynamic_message)
 

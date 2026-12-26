@@ -301,6 +301,12 @@ class _TrackedAdapter(HTTPAdapter):
         }
 
 
+def _connection_failure(error: requests.exceptions.ConnectionError) -> object:
+    """Cause of a connection error, without the request URL that the error's own text quotes."""
+    cause = error.args[0] if error.args else type(error).__name__
+    return getattr(cause, 'reason', cause)
+
+
 class ApiSession:
     """One provider's HTTP session; a 429 raises RateLimitHit, a set abort flag AbortRequested."""
 
@@ -503,15 +509,17 @@ class ApiSession:
             raise
         except RetryableError:
             raise
-        except requests.exceptions.Timeout as e:
+        # requests' errors quote the URL and headers, keys included
+        except requests.exceptions.Timeout:
             log("API", f"{self.service_name}: Request timed out", xbmc.LOGWARNING)
-            raise RetryableError(self.service_name, "timeout") from e
+            raise RetryableError(self.service_name, "timeout") from None
         except requests.exceptions.ConnectionError as e:
-            log("API", f"{self.service_name}: Connection error: {e}", xbmc.LOGWARNING)
-            raise RetryableError(self.service_name, "connection error") from e
+            log("API", f"{self.service_name}: Connection error: {_connection_failure(e)}",
+                xbmc.LOGWARNING)
+            raise RetryableError(self.service_name, "connection error") from None
         except Exception as e:
-            log("API", f"{self.service_name}: Request failed: {e}", xbmc.LOGWARNING)
-            raise RetryableError(self.service_name, str(e)) from e
+            log("API", f"{self.service_name}: Request failed: {type(e).__name__}", xbmc.LOGWARNING)
+            raise RetryableError(self.service_name, type(e).__name__) from None
 
     def post(
         self,
@@ -553,15 +561,16 @@ class ApiSession:
             raise
         except RetryableError:
             raise
-        except requests.exceptions.Timeout as e:
+        except requests.exceptions.Timeout:
             log("API", f"{self.service_name}: Request timed out", xbmc.LOGWARNING)
-            raise RetryableError(self.service_name, "timeout") from e
+            raise RetryableError(self.service_name, "timeout") from None
         except requests.exceptions.ConnectionError as e:
-            log("API", f"{self.service_name}: Connection error: {e}", xbmc.LOGWARNING)
-            raise RetryableError(self.service_name, "connection error") from e
+            log("API", f"{self.service_name}: Connection error: {_connection_failure(e)}",
+                xbmc.LOGWARNING)
+            raise RetryableError(self.service_name, "connection error") from None
         except Exception as e:
-            log("API", f"{self.service_name}: Request failed: {e}", xbmc.LOGWARNING)
-            raise RetryableError(self.service_name, str(e)) from e
+            log("API", f"{self.service_name}: Request failed: {type(e).__name__}", xbmc.LOGWARNING)
+            raise RetryableError(self.service_name, type(e).__name__) from None
 
     def get_raw(
         self,
@@ -611,12 +620,12 @@ class ApiSession:
 
         except (AbortRequested, RateLimitHit, RetryableError):
             raise
-        except requests.exceptions.Timeout as e:
-            raise RetryableError(self.service_name, "timeout") from e
-        except requests.exceptions.ConnectionError as e:
-            raise RetryableError(self.service_name, f"connection error: {e}") from e
+        except requests.exceptions.Timeout:
+            raise RetryableError(self.service_name, "timeout") from None
+        except requests.exceptions.ConnectionError:
+            raise RetryableError(self.service_name, "connection error") from None
         except Exception as e:
-            raise RetryableError(self.service_name, str(e)) from e
+            raise RetryableError(self.service_name, type(e).__name__) from None
 
     def head(
         self,
@@ -658,12 +667,12 @@ class ApiSession:
 
         except (AbortRequested, RateLimitHit, RetryableError):
             raise
-        except requests.exceptions.Timeout as e:
-            raise RetryableError(self.service_name, "timeout") from e
-        except requests.exceptions.ConnectionError as e:
-            raise RetryableError(self.service_name, f"connection error: {e}") from e
+        except requests.exceptions.Timeout:
+            raise RetryableError(self.service_name, "timeout") from None
+        except requests.exceptions.ConnectionError:
+            raise RetryableError(self.service_name, "connection error") from None
         except Exception as e:
-            raise RetryableError(self.service_name, str(e)) from e
+            raise RetryableError(self.service_name, type(e).__name__) from None
 
     def close(self) -> None:
         """Close the session, dropping its pooled connections."""

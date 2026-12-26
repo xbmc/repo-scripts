@@ -34,6 +34,23 @@ def _resolve_musicvideo_artist_mbid(
     return mbids[0] if mbids else None
 
 
+def _add_art(all_art: Dict[str, List[dict]], art: Dict[str, Any]) -> None:
+    """Add a provider's art to the lists per type, leaving out Fanart.tv's nested album art."""
+    for art_type, artworks in art.items():
+        if art_type != 'albums' and artworks:
+            all_art.setdefault(art_type, []).extend(artworks)
+
+
+def _cache_musicvideo_art(cache_key: str, all_art: Dict[str, List[dict]], ttl_hours: int) -> None:
+    """Cache a music video's art, one row per provider and art type."""
+    for art_type, artworks in all_art.items():
+        for source, name in (('fanarttv', 'fanart.tv'), ('theaudiodb', 'theaudiodb')):
+            own = [art for art in artworks if art.get('source') == name]
+            if own:
+                db_cache.cache_artwork('musicvideo', cache_key, source, art_type, own,
+                                       None, ttl_hours)
+
+
 _MUSIC_CACHE_ART_TYPES: Final = {
     'artist': ['thumb', 'fanart', 'clearlogo', 'banner', 'discart'],
     'album': ['thumb', 'fanart', 'clearlogo', 'banner', 'discart'],
@@ -417,7 +434,7 @@ class ApiArtworkFetcher:
     def _fetch_musicvideo_artwork(
         self, musicvideo_dbid: int, bypass_cache: bool = False, bulk: bool = False
     ) -> Dict[str, List[dict]]:
-        """Fetch artwork for a music video, from track screenshots and the artist's art."""
+        """Fetch artwork for a music video, from track screenshots, album cover and artist art."""
         details = get_item_details(
             'musicvideo', musicvideo_dbid, ['artist', 'title', 'album', 'uniqueid']
         )
@@ -464,38 +481,21 @@ class ApiArtworkFetcher:
                           else audiodb.search_track(artist_name, title))
             if track_data:
                 release_group_id = track_data.get('strMusicBrainzAlbumID') or None
-                track_art = audiodb.get_track_artwork_from_data(track_data)
-                for art_type, artworks in track_art.items():
-                    if artworks:
-                        db_cache.cache_artwork(
-                            'musicvideo', cache_key, 'theaudiodb', art_type, artworks,
-                            None, ttl_hours
-                        )
-                        all_art.setdefault(art_type, []).extend(artworks)
+                _add_art(all_art, audiodb.get_track_artwork_from_data(track_data))
 
         album = details.get('album') or None
         mbid = scraped_mbid or _resolve_musicvideo_artist_mbid(
             artist_name, album, title, bulk=bulk
         )
+        complete = not bulk
         if mbid:
             try:
                 fanart_art = self.fanart_api.get_artist_artwork(mbid)
-                for art_type, artworks in fanart_art.items():
-                    if art_type != 'albums' and artworks:
-                        db_cache.cache_artwork(
-                            'musicvideo', cache_key, 'fanarttv', art_type, artworks, None, ttl_hours
-                        )
-                        all_art.setdefault(art_type, []).extend(artworks)
-
+                _add_art(all_art, fanart_art)
                 album_art = (fanart_art.get('albums') or {}).get(release_group_id or '', {})
-                for artworks in (album_art.get('thumb'),):
-                    if artworks:
-                        db_cache.cache_artwork(
-                            'musicvideo', cache_key, 'fanarttv', 'thumb', artworks,
-                            None, ttl_hours
-                        )
-                        all_art.setdefault('thumb', []).extend(artworks)
+                _add_art(all_art, {'thumb': album_art.get('thumb')})
             except Exception as e:
+                complete = False
                 log(
                     "Artwork",
                     f"Fanart.tv artist artwork error for musicvideo {musicvideo_dbid}: {e}",
@@ -509,22 +509,17 @@ class ApiArtworkFetcher:
                     if not audiodb_artist:
                         audiodb_artist = audiodb.get_artist(mbid)
                     if audiodb_artist:
-                        tadb_art = audiodb.get_artist_artwork_from_data(audiodb_artist)
-                        for art_type, artworks in tadb_art.items():
-                            if artworks:
-                                db_cache.cache_artwork(
-                                    'musicvideo', cache_key, 'theaudiodb', art_type, artworks,
-                                    None, ttl_hours,
-                                )
-                                all_art.setdefault(art_type, []).extend(artworks)
+                        _add_art(all_art, audiodb.get_artist_artwork_from_data(audiodb_artist))
                 except Exception as e:
+                    complete = False
                     log(
                         "Artwork",
                         f"AudioDB artist artwork error for musicvideo {musicvideo_dbid}: {e}",
                         xbmc.LOGWARNING,
                     )
 
-        if not bulk:
+        _cache_musicvideo_art(cache_key, all_art, ttl_hours)
+        if complete:
             db_cache.cache_artwork(
                 'musicvideo', cache_key, 'system', '_full_fetch_complete',
                 [{'marker': 'complete'}], None, ttl_hours,

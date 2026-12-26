@@ -2544,8 +2544,16 @@ msgid "Online Service"
 msgstr "Online Service"
 
 msgctxt "#32977"
-msgid "Language for online metadata from TMDb, Last.fm, and TheAudioDB"
-msgstr "Language for online metadata from TMDb, Last.fm, and TheAudioDB"
+msgid "Language for online metadata from TMDb, Wikipedia, and TheAudioDB"
+msgstr "Language for online metadata from TMDb, Wikipedia, and TheAudioDB"
+
+msgctxt "#32978"
+msgid "Include Actor Images"
+msgstr "Include Actor Images"
+
+msgctxt "#32979"
+msgid "Download actor images too when downloading a movie or TV show's artwork from the context menu"
+msgstr "Download actor images too when downloading a movie or TV show's artwork from the context menu"
 
 #. Actor image download feature (context menu)
 msgctxt "#32981"

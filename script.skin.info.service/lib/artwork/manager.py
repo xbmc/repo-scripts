@@ -13,8 +13,8 @@ from lib.data.database import queue as db_queue
 from lib.data.database import workflow as db_workflow
 from lib.data.database.queue import QueueEntry, ArtItemEntry
 from lib.kodi.client import (
-    request, extract_result, get_item_details, decode_image_url, is_inherited_art,
-    KODI_GET_DETAILS_METHODS,
+    request, extract_result, get_item_details, decode_art_dict, decode_image_url,
+    is_inherited_art, KODI_GET_DETAILS_METHODS,
 )
 from lib.download.artwork import DownloadArtwork, download_item_art
 from lib.artwork.dialogs.select import show_artwork_selection_dialog
@@ -232,6 +232,12 @@ def _extract_downloadable_art(media_type: str, art_dict: Dict[str, str]) -> Dict
     return downloadable
 
 
+def _wants_actor_images(media_type: str) -> bool:
+    """Whether to download actor images: for movies and TV shows, while the setting is on."""
+    return (media_type in ('movie', 'tvshow')
+            and ADDON.getSettingBool("download.include_actor_images"))
+
+
 def download_item_artwork(dbid: Optional[str], dbtype: Optional[str]) -> None:
     """Download library art for one item or a whole show; args fall back to ListItem."""
     dbid, dbtype = focused_item(dbid, dbtype)
@@ -397,7 +403,7 @@ def download_item_artwork(dbid: Optional[str], dbtype: Optional[str]) -> None:
             progress.close()
             return
 
-        if media_type in ('movie', 'tvshow'):
+        if _wants_actor_images(media_type):
             progress.update(95, f"{title}\n{ADDON.getLocalizedString(32981)}")
             file_path = details.get("file", "")
             actor_count = download_actor_images(
@@ -893,7 +899,7 @@ class ArtworkSelection:
         return pending_items, current_art
 
     def _get_current_artwork(self, media_type: str, dbid: int) -> Dict[str, Any]:
-        """Get an item's current artwork from Kodi, remembered for the rest of the review."""
+        """Get an item's current artwork, generated images left out, remembered for the review."""
         cache_key = (media_type, dbid)
 
         if cache_key in self._current_art_cache:
@@ -915,7 +921,7 @@ class ArtworkSelection:
         if not isinstance(details, dict):
             return {}
 
-        current_art = details.get('art', {}) or {}
+        current_art = decode_art_dict(details.get('art') or {})
 
         self._current_art_cache[cache_key] = current_art
 
@@ -945,13 +951,11 @@ class ArtworkSelection:
             log.pop(0)
 
     def _handle_user_cancel(self, queue_entry: QueueEntry, applied_any: bool) -> str:
-        """Mark the item completed if anything was applied before the cancel, else pending."""
+        """Keep the item pending for the next review, counting it as applied if any art was."""
         if applied_any:
-            db_queue.update_queue_status(queue_entry.media_type, queue_entry.dbid, 'completed')
-            return 'applied'
-        else:
-            db_queue.update_queue_status(queue_entry.media_type, queue_entry.dbid, 'pending')
-            return 'cancel'
+            self.stats['applied'] += 1
+        db_queue.update_queue_status(queue_entry.media_type, queue_entry.dbid, 'pending')
+        return 'cancel'
 
     def _apply_selected_artwork(
         self,
