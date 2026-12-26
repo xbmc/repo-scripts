@@ -1,3 +1,6 @@
+v.4.2.2
+- switched TheAudioDB plugin to use free api key
+
 v.4.2.1
 - Keep running between items of a player that is not gapless
 

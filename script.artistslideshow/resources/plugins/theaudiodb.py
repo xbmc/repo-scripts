@@ -8,20 +8,11 @@ import xbmcvfs
 from resources.lib.url import URL
 from resources.lib.fileops import readFile, writeFile, deleteFile, checkPath
 import json as _json
-try:
-    from . import theaudiodb_info as settings
-except ImportError:
-    clowncar = ''
-try:
-    clowncar = settings.clowncar
-except AttributeError:
-    clowncar = ''
 
 
 class objectConfig(object):
     def __init__(self):
-        url = 'https://www.theaudiodb.com/api/v1/json/%s/' % base64.b64decode(
-            clowncar.encode('ascii')).decode('ascii')
+        url = 'https://www.theaudiodb.com/api/v1/json/123/'
         secsinweek = int(7 * 24 * 60 * 60)
         self.ARTISTMBIDURL = url + 'artist-mb.php'
         self.ARTISTSEARCHURL = url + 'search.php'

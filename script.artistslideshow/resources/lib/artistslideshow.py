@@ -561,6 +561,7 @@ class Main(xbmc.Player):
         except LookupError:
             artist_names_raw = []
             mbids = []
+        LW.log(['artist names from Kodi JSON RPC call are', artist_names_raw])
         LW.log(['mbids from Kodi JSON RPC call are', mbids])
         if mbids:
             artist_names = artist_names_raw

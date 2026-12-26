@@ -5,9 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2025-01-30 13:27+0000\n"
+"PO-Revision-Date: 2026-11-11 17:57+0000\n"
 "Last-Translator: Havok Dan <havokdan@yahoo.com.br>\n"
 "Language-Team: Portuguese (Brazil) <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-artistslideshow/pt_br/>\n"
 "Language: pt_br\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.9.2\n"
+"X-Generator: Weblate 2026.11.1\n"
 
 msgctxt "Addon Summary"
 msgid "Download images and additional info of the currently playing artist"
@@ -238,11 +238,11 @@ msgstr "Pausar o slideshow durante a pausa na reprodução"
 
 msgctxt "#32146"
 msgid "Use Audio Stream Monitor for artist information"
-msgstr ""
+msgstr "Use o Monitor de Faixa de Áudio para informações sobre o artista"
 
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
-msgstr ""
+msgstr "Ignorar música que está tocando ao mudar o slideshow"
 
 # empty strings from id 32145 to 32199
 # Dialog headings
