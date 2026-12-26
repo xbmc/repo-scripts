@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Kodi add-ons\n"
 "Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-05-23 04:16+0000\n"
+"PO-Revision-Date: 2026-11-10 13:04+0000\n"
 "Last-Translator: Andrei Stepanov <adem4ik@gmail.com>\n"
 "Language-Team: Russian <https://kodi.weblate.cloud/projects/kodi-add-ons-weather/weather-multi/ru_ru/>\n"
 "Language: ru_ru\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.5\n"
+"X-Generator: Weblate 2026.11.1\n"
 
 msgctxt "Addon Summary"
 msgid "Weather forecast from several providers"
@@ -95,23 +95,23 @@ msgstr "Для использования карт погоды получите
 
 msgctxt "#32196"
 msgid "Partly Cloudy With Thunderstorms"
-msgstr ""
+msgstr "Переменная облачность с грозами"
 
 msgctxt "#32197"
 msgid "Mostly Cloudy With Flurries"
-msgstr ""
+msgstr "Преимущественно облачно с снежными зарядами"
 
 msgctxt "#32198"
 msgid "Partly Sunny With Flurries"
-msgstr ""
+msgstr "Переменная облачность с прояснениями и снежными зарядами"
 
 msgctxt "#32199"
 msgid "Mostly Cloudy With Snow"
-msgstr ""
+msgstr "Преимущественно облачно со снегом"
 
 msgctxt "#32200"
 msgid "Scattered Thunderstorms Night"
-msgstr ""
+msgstr "Ночь, местами грозы"
 
 msgctxt "#32201"
 msgid "Thunderstorm with light rain"
@@ -267,27 +267,27 @@ msgstr "Без осадков"
 
 msgctxt "#32239"
 msgid "Partly Sunny"
-msgstr ""
+msgstr "Переменная облачность с прояснениями"
 
 msgctxt "#32240"
 msgid "Intermittent Clouds"
-msgstr ""
+msgstr "Переменная облачность"
 
 msgctxt "#32241"
 msgid "Hazy Sunshine"
-msgstr ""
+msgstr "Солнечно, дымка"
 
 msgctxt "#32242"
 msgid "Hazy Moonlight"
-msgstr ""
+msgstr "Лунный свет, дымка"
 
 msgctxt "#32243"
 msgid "Ice"
-msgstr ""
+msgstr "Гололёд"
 
 msgctxt "#32244"
 msgid "Mostly Cloudy With Showers"
-msgstr ""
+msgstr "Преимущественно облачно с ливнями"
 
 msgctxt "#32245"
 msgid "Flurries"
@@ -487,11 +487,11 @@ msgstr "Рассеянные ливни"
 
 msgctxt "#32294"
 msgid "Partly Sunny With Showers"
-msgstr ""
+msgstr "Переменная облачность с прояснениями и ливнями"
 
 msgctxt "#32295"
 msgid "Partly Cloudy With Showers"
-msgstr ""
+msgstr "Переменная облачность с ливнями"
 
 msgctxt "#32296"
 msgid "Mostly Sunny"
@@ -503,11 +503,11 @@ msgstr "Преимущественно ясно"
 
 msgctxt "#32298"
 msgid "Mostly Cloudy With Thunderstorms"
-msgstr ""
+msgstr "Преимущественно облачно с грозами"
 
 msgctxt "#32299"
 msgid "Partly Sunny With Thunderstorms"
-msgstr ""
+msgstr "Переменная облачность с прояснениями и грозами"
 
 msgctxt "#32300"
 msgid "New Moon"

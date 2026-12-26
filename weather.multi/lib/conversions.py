@@ -385,10 +385,8 @@ def convert_datetime(stamp, inpt, outpt, form):
         if TIMEFORMAT != '/':
             return stamp
         else:
-            try:
-                timestruct = time.strptime(stamp, '%I:%M %p')
-            except:
-                timestruct = time.strptime(stamp, '%I %p')
+            # strptime('%p') depends on the locale and fails if it has no AM/PM (French, German...)
+            timestruct = dateutil.parser.parse(stamp).timetuple()
             return time.strftime('%H:%M', timestruct)
     if outpt == 'timedate':
         if DATEFORMAT[1] == 'd' or DATEFORMAT[0] == 'D':
