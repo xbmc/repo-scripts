@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import ftplib
 import glob
+import http.client
 import shutil
 import sys
 import os
@@ -23,6 +24,9 @@ if not xbmc.getUserAgent():
 from bossanova808.constants import CWD
 from bossanova808.logger import Logger
 from resources.lib.store import Store
+
+# Everything a failed download can raise (HTTPException: a cut-off or malformed response, not covered by the others)
+DOWNLOAD_ERRORS = (urllib.error.URLError, http.client.HTTPException, socket.timeout, OSError)
 
 
 def _make_folder(path, attempts=20):
@@ -52,7 +56,7 @@ def _download_to_path(url, dst_path, timeout=15):
     :param url: URL to download from
     :param dst_path: Destination file path
     :param timeout: Request timeout in seconds
-    :raises: urllib.error.URLError, socket.timeout, OSError on failure
+    :raises: one of DOWNLOAD_ERRORS on failure
     """
     tmp_path = dst_path + ".tmp"
     try:
@@ -61,7 +65,7 @@ def _download_to_path(url, dst_path, timeout=15):
         with open(tmp_path, "wb") as fh:
             fh.write(data)
         os.replace(tmp_path, dst_path)
-    except (urllib.error.URLError, socket.timeout, OSError):
+    except DOWNLOAD_ERRORS:
         # Clean up any partial file
         try:
             if os.path.exists(tmp_path):
@@ -151,12 +155,12 @@ def download_background(radar_code, file_name, path):
 
         try:
             _download_to_path(ftp_url, dst)
-        except (urllib.error.URLError, socket.timeout, OSError) as e:
+        except DOWNLOAD_ERRORS as e:
             Logger.warning(f"FTP fetch failed for background {ftp_url}: {e} — trying HTTP")
             http_url = Store.BOM_RADAR_HTTPSTUB + os.path.basename(ftp_url)
             try:
                 _download_to_path(http_url, dst)
-            except (urllib.error.URLError, socket.timeout, OSError) as e2:
+            except DOWNLOAD_ERRORS as e2:
                 Logger.error(f"Failed to retrieve radar background via FTP and HTTP: {ftp_url} | {http_url}, exception: {e2}")
 
     else:
@@ -199,13 +203,18 @@ def build_images(radar_code, path, loop_path):
     Logger.debug("Backgrounds path: " + path)
 
     Logger.info("Deleting any radar overlays older than an hour, that's long enough to see what has passed plus not take too long to loop")
-    current_files = glob.glob(loop_path + "/*.png")
-    for count, file in enumerate(current_files):
-        filetime = os.path.getmtime(file)
-        time_ago = time.time() - (1 * 60 * 60)
-        if filetime < time_ago:
-            os.remove(file)
-            Logger.debug("Deleted aged radar image " + str(os.path.basename(file)))
+    # (including any .png.tmp files left behind by an interrupted download, e.g. Kodi killed or power lost)
+    time_ago = time.time() - (1 * 60 * 60)
+    _, current_files = xbmcvfs.listdir(loop_path)
+    for file in current_files:
+        if not file.endswith((".png", ".png.tmp")):
+            continue
+        file_path = os.path.join(loop_path, file)
+        if xbmcvfs.Stat(file_path).st_mtime() < time_ago:
+            if xbmcvfs.delete(file_path):
+                Logger.debug("Deleted aged radar image " + file)
+            else:
+                Logger.warning("Could not delete aged radar image " + file)
 
     # rename the currently kept radar backgrounds to prevent Kodi caching from displaying stale images
     current_files = glob.glob(loop_path + "/*.png")
@@ -277,7 +286,7 @@ def build_images(radar_code, path, loop_path):
                     try:
                         _download_to_path(image_to_retrieve, dst)
                         Logger.debug(f"Successfully downloaded radar image: {f}")
-                    except (urllib.error.URLError, socket.timeout, OSError) as e:
+                    except DOWNLOAD_ERRORS as e:
                         Logger.error(f"Failed to retrieve radar loop image via FTP: {image_to_retrieve}, exception: {e}")
                         continue
 

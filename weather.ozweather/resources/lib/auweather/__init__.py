@@ -21,6 +21,7 @@ Use only relative imports in here - the package is copied into other projects (e
 import datetime
 
 from .context import Context
+from .icons import text_to_descriptor
 from .models import SECTIONS, DEFAULT_SECTIONS
 from .sources import SOURCES
 from .util import log, sun_times, uv_category
@@ -108,7 +109,7 @@ def get_weather(latitude, longitude, hints=None, sources=None, sections=DEFAULT_
         if missing and source_id not in errors:
             errors[source_id] = f"no {', '.join(missing)}"
 
-    _complete_forecast(ctx, data.get('forecast'))
+    _complete_forecast(ctx, data.get('forecast'), data.get('hourly'))
     _complete_hourly(ctx, data.get('hourly'))
 
     location = dict(ctx.hints)
@@ -124,19 +125,34 @@ def get_weather(latitude, longitude, hints=None, sources=None, sections=DEFAULT_
     return data
 
 
-def _complete_forecast(ctx, forecast):
+def _complete_forecast(ctx, forecast, hourly=None):
     """
-    Fill in what can be worked out - sunrise/sunset where the source doesn't give them, UV categories
+    Fill in what can be worked out - sunrise/sunset where the source doesn't give them, UV categories, and a missing
+    weather descriptor (the BOM sometimes omits today's icon late at night)
     """
     if not forecast:
         return
-    for day in forecast['days']:
+    for i, day in enumerate(forecast['days']):
+        if day.get('descriptor') is None:
+            day['descriptor'] = text_to_descriptor(day.get('short_text')) or (_current_hour_descriptor(ctx, day, hourly) if i == 0 else None)
+            if day['descriptor']:
+                log.info(f"No weather descriptor for {day['date'].date()} - using {day['descriptor']}")
         if day.get('sunrise') is None or day.get('sunset') is None:
             sunrise, sunset = sun_times(day['date'].date(), ctx.latitude, ctx.longitude)
             day['sunrise'] = day.get('sunrise') or sunrise
             day['sunset'] = day.get('sunset') or sunset
         if day.get('uv_category') is None:
             day['uv_category'] = uv_category(day.get('uv_index'))
+
+
+def _current_hour_descriptor(ctx, day, hourly):
+    """
+    The descriptor of the hourly forecast's current hour (or the first one left on this day), if there is one
+    """
+    hours = [hour for hour in (hourly or {}).get('hours') or []
+             if hour.get('time') and hour.get('descriptor') and hour['time'].astimezone(ctx.tz).date() == day['date'].date()
+             and hour['time'] + datetime.timedelta(hours=1) > ctx.now_utc]
+    return hours[0]['descriptor'] if hours else None
 
 
 def _complete_hourly(ctx, hourly):

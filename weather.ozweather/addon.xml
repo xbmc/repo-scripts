@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="weather.ozweather" name="OzWeather" version="3.0.0" provider-name="Bossanova808">
+<addon id="weather.ozweather" name="OzWeather" version="3.0.1" provider-name="Bossanova808">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0"/>
     	<import addon="script.module.requests" version="2.22.0+matrix.1"/>
@@ -23,13 +23,11 @@
        		<icon>icon.png</icon>
        		<fanart>fanart.jpg</fanart>
 		</assets>
-		<news>v3.0.0
-- Use the BOM's new API, as the BOM has blocked the classic API (existing locations switch over automatically)
-- Fall back to the classic API, then the BOM's FTP products, then Open-Meteo (each part of the data separately) - a note shows under the radar when a fallback is in use
-- Faster updates (caching, parallel requests)
-- Location search uses the new API
-- New Troubleshooting setting to force a specific weather data source
-- Extended features (radar etc.) now on by default
+		<news>v3.0.1
+- Choose the observation station and wind gust the way the BOM website does
+- Accept observations the BOM stamps slightly ahead of the clock, rather than switching to a nearby station
+- Leave hazardous surf and coastal hazard warnings out of the outlook, like marine wind warnings
+- Fix the weather and radar not updating after a radar image or background download was interrupted
     	</news>
 	</extension>
 </addon>

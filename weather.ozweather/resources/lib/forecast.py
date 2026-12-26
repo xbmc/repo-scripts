@@ -1,5 +1,4 @@
 import os
-import glob
 import time
 import sys
 import shutil
@@ -180,15 +179,14 @@ def forecast(location, radar_code):
         set_property(WEATHER_WINDOW, 'Radar', radar_code)
 
         # Finally, set some labels, so we can see the time period the loop covers
-        list_of_loop_files = list(filter(os.path.isfile, glob.glob(overlay_loop_path + "*")))
-        list_of_loop_files.sort(key=lambda x: os.path.getmtime(x))
+        # (only the .png files - an interrupted download can leave a .png.tmp file behind)
+        # utc - get from the filenames - it's the last number before the .png
+        _, loop_files = xbmcvfs.listdir(overlay_loop_path)
+        loop_times = sorted(file.split('.')[-2] for file in loop_files if file.endswith('.png'))
 
-        if list_of_loop_files:
-            oldest_file = list_of_loop_files[0]
-            newest_file = list_of_loop_files[-1]
-            # utc - get from filename of oldest and newest - it's the last number before the .png
-            utc_oldest = oldest_file.split('.')[-2]
-            utc_newest = newest_file.split('.')[-2]
+        if loop_times:
+            utc_oldest = loop_times[0]
+            utc_newest = loop_times[-1]
             Logger.debug(f"utc_oldest {utc_oldest}")
             Logger.debug(f"utc_newest {utc_newest}")
 
