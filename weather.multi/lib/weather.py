@@ -102,7 +102,7 @@ class MAIN():
                 log('EU sessionid: %s' % sessionid)
                 log('EU redirect %s' % redirect)
                 DATA = {'csrfToken': token, 'sessionId': sessionid, 'originalDoneUrl': redirect, 'namespace': 'yahoo', 'reject': 'reject'}
-                response = wsession.post(response.url, headers=HEADERS, data=DATA)
+                response = wsession.post(response.url, headers=HEADERS, data=DATA, timeout=10)
             if json:
                 return response.json()
             else:
@@ -119,6 +119,7 @@ class MAIN():
             openweathermap.Weather.get_weather(lat, lon, ZOOM, MAPID)
         retry = 0
         url = FCURL % locurl
+        data = ''
         while (retry < 6) and (not self.MONITOR.abortRequested()):
             data = self.get_data(url, False)
             if data:
@@ -127,6 +128,9 @@ class MAIN():
                 self.MONITOR.waitForAbort(10)
                 retry += 1
                 log('weather download failed')
+        if not data:
+            self.clear_props()
+            return
         data = data.replace('\\','')
         soup = BeautifulSoup(data, 'html.parser')
         card = soup.find(id="summary-card")
