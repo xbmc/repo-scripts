@@ -97,3 +97,11 @@ def normalise_descriptor(descriptor):
         return None
     descriptor = str(descriptor).strip().lower().replace('-', '_').replace(' ', '_')
     return _CLASSIC_ALIASES.get(descriptor, descriptor)
+
+
+def text_to_descriptor(text):
+    """
+    The descriptor a short forecast text names, if it is one (e.g. 'Mostly sunny.' -> mostly_sunny), else None
+    """
+    descriptor = normalise_descriptor(str(text or '').strip().rstrip('.'))
+    return descriptor if descriptor in DESCRIPTORS else None

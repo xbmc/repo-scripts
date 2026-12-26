@@ -1,3 +1,11 @@
+v3.0.1 (2026-12-22)
+- Choose the observation station (e.g. Essendon Airport for Ascot Vale) and wind gust (the current gust, not the running peak) the way the BOM website does
+- Accept observations the BOM stamps up to 12 minutes ahead of the clock, rather than switching to a nearby station
+- Leave hazardous surf and coastal hazard warnings out of the outlook, like marine wind warnings
+- When the BOM gives no icon for a day, use the one its short forecast text names
+- Fix the weather and radar not updating after a radar image download was interrupted (e.g. by a power cut), and clean up the partial file it leaves behind
+- Fix the weather not updating when the BOM's web server cuts off a radar background download
+
 v3.0.0 (2026-12-11)
 - Use the BOM's new API (api.bom.gov.au), as the BOM has blocked the classic API (api.weather.bom.gov.au).  Existing locations are switched over automatically
 - Weather data now comes from the BOM's new API, then the classic API, then the BOM's FTP products, then Open-Meteo (when none of the BOM's sources are available) - each part (observations, forecast, warnings) separately, so e.g. if just the new API's observations fail, they come from the FTP products.  A note (WeatherSourceNote) shows when a fallback is in use, e.g. '(via BOM FTP)' or '(observations via BOM FTP)'
