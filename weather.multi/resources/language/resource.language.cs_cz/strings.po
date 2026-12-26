@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Kodi add-ons\n"
 "Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-07-15 12:16+0000\n"
+"PO-Revision-Date: 2026-10-30 13:19+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>\n"
 "Language-Team: Czech <https://kodi.weblate.cloud/projects/kodi-add-ons-weather/weather-multi/cs_cz/>\n"
 "Language: cs_cz\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.7.1\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 msgctxt "Addon Summary"
 msgid "Weather forecast from several providers"
@@ -95,23 +95,23 @@ msgstr "Pro použití map získejte klíč API na adrese: http://openweathermap.
 
 msgctxt "#32196"
 msgid "Partly Cloudy With Thunderstorms"
-msgstr ""
+msgstr "Polojasno s bouřkami"
 
 msgctxt "#32197"
 msgid "Mostly Cloudy With Flurries"
-msgstr ""
+msgstr "Skoro zataženo s krátkými sněhovými přeháňkami"
 
 msgctxt "#32198"
 msgid "Partly Sunny With Flurries"
-msgstr ""
+msgstr "Polojasno s krátkými sněhovými přeháňkami"
 
 msgctxt "#32199"
 msgid "Mostly Cloudy With Snow"
-msgstr ""
+msgstr "Skoro zataženo se sněžením"
 
 msgctxt "#32200"
 msgid "Scattered Thunderstorms Night"
-msgstr ""
+msgstr "V noci místy bouřky"
 
 msgctxt "#32201"
 msgid "Thunderstorm with light rain"
@@ -267,27 +267,27 @@ msgstr "Neznámé srážky"
 
 msgctxt "#32239"
 msgid "Partly Sunny"
-msgstr ""
+msgstr "Polojasno"
 
 msgctxt "#32240"
 msgid "Intermittent Clouds"
-msgstr ""
+msgstr "Proměnlivá oblačnost"
 
 msgctxt "#32241"
 msgid "Hazy Sunshine"
-msgstr ""
+msgstr "Slunečno se zákalem"
 
 msgctxt "#32242"
 msgid "Hazy Moonlight"
-msgstr ""
+msgstr "Zákal při měsíčním svitu"
 
 msgctxt "#32243"
 msgid "Ice"
-msgstr ""
+msgstr "Led"
 
 msgctxt "#32244"
 msgid "Mostly Cloudy With Showers"
-msgstr ""
+msgstr "Skoro zataženo s přeháňkami"
 
 msgctxt "#32245"
 msgid "Flurries"
@@ -487,11 +487,11 @@ msgstr "Místy přeháňky"
 
 msgctxt "#32294"
 msgid "Partly Sunny With Showers"
-msgstr ""
+msgstr "Polojasno s přeháňkami"
 
 msgctxt "#32295"
 msgid "Partly Cloudy With Showers"
-msgstr ""
+msgstr "Polojasno s přeháňkami"
 
 msgctxt "#32296"
 msgid "Mostly Sunny"
@@ -503,11 +503,11 @@ msgstr "Převážně jasno"
 
 msgctxt "#32298"
 msgid "Mostly Cloudy With Thunderstorms"
-msgstr ""
+msgstr "Skoro zataženo s bouřkami"
 
 msgctxt "#32299"
 msgid "Partly Sunny With Thunderstorms"
-msgstr ""
+msgstr "Polojasno s bouřkami"
 
 msgctxt "#32300"
 msgid "New Moon"

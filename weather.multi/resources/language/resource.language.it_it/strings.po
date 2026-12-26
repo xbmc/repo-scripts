@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Kodi add-ons\n"
 "Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2025-12-08 13:13+0000\n"
+"PO-Revision-Date: 2026-10-30 13:19+0000\n"
 "Last-Translator: Massimo Pissarello <mapi68@gmail.com>\n"
 "Language-Team: Italian <https://kodi.weblate.cloud/projects/kodi-add-ons-weather/weather-multi/it_it/>\n"
 "Language: it_it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 msgctxt "Addon Summary"
 msgid "Weather forecast from several providers"
@@ -27,11 +27,11 @@ msgstr "Previsioni del tempo fornite da Yahoo, Weatherbit e Openweathermap"
 
 msgctxt "#32101"
 msgid "Location setup"
-msgstr "Configurazione posizione"
+msgstr "Impostazione località"
 
 msgctxt "#32102"
 msgid "Additional"
-msgstr "Extra"
+msgstr "Aggiuntivi"
 
 msgctxt "#32103"
 msgid "Maps"
@@ -39,7 +39,7 @@ msgstr "Mappe"
 
 msgctxt "#32104"
 msgid "Logging"
-msgstr "Registra log"
+msgstr "Registrazione eventi"
 
 msgctxt "#32110"
 msgid "API key"
@@ -47,27 +47,27 @@ msgstr "Chiave API"
 
 msgctxt "#32111"
 msgid "Location 1"
-msgstr "Posizione 1"
+msgstr "Località 1"
 
 msgctxt "#32112"
 msgid "Location 2"
-msgstr "Posizione 2"
+msgstr "Località 2"
 
 msgctxt "#32113"
 msgid "Location 3"
-msgstr "Posizione 3"
+msgstr "Località 3"
 
 msgctxt "#32114"
 msgid "Location 4"
-msgstr "Posizione 4"
+msgstr "Località 4"
 
 msgctxt "#32115"
 msgid "Location 5"
-msgstr "Posizione 5"
+msgstr "Località 5"
 
 msgctxt "#32121"
 msgid "Show lat/lon when searching locations"
-msgstr "Mostra lat/lon durante la ricerca della posizione"
+msgstr "Mostra latitudine/longitudine durante la ricerca della località"
 
 msgctxt "#32125"
 msgid "Download additional weather data"
@@ -79,7 +79,7 @@ msgstr "Livello di zoom della mappa"
 
 msgctxt "#32129"
 msgid "Enable logging"
-msgstr "Abilita registrazione log"
+msgstr "Abilita registrazione eventi"
 
 msgctxt "#32130"
 msgid "Download weather maps"
@@ -95,27 +95,27 @@ msgstr "Chiave API per usare le mappe: https://openweathermap.org/appid"
 
 msgctxt "#32196"
 msgid "Partly Cloudy With Thunderstorms"
-msgstr ""
+msgstr "Parzialmente nuvoloso con temporali"
 
 msgctxt "#32197"
 msgid "Mostly Cloudy With Flurries"
-msgstr ""
+msgstr "Prevalentemente nuvoloso con fiocchi di neve"
 
 msgctxt "#32198"
 msgid "Partly Sunny With Flurries"
-msgstr ""
+msgstr "Parzialmente soleggiato con fiocchi di neve"
 
 msgctxt "#32199"
 msgid "Mostly Cloudy With Snow"
-msgstr ""
+msgstr "Prevalentemente nuvoloso con neve"
 
 msgctxt "#32200"
 msgid "Scattered Thunderstorms Night"
-msgstr ""
+msgstr "Temporali sparsi notturni"
 
 msgctxt "#32201"
 msgid "Thunderstorm with light rain"
-msgstr "Temporale con pioggia leggera"
+msgstr "Temporale con pioggia debole"
 
 msgctxt "#32202"
 msgid "Thunderstorm with rain"
@@ -127,7 +127,7 @@ msgstr "Temporale con pioggia forte"
 
 msgctxt "#32204"
 msgid "Thunderstorm with light drizzle"
-msgstr "Temporale con pioggerella leggera"
+msgstr "Temporale con pioggerella debole"
 
 msgctxt "#32205"
 msgid "Thunderstorm with drizzle"
@@ -143,7 +143,7 @@ msgstr "Temporale con grandine"
 
 msgctxt "#32208"
 msgid "Light Drizzle"
-msgstr "Pioggerella leggera"
+msgstr "Pioggerella debole"
 
 msgctxt "#32209"
 msgid "Drizzle"
@@ -155,7 +155,7 @@ msgstr "Pioggerella forte"
 
 msgctxt "#32211"
 msgid "Light Rain"
-msgstr "Pioggia leggera"
+msgstr "Pioggia debole"
 
 msgctxt "#32212"
 msgid "Moderate Rain"
@@ -171,11 +171,11 @@ msgstr "Pioggia gelata"
 
 msgctxt "#32215"
 msgid "Light shower rain"
-msgstr "Rovesci leggeri di pioggia"
+msgstr "Rovesci deboli di pioggia"
 
 msgctxt "#32216"
 msgid "Shower rain"
-msgstr "Pioggia a scrosci"
+msgstr "Rovesci di pioggia"
 
 msgctxt "#32217"
 msgid "Heavy shower rain"
@@ -183,7 +183,7 @@ msgstr "Rovesci forti di pioggia"
 
 msgctxt "#32218"
 msgid "Light snow"
-msgstr "Neve leggera"
+msgstr "Nevicata debole"
 
 msgctxt "#32219"
 msgid "Snow"
@@ -195,7 +195,7 @@ msgstr "Nevicata forte"
 
 msgctxt "#32221"
 msgid "Mix snow/rain"
-msgstr "Neve mista pioggia"
+msgstr "Neve mista a pioggia"
 
 msgctxt "#32222"
 msgid "Sleet"
@@ -215,11 +215,11 @@ msgstr "Rovesci forti di neve"
 
 msgctxt "#32226"
 msgid "Flurries"
-msgstr "Raffiche"
+msgstr "Fiocchi di neve"
 
 msgctxt "#32227"
 msgid "Mist"
-msgstr "Foschia secca"
+msgstr "Foschia"
 
 msgctxt "#32228"
 msgid "Smoke"
@@ -227,7 +227,7 @@ msgstr "Fumo"
 
 msgctxt "#32229"
 msgid "Haze"
-msgstr "Foschia"
+msgstr "Caligine"
 
 msgctxt "#32230"
 msgid "Sand/dust"
@@ -247,7 +247,7 @@ msgstr "Cielo sereno"
 
 msgctxt "#32234"
 msgid "Few clouds"
-msgstr "Poche nuvole"
+msgstr "Poco nuvoloso"
 
 msgctxt "#32235"
 msgid "Scattered clouds"
@@ -255,11 +255,11 @@ msgstr "Nuvole sparse"
 
 msgctxt "#32236"
 msgid "Broken clouds"
-msgstr "Nuvole spezzate"
+msgstr "Nuvolosità irregolare"
 
 msgctxt "#32237"
 msgid "Overcast clouds"
-msgstr "Nuvole coperte"
+msgstr "Cielo coperto"
 
 msgctxt "#32238"
 msgid "Unknown Precipitation"
@@ -267,31 +267,31 @@ msgstr "Precipitazioni sconosciute"
 
 msgctxt "#32239"
 msgid "Partly Sunny"
-msgstr ""
+msgstr "Parzialmente soleggiato"
 
 msgctxt "#32240"
 msgid "Intermittent Clouds"
-msgstr ""
+msgstr "Nuvolosità variabile"
 
 msgctxt "#32241"
 msgid "Hazy Sunshine"
-msgstr ""
+msgstr "Sole con caligine"
 
 msgctxt "#32242"
 msgid "Hazy Moonlight"
-msgstr ""
+msgstr "Chiaro di luna con caligine"
 
 msgctxt "#32243"
 msgid "Ice"
-msgstr ""
+msgstr "Ghiaccio"
 
 msgctxt "#32244"
 msgid "Mostly Cloudy With Showers"
-msgstr ""
+msgstr "Prevalentemente nuvoloso con rovesci"
 
 msgctxt "#32245"
 msgid "Flurries"
-msgstr "Raffiche"
+msgstr "Fiocchi di neve"
 
 msgctxt "#32246"
 msgid "Mostly Sunny"
@@ -327,7 +327,7 @@ msgstr "Uragano"
 
 msgctxt "#32254"
 msgid "Severe Thunderstorms"
-msgstr "Temporali di grande intensità"
+msgstr "Temporali violenti"
 
 msgctxt "#32255"
 msgid "Thunderstorms"
@@ -335,23 +335,23 @@ msgstr "Temporali"
 
 msgctxt "#32256"
 msgid "Mixed Rain and Snow"
-msgstr "Misto pioggia e neve"
+msgstr "Pioggia mista a neve"
 
 msgctxt "#32257"
 msgid "Mixed Rain and Sleet"
-msgstr "Misto pioggia e nevischio"
+msgstr "Pioggia mista a nevischio"
 
 msgctxt "#32258"
 msgid "Mixed Snow and Sleet"
-msgstr "Misto neve e nevischio"
+msgstr "Neve mista a nevischio"
 
 msgctxt "#32259"
 msgid "Freezing Drizzle"
-msgstr "Pioggerellina gelata"
+msgstr "Pioggerella gelata"
 
 msgctxt "#32260"
 msgid "Drizzle"
-msgstr "Pioggerellina"
+msgstr "Pioggerella"
 
 msgctxt "#32261"
 msgid "Freezing Rain"
@@ -367,15 +367,15 @@ msgstr "Pioggia"
 
 msgctxt "#32264"
 msgid "Snow Flurries"
-msgstr "Raffiche di neve"
+msgstr "Nevicate deboli"
 
 msgctxt "#32265"
 msgid "Light Snow Showers"
-msgstr "Rovesci leggeri di neve"
+msgstr "Rovesci deboli di neve"
 
 msgctxt "#32266"
 msgid "Blowing Snow"
-msgstr "Bufera di neve"
+msgstr "Neve sollevata dal vento"
 
 msgctxt "#32267"
 msgid "Snow"
@@ -399,7 +399,7 @@ msgstr "Nebbioso"
 
 msgctxt "#32272"
 msgid "Haze"
-msgstr "Foschia"
+msgstr "Caligine"
 
 msgctxt "#32273"
 msgid "Smoky"
@@ -443,7 +443,7 @@ msgstr "Bel tempo"
 
 msgctxt "#32283"
 msgid "Mixed Rain and Hail"
-msgstr "Misto pioggia e grandine"
+msgstr "Pioggia mista a grandine"
 
 msgctxt "#32284"
 msgid "Hot"
@@ -463,7 +463,7 @@ msgstr "Rovesci sparsi"
 
 msgctxt "#32288"
 msgid "Heavy Rain"
-msgstr "Pioggia intensa"
+msgstr "Pioggia forte"
 
 msgctxt "#32289"
 msgid "Scattered Snow Showers"
@@ -475,7 +475,7 @@ msgstr "Nevicata forte"
 
 msgctxt "#32291"
 msgid "Blizzard"
-msgstr "Bufera"
+msgstr "Bufera di neve"
 
 msgctxt "#32292"
 msgid "Not Available"
@@ -487,11 +487,11 @@ msgstr "Rovesci sparsi"
 
 msgctxt "#32294"
 msgid "Partly Sunny With Showers"
-msgstr ""
+msgstr "Parzialmente soleggiato con rovesci"
 
 msgctxt "#32295"
 msgid "Partly Cloudy With Showers"
-msgstr ""
+msgstr "Parzialmente nuvoloso con rovesci"
 
 msgctxt "#32296"
 msgid "Mostly Sunny"
@@ -503,11 +503,11 @@ msgstr "Prevalentemente sereno"
 
 msgctxt "#32298"
 msgid "Mostly Cloudy With Thunderstorms"
-msgstr ""
+msgstr "Prevalentemente nuvoloso con temporali"
 
 msgctxt "#32299"
 msgid "Partly Sunny With Thunderstorms"
-msgstr ""
+msgstr "Parzialmente soleggiato con temporali"
 
 msgctxt "#32300"
 msgid "New Moon"
@@ -515,7 +515,7 @@ msgstr "Luna nuova"
 
 msgctxt "#32301"
 msgid "Waxing Crescent"
-msgstr "Mezzaluna crescente"
+msgstr "Luna crescente"
 
 msgctxt "#32302"
 msgid "First Quarter"
@@ -523,7 +523,7 @@ msgstr "Primo quarto"
 
 msgctxt "#32303"
 msgid "Waxing Gibbous"
-msgstr "Gibbosa crescente"
+msgstr "Luna gibbosa crescente"
 
 msgctxt "#32304"
 msgid "Full Moon"
@@ -531,7 +531,7 @@ msgstr "Luna piena"
 
 msgctxt "#32305"
 msgid "Waning Gibbous"
-msgstr "Gibbosa calante"
+msgstr "Luna gibbosa calante"
 
 msgctxt "#32306"
 msgid "Last Quarter"
@@ -539,7 +539,7 @@ msgstr "Ultimo quarto"
 
 msgctxt "#32307"
 msgid "Waning Crescent"
-msgstr "Mezzaluna calante"
+msgstr "Luna calante"
 
 #~ msgctxt "#32294"
 #~ msgid "Scattered Snow Showers"

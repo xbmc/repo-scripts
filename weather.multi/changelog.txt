@@ -1,3 +1,10 @@
+v1.2.2
+- fix crash on AM/PM times in locales without AM/PM
+- fix gaps and misplaced rain and wind in Yahoo hourly forecast
+
+v1.2.1
+- fix potential crashes
+
 v1.2.0
 - fix yahoo weather
 
