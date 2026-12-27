@@ -4,9 +4,9 @@ class Weather():
     def __init__():
         pass
 
-    def get_weather(lat, lon, zoom, mapid):
+    def get_weather(lat, lon, zoom):
         if xbmc.getCondVisibility('System.HasAddon(script.openweathermap.maps)'):
-            xbmc.executebuiltin('RunAddon(script.openweathermap.maps,lat=%s&lon=%s&zoom=%s&api=%s&debug=%s)' % (lat, lon, zoom, mapid, DEBUG))
+            xbmc.executebuiltin('RunAddon(script.openweathermap.maps,lat=%s&lon=%s&zoom=%s&debug=%s)' % (lat, lon, zoom, DEBUG))
         else:
             set_property('Map.IsFetched', '')
             for count in range (1, 6):
