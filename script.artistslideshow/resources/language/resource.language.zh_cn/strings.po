@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-04-17 23:13+0000\n"
 "Last-Translator: wabisabi926 <wabisabi926@foxmail.com>\n"
@@ -35,20 +35,16 @@ msgid "Storage"
 msgstr "存储"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "图片"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "专辑信息"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "艺人传记"
-
-msgctxt "#32005"
-msgid "Similar Artists"
-msgstr "相似艺人"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32006"
 msgid "Advanced"
@@ -57,12 +53,12 @@ msgstr "高级"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "从 fanart.tv 下载图片"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "从 theaudiodb.com 下载图片"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -91,10 +87,6 @@ msgstr "-下载所有尺寸的图片"
 msgctxt "#32109"
 msgid "Client API key"
 msgstr "客户端 API 密钥"
-
-msgctxt "#32110"
-msgid "I donate to this service"
-msgstr "我为这项服务捐款"
 
 msgctxt "#32111"
 msgid "Use fallback slideshow"
@@ -244,6 +236,10 @@ msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "切换幻灯片时忽略当前正在播放的歌曲"
 
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
+
 # empty strings from id 32145 to 32199
 # Dialog headings
 msgctxt "#32200"
@@ -291,10 +287,6 @@ msgstr "正在从自定义位置移动和重命名图片..."
 msgctxt "#32304"
 msgid "Moving and renaming images from addon_data folder..."
 msgstr "正在从 addon_data 文件夹移动和重命名图片..."
-
-msgctxt "#32305"
-msgid "No artist directories found."
-msgstr "找不到艺人目录。"
 
 msgctxt "#32306"
 msgid "Image move complete. You may now change the Artist Slideshow storage location to Kodi artist information folder."
@@ -492,3 +484,33 @@ msgstr "越南语"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "波斯语"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "图片"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "艺人传记"
+
+#~ msgctxt "#32005"
+#~ msgid "Similar Artists"
+#~ msgstr "相似艺人"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "从 fanart.tv 下载图片"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "从 theaudiodb.com 下载图片"
+
+#~ msgctxt "#32110"
+#~ msgid "I donate to this service"
+#~ msgstr "我为这项服务捐款"
+
+#~ msgctxt "#32305"
+#~ msgid "No artist directories found."
+#~ msgstr "找不到艺人目录。"

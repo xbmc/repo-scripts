@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-08-16 23:16+0000\n"
 "Last-Translator: Frodo19 <bilbohu@gmail.com>\n"
@@ -35,20 +35,16 @@ msgid "Storage"
 msgstr "Tároló"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "Képek"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Album Infó"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "Művész életút"
-
-msgctxt "#32005"
-msgid "Similar Artists"
-msgstr "Hasonló előadók"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32006"
 msgid "Advanced"
@@ -57,12 +53,12 @@ msgstr "Haladó"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "Képek letöltése a fanart.tv-ről"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "Képek letöltése a theaudiodb.com-ról"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -90,10 +86,6 @@ msgstr ""
 
 msgctxt "#32109"
 msgid "Client API key"
-msgstr ""
-
-msgctxt "#32110"
-msgid "I donate to this service"
 msgstr ""
 
 msgctxt "#32111"
@@ -244,6 +236,10 @@ msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr ""
 
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
+
 # empty strings from id 32145 to 32199
 # Dialog headings
 msgctxt "#32200"
@@ -290,10 +286,6 @@ msgstr ""
 
 msgctxt "#32304"
 msgid "Moving and renaming images from addon_data folder..."
-msgstr ""
-
-msgctxt "#32305"
-msgid "No artist directories found."
 msgstr ""
 
 msgctxt "#32306"
@@ -492,3 +484,25 @@ msgstr ""
 msgctxt "#32947"
 msgid "Farsi"
 msgstr ""
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "Képek"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "Művész életút"
+
+#~ msgctxt "#32005"
+#~ msgid "Similar Artists"
+#~ msgstr "Hasonló előadók"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "Képek letöltése a fanart.tv-ről"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "Képek letöltése a theaudiodb.com-ról"

@@ -3,6 +3,32 @@
 	<section id="script.artistslideshow">
 		<category id="slideshow" label="32000" help="">
 			<group id="1">
+				<setting id="download_notification" type="boolean" label="32142" help="">
+					<level>0</level>
+					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<or>
+								<condition operator="is" setting="fanarttv">true</condition>
+								<condition operator="is" setting="theaudiodb">true</condition>
+							</or>
+						</dependency>
+					</dependencies>
+					<control type="toggle"/>
+				</setting>
+				<setting id="dn_download_only" type="boolean" label="32143" help="">
+					<level>0</level>
+					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<or>
+								<condition operator="is" setting="fanarttv">true</condition>
+								<condition operator="is" setting="theaudiodb">true</condition>
+							</or>
+						</dependency>
+					</dependencies>
+					<control type="toggle"/>
+				</setting>
 				<setting id="pause_slideshow" type="boolean" label="32145" help="">
 					<level>0</level>
 					<default>false</default>
@@ -15,50 +41,9 @@
 						<heading>32137</heading>
 					</control>
 				</setting>
-				<setting id="slideshow" type="boolean" label="32112" help="">
-					<level>0</level>
-					<default>false</default>
-					<control type="toggle"/>
-				</setting>
-				<setting id="slideshow_path" type="path" label="32113" help="">
-					<level>0</level>
-					<default/>
-					<constraints>
-						<writable>false</writable>
-						<allowempty>true</allowempty>
-					</constraints>
-					<dependencies>
-						<dependency type="visible">
-							<condition operator="is" setting="slideshow">true</condition>
-						</dependency>
-					</dependencies>
-					<control type="button" format="path">
-						<heading>32113</heading>
-					</control>
-				</setting>
 				<setting id="fadetoblack" type="boolean" label="32138" help="">
 					<level>0</level>
 					<default>true</default>
-					<dependencies>
-						<dependency type="visible">
-							<condition operator="is" setting="slideshow">false</condition>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
-				</setting>
-				<setting id="include_artistfanart" type="boolean" label="32114" help="">
-					<level>0</level>
-					<default>true</default>
-					<dependencies>
-						<dependency type="visible">
-							<condition operator="is" setting="slideshow">false</condition>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
-				</setting>
-				<setting id="include_albumfanart" type="boolean" label="32115" help="">
-					<level>0</level>
-					<default>false</default>
 					<dependencies>
 						<dependency type="visible">
 							<condition operator="is" setting="slideshow">false</condition>
@@ -99,6 +84,27 @@
 								<condition operator="is" setting="fallback">true</condition>
 								<condition operator="is" setting="slideshow">false</condition>
 							</and>
+						</dependency>
+					</dependencies>
+					<control type="button" format="path">
+						<heading>32113</heading>
+					</control>
+				</setting>
+				<setting id="slideshow" type="boolean" label="32112" help="">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="slideshow_path" type="path" label="32113" help="">
+					<level>0</level>
+					<default/>
+					<constraints>
+						<writable>false</writable>
+						<allowempty>true</allowempty>
+					</constraints>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="slideshow">true</condition>
 						</dependency>
 					</dependencies>
 					<control type="button" format="path">
@@ -212,30 +218,26 @@
 						<heading>32113</heading>
 					</control>
 				</setting>
-				<setting id="localstorageonly" type="boolean" label="depreciated setting 1" help="">
-					<level>0</level>
-					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<condition on="property" name="InfoBool">false</condition>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
-				</setting>
-				<setting id="localinfostorage" type="boolean" label="depreciated setting 2" help="">
-					<level>0</level>
-					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<condition on="property" name="InfoBool">false</condition>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
-				</setting>
 			</group>
 		</category>
-		<category id="images" label="32002" help="">
+		<category id="services" label="32002" help="">
 			<group id="1">
+				<setting id="kodi" type="boolean" label="" help="">
+					<level>0</level>
+					<visible>false</visible>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="include_artistfanart" type="boolean" label="32114" help="">
+					<level>0</level>
+					<default>true</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="slideshow">false</condition>
+						</dependency>
+					</dependencies>
+					<control type="toggle"/>
+				</setting>
 				<setting id="fanarttv" type="boolean" label="32101" help="">
 					<level>0</level>
 					<default>false</default>
@@ -266,20 +268,25 @@
 					</dependencies>
 					<control type="toggle"/>
 				</setting>
-				<setting id="fanarttv_donated" type="boolean" label="32110" parent="fanarttv" help="">
-					<level>0</level>
-					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<condition operator="is" setting="fanarttv">true</condition>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
-				</setting>
 				<setting id="theaudiodb" type="boolean" label="32102" help="">
 					<level>0</level>
 					<default>false</default>
 					<control type="toggle"/>
+				</setting>
+				<setting id="theaudiodb_clientapikey" type="string" label="32109" parent="theaudiodb" help="">
+					<level>0</level>
+					<default/>
+					<constraints>
+						<allowempty>true</allowempty>
+					</constraints>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="theaudiodb">true</condition>
+						</dependency>
+					</dependencies>
+					<control type="edit" format="string">
+						<heading>32109</heading>
+					</control>
 				</setting>
 				<setting id="theaudiodb_all" type="boolean" label="32108" parent="theaudiodb" help="">
 					<level>0</level>
@@ -291,93 +298,29 @@
 					</dependencies>
 					<control type="toggle"/>
 				</setting>
-				<setting id="theaudiodb_donated" type="boolean" label="32110" parent="theaudiodb" help="">
-					<level>0</level>
-					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<condition operator="is" setting="theaudiodb">true</condition>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
-				</setting>
-				<setting id="download_notification" type="boolean" label="32142" help="">
-					<level>0</level>
-					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<or>
-								<condition operator="is" setting="fanarttv">true</condition>
-								<condition operator="is" setting="theaudiodb">true</condition>
-							</or>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
-				</setting>
-				<setting id="dn_download_only" type="boolean" label="32143" help="">
-					<level>0</level>
-					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<or>
-								<condition operator="is" setting="fanarttv">true</condition>
-								<condition operator="is" setting="theaudiodb">true</condition>
-							</or>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
-				</setting>
-			</group>
-		</category>
-		<category id="album info" label="32003" help="">
-			<group id="1">
-				<setting id="ai_theaudiodb" type="boolean" label="32103" help="">
+				<setting id="lastfm" type="boolean" label="32148" help="">
 					<level>0</level>
 					<default>false</default>
 					<control type="toggle"/>
 				</setting>
-				<setting id="ai_priority_theaudiodb" type="integer" label="32124" parent="ai_theaudiodb" help="">
+				<setting id="lastfm_clientapikey" type="string" label="32109" parent="lastfm" help="">
 					<level>0</level>
-					<default>5</default>
+					<default/>
 					<constraints>
-						<minimum>1</minimum>
-						<step>1</step>
-						<maximum>10</maximum>
+						<allowempty>true</allowempty>
 					</constraints>
 					<dependencies>
 						<dependency type="visible">
-							<condition operator="is" setting="ai_theaudiodb">true</condition>
+							<condition operator="is" setting="lastfm">true</condition>
 						</dependency>
 					</dependencies>
-					<control type="slider" format="integer">
-						<popup>false</popup>
-					</control>
-				</setting>
-				<setting id="ai_lastfm" type="boolean" label="32104" help="">
-					<level>0</level>
-					<default>false</default>
-					<control type="toggle"/>
-				</setting>
-				<setting id="ai_priority_lastfm" type="integer" label="32124" parent="ai_lastfm" help="">
-					<level>0</level>
-					<default>5</default>
-					<constraints>
-						<minimum>1</minimum>
-						<step>1</step>
-						<maximum>10</maximum>
-					</constraints>
-					<dependencies>
-						<dependency type="visible">
-							<condition operator="is" setting="ai_lastfm">true</condition>
-						</dependency>
-					</dependencies>
-					<control type="slider" format="integer">
-						<popup>false</popup>
+					<control type="edit" format="string">
+						<heading>32109</heading>
 					</control>
 				</setting>
 			</group>
 		</category>
-		<category id="artist bio" label="32004" help="">
+		<category id="artist" label="32004" help="">
 			<group id="1">
 				<setting id="language" type="integer" label="32126" help="">
 					<level>0</level>
@@ -457,6 +400,11 @@
 				<setting id="ab_theaudiodb" type="boolean" label="32105" help="">
 					<level>0</level>
 					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="theaudiodb">true</condition>
+						</dependency>
+					</dependencies>
 					<control type="toggle"/>
 				</setting>
 				<setting id="ab_priority_theaudiodb" type="integer" label="32124" parent="ab_theaudiodb" help="">
@@ -470,6 +418,7 @@
 					<dependencies>
 						<dependency type="visible">
 							<condition operator="is" setting="ab_theaudiodb">true</condition>
+							<condition operator="is" setting="theaudiodb">true</condition>
 						</dependency>
 					</dependencies>
 					<control type="slider" format="integer">
@@ -479,6 +428,11 @@
 				<setting id="ab_lastfm" type="boolean" label="32106" help="">
 					<level>0</level>
 					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="lastfm">true</condition>
+						</dependency>
+					</dependencies>
 					<control type="toggle"/>
 				</setting>
 				<setting id="ab_priority_lastfm" type="integer" label="32124" parent="ab_lastfm" help="">
@@ -492,19 +446,21 @@
 					<dependencies>
 						<dependency type="visible">
 							<condition operator="is" setting="ab_lastfm">true</condition>
+							<condition operator="is" setting="lastfm">true</condition>
 						</dependency>
 					</dependencies>
 					<control type="slider" format="integer">
 						<popup>false</popup>
 					</control>
 				</setting>
-			</group>
-		</category>
-		<category id="similar artists" label="32005" help="">
-			<group id="1">
 				<setting id="sa_lastfm" type="boolean" label="32107" help="">
 					<level>0</level>
 					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="lastfm">true</condition>
+						</dependency>
+					</dependencies>
 					<control type="toggle"/>
 				</setting>
 				<setting id="sa_priority_lastfm" type="integer" label="32124" parent="sa_lastfm" help="">
@@ -517,7 +473,78 @@
 					</constraints>
 					<dependencies>
 						<dependency type="visible">
+						    <condition operator="is" setting="lastfm">true</condition>
 							<condition operator="is" setting="sa_lastfm">true</condition>
+						</dependency>
+					</dependencies>
+					<control type="slider" format="integer">
+						<popup>false</popup>
+					</control>
+				</setting>
+			</group>
+		</category>
+		<category id="album" label="32003" help="">
+			<group id="1">
+				<setting id="include_albumfanart" type="boolean" label="32115" help="">
+					<level>0</level>
+					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="slideshow">false</condition>
+						</dependency>
+					</dependencies>
+					<control type="toggle"/>
+				</setting>
+				<setting id="ai_theaudiodb" type="boolean" label="32103" help="">
+					<level>0</level>
+					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="theaudiodb">true</condition>
+						</dependency>
+					</dependencies>
+					<control type="toggle"/>
+				</setting>
+				<setting id="ai_priority_theaudiodb" type="integer" label="32124" parent="ai_theaudiodb" help="">
+					<level>0</level>
+					<default>5</default>
+					<constraints>
+						<minimum>1</minimum>
+						<step>1</step>
+						<maximum>10</maximum>
+					</constraints>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="ai_theaudiodb">true</condition>
+							<condition operator="is" setting="theaudiodb">true</condition>
+						</dependency>
+					</dependencies>
+					<control type="slider" format="integer">
+						<popup>false</popup>
+					</control>
+				</setting>
+				<setting id="ai_lastfm" type="boolean" label="32104" help="">
+					<level>0</level>
+					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="lastfm">true</condition>
+						</dependency>
+					</dependencies>
+					<control type="toggle"/>
+				</setting>
+				<setting id="ai_priority_lastfm" type="integer" label="32124" parent="ai_lastfm" help="">
+					<level>0</level>
+					<default>5</default>
+					<constraints>
+						<minimum>1</minimum>
+						<step>1</step>
+						<maximum>10</maximum>
+					</constraints>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="ai_lastfm">true</condition>
+							<condition operator="is" setting="lastfm">true</condition>
 						</dependency>
 					</dependencies>
 					<control type="slider" format="integer">

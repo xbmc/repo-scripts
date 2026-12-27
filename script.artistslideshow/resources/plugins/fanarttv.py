@@ -25,12 +25,10 @@ class objectConfig(object):
         self.FILENAME = 'fanarttvartistimages.nfo'
         self.CACHETIMEFILENAME = 'fanarttvcachetime.nfo'
         self.HASCLIENTKEY = False
-        self.HASDONATION = False
         self.CACHEEXPIRE = {}
         self.CACHEEXPIRE['low'] = int(1 * secsinweek)
         self.CACHEEXPIRE['high'] = int(2 * secsinweek)
-        self.CACHEEXPIREWITHCLIENTKEY = int(secsinweek / 3)
-        self.CACHEEXPIREWITHDONATION = int(secsinweek / 14)
+        self.CACHEEXPIREWITHCLIENTKEY = int(secsinweek / 7)
         self.LOGLINES = []
         self.JSONURL = URL('json')
 
@@ -48,15 +46,11 @@ class objectConfig(object):
         url_params['api_key'] = base64.b64decode(
             clowncar.encode('ascii')).decode('ascii')
         if img_params.get('clientapikey', False):
+            self.LOGLINES.append('user client key detected for Fanart.tv')
             self.HASCLIENTKEY = True
             url_params['client_key'] = img_params.get('clientapikey', '')
-            if img_params.get('donated', False):
-                self.HASDONATION = True
-                self.CACHEEXPIRE['low'] = self.CACHEEXPIREWITHDONATION
-                self.CACHEEXPIRE['high'] = self.CACHEEXPIREWITHDONATION
-            else:
-                self.CACHEEXPIRE['low'] = self.CACHEEXPIREWITHCLIENTKEY
-                self.CACHEEXPIRE['high'] = self.CACHEEXPIREWITHCLIENTKEY
+            self.CACHEEXPIRE['low'] = self.CACHEEXPIREWITHCLIENTKEY
+            self.CACHEEXPIRE['high'] = self.CACHEEXPIREWITHCLIENTKEY
         json_data = self._get_data(filepath, cachefilepath, url, url_params)
         if json_data:
             image_list = json_data.get('artistbackground', [])
@@ -85,10 +79,8 @@ class objectConfig(object):
             cachetime = int(rawdata)
         except ValueError:
             cachetime = 0
-        # this is to honor donation or client key cache time immediately instead of after old cache expires
-        if self.HASDONATION and cachetime > self.CACHEEXPIREWITHDONATION:
-            return self.CACHEEXPIREWITHDONATION
-        elif self.HASCLIENTKEY and cachetime > self.CACHEEXPIREWITHCLIENTKEY:
+        # this is to honor client key cache time immediately instead of after old cache expires
+        if self.HASCLIENTKEY and cachetime > self.CACHEEXPIREWITHCLIENTKEY:
             return self.CACHEEXPIREWITHCLIENTKEY
         else:
             return cachetime

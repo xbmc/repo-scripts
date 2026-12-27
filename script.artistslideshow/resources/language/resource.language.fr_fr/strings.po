@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-05-16 18:16+0000\n"
 "Last-Translator: skypichat <skypichat@hotmail.fr>\n"
@@ -35,20 +35,16 @@ msgid "Storage"
 msgstr "Stockage"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "Images"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Informations de l'album"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "Biographie de l'artiste"
-
-msgctxt "#32005"
-msgid "Similar Artists"
-msgstr "Artistes similaires"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32006"
 msgid "Advanced"
@@ -57,12 +53,12 @@ msgstr "Avancé"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "Télécharger les images depuis fanart.tv"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "Télécharger les images depuis theaudiodb.com"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -91,10 +87,6 @@ msgstr "Télécharger toutes les images, quelle que soit leur résolution"
 msgctxt "#32109"
 msgid "Client API key"
 msgstr "Clé API du client"
-
-msgctxt "#32110"
-msgid "I donate to this service"
-msgstr "Je fais un don à ce service"
 
 msgctxt "#32111"
 msgid "Use fallback slideshow"
@@ -244,6 +236,10 @@ msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "Ignorer la chanson en cours de lecture lors du changement de diaporama"
 
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
+
 # empty strings from id 32145 to 32199
 # Dialog headings
 msgctxt "#32200"
@@ -291,10 +287,6 @@ msgstr "Déplacement et renommage des images à partir d'un emplacement personna
 msgctxt "#32304"
 msgid "Moving and renaming images from addon_data folder..."
 msgstr "Déplacement et renommage des images depuis le dossier addon_data..."
-
-msgctxt "#32305"
-msgid "No artist directories found."
-msgstr "Aucun répertoire d'artistes n'a été trouvé."
 
 msgctxt "#32306"
 msgid "Image move complete. You may now change the Artist Slideshow storage location to Kodi artist information folder."
@@ -492,3 +484,33 @@ msgstr "Vietnamien"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Farsi"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "Images"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "Biographie de l'artiste"
+
+#~ msgctxt "#32005"
+#~ msgid "Similar Artists"
+#~ msgstr "Artistes similaires"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "Télécharger les images depuis fanart.tv"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "Télécharger les images depuis theaudiodb.com"
+
+#~ msgctxt "#32110"
+#~ msgid "I donate to this service"
+#~ msgstr "Je fais un don à ce service"
+
+#~ msgctxt "#32305"
+#~ msgid "No artist directories found."
+#~ msgstr "Aucun répertoire d'artistes n'a été trouvé."

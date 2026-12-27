@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-04-17 23:13+0000\n"
 "Last-Translator: Kai Sommerfeld <ksooo@users.noreply.kodi.weblate.cloud>\n"
@@ -35,20 +35,16 @@ msgid "Storage"
 msgstr "Speicherplatz"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "Bilder"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Albuminformationen"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "Interpretenbiografien"
-
-msgctxt "#32005"
-msgid "Similar Artists"
-msgstr "Ähnliche Interpreten"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32006"
 msgid "Advanced"
@@ -57,12 +53,12 @@ msgstr "Erweitert"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "Bilder von fanart.tv herunterladen"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "Bilder von theaudiodb.com herunterladen"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -91,10 +87,6 @@ msgstr "alle Bilder herunterladen, unabhängig von der Auflösung"
 msgctxt "#32109"
 msgid "Client API key"
 msgstr "Client-API-Key"
-
-msgctxt "#32110"
-msgid "I donate to this service"
-msgstr "Ich spende für diesen Dienst"
 
 msgctxt "#32111"
 msgid "Use fallback slideshow"
@@ -244,6 +236,10 @@ msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "Aktuell wiedergegebenen Titel während Änderung der Diashow ignorieren"
 
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
+
 # empty strings from id 32145 to 32199
 # Dialog headings
 msgctxt "#32200"
@@ -291,10 +287,6 @@ msgstr "Verschieben und Umbenennen der Bilder aus benutzerdefiertem Ordner ..."
 msgctxt "#32304"
 msgid "Moving and renaming images from addon_data folder..."
 msgstr "Verschieben und Umbenennen der Bilder aus Ordner „addon_data“ …"
-
-msgctxt "#32305"
-msgid "No artist directories found."
-msgstr "Keine Interpretenverzeichnisse gefunden."
 
 msgctxt "#32306"
 msgid "Image move complete. You may now change the Artist Slideshow storage location to Kodi artist information folder."
@@ -492,3 +484,33 @@ msgstr "Vietnamesisch"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Farsi"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "Bilder"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "Interpretenbiografien"
+
+#~ msgctxt "#32005"
+#~ msgid "Similar Artists"
+#~ msgstr "Ähnliche Interpreten"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "Bilder von fanart.tv herunterladen"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "Bilder von theaudiodb.com herunterladen"
+
+#~ msgctxt "#32110"
+#~ msgid "I donate to this service"
+#~ msgstr "Ich spende für diesen Dienst"
+
+#~ msgctxt "#32305"
+#~ msgid "No artist directories found."
+#~ msgstr "Keine Interpretenverzeichnisse gefunden."

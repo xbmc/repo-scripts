@@ -35,20 +35,16 @@ msgid "Storage"
 msgstr "Almacenamiento"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "Imágenes"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Información de álbum"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "Biografía del artista"
-
-msgctxt "#32005"
-msgid "Similar Artists"
-msgstr "Artistas similares"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32006"
 msgid "Advanced"
@@ -57,12 +53,12 @@ msgstr "Avanzado"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "Descargar imágenes de fanart.tv"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "Descargar imágenes de theaudiodb.com"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -91,10 +87,6 @@ msgstr "Descargar todas las imágenes sin importar la resolución"
 msgctxt "#32109"
 msgid "Client API key"
 msgstr "Clave API de cliente"
-
-msgctxt "#32110"
-msgid "I donate to this service"
-msgstr "Yo dono a este servicio"
 
 msgctxt "#32111"
 msgid "Use fallback slideshow"
@@ -244,6 +236,10 @@ msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr ""
 
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
+
 # empty strings from id 32145 to 32199
 # Dialog headings
 msgctxt "#32200"
@@ -291,10 +287,6 @@ msgstr "Moviendo y renombrando imágenes desde una ubicación personalizada..."
 msgctxt "#32304"
 msgid "Moving and renaming images from addon_data folder..."
 msgstr "Moviendo y renombrando imágenes desde la carpeta addon_data..."
-
-msgctxt "#32305"
-msgid "No artist directories found."
-msgstr "No se encontraron directorios de artistas."
 
 msgctxt "#32306"
 msgid "Image move complete. You may now change the Artist Slideshow storage location to Kodi artist information folder."
@@ -492,3 +484,33 @@ msgstr "Vietnamita"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Farsi"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "Imágenes"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "Biografía del artista"
+
+#~ msgctxt "#32005"
+#~ msgid "Similar Artists"
+#~ msgstr "Artistas similares"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "Descargar imágenes de fanart.tv"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "Descargar imágenes de theaudiodb.com"
+
+#~ msgctxt "#32110"
+#~ msgid "I donate to this service"
+#~ msgstr "Yo dono a este servicio"
+
+#~ msgctxt "#32305"
+#~ msgid "No artist directories found."
+#~ msgstr "No se encontraron directorios de artistas."

@@ -1,4 +1,5 @@
-<addon id="script.artistslideshow" name="Artist Slideshow" provider-name="pkscout,ronie" version="4.2.2">
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.artistslideshow" name="Artist Slideshow" provider-name="pkscout,ronie" version="4.2.3">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="script.module.requests" version="2.22.0+matrix.1" />
@@ -9,15 +10,19 @@
 		<provides>executable</provides>
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<news>v.4.2.2
-- switched TheAudioDB plugin to use free api key
+		<news>v.4.2.3
+- updated TheAudioDB plugin to use free key with an option for user to provide their own API key
+- updated Last.fm plugin with option for user to provide their own API key
+- fix for finding featured artists in song name
+- better error handling
+- logging now strips sensitve info from output
 		</news>
 		<assets>
         	<icon>icon.png</icon>
         </assets>
 		<platform>all</platform>
 		<license>GPL-2.0-only</license>
-		<forum>https://forum.kodi.tv/showthread.php?t=124880</forum>
+		<forum>https://forum.kodi.tv/showthread.php?tid=124880</forum>
 		<website>https://kodi.wiki/index.php?title=Add-on:Artist_Slideshow</website>
 		<email>artistslideshow.xbmc@gmail.com</email>
 		<source>https://github.com/pkscout/script.artistslideshow</source>

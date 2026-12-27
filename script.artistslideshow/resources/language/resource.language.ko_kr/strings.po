@@ -35,20 +35,16 @@ msgid "Storage"
 msgstr "저장장치"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "이미지"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "앨범 정보"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "아티스트 약력"
-
-msgctxt "#32005"
-msgid "Similar Artists"
-msgstr "유사한 아티스트"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32006"
 msgid "Advanced"
@@ -57,12 +53,12 @@ msgstr "고급"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "fanart.tv에서 이미지 다운로드"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "theaudiodb.com에서 이미지 다운로드"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -91,10 +87,6 @@ msgstr "해상도 상관없이 모든 이미지 다운로드"
 msgctxt "#32109"
 msgid "Client API key"
 msgstr "클라이언트 API 키"
-
-msgctxt "#32110"
-msgid "I donate to this service"
-msgstr "이 서비스에 기부합니다"
 
 msgctxt "#32111"
 msgid "Use fallback slideshow"
@@ -244,6 +236,10 @@ msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr ""
 
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
+
 # empty strings from id 32145 to 32199
 # Dialog headings
 msgctxt "#32200"
@@ -291,10 +287,6 @@ msgstr "사용자 지정 위치에서 이미지 이동 및 이름 바꾸기..."
 msgctxt "#32304"
 msgid "Moving and renaming images from addon_data folder..."
 msgstr "addon_data 폴더에서 이미지 이동 및 이름 변경 중..."
-
-msgctxt "#32305"
-msgid "No artist directories found."
-msgstr "아티스트 디렉토리를 찾을 수 없습니다."
 
 msgctxt "#32306"
 msgid "Image move complete. You may now change the Artist Slideshow storage location to Kodi artist information folder."
@@ -492,3 +484,33 @@ msgstr "베트남어"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "페르시아어"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "이미지"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "아티스트 약력"
+
+#~ msgctxt "#32005"
+#~ msgid "Similar Artists"
+#~ msgstr "유사한 아티스트"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "fanart.tv에서 이미지 다운로드"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "theaudiodb.com에서 이미지 다운로드"
+
+#~ msgctxt "#32110"
+#~ msgid "I donate to this service"
+#~ msgstr "이 서비스에 기부합니다"
+
+#~ msgctxt "#32305"
+#~ msgid "No artist directories found."
+#~ msgstr "아티스트 디렉토리를 찾을 수 없습니다."

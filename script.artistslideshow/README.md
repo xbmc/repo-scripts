@@ -101,8 +101,8 @@ two options: addon_data folder, custom location<br />
 *addon_data folder* uses the default data storage location for Kodi addons.<br />
 *Custom location* use a location you define.<br />
 
-### Images
-**Download images from fanart.tv:** (default false)<br />
+### Services
+**Download from fanart.tv:** (default false)<br />
 fanart.tv has very high quality (1080p) artwork.  To use this service, you must have the MusicBrainz Artist ID tag in your music files and have that scanned into your Kodi library.
 
 *Client API key* (default empty)<br />
@@ -111,19 +111,53 @@ fanart.tv provides the option for individual users to have an API key. For infor
 *Download all images regardless of resolution:* (default false)<br />
 Downloads images even if they are not in 16x9 aspect ratio.
 
-*I donate to this service:* (default false)<br />
-Set this to true if you donate money to fanart.tv.  This will provide more frequent updates of images. Please don't be an ass and enable this without actually donating.  We've already lost one image source because of funding issues.  We don't need to lose any more.
-
-**Download images from theaudiodb.com:** (default false)<br />
+**Download from theaudiodb.com:** (default false)<br />
 theaudiodb.com has no more than three images per artist, and they are often duplicates of artwork from fanart.tv.  To use this service, you must have the MusicBrainz Artist ID tag in your music files and have that scanned into your Kodi library.
+
+*Client API key* (default empty)<br />
+TheAudioDB.com provides a free API that is used by default. If you subscribe to TheAudioDB, you can put your own API key here, and ArtistSlideshow will use the newer v2 API.
 
 *Download all images regardless of resolution:* (default false)<br />
 Downloads images even if they are not in 16x9 aspect ratio.
 
-*I donate to this service:* (default false)<br />
-Set this to true if you donate money to fanart.tv.  This will provide more frequent updates of images. Please don't be an ass and enable this without actually donating.  We've already lost one image source because of funding issues.  We don't need to lose any more.
+**Download from Last.fm:** (default false)<br />
+Last.fm provides no images, just bios, similar artists, and discogrpahy.
+
+*Client API key* (default empty)<br />
+Last.fm requires a paid subscription to use it's API. If you are a subscriber, you can put your API key here to use Last.fm as a source.
+
+### Artist Info
+**Preferred language for artist bio:** (default: English)<br />
+Sets the language Kodi uses when attempting to download a bio. If no bio for that language is returned, no bio is returned (even if available in other languages).
+
+**Get artist bio from Kodi:** (default: true)<br />
+If selected, AS will ask Kodi for the artist bio that was stored when the music library was last scraped.
+
+*Priority* (range 1 - 10, default 5)<br />
+If multiple services are enabled, the service with priority 1 will be used first, and the one with priority 10 will be used last.
+
+**Download artist bio from theaudiodb.com** (default: false)<br />
+If selected, AS will download the artist bio matching the selected language from theaudiodb.com.
+
+*Priority* (range 1 - 10, default 5)<br />
+If multiple services are enabled, the service with priority 1 will be used first, and the one with priority 10 will be used last.
+
+**Download artist bio fromlast.fm** (default: false)<br />
+If selected, AS will download the artist bio matching the selected language from last.fm.
+
+*Priority* (range 1 - 10, default 5)<br />
+If multiple services are enabled, the service with priority 1 will be used first, and the one with priority 10 will be used last.
+
+**Download similar artists fromlast.fm** (default: false)<br />
+If selected, AS will download a list of similar artists from last.fm.
+
+*Priority* (range 1 - 10, default 5)<br />
+If multiple services are enabled, the service with priority 1 will be used first, and the one with priority 10 will be used last.
 
 ### Album Info
+**Include Kodi album fanart** (default false)<br />
+Includes any album art Kodi has.
+
 **Download album info from theaudiodb.com** (default false)<br />
 Downloads the artist's discography from theaudiodb.com.  To use this service, you must have the MusicBrainz Artist ID tag in your music files and have that scanned into your Kodi library.
 
@@ -134,35 +168,6 @@ Downloads the artist's discography from last.fm.
 
 *Priority* (range 1 - 10, default 5)<br />
 If multiple services are enabled, the service with priority 1 will be used first, and the one with priority 10 will be used last.<br />
-
-### Artist Bio
-**Preferred language for artist bio:** (default: English)<br />
-Sets the language Kodi uses when attempting to download a bio. If no bio for that language is returned, no bio is returned (even if available in other languages).
-
-**Get artist bio from Kodi:** (default: true)<br />
-If selected, AS will ask Kodi for the artist bio that was stored when the music library was last scraped.
-
-*Priority* (range 1 - 10, default 5)<br />
-If multiple services are enabled, the service with priority 1 will be used first, and the one with priority 10 will be used last.
-
-**Get artist bio from theaudiodb.com** (default: false)<br />
-If selected, AS will download the artist bio matching the selected language from theaudiodb.com.
-
-*Priority* (range 1 - 10, default 5)<br />
-If multiple services are enabled, the service with priority 1 will be used first, and the one with priority 10 will be used last.
-
-**Get artist bio fromlast.fm** (default: false)<br />
-If selected, AS will download the artist bio matching the selected language from last.fm.
-
-*Priority* (range 1 - 10, default 5)<br />
-If multiple services are enabled, the service with priority 1 will be used first, and the one with priority 10 will be used last.
-
-### Similar Artists
-**Download similar artists fromlast.fm** (default: false)<br />
-If selected, AS will download a list of similar artists from last.fm.
-
-*Priority* (range 1 - 10, default 5)<br />
-If multiple services are enabled, the service with priority 1 will be used first, and the one with priority 10 will be used last.
 
 ### Advanced
 AS replaces certain reserved characters in an artist names with an alternate character when looking for a local artist folder.<br />

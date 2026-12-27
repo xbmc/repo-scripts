@@ -7,23 +7,22 @@ msgstr ""
 "Project-Id-Version: XBMC Addons\n"
 "Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2024-04-22 15:04+0000\n"
-"Last-Translator: Christian Gade <gade@kodi.tv>\n"
-"Language-Team: French (Canada) <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-artistslideshow/fr_ca/>\n"
-"Language: fr_ca\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: English (Australia) <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-artistslideshow/en_au/>\n"
+"Language: en_AU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.4.3\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 msgctxt "Addon Summary"
 msgid "Download images and additional info of the currently playing artist"
-msgstr "Télécharger des images et des infos additionnelles sur l'artiste écouté"
+msgstr ""
 
 msgctxt "Addon Description"
 msgid "Addon to download images and additional information from fanart.tv and theaudiodb.com of the currently playing artist. The images, along with local artists' images, and info can be used by the skin to create a slideshow for the artist being listened to."
-msgstr "Addiciel pour télécharger des images et des informations additionnelles sur fanart.tv et theaudiodb.com de l'artiste en cours d'écoute. Les images, ainsi que les images locales de l'artiste, et les infos peuvent être utilisées par l'habillage pour créer un diaporama pour l'artiste en cours d'écoute."
+msgstr ""
 
 # Section Headings
 msgctxt "#32000"
@@ -35,7 +34,7 @@ msgid "Storage"
 msgstr ""
 
 msgctxt "#32002"
-msgid "Images"
+msgid "Services"
 msgstr ""
 
 msgctxt "#32003"
@@ -43,11 +42,7 @@ msgid "Album Info"
 msgstr ""
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr ""
-
-msgctxt "#32005"
-msgid "Similar Artists"
+msgid "Artist Info"
 msgstr ""
 
 msgctxt "#32006"
@@ -57,11 +52,11 @@ msgstr ""
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
+msgid "Download from fanart.tv"
 msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
+msgid "Download from theaudiodb.com"
 msgstr ""
 
 msgctxt "#32103"
@@ -90,10 +85,6 @@ msgstr ""
 
 msgctxt "#32109"
 msgid "Client API key"
-msgstr ""
-
-msgctxt "#32110"
-msgid "I donate to this service"
 msgstr ""
 
 msgctxt "#32111"
@@ -130,7 +121,7 @@ msgstr ""
 
 msgctxt "#32119"
 msgid "Enable debug logging"
-msgstr "Activer la journalisation de débogage"
+msgstr ""
 
 msgctxt "#32120"
 msgid "Disable secondary and featured artist images"
@@ -244,6 +235,10 @@ msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr ""
 
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
+
 # empty strings from id 32145 to 32199
 # Dialog headings
 msgctxt "#32200"
@@ -256,7 +251,7 @@ msgstr ""
 
 msgctxt "#32202"
 msgid "Error"
-msgstr "Erreur"
+msgstr ""
 
 msgctxt "#32203"
 msgid "Progress"
@@ -290,10 +285,6 @@ msgstr ""
 
 msgctxt "#32304"
 msgid "Moving and renaming images from addon_data folder..."
-msgstr ""
-
-msgctxt "#32305"
-msgid "No artist directories found."
 msgstr ""
 
 msgctxt "#32306"

@@ -35,20 +35,16 @@ msgid "Storage"
 msgstr "Salvestusruum"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "Pildid"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Albumi info"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "Esitaja elulugu"
-
-msgctxt "#32005"
-msgid "Similar Artists"
-msgstr "Sarnased esitajad"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32006"
 msgid "Advanced"
@@ -57,12 +53,12 @@ msgstr "Täpsem"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "Hangi pilte saidilt fanart.tv"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "Hangi pilte saidilt theaudiodb.com"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -91,10 +87,6 @@ msgstr "Laadi alla kõik pildid sõltumata eraldusvõimest"
 msgctxt "#32109"
 msgid "Client API key"
 msgstr "Kliendi API võti"
-
-msgctxt "#32110"
-msgid "I donate to this service"
-msgstr "Annetan sellele teenusele"
 
 msgctxt "#32111"
 msgid "Use fallback slideshow"
@@ -244,6 +236,10 @@ msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr ""
 
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
+
 # empty strings from id 32145 to 32199
 # Dialog headings
 msgctxt "#32200"
@@ -291,10 +287,6 @@ msgstr "Piltide teisaldamine ja ümbernimetamine kohandatud asukohast..."
 msgctxt "#32304"
 msgid "Moving and renaming images from addon_data folder..."
 msgstr "Piltide teisaldamine ja ümbernimetamine addon_data kaustast..."
-
-msgctxt "#32305"
-msgid "No artist directories found."
-msgstr "Esitaja katalooge ei leitud."
 
 msgctxt "#32306"
 msgid "Image move complete. You may now change the Artist Slideshow storage location to Kodi artist information folder."
@@ -492,3 +484,33 @@ msgstr "Vietnami"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Farsi"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "Pildid"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "Esitaja elulugu"
+
+#~ msgctxt "#32005"
+#~ msgid "Similar Artists"
+#~ msgstr "Sarnased esitajad"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "Hangi pilte saidilt fanart.tv"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "Hangi pilte saidilt theaudiodb.com"
+
+#~ msgctxt "#32110"
+#~ msgid "I donate to this service"
+#~ msgstr "Annetan sellele teenusele"
+
+#~ msgctxt "#32305"
+#~ msgid "No artist directories found."
+#~ msgstr "Esitaja katalooge ei leitud."
