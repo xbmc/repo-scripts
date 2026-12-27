@@ -1,0 +1,56 @@
+# Kodi Media Center language file
+# Addon Name: Lithuanian Name Days
+# Addon id: script.lithuanian.namedays
+# Addon Provider: ello-lithuania
+msgid ""
+msgstr ""
+"Project-Id-Version: script.lithuanian.namedays\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#32002"
+msgid "Next seven days"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Calendar by month"
+msgstr ""
+
+msgctxt "#32004"
+msgid "Find a name"
+msgstr ""
+
+msgctxt "#32005"
+msgid "Today"
+msgstr ""
+
+msgctxt "#32006"
+msgid "Tomorrow"
+msgstr ""
+
+msgctxt "#32007"
+msgid "The calendar has no name starting with \"%s\"."
+msgstr ""
+
+msgctxt "#32008"
+msgid "No names"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Name days today"
+msgstr ""
+
+msgctxt "#32010"
+msgid "General"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Show today's names when Kodi starts"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Shows a short notification with the names celebrated today."
+msgstr ""
