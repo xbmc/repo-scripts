@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.imageviewer" name="Image Viewer" version="1.0.0" provider-name="local">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="script.module.pil" optional="true"/>
+    <import addon="script.module.numpy" optional="true"/>
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">View local JPG, GIF, FITS and other images</summary>
+    <description lang="en_GB">Opens an image from a folder or a single image and displays it full screen. Images are fitted to the screen while keeping their aspect ratio. FITS images are converted automatically for display. Large images and 16-bit PNGs are normalized and downscaled as needed. Use left/right to move between images and back/escape to exit. Animated GIFs are supported. The screensaver is inhibited while the viewer is open.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>
