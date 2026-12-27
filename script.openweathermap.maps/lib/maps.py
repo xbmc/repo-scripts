@@ -19,19 +19,15 @@ socket.setdefaulttimeout(10)
 class Main():
     def __init__(self, *args, **kwargs):
         self.params = kwargs['params']
-        self.DEBUG = self.params.get('DEBUG', 'false') == 'true'
+        self.DEBUG = self.params.get('debug', 'false') == 'True'
         log('script version %s started' % ADDONVERSION, self.DEBUG)
         set_property('Map.IsFetched', 'true')
-        lat, lon, zoom, api = self._parse_argv(self.params)
+        lat = self.params.get('lat', '')
+        lon = self.params.get('lon', '')
+        zoom = int(self.params.get('zoom', ''))
+        api = xbmcaddon.Addon('weather.multi').getSettingString('MAPAPI')
         self._clear_props()
         self._get_maps(lat, lon, zoom, api)
-
-    def _parse_argv(self, params):
-        lat = params.get('lat', '')
-        lon = params.get('lon', '')
-        zoom = int(params.get('zoom', ''))
-        api = params.get('api', '')
-        return lat, lon, zoom, api
 
     def _clear_props(self):
         for count in range(1,6):
@@ -91,28 +87,28 @@ class Main():
             xbmcvfs.mkdirs(streetmapdir)
         # download the streetmap once, unless location or zoom has changed
         if not xbmcvfs.exists(os.path.join(streetmapdir, 'streetmap.png')):
-            thread_street = get_tiles(streetmapdir, 'streetmap.png', zoom, stamp, imgs, street_url, '')
+            thread_street = get_tiles(streetmapdir, 'streetmap.png', zoom, stamp, imgs, street_url, '', self.DEBUG)
             thread_street.start()
             streetthread_created = True
         if not xbmcvfs.exists(precipmapdir):
             xbmcvfs.mkdirs(precipmapdir)
-        thread_precip = get_tiles(precipmapdir, 'precipmap-%s.png', zoom, stamp, imgs, precip_url, api)
+        thread_precip = get_tiles(precipmapdir, 'precipmap-%s.png', zoom, stamp, imgs, precip_url, api, self.DEBUG)
         thread_precip.start()
         if not xbmcvfs.exists(cloudsmapdir):
             xbmcvfs.mkdirs(cloudsmapdir)
-        thread_clouds = get_tiles(cloudsmapdir, 'cloudsmap-%s.png', zoom, stamp, imgs, clouds_url, api)
+        thread_clouds = get_tiles(cloudsmapdir, 'cloudsmap-%s.png', zoom, stamp, imgs, clouds_url, api, self.DEBUG)
         thread_clouds.start()
         if not xbmcvfs.exists(tempmapdir):
             xbmcvfs.mkdirs(tempmapdir)
-        thread_temp = get_tiles(tempmapdir, 'tempmap-%s.png', zoom, stamp, imgs, temp_url, api)
+        thread_temp = get_tiles(tempmapdir, 'tempmap-%s.png', zoom, stamp, imgs, temp_url, api, self.DEBUG)
         thread_temp.start()
         if not xbmcvfs.exists(windmapdir):
             xbmcvfs.mkdirs(windmapdir)
-        thread_wind = get_tiles(windmapdir, 'windmap-%s.png', zoom, stamp, imgs, wind_url, api)
+        thread_wind = get_tiles(windmapdir, 'windmap-%s.png', zoom, stamp, imgs, wind_url, api, self.DEBUG)
         thread_wind.start()
         if not xbmcvfs.exists(pressuremapdir):
             xbmcvfs.mkdirs(pressuremapdir)
-        thread_pressure = get_tiles(pressuremapdir, 'pressuremap-%s.png', zoom, stamp, imgs, pressure_url, api)
+        thread_pressure = get_tiles(pressuremapdir, 'pressuremap-%s.png', zoom, stamp, imgs, pressure_url, api, self.DEBUG)
         thread_pressure.start()
         if streetthread_created:
             thread_street.join()
@@ -156,7 +152,7 @@ class Main():
 
 
 class get_tiles(threading.Thread):
-    def __init__(self, mapdir, mapfile, zoom, stamp, imgs, url, api):
+    def __init__(self, mapdir, mapfile, zoom, stamp, imgs, url, api, debug):
         self.mapdir = mapdir
         self.mapfile = mapfile
         self.zoom = zoom
@@ -164,6 +160,7 @@ class get_tiles(threading.Thread):
         self.imgs = imgs
         self.url = url
         self.api = api
+        self.DEBUG = debug
         self.loop = 0
         self.useragent = '%s/%s (+https://forum.kodi.tv/showthread.php?tid=207110)' % (ADDONID, ADDONVERSION)
         self.MONITOR = MyMonitor()

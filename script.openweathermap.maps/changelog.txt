@@ -1,3 +1,12 @@
+v1.0.9
+- read sensitive addon setting directly from weather.multi
+
+v1.0.8
+- fix logging again
+
+v1.0.7
+- fix logging
+
 v1.0.6
 - changes for kodi 20
 
