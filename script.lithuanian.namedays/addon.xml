@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.lithuanian.namedays" name="Lithuanian Name Days" version="1.0.0" provider-name="ello-lithuania">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Who celebrates a name day in Lithuania today?</summary>
+        <summary lang="lt_LT">Kas šiandien švenčia vardadienį?</summary>
+        <description lang="en_GB">Shows the names celebrated today and during the next seven days in the Lithuanian name day calendar. You can browse the calendar month by month, look up the dates of a name with or without Lithuanian letters, and switch on a short notification when Kodi starts. The calendar is stored in the add-on, so it works without an internet connection.</description>
+        <description lang="lt_LT">Rodo, kas pagal lietuvišką vardadienių kalendorių švenčia šiandien ir per artimiausias septynias dienas. Kalendorių galima vartyti mėnesiais, ieškoti vardo su lietuviškomis raidėmis ar be jų ir įjungti trumpą pranešimą paleidžiant „Kodi“. Kalendorius yra pačiame priede, todėl interneto nereikia.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <website>https://dovanasuvardu.lt/vardadieniai/</website>
+        <source>https://github.com/ello-lithuania/script.lithuanian.namedays</source>
+        <news>v1.0.0
+- First release</news>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>
