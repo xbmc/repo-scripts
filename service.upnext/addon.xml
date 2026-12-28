@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="service.upnext" name="Up Next" version="1.5.1" provider-name="im85288">
+<addon id="service.upnext" name="Up Next" version="1.6.0" provider-name="im85288">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -48,6 +48,13 @@ Muchos complementos existentes ya se integran con este servicio listo para usar.
         <platform>all</platform>
         <license>GPL-2.0-only</license>
         <news>
+v1.6.0 (2026-12-28)
+- New setting: offer the next movie in a movie set near the end of a library movie. It only plays when you choose Watch now
+- New setting: treat a highlighted Close button as pressed when the countdown ends
+- New setting: stop at the end of a season
+- Fix the missing popup after going back to the previous video without stopping
+- Add Ukrainian translation
+
 v1.5.1 (2026-12-20)
 - Show the playlist's next item in the popup when the playlist was changed, as that is what plays
 
@@ -71,12 +78,6 @@ v1.4.0 (2026-11-15)
 v1.3.7 (2026-11-10)
 - Fix the service failing to start on Xbox
 - Update Simplified Chinese translation
-
-v1.3.6 (2026-11-04)
-- Optional arrow-key seeking while the popup is open
-- Optional pause while an add-on starts the next episode
-- Bring back a popup hidden while the device was asleep
-- Update Czech and Polish translations
         </news>
         <assets>
             <icon>resources/media/icon.png</icon>

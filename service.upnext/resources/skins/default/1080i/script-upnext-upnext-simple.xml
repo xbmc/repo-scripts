@@ -41,7 +41,7 @@
                         <control type="button" id="10">
                             <label>    $ADDON[service.upnext 30055]</label>
                             <onclick>SendClick(3012)</onclick>
-                            <visible>Integer.IsGreater(Window.Property(remaining),59)</visible>
+                            <visible>String.IsEmpty(Window.Property(movieset)) + Integer.IsGreater(Window.Property(remaining),59)</visible>
                             <height>56</height>
                             <width min="50">auto</width>
                             <font>font20_title</font>
@@ -61,11 +61,31 @@
                         <control type="button" id="11">
                             <label>    $ADDON[service.upnext 30037]</label>
                             <onclick>SendClick(3012)</onclick>
-                            <visible>!Integer.IsGreater(Window.Property(remaining),59)</visible>
+                            <visible>String.IsEmpty(Window.Property(movieset)) + !Integer.IsGreater(Window.Property(remaining),59)</visible>
                             <height>56</height>
                             <width min="50">auto</width>
                             <font>font20_title</font>
                             <textoffsetx>55</textoffsetx>
+                            <textcolor>ddffffff</textcolor>
+                            <focusedcolor>eeffffff</focusedcolor>
+                            <selectedcolor>ddffffff</selectedcolor>
+                            <shadowcolor>22000000</shadowcolor>
+                            <aligny>center</aligny>
+                            <align>center</align>
+                            <texturefocus border="10" colordiffuse="FF172A91">button.png</texturefocus>
+                            <texturenofocus border="10" colordiffuse="FF212121">button.png</texturenofocus>
+                            <alttexturefocus border="10" colordiffuse="FF172A91">button.png</alttexturefocus>
+                            <alttexturenofocus border="10" colordiffuse="FF212121">button.png</alttexturenofocus>
+                            <pulseonselect>no</pulseonselect>
+                        </control>
+                        <control type="button" id="12">
+                            <label>$ADDON[service.upnext 30058]: $INFO[Window.Property(title)]</label>
+                            <onclick>SendClick(3012)</onclick>
+                            <visible>!String.IsEmpty(Window.Property(movieset))</visible>
+                            <height>56</height>
+                            <width min="50" max="1000">auto</width>
+                            <font>font20_title</font>
+                            <textoffsetx>15</textoffsetx>
                             <textcolor>ddffffff</textcolor>
                             <focusedcolor>eeffffff</focusedcolor>
                             <selectedcolor>ddffffff</selectedcolor>
@@ -111,6 +131,7 @@
                         <height>46</height>
                         <aspect>keep</aspect>
                         <texture colordiffuse="ddffffff">$INFO[Window.Property(remaining_icon),nextupicons/,.png]</texture>
+                        <visible>String.IsEmpty(Window.Property(movieset))</visible>
                         <animation effect="slide" end="13,5" time="0" condition="true">Conditional</animation>
                     </control>
                 </control>

@@ -7,6 +7,7 @@ from xbmc import getCondVisibility
 from api import (Api, credits_autoplay_deadline, get_watched_state, mark_watched, play_queued_item, playing_episode_id,
                  playlist_position)
 from demo import DemoOverlay
+from movieset import next_movie_in_set, play_movie, playing_movie_id
 from player import UpNextPlayer, stop_count
 from playitem import PlayItem
 from state import State
@@ -38,6 +39,15 @@ def popup_pages(style):
     next_up_window, still_watching_window = popup_windows(style)
     return (UpNext(next_up_window, addon_path(), 'default', '1080i'),
             StillWatching(still_watching_window, addon_path(), 'default', '1080i'))
+
+
+def close_if_highlighted(page):
+    """When the countdown runs out on the highlighted Close button, act as if it was pressed (if enabled).
+    Watch now isn't treated that way: it has the focus from the start, so that is no choice by the viewer"""
+    if page.is_cancel() or page.is_watch_now() or not get_setting_bool('closeWhenHighlighted') or not page.is_close_highlighted():
+        return False
+    page.set_cancel(True)
+    return True
 
 
 class PlaybackManager:
@@ -78,6 +88,16 @@ class PlaybackManager:
     def launch_up_next(self):
         """Show the popup and act on it. Returns True if other playback replaced the episode while the popup was open"""
         self.popup_shown = False
+        # Still set when Up Next started this video by itself. Without a next one, the player has to
+        # clear this video's state and add-on data when it ends
+        self.state.playing_next = False
+        movieid = self._playing_movie_id()
+        if movieid:
+            movie = next_movie_in_set(movieid, self.state.include_watched)
+            if movie:
+                return self.launch_next_movie(movie)
+            self.log('No next movie to offer for movie %s' % movieid, 2)
+            return False
         enable_playlist = get_setting_bool('enablePlaylist')
         episode, source = self.play_item.get_next()
         self.log('Playlist setting: %s' % enable_playlist)
@@ -115,6 +135,74 @@ class PlaybackManager:
 
         self.api.reset_addon_data()
         return False
+
+    def _playing_movie_id(self):
+        """Return the playing library movie's ID when the next one in its set may be offered, else None"""
+        # Kodi plays a playlist's next item by itself, so there is nothing to offer
+        if not get_setting_bool('nextMovieInSet') or self.play_item.get_playlist_position():
+            return None
+        return playing_movie_id(self.api.has_addon_data(), self.api.get_now_playing)
+
+    def launch_next_movie(self, movie):
+        """Offer the next movie in the set, which only plays when the viewer chooses it. Without an answer, or
+        with Back, this movie plays to its end. Returns True if other playback replaced it meanwhile"""
+        # Nothing is queued, as Kodi would play it by itself at the end. The episode states (IDs, episodes in
+        # a row, watched signal) and the play mode, Binge mode and credits delay don't apply to movies.
+        playing_file = self._playing_file()
+        if playing_file is None:
+            return False
+        page = UpNext(popup_windows(get_setting_int('simpleMode'))[0], addon_path(), 'default', '1080i')
+        try:
+            self._wait_for_movie_choice(movie, page, playing_file)
+        finally:
+            page.close()
+            clear_property('service.upnext.dialog')
+        if getattr(self, '_kodi_stopping', False):
+            return False
+        current_file = self._playing_file()
+        if current_file not in (None, playing_file):
+            self.log('Playback changed while the movie popup was open', 2)
+            return True
+        self.state.playing_next = False
+        self.api.reset_addon_data()
+        if page.is_watch_now():
+            self.log('Playing the next movie in the set', 2)
+            play_movie(movie, get_setting_bool('resumeNextEpisode', default=True))
+        elif current_file and page.is_cancel() and not page.is_dismissed() and get_setting_bool('stopAfterClose'):
+            self.player.stop()
+        return False
+
+    def _playing_file(self):
+        try:
+            return self.player.getPlayingFile()
+        except RuntimeError:
+            return None
+
+    def _wait_for_movie_choice(self, movie, page, playing_file):
+        """Show the movie popup until the viewer answers or the playing movie ends"""
+        position = self._playback_position(playing_file)
+        if position is None:
+            return
+        self._popup_wake_pending = False
+        duration = max(1, position[1] - position[0])
+        page.set_item(movie)
+        page.set_credits_countdown(None)
+        page.set_remaining(position[1] - position[0])
+        page.show()
+        self.popup_shown = True
+        set_property('service.upnext.dialog', 'true')
+        while position is not None and position[1] - position[0] > 1 and not page.is_cancel() and not page.is_watch_now():
+            self.state.watch_timer.observe(playing_file, position[0], self.state.pause)
+            self.restore_popup_after_wake(page)
+            page.restore_after_playback_controls()
+            if not self.state.pause:
+                remaining = position[1] - position[0]
+                page.update_progress_control(remaining=remaining, runtime=movie.get('runtime'),
+                                             progress=100 * remaining / duration)
+            if wait_for_abort(0.1):
+                self._kodi_stopping = True
+                return
+            position = self._playback_position(playing_file)
 
     def launch_popup(self, episode, source=None):
         # Read once per popup: switching Binge mode while it counts down must not
@@ -309,6 +397,9 @@ class PlaybackManager:
                 showing_next_up_page = showing_still_watching_page = self._close_popup(
                     next_up_page if showing_next_up_page else still_watching_page if showing_still_watching_page else None)
                 break
+        if showing_next_up_page and not next_up_page.is_auto_advance():
+            # The video is about to end; read the focus before the popup closes
+            close_if_highlighted(next_up_page)
         return showing_next_up_page, showing_still_watching_page
 
     def _follow_playlist(self, episode, next_up_page, still_watching_page):
@@ -393,7 +484,7 @@ class PlaybackManager:
         progress = 100 * remaining / duration if duration > 0 else 0
         page.set_credits_countdown(int(ceil(remaining)))
         page.update_progress_control(remaining=int(ceil(remaining)), runtime=page.item.get('runtime'), progress=progress)
-        if remaining <= 0:
+        if remaining <= 0 and not close_if_highlighted(page):
             # Keep autoplay distinct from Watch Now so Still Watching counts survive.
             page.set_auto_advance()
 

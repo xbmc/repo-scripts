@@ -21,6 +21,9 @@ def credits_autoplay_deadline(data, play_time, total_time):
         delay = BINGE_CREDITS_DELAY
     if delay <= 0:
         return None
+    if data.get('current_movie'):
+        # A movie's credits always run, also when a playlist has something next
+        return None
     try:
         offset = float(data.get('notification_offset'))
     except (TypeError, ValueError):
@@ -30,6 +33,25 @@ def credits_autoplay_deadline(data, play_time, total_time):
     # An earlier notification_time may show the prompt before the credits.
     # A late prompt still gives the viewer the full configured response time.
     return min(total_time, max(play_time, offset) + delay)
+
+
+def is_later_season(current, upcoming):
+    """Whether the next episode's season comes after the current one's. Specials (season 0) and missing
+    numbers never count, as they can sit anywhere between the regular episodes"""
+    current, upcoming = get_int(current), get_int(upcoming)
+    return isinstance(current, int) and isinstance(upcoming, int) and 0 < current < upcoming
+
+
+def last_regular_season(episodes, current_episode_id):
+    """Return the season of the playing episode in the show's episode list or, for a special, of the
+    last regular episode before it. None when there is none"""
+    season = None
+    for episode in episodes:
+        if get_int(episode, 'season') != 0:
+            season = episode.get('season')
+        if episode.get('episodeid') == current_episode_id:
+            return season
+    return None
 
 
 def get_watched_state(episodeid):
@@ -320,6 +342,10 @@ class Api:
         # Find the next unwatched and the newest added episodes
         episode = self.find_next_episode(result, current_file, include_watched, current_episode_id)
         if not episode:
+            return None
+        season = last_regular_season(result['result'].get('episodes', []), current_episode_id)
+        if is_later_season(season, episode.get('season')) and get_setting_bool('stopAtSeasonEnd'):
+            self.log('The next episode starts another season, stopping at the end of season %s' % season, 2)
             return None
         return self.get_episode_details(episode.get('episodeid'))
 
