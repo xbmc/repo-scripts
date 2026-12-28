@@ -48,14 +48,27 @@ class UpNextPlayer(Player):
             self.state.queued = False
 
     def is_trackable(self):
-        """Return True for a library episode, or for any video with a next item in a playlist Up Next follows"""
+        """Return True for a library episode, for a movie when the next one in its set is offered, or for
+        any video with a next item in a playlist Up Next follows"""
         if getCondVisibility('videoplayer.content(episodes)'):
+            return True
+        if get_setting_bool('nextMovieInSet') and getCondVisibility('videoplayer.content(movies)'):
             return True
         # Non-library videos (files played from a folder, "Play from here") only have a playlist to go on
         if not get_setting_bool('enablePlaylist') or not self.isPlayingVideo():
             return False
         playlist = PlayList(self.api.get_playlistid(playlistid_cache=[None]))
         return 0 <= playlist.getposition() < playlist.size() - 1
+
+    def _forget_other_file(self):
+        """Forget the last handled file once a different one plays, so that going back to it shows its popup
+        again. Kodi sends no stop or end when a video replaces another"""
+        # The same file is kept: this can arrive after its popup, when add-on data started the tracking
+        try:
+            if self.getPlayingFile() != self.state.last_file:
+                self.state.last_file = None
+        except RuntimeError:
+            pass  # playback is already over
 
     def _check_video(self):
         self.monitor.waitForAbort(5)
@@ -66,6 +79,7 @@ class UpNextPlayer(Player):
     if callable(getattr(Player, 'onAVStarted', None)):
         def onAVStarted(self):  # pylint: disable=invalid-name
             """Will be called when Kodi has a video or audiostream"""
+            self._forget_other_file()
             self._check_video()
 
         def onPlayBackStarted(self):  # pylint: disable=invalid-name
@@ -75,6 +89,7 @@ class UpNextPlayer(Player):
         def onPlayBackStarted(self):  # pylint: disable=invalid-name
             """Will be called when kodi starts playing a file"""
             self.reset_queue()
+            self._forget_other_file()
             self._check_video()
 
     def onPlayBackPaused(self):  # pylint: disable=invalid-name

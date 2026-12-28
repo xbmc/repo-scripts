@@ -51,7 +51,8 @@ class Popup(WindowXMLDialog):
     def set_info(self):
         if self.item is None:
             return
-        episode_info = '{}x{}.'.format(self.item.get('season', ''), self.item.get('episode', ''))
+        movieset = self.item.get('movieset', '')  # only for the next movie in a set
+        episode_info = '' if movieset else '{}x{}.'.format(self.item.get('season', ''), self.item.get('episode', ''))
         if self.item.get('rating') is None:
             rating = ''
         else:
@@ -71,6 +72,8 @@ class Popup(WindowXMLDialog):
         self.setProperty('rating', rating)
         self.setProperty('playcount', str(self.item.get('playcount', 0)))
         self.setProperty('runtime', str(self.item.get('runtime', '')))
+        self.setProperty('movieset', movieset)
+        self.setProperty('moviefacts', self.item.get('moviefacts', ''))
 
     def prepare_progress_control(self):
         try:

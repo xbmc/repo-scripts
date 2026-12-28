@@ -30,8 +30,20 @@
                     <font>font25_title</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>66000000</shadowcolor>
+                    <label>$ADDON[service.upnext 30058]</label>
+                    <visible>!String.IsEmpty(Window.Property(movieset))</visible>
+                </control>
+                <control type="label">
+                    <left>120</left>
+                    <top>150</top>
+                    <width>900</width>
+                    <height>44</height>
+                    <aligny>center</aligny>
+                    <font>font25_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>66000000</shadowcolor>
                     <label>$ADDON[service.upnext 30036]</label>
-                    <visible>!String.IsEqual(Window.Property(credits_countdown),true) + !Integer.IsGreater(Window.Property(remaining),59)</visible>
+                    <visible>String.IsEmpty(Window.Property(movieset)) + !String.IsEqual(Window.Property(credits_countdown),true) + !Integer.IsGreater(Window.Property(remaining),59)</visible>
                 </control>
                 <control type="label">
                     <left>120</left>
@@ -43,7 +55,7 @@
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>66000000</shadowcolor>
                     <label>$ADDON[service.upnext 30054]</label>
-                    <visible>!String.IsEqual(Window.Property(credits_countdown),true) + Integer.IsGreater(Window.Property(remaining),59)</visible>
+                    <visible>String.IsEmpty(Window.Property(movieset)) + !String.IsEqual(Window.Property(credits_countdown),true) + Integer.IsGreater(Window.Property(remaining),59)</visible>
                 </control>
                 <control type="label" id="3015">
                     <left>120</left>
@@ -88,7 +100,19 @@
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>66000000</shadowcolor>
                     <label>$INFO[Window.Property(tvshowtitle)]</label>
-                    <visible>String.IsEmpty(Window.Property(clearlogo))</visible>
+                    <visible>String.IsEmpty(Window.Property(movieset)) + String.IsEmpty(Window.Property(clearlogo))</visible>
+                </control>
+                <control type="label">
+                    <left>120</left>
+                    <top>310</top>
+                    <width>900</width>
+                    <height>80</height>
+                    <aligny>center</aligny>
+                    <font>font52_title</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <shadowcolor>66000000</shadowcolor>
+                    <label>$INFO[Window.Property(title)]</label>
+                    <visible>!String.IsEmpty(Window.Property(movieset)) + String.IsEmpty(Window.Property(clearlogo))</visible>
                 </control>
                 <control type="label">
                     <left>120</left>
@@ -100,6 +124,7 @@
                     <textcolor>FFFFFFFF</textcolor>
                     <shadowcolor>66000000</shadowcolor>
                     <label>$INFO[Window.Property(season),S,]$INFO[Window.Property(episode),E,  ]$INFO[Window.Property(title)]</label>
+                    <visible>String.IsEmpty(Window.Property(movieset)) | !String.IsEmpty(Window.Property(clearlogo))</visible>
                 </control>
                 <control type="grouplist">
                     <left>120</left>
@@ -115,8 +140,17 @@
                         <aligny>center</aligny>
                         <font>font12</font>
                         <textcolor>B3FFFFFF</textcolor>
+                        <label>$INFO[Window.Property(moviefacts),,   ]</label>
+                        <visible>!String.IsEmpty(Window.Property(moviefacts))</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>40</height>
+                        <aligny>center</aligny>
+                        <font>font12</font>
+                        <textcolor>B3FFFFFF</textcolor>
                         <label>$INFO[Window.Property(year),,   ]</label>
-                        <visible>!String.IsEmpty(Window.Property(year))</visible>
+                        <visible>String.IsEmpty(Window.Property(moviefacts)) + !String.IsEmpty(Window.Property(year))</visible>
                     </control>
                     <control type="image">
                         <top>10</top>
@@ -250,8 +284,10 @@
                     <width>640</width>
                     <height>6</height>
                     <texture colordiffuse="33FFFFFF">white.jpg</texture>
+                    <visible>String.IsEmpty(Window.Property(movieset))</visible>
                 </control>
                 <control type="progress" id="3014">
+                    <visible>String.IsEmpty(Window.Property(movieset))</visible>
                     <left>1160</left>
                     <top>536</top>
                     <width>640</width>
@@ -269,7 +305,7 @@
             <control type="group">
                 <left>1160</left>
                 <top>592</top>
-                <visible>VideoPlayer.Content(episodes) | !String.IsEmpty(Window.Property(preview_finishing_title))</visible>
+                <visible>VideoPlayer.Content(episodes) | !String.IsEmpty(Window.Property(movieset)) | !String.IsEmpty(Window.Property(preview_finishing_title))</visible>
                     <control type="image">
                         <left>0</left>
                         <top>0</top>
@@ -277,7 +313,7 @@
                         <height>108</height>
                         <aspectratio>scale</aspectratio>
                         <texture diffuse="rounded.png">$INFO[Player.Art(thumb)]</texture>
-                        <visible>!!String.IsEmpty(Window.Property(preview_finishing_title))</visible>
+                        <visible>!!String.IsEmpty(Window.Property(preview_finishing_title)) + String.IsEmpty(Window.Property(movieset))</visible>
                     </control>
                     <control type="image">
                         <left>0</left>
@@ -295,7 +331,7 @@
                         <height>108</height>
                         <aspectratio>scale</aspectratio>
                         <texture diffuse="rounded.png">$INFO[Player.Art(fanart)]</texture>
-                        <visible>!!String.IsEmpty(Window.Property(preview_finishing_title)) + String.IsEmpty(Player.Art(thumb)) + String.IsEmpty(Player.Art(tvshow.landscape))</visible>
+                        <visible>!!String.IsEmpty(Window.Property(preview_finishing_title)) + [!String.IsEmpty(Window.Property(movieset)) | [String.IsEmpty(Player.Art(thumb)) + String.IsEmpty(Player.Art(tvshow.landscape))]]</visible>
                     </control>
                     <control type="image">
                         <left>0</left>
@@ -313,6 +349,16 @@
                     <font>font12</font>
                     <textcolor>B3FFFFFF</textcolor>
                     <label>$ADDON[service.upnext 30057]</label>
+                    <visible>String.IsEmpty(Window.Property(movieset))</visible>
+                </control>
+                <control type="label">
+                    <left>216</left>
+                    <width>424</width>
+                    <height>30</height>
+                    <font>font12</font>
+                    <textcolor>B3FFFFFF</textcolor>
+                    <label>$ADDON[service.upnext 30057]  ·  $INFO[Window.Property(remaining_time)]</label>
+                    <visible>!String.IsEmpty(Window.Property(movieset))</visible>
                 </control>
                 <control type="label">
                     <left>216</left>

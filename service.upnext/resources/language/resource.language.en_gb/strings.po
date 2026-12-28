@@ -130,6 +130,14 @@ msgctxt "#30057"
 msgid "Now finishing"
 msgstr ""
 
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr ""
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr ""
+
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
 msgstr ""
@@ -274,6 +282,18 @@ msgstr ""
 
 msgctxt "#30653"
 msgid "Are you still watching?"
+msgstr ""
+
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr ""
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr ""
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
 msgstr ""
 
 msgctxt "#30700"
@@ -422,4 +442,16 @@ msgstr ""
 
 msgctxt "#30923"
 msgid "Show this window with an episode from your library, to see how it looks."
+msgstr ""
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr ""
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr ""
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
 msgstr ""
