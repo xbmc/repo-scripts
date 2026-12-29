@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.module.clouddrive.common" name="Cloud Drive Common Module" version="1.5.21" provider-name="Carlos Guzman (cguZZman)">
+<addon id="script.module.clouddrive.common" name="Cloud Drive Common Module" version="1.5.25" provider-name="Carlos Guzman (cguZZman)">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 		<import addon="script.module.dateutil"/>
@@ -19,7 +19,20 @@
 		<assets>
 			<icon>icon.png</icon>
 		</assets>
-		<news>v1.5.21 released Nov 3, 2026:
+		<news>v1.5.25 released Dec 29, 2026:
+- A network folder's password with a slash no longer appears in the Kodi log when Kodi combines several folders (multipath://)
+
+v1.5.24 released Dec 29, 2026:
+- The user name and password of a network folder (smb://user:password@...) no longer appear in the Kodi log or in the export window
+- Kodi closes promptly during an export, and the export continues at the next start
+
+v1.5.23 released Dec 29, 2026:
+- When Kodi updates or disables an add-on, all its services stop. Some kept running, and Kodi could freeze on exit
+
+v1.5.22 released Dec 29, 2026:
+- Subtitles load in videos opened from a drive used as a source when the account or folder names have accents or other special characters (#26)
+
+v1.5.21 released Nov 3, 2026:
 - When an account's sign-in has ended for good, Kodi stops renewing it until the user signs in again, instead of asking the sign-in server with every request
 
 v1.5.20 released Nov 2, 2026:
@@ -29,20 +42,7 @@ v1.5.19 released Nov 2, 2026:
 - Reading the .nfo files while browsing gives up after a few seconds, so a slow connection doesn't keep a folder from opening
 
 v1.5.18 released Oct 31, 2026:
-- Browsing shows the plot, cast and artwork of the .nfo files and pictures next to each video (requested in plugin.googledrive#301)
-
-v1.5.17 released Oct 31, 2026:
-- When an account's sign-in is no longer valid, the add-ons ask again to sign in, instead of showing an empty folder
-
-v1.5.16 released Oct 31, 2026:
-- Every drive opens the same menu (Files, its own folders, Exports and Search), also in Dropbox
-
-v1.5.15 released Oct 30, 2026:
-- Exports of removed accounts can be removed: Exports of removed accounts, in the add-on's main screen
-- Dropbox shows a drive's exports after its files
-
-v1.5.14 released Oct 30, 2026:
-- Exports whose account was removed are skipped with one notice, instead of an "Unknown error" every minute</news>
+- Browsing shows the plot, cast and artwork of the .nfo files and pictures next to each video (requested in plugin.googledrive#301)</news>
 		<disclaimer lang="en_GB">
 This cloud drive addon uses a third-party authentication mechanism commonly known as OAuth 2.0.
 If you want to know more about OAuth 2.0 you can visit the following pages:

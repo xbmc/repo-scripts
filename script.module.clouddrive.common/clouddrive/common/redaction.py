@@ -34,6 +34,17 @@ _AUTH_SCHEME = re.compile(r'(?i)\b((?:Bearer|Basic)(?:\s+|%20|\+))[A-Za-z0-9._~+
 # "authorization": "..." header dicts and Authorization=... options with any value
 _AUTH_HEADER = re.compile(r'(?i)(["\']?authorization["\']?\s*[:=]\s*["\']?)[^"\'&,}\s]+(?:(?:\s|%20)[^"\'&,}\s]+)?')
 
+# The login in a network path Kodi saved with one (smb://user:password@host), also URL-encoded, once or more, inside
+# another path (multipath://smb%3a%2f%2fuser%3apassword%40host...). A slash or @ in the password is encoded one level
+# deeper than the path around it (%252f, %2540), so only those of the path's own level end the login.
+_URL_LOGIN = re.compile(r'(://)[^/\s"\']+@')
+_URL_LOGIN_ENCODED = re.compile(r'(?i)(%(?P<level>(?:25)*)3a(?:%(?P=level)2f){2})(?:(?!%(?P=level)2f)[^/&\s"\'])+(?P<at>%(?P=level)40)')
+
+
+def hide_login(path):
+    """The path without the login it may have, to show it on screen."""
+    return _URL_LOGIN_ENCODED.sub(r'\1', _URL_LOGIN.sub(r'\1', path))
+
 
 def redact(text):
     if not text:
@@ -42,4 +53,6 @@ def redact(text):
     text = _JSON.sub(r'\1' + _REMOVED, text)
     text = _AUTH_SCHEME.sub(r'\1' + _REMOVED, text)
     text = _AUTH_HEADER.sub(r'\1' + _REMOVED, text)
+    text = _URL_LOGIN.sub(r'\1' + _REMOVED + '@', text)
+    text = _URL_LOGIN_ENCODED.sub(r'\1' + _REMOVED + r'\g<at>', text)
     return text

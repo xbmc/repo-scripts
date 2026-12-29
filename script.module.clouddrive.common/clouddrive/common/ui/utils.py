@@ -228,6 +228,18 @@ class KodiUtils:
         from clouddrive.common.utils import Utils
         return int(Utils.default(KodiUtils.get_addon_setting('cache-expiration-time', addonid), '5'))
     
+    # The id of the running add-on, for the log.
+    _log_addonid = None
+
+    @staticmethod
+    def _get_log_addonid():
+        try:
+            KodiUtils._log_addonid = KodiUtils.get_addon_info('id')
+        except RuntimeError:
+            # While Kodi updates or disables the add-on, its id is unknown. The services log as they stop: that must not fail.
+            pass
+        return KodiUtils._log_addonid
+
     @staticmethod
     def log(msg, level):
         import xbmc
@@ -241,7 +253,7 @@ class KodiUtils:
             level = xbmc.LOGWARNING
         elif level == 3:
             level = xbmc.LOGERROR
-        xbmc.log(u'[%s][%s-%s]: %s' % (KodiUtils.get_addon_info('id'), threading.current_thread().name,threading.current_thread().ident, redact(Utils.str(msg))), level)
+        xbmc.log(u'[%s][%s-%s]: %s' % (KodiUtils._get_log_addonid(), threading.current_thread().name,threading.current_thread().ident, redact(Utils.str(msg))), level)
 
     @staticmethod
     def translate_path(path):
