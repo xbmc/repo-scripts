@@ -18,7 +18,7 @@
 #-------------------------------------------------------------------------------
 import re
 import threading
-import urllib
+import urllib.parse
 
 from clouddrive.common.ui.logger import Logger
 from clouddrive.common.ui.utils import KodiUtils
@@ -66,8 +66,11 @@ class KodiPlayer(KodiUtils.kodi_player_class()):
 
     def onPlayBackStarted(self):
         if self.isPlaying():
-            Logger.debug('playback started: %s' % self.getPlayingFile())
-            if self.isPlaying() and KodiUtils.get_addon_setting('set_subtitle') == 'true' and self.source_url_matcher.match(self.getPlayingFile()):
+            playing_file = self.getPlayingFile()
+            # Only this add-on's files are logged: others can carry the tokens of other add-ons.
+            if self.source_url_matcher.match(playing_file):
+                Logger.debug('playback started: %s' % playing_file)
+                if KodiUtils.get_addon_setting('set_subtitle') == 'true':
                     t = threading.Thread(target=self.get_subtitles, name='%s-getsubtitles' % threading.current_thread().name, daemon=True)
                     t.start()
 
@@ -93,7 +96,10 @@ class KodiPlayer(KodiUtils.kodi_player_class()):
         try:
             from clouddrive.common.remote.request import Request
             from clouddrive.common.service.download import DownloadServiceUtil
-            response = Request(self.getPlayingFile()+'?subtitles', None).request_json()
+            # Kodi gives the URL as it was saved in the source, maybe with unencoded names. What is already encoded stays.
+            url = urllib.parse.urlsplit(self.getPlayingFile())
+            url = urllib.parse.urlunsplit((url.scheme, url.netloc, urllib.parse.quote(url.path, safe='/%'), 'subtitles', ''))
+            response = Request(url, None).request_json()
             if response and 'driveid' in response and 'subtitles' in response:
                 driveid = response['driveid']
                 subtitles = response['subtitles']

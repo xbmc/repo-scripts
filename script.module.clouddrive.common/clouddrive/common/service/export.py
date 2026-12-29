@@ -25,14 +25,15 @@ from calendar import weekday
 from clouddrive.common.remote.errorreport import ErrorReport
 from clouddrive.common.export import ExportManager
 from clouddrive.common.account import AccountManager, DriveNotFoundException
+from clouddrive.common.redaction import hide_login
 from collections import deque
 import os
 
 class ExportService(object):
     name = 'export'
+    abort = False
 
     def __init__(self, provider_class):
-        self.abort = False
         self._system_monitor = KodiUtils.get_system_monitor()
         self.provider = provider_class()
         self.addonid = KodiUtils.get_addon_info('id')
@@ -132,8 +133,14 @@ class ExportService(object):
             
         Logger.debug('export_list: %s' % Utils.str(export_list) )
         for export in export_list:
+            if self._stopping():
+                break
             self.run_export(export)
     
+    def _stopping(self):
+        # Kodi is closing, or updating or disabling the add-on: it gives the services 5 seconds.
+        return self.abort or self._system_monitor.abortRequested()
+
     def _get_progress_header(self, export):
         sid = 32024
         if Utils.get_safe_value(export, 'origin', '') == 'watch':
@@ -208,7 +215,7 @@ class ExportService(object):
                     else:
                         progress_listener = None
                     changes_done = self.process_pending_changes(exportid, on_before_change = progress_listener)
-                    if changes_done:
+                    if changes_done and not self._stopping():
                         if Utils.get_safe_value(export, 'update_library', False):
                             if Utils.get_safe_value(export, 'content_type', '') == 'audio':
                                 KodiUtils.update_library('music')
@@ -227,7 +234,18 @@ class ExportService(object):
             KodiUtils.show_notification(self._common_addon.getLocalizedString(32059) + ' ' + self._common_addon.getLocalizedString(32038))
     
     def get_folder_changes(self, driveid, folder, on_before_add_item=None):
-        return self.provider.get_export_folder_items(Utils.default(Utils.get_safe_value(folder, 'drive_id'), driveid), folder['id'], on_before_add_item=on_before_add_item)
+        """The items of a folder. None if the service has to stop, as the listing may be incomplete then."""
+        # Listing a large tree takes many requests: it stops between them. Only here, as other calls, like changes(),
+        # must not end halfway.
+        self.provider.cancel_operation = self._stopping
+        try:
+            items = self.provider.get_export_folder_items(Utils.default(Utils.get_safe_value(folder, 'drive_id'), driveid), folder['id'], on_before_add_item=on_before_add_item)
+        except Exception:
+            if not self._stopping():
+                raise
+        finally:
+            del self.provider.cancel_operation
+        return None if self._stopping() else items or []
     
     def on_before_add_item(self, export, item):
         item['origin'] = Utils.get_safe_value(export, 'origin', '')
@@ -248,6 +266,13 @@ class ExportService(object):
             processed_changes = set()
             ignored = 0
             while len(pending_changes) > 0:
+                if self._stopping():
+                    Logger.notice('Export stopped: %d changes left for the next start.' % len(pending_changes))
+                    if not Utils.get_safe_value(export, 'watch', False):
+                        # Pending changes are only taken up again in watched exports, and changes to retry in all.
+                        self.export_manager.save_retry_changes(exportid, deque(retry_changes + list(pending_changes)))
+                        self.export_manager.save_pending_changes(exportid, deque([]))
+                    break
                 change = pending_changes.popleft()
                 change_id = change['id']
                 if change_id in processed_changes:
@@ -266,11 +291,18 @@ class ExportService(object):
                         retry_changes.append(change)
                         Logger.debug('change marked for retry')
                     else:
-                        changes_done.append(change)
-                        if change_type == 'create_folder' or (change_type == 'create_folder_ignored' and Utils.get_safe_value(change, 'origin', '') == 'schedule'):
+                        if change_type == 'create_folder' or (change_type == 'create_folder_ignored' and (Utils.get_safe_value(change, 'origin', '') == 'schedule' or Utils.get_safe_value(change, 'not_listed', False))):
                             before_add_item = lambda item: self.on_before_add_item(change, item)
-                            pending_changes.extendleft(self.get_folder_changes(export['driveid'], change, before_add_item) or [])
+                            folder_changes = self.get_folder_changes(export['driveid'], change, before_add_item)
+                            if folder_changes is None:
+                                # The folder was created, so the next start has to know that its items are missing.
+                                change['not_listed'] = True
+                                pending_changes.appendleft(change)
+                                self.export_manager.save_pending_changes(exportid, pending_changes)
+                                continue
+                            pending_changes.extendleft(folder_changes)
                             self.export_manager.save_pending_changes(exportid, pending_changes)
+                        changes_done.append(change)
                 else:
                     ignored += 1
                 if on_after_change:
@@ -287,6 +319,14 @@ class ExportService(object):
             export = exports[exportid]
             watch = Utils.get_safe_value(export, 'watch', False)
             exporting = Utils.get_safe_value(export, 'exporting', False)
+            if self._stopping():
+                # The drive won't report again the changes already read for another export: they are kept for this one.
+                changes = Utils.get_safe_value(changes_by_drive, export['driveid'])
+                if watch and changes:
+                    pending_changes = self.export_manager.get_pending_changes(exportid)
+                    pending_changes.extend(changes)
+                    self.export_manager.save_pending_changes(exportid, pending_changes)
+                continue
             retry_changes = self.export_manager.get_retry_changes(exportid)
             if (watch or len(retry_changes) > 0) and not exporting and self._account_exists(export):
                 items_info = self.export_manager.get_items_info(exportid)
@@ -334,7 +374,7 @@ class ExportService(object):
                 else:
                     self.run_export(export)
         self._export_progress_dialog_bg.close()
-        if update_library:
+        if update_library and not self._stopping():
             if Utils.get_safe_value(update_library, 'video', False):
                 KodiUtils.update_library('video')
             if Utils.get_safe_value(update_library, 'audio', False):
@@ -443,8 +483,8 @@ class ExportService(object):
                 change_type += '_folder'
                 new_path = os.path.join(new_path, '')
                 if parent_id == 'root-folder' and KodiUtils.get_addon_setting('clean_folder') == 'true' and KodiUtils.file_exists(new_path):
-                    if not Utils.remove_folder(new_path):
-                        error = self._common_addon.getLocalizedString(32066) % new_path
+                    if not Utils.remove_folder(new_path, self._system_monitor):
+                        error = self._common_addon.getLocalizedString(32066) % hide_login(new_path)
                         KodiUtils.show_notification(error)
                         Logger.debug(error)
                 if not KodiUtils.file_exists(new_path):

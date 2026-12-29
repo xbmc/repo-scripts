@@ -19,7 +19,9 @@
 
 from threading import Thread
 
+from clouddrive.common.ui.logger import Logger
 from clouddrive.common.ui.utils import KodiUtils
+from clouddrive.common.utils import Utils
 
 
 class ServiceUtil(object):
@@ -36,7 +38,11 @@ class ServiceUtil(object):
             if monitor.waitForAbort(1):
                 break
         for service in services:
-            service.stop()
+            try:
+                service.stop()
+            except Exception as e:
+                # The others must stop too: a server left running keeps its port, and Kodi waits for it on exit.
+                Logger.error('Service \'%s\' failed to stop: %s' % (service.name, Utils.str(e)))
 
    
 

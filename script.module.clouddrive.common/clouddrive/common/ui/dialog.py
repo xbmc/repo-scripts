@@ -22,6 +22,7 @@ from clouddrive.common.ui.utils import KodiUtils
 from clouddrive.common.utils import Utils
 import os
 from clouddrive.common.export import ExportManager
+from clouddrive.common.redaction import hide_login
 import urllib
 
 class DialogProgressBG (xbmcgui.DialogProgressBG):
@@ -256,6 +257,7 @@ class ExportMainDialog(xbmcgui.WindowXMLDialog):
         self.canceled = False
         self.run = False
         self.schedules = []
+        self.destination_folder = ''
         
     def __del__(self):
         del self._common_addon
@@ -313,11 +315,11 @@ class ExportMainDialog(xbmcgui.WindowXMLDialog):
         if not self.editing:
             self.select_detination()
         else:
-            self.dest_folder_label.setLabel(Utils.get_safe_value(export, 'destination_folder', ''))
+            self.set_destination(Utils.get_safe_value(export, 'destination_folder', ''))
         self.schedule_enabled(self.schedule_sw.isSelected())
         
     def is_valid_export(self):
-        if not self.dest_folder_label.getLabel():
+        if not self.destination_folder:
             self._dialog.ok(self._addon_name, KodiUtils.localize(32084,addon=self._common_addon) % KodiUtils.localize(32085,addon=self._common_addon))
             return False
         return True
@@ -329,7 +331,7 @@ class ExportMainDialog(xbmcgui.WindowXMLDialog):
             'driveid': self.driveid,
             'name': self.name,
             'content_type': self.content_type,
-            'destination_folder': self.dest_folder_label.getLabel(),
+            'destination_folder': self.destination_folder,
             'watch': self.watch_drive_sw.isSelected(),
             'download_artwork':self.download_artwork_sw.isSelected(),
             'schedule': self.schedule_sw.isSelected(),
@@ -345,7 +347,12 @@ class ExportMainDialog(xbmcgui.WindowXMLDialog):
     
     def select_detination(self, default=''):
         dest_folder = self._dialog.browse(0, self._common_addon.getLocalizedString(32002), 'files', defaultt=default)
-        self.dest_folder_label.setLabel(dest_folder)
+        self.set_destination(dest_folder)
+
+    def set_destination(self, folder):
+        # The label shows the folder without the login of a network location.
+        self.destination_folder = folder
+        self.dest_folder_label.setLabel(hide_login(folder))
             
     def add_schedule_item(self, schedule):
         list_item = xbmcgui.ListItem(self.get_schedule_statement(schedule))
@@ -397,7 +404,7 @@ class ExportMainDialog(xbmcgui.WindowXMLDialog):
                 self.close()
                 
         elif control_id == self.dest_folder_button.getId():
-            self.select_detination(self.dest_folder_label.getLabel())
+            self.select_detination(self.destination_folder)
         elif control_id == self.schedule_sw.getId():
             self.schedule_enabled(self.schedule_sw.isSelected())
         elif control_id == self.schedule_list.getId() or control_id == self.add_schedule_button.getId():
