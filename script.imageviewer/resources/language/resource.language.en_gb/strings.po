@@ -1,0 +1,28 @@
+# Kodi Media Center language file
+# Addon Name: Image Viewer
+# Addon id: script.imageviewer
+# Addon Provider: grahams
+msgid ""
+msgstr ""
+"Project-Id-Version: script.imageviewer\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#32001"
+msgid "General"
+msgstr "General"
+
+msgctxt "#32002"
+msgid "Cache"
+msgstr "Cache"
+
+msgctxt "#32010"
+msgid "Clear cache"
+msgstr "Clear cache"
+
+msgctxt "#32011"
+msgid "Delete all cached FITS renders, prepared images, and temporary files."
+msgstr "Delete all cached FITS renders, prepared images, and temporary files."
