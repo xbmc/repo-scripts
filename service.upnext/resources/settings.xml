@@ -20,6 +20,13 @@
                 <default>false</default>
                 <control type="toggle"/>
             </setting>
+            <setting id="closeWhenHighlighted" type="boolean" label="30657" help="30925">
+                <level>0</level>
+                <default>false</default>
+                <control type="toggle"/>
+            </setting>
+        </group>
+        <group id="2">
             <setting id="selectOpensPlaybackControls" type="boolean" label="30507" help="30902">
                 <level>0</level>
                 <default>false</default>
@@ -56,16 +63,35 @@
                     <dependency type="enable" setting="bingeMode">false</dependency>
                 </dependencies>
             </setting>
-            <setting id="enablePlaylist" type="boolean" label="30032" help="30905">
+            <setting id="stopAtSeasonEnd" type="boolean" label="30659" help="30926">
                 <level>0</level>
                 <default>false</default>
                 <control type="toggle"/>
             </setting>
+            <setting id="pauseUntilNext" type="boolean" label="30647" help="30909">
+                <level>0</level>
+                <default>false</default>
+                <control type="toggle"/>
+            </setting>
+        </group>
+        <group id="2">
             <setting id="includeWatched" type="boolean" label="30605" help="30906">
                 <level>0</level>
                 <default>false</default>
                 <control type="toggle"/>
             </setting>
+            <setting id="enablePlaylist" type="boolean" label="30032" help="30905">
+                <level>0</level>
+                <default>false</default>
+                <control type="toggle"/>
+            </setting>
+            <setting id="nextMovieInSet" type="boolean" label="30655" help="30924">
+                <level>0</level>
+                <default>false</default>
+                <control type="toggle"/>
+            </setting>
+        </group>
+        <group id="3">
             <setting id="markWatchedEarly" type="boolean" label="30643" help="30907">
                 <level>0</level>
                 <default>true</default>
@@ -76,74 +102,92 @@
                 <default>true</default>
                 <control type="toggle"/>
             </setting>
-            <setting id="pauseUntilNext" type="boolean" label="30647" help="30909">
+        </group>
+    </category>
+    <category id="skip" label="30627" help="">
+        <group id="1">
+            <setting id="enableSkipSegments" type="boolean" label="30629" help="30917">
+                <level>0</level>
+                <default>true</default>
+                <control type="toggle"/>
+                <dependencies>
+                    <dependency type="enable" setting="bingeMode">false</dependency>
+                </dependencies>
+            </setting>
+            <setting id="autoSkipIntro" type="boolean" label="30631" help="30918" parent="enableSkipSegments">
                 <level>0</level>
                 <default>false</default>
                 <control type="toggle"/>
+                <dependencies>
+                    <dependency type="visible" setting="enableSkipSegments">true</dependency>
+                    <dependency type="enable" setting="bingeMode">false</dependency>
+                </dependencies>
             </setting>
-        </group>
-        <group id="2" label="30653">
-            <setting id="playedInARow" type="integer" label="30607" help="30910">
-                <level>0</level>
-                <default>3</default>
-                <constraints>
-                    <minimum>0</minimum>
-                    <step>1</step>
-                    <maximum>15</maximum>
-                </constraints>
-                <control type="slider" format="integer">
-                    <popup>false</popup>
-                </control>
-            </setting>
-            <setting id="stillWatchingMinutes" type="integer" label="30635" help="30911">
-                <level>0</level>
-                <default>0</default>
-                <constraints>
-                    <minimum>0</minimum>
-                    <step>15</step>
-                    <maximum>600</maximum>
-                </constraints>
-                <control type="slider" format="integer">
-                    <popup>false</popup>
-                </control>
-            </setting>
-            <setting id="bedtimeEnabled" type="boolean" label="30637" help="30912">
+            <setting id="autoSkipRecap" type="boolean" label="30633" help="30919" parent="enableSkipSegments">
                 <level>0</level>
                 <default>false</default>
                 <control type="toggle"/>
-            </setting>
-            <setting id="bedtimeHour" type="integer" label="30639" help="30913" parent="bedtimeEnabled">
-                <level>0</level>
-                <default>23</default>
-                <constraints>
-                    <minimum>0</minimum>
-                    <step>1</step>
-                    <maximum>23</maximum>
-                </constraints>
-                <control type="slider" format="integer">
-                    <popup>false</popup>
-                </control>
                 <dependencies>
-                    <dependency type="visible" setting="bedtimeEnabled">true</dependency>
+                    <dependency type="visible" setting="enableSkipSegments">true</dependency>
+                    <dependency type="enable" setting="bingeMode">false</dependency>
                 </dependencies>
             </setting>
-            <setting id="bedtimeMinute" type="integer" label="30641" help="30913" parent="bedtimeEnabled">
+            <setting id="noteBeforeSkip" type="boolean" label="30661" help="30927" parent="enableSkipSegments">
                 <level>0</level>
-                <default>0</default>
+                <default>false</default>
+                <control type="toggle"/>
+                <dependencies>
+                    <dependency type="visible">
+                        <and>
+                            <condition setting="enableSkipSegments">true</condition>
+                            <or>
+                                <condition setting="autoSkipIntro">true</condition>
+                                <condition setting="autoSkipRecap">true</condition>
+                            </or>
+                        </and>
+                    </dependency>
+                    <dependency type="enable" setting="bingeMode">false</dependency>
+                </dependencies>
+            </setting>
+            <setting id="playFirstIntro" type="boolean" label="30663" help="30928" parent="enableSkipSegments">
+                <level>0</level>
+                <default>false</default>
+                <control type="toggle"/>
+                <dependencies>
+                    <dependency type="visible">
+                        <and>
+                            <condition setting="enableSkipSegments">true</condition>
+                            <condition setting="autoSkipIntro">true</condition>
+                        </and>
+                    </dependency>
+                    <dependency type="enable" setting="bingeMode">false</dependency>
+                </dependencies>
+            </setting>
+            <setting id="keptIntros" type="action" label="30665" help="30929">
+                <level>0</level>
+                <data>RunScript(service.upnext,kept_intros)</data>
                 <constraints>
-                    <minimum>0</minimum>
-                    <step>5</step>
-                    <maximum>55</maximum>
+                    <allowempty>true</allowempty>
                 </constraints>
-                <control type="slider" format="integer">
-                    <popup>false</popup>
+                <control type="button" format="action">
+                    <close>false</close>
                 </control>
                 <dependencies>
-                    <dependency type="visible" setting="bedtimeEnabled">true</dependency>
+                    <dependency type="visible">
+                        <or>
+                            <condition setting="bingeMode">true</condition>
+                            <and>
+                                <condition setting="enableSkipSegments">true</condition>
+                                <condition setting="autoSkipIntro">true</condition>
+                            </and>
+                        </or>
+                    </dependency>
                 </dependencies>
             </setting>
         </group>
-        <group id="3" label="30609">
+    </category>
+    <category id="countdown" label="30609" help="">
+        <group id="1">
             <setting id="customAutoPlayTime" type="boolean" label="30611" help="30914">
                 <level>0</level>
                 <default>true</default>
@@ -239,6 +283,8 @@
                     <dependency type="visible" setting="customAutoPlayTime">true</dependency>
                 </dependencies>
             </setting>
+        </group>
+        <group id="2">
             <setting id="autoPlayCreditsTime" type="integer" label="30625" help="30916">
                 <level>0</level>
                 <default>0</default>
@@ -252,31 +298,66 @@
                 </control>
             </setting>
         </group>
-        <group id="4" label="30627">
-            <setting id="enableSkipSegments" type="boolean" label="30629" help="30917">
+    </category>
+    <category id="stillwatching" label="30653" help="">
+        <group id="1">
+            <setting id="playedInARow" type="integer" label="30607" help="30910">
                 <level>0</level>
-                <default>true</default>
-                <control type="toggle"/>
-                <dependencies>
-                    <dependency type="enable" setting="bingeMode">false</dependency>
-                </dependencies>
+                <default>3</default>
+                <constraints>
+                    <minimum>0</minimum>
+                    <step>1</step>
+                    <maximum>15</maximum>
+                </constraints>
+                <control type="slider" format="integer">
+                    <popup>false</popup>
+                </control>
             </setting>
-            <setting id="autoSkipIntro" type="boolean" label="30631" help="30918" parent="enableSkipSegments">
+            <setting id="stillWatchingMinutes" type="integer" label="30635" help="30911">
+                <level>0</level>
+                <default>0</default>
+                <constraints>
+                    <minimum>0</minimum>
+                    <step>15</step>
+                    <maximum>600</maximum>
+                </constraints>
+                <control type="slider" format="integer">
+                    <popup>false</popup>
+                </control>
+            </setting>
+            <setting id="bedtimeEnabled" type="boolean" label="30637" help="30912">
                 <level>0</level>
                 <default>false</default>
                 <control type="toggle"/>
+            </setting>
+            <setting id="bedtimeHour" type="integer" label="30639" help="30913" parent="bedtimeEnabled">
+                <level>0</level>
+                <default>23</default>
+                <constraints>
+                    <minimum>0</minimum>
+                    <step>1</step>
+                    <maximum>23</maximum>
+                </constraints>
+                <control type="slider" format="integer">
+                    <popup>false</popup>
+                </control>
                 <dependencies>
-                    <dependency type="visible" setting="enableSkipSegments">true</dependency>
-                    <dependency type="enable" setting="bingeMode">false</dependency>
+                    <dependency type="visible" setting="bedtimeEnabled">true</dependency>
                 </dependencies>
             </setting>
-            <setting id="autoSkipRecap" type="boolean" label="30633" help="30919" parent="enableSkipSegments">
+            <setting id="bedtimeMinute" type="integer" label="30641" help="30913" parent="bedtimeEnabled">
                 <level>0</level>
-                <default>false</default>
-                <control type="toggle"/>
+                <default>0</default>
+                <constraints>
+                    <minimum>0</minimum>
+                    <step>5</step>
+                    <maximum>55</maximum>
+                </constraints>
+                <control type="slider" format="integer">
+                    <popup>false</popup>
+                </control>
                 <dependencies>
-                    <dependency type="visible" setting="enableSkipSegments">true</dependency>
-                    <dependency type="enable" setting="bingeMode">false</dependency>
+                    <dependency type="visible" setting="bedtimeEnabled">true</dependency>
                 </dependencies>
             </setting>
         </group>
@@ -301,9 +382,7 @@
                 <control type="spinner" format="string"/>
             </setting>
         </group>
-    </category>
-    <category id="developer" label="30800" help="">
-        <group id="1" label="30801">
+        <group id="2" label="30801">
             <setting id="enableDemoMode" type="boolean" label="30803" help="30922">
                 <level>0</level>
                 <default>false</default>

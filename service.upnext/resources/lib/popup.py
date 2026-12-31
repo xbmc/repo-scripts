@@ -51,12 +51,8 @@ class Popup(WindowXMLDialog):
     def set_info(self):
         if self.item is None:
             return
-        episode_info = '{}x{}.'.format(self.item.get('season', ''), self.item.get('episode', ''))
-        if self.item.get('rating') is None:
-            rating = ''
-        else:
-            rating = str(round(float(self.item.get('rating')), 1))
-
+        movieset = self.item.get('movieset', '')  # only for the next movie in a set
+        episode_info = '' if movieset else '{}x{}.'.format(self.item.get('season', ''), self.item.get('episode', ''))
         show_plot, show_thumb = spoilers_allowed(self.item)
         art = popup_art(self.item.get('art') or {}, show_thumb)
         for art_type in ('fanart', 'landscape', 'clearart', 'clearlogo', 'poster', 'thumb'):
@@ -68,9 +64,11 @@ class Popup(WindowXMLDialog):
         self.setProperty('episode', str(self.item.get('episode', '')))
         self.setProperty('seasonepisode', episode_info)
         self.setProperty('year', localize_date(self.item.get('firstaired', '')))
-        self.setProperty('rating', rating)
+        self.setProperty('rating', format_rating(self.item.get('rating')))
         self.setProperty('playcount', str(self.item.get('playcount', 0)))
         self.setProperty('runtime', str(self.item.get('runtime', '')))
+        self.setProperty('movieset', movieset)
+        self.setProperty('moviefacts', self.item.get('moviefacts', ''))
 
     def prepare_progress_control(self):
         try:
@@ -182,6 +180,14 @@ def popup_art(art, show_thumb=True):
         # Show art in place of the episode's own picture, like Kodi does for hidden thumbnails
         images['thumb'] = images['landscape'] or images['fanart']
     return images
+
+
+def format_rating(rating):
+    """Return a rating with one decimal, or nothing when an add-on sent something that isn't a number"""
+    try:
+        return str(round(float(rating), 1))
+    except (TypeError, ValueError):
+        return ''
 
 
 def format_remaining(seconds):

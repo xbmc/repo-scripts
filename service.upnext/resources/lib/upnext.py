@@ -127,6 +127,13 @@ class UpNext(Popup):
     def is_watch_now(self):
         return self.watchnow
 
+    def is_close_highlighted(self):
+        """Whether the viewer has moved to Close/Stop without pressing it. Only valid while the popup is open"""
+        try:
+            return self.getFocusId() == 3013
+        except RuntimeError:
+            return False  # nothing has the focus
+
     def set_auto_advance(self):
         self.auto_advance = True
 

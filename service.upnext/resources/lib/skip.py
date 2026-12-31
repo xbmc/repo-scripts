@@ -6,17 +6,25 @@ An add-on sends ``skip_segments``, a list of ``{"kind", "start", "end"}`` in
 seconds of the playing file. While playback is inside an intro or recap, a
 Skip button appears; pressing it jumps to the segment's end. A kind may occur
 more than once: each range is skipped on its own, never the gap between.
+With automatic skipping, a note can come first: Back cancels the skip, and the
+same button then offers to always play the intro of that show.
 Credits are left to the Up Next popup, which ``notification_offset`` times.
 """
 
 from xbmcgui import WindowXMLDialog
-from utils import addon_path, binge_mode, get_setting_bool, is_armv7, localize, log as ulog
+import keptintros
+from utils import addon_path, binge_mode, get_int, get_setting_bool, is_armv7, localize, log as ulog
 
 SKIPPABLE = ('intro', 'recap')
 LABELS = {'intro': 30052, 'recap': 30053}
+NOTE_LABELS = {'intro': 30062, 'recap': 30063}
+KEEP_LABEL = 30064
 AUTO_SKIP_SETTINGS = {'intro': 'autoSkipIntro', 'recap': 'autoSkipRecap'}
 # No button for the last second of a range: the skip would land where playback already is.
 END_MARGIN = 1.0
+# Seconds of playback that the note stays before the skip, and the offer to always play the intro after it
+NOTE_TIME = 3
+OFFER_TIME = 6
 ACTION_NAV_BACK = 92
 ACTION_PREVIOUS_MENU = 10
 BUTTON = 3010
@@ -47,6 +55,28 @@ def active_segment(segments, play_time):
         if segment[1] <= play_time < segment[2] - END_MARGIN:
             return segment
     return None
+
+
+def playing_episode(data):
+    """The add-on's own details of the playing episode, as (show title, season, episode)"""
+    episode = (data or {}).get('current_episode')
+    episode = episode if isinstance(episode, dict) else {}
+    show = episode.get('showtitle')
+    return show.strip() if isinstance(show, str) else '', get_int(episode, 'season'), get_int(episode, 'episode')
+
+
+def skips_by_itself(kind, data):
+    """Return whether an intro or recap is skipped without the viewer choosing to"""
+    binge = binge_mode()
+    if not (binge or get_setting_bool(AUTO_SKIP_SETTINGS[kind], default=False)):
+        return False
+    if kind != 'intro':
+        return True
+    show, season, episode = playing_episode(data)
+    if keptintros.keeps(show):  # chosen for this one show, so also in binge mode
+        return False
+    is_first = episode == 1 and season != 0 and season != -1  # not a special, nor without a season
+    return binge or not is_first or not get_setting_bool('playFirstIntro', default=False)
 
 
 class SkipButton(WindowXMLDialog):
@@ -89,6 +119,7 @@ class Skipper:
         self.button = None
         self.current = None
         self.handled = set()  # segments skipped or dismissed during this playback
+        self.note_ends = self.offer_ends = None  # the playing time until which the button is one of these
 
     def reset(self):
         self.hide()
@@ -96,6 +127,7 @@ class Skipper:
         self.handled = set()
 
     def hide(self):
+        self.note_ends = self.offer_ends = None
         if self.button is not None:
             self.button.close()
             self.button = None
@@ -114,23 +146,49 @@ class Skipper:
         log('Skipping %s from %.0f to %.0f s' % segment)
         self.player.seekTime(segment[2])
 
+    def show(self, label, on_press):
+        self.button = self.button_factory(localize(label), on_press)
+        self.button.show()
+
+    def offer_to_keep(self, show, play_time):
+        """After Back on the note, offer to always play the intro of this show"""
+        self.show(KEEP_LABEL, lambda: keptintros.add(show))
+        self.offer_ends = play_time + OFFER_TIME
+
     def update(self, data, play_time):
-        if not (binge_mode() or get_setting_bool('enableSkipSegments', default=True)):
+        has_button = get_setting_bool('enableSkipSegments', default=True)
+        if not (binge_mode() or has_button):
             self.hide()
             return
         segment = active_segment(parse_segments(data), play_time)
         if segment != self.current:
             self.hide()
             self.current = segment
-        if segment is None or segment in self.handled:
+        if segment is None:
             return
         if self.button is not None and self.button.dismissed:
+            show = playing_episode(data)[0] if self.note_ends is not None and segment[0] == 'intro' else None
             self.handled.add(segment)
             self.hide()
+            if show:
+                self.offer_to_keep(show, play_time)
             return
-        if binge_mode() or get_setting_bool(AUTO_SKIP_SETTINGS[segment[0]], default=False):
-            self.skip(segment)
+        if segment in self.handled:
+            if self.offer_ends is not None and play_time >= self.offer_ends:
+                self.hide()
             return
-        if self.button is None:
-            self.button = self.button_factory(localize(LABELS[segment[0]]), lambda: self.skip(segment))
-            self.button.show()
+        if self.note_ends is not None:
+            if play_time >= self.note_ends:
+                self.hide()
+                self.skip(segment)
+            return
+        if skips_by_itself(segment[0], data):
+            has_note = get_setting_bool('noteBeforeSkip', default=False) and not binge_mode()
+            if not has_note or play_time + NOTE_TIME >= segment[2] - END_MARGIN:
+                self.skip(segment)
+                return
+            self.hide()
+            self.show(NOTE_LABELS[segment[0]], lambda: self.skip(segment))
+            self.note_ends = play_time + NOTE_TIME
+        elif self.button is None and has_button:
+            self.show(LABELS[segment[0]], lambda: self.skip(segment))

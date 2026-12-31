@@ -1,12 +1,16 @@
 # -*- coding: utf-8 -*-
 # GNU General Public License v2.0 (see COPYING or https://www.gnu.org/licenses/gpl-2.0.txt)
 
-from xbmc import PLAYLIST_VIDEO, PLAYLIST_MUSIC
-from utils import binge_mode, event, get_int, get_setting_bool, get_setting_int, jsonrpc, log as ulog, wait_for_abort
+from xbmc import PLAYLIST_VIDEO, PLAYLIST_MUSIC, PlayList
+from utils import (binge_mode, episode_summary, event, get_int, get_setting_bool, get_setting_int, jsonrpc, localize,
+                   log as ulog, wait_for_abort)
 
 
 # Binge mode moves on this many seconds into the end credits when the setting is 0
 BINGE_CREDITS_DELAY = 10
+
+# How far before the popup's time a rewound video must be for the popup to close and return later (seconds)
+REWIND_MARGIN = 5
 
 # Episode details shown in the popup
 EPISODE_PROPERTIES = ['art', 'dateadded', 'episode', 'file', 'firstaired', 'lastplayed',
@@ -21,6 +25,9 @@ def credits_autoplay_deadline(data, play_time, total_time):
         delay = BINGE_CREDITS_DELAY
     if delay <= 0:
         return None
+    if data.get('current_movie'):
+        # A movie's credits always run, also when a playlist has something next
+        return None
     try:
         offset = float(data.get('notification_offset'))
     except (TypeError, ValueError):
@@ -30,6 +37,55 @@ def credits_autoplay_deadline(data, play_time, total_time):
     # An earlier notification_time may show the prompt before the credits.
     # A late prompt still gives the viewer the full configured response time.
     return min(total_time, max(play_time, offset) + delay)
+
+
+def seconds(value):
+    """Return a time an add-on sent in whole seconds, or None when it isn't a number"""
+    try:
+        return int(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return None
+
+
+def names_video(data, details):
+    """Whether the current video in an add-on's data is the one with these details (show, season, episode, title),
+    as Kodi knows them. False also when too little is known to tell"""
+    video = data.get('current_episode') or data.get('current_movie')
+    if not details or not isinstance(video, dict):
+        return False
+    show, season, episode, title = details
+
+    def compare(ours, theirs):
+        """Whether two texts are the same, or None when one is missing"""
+        ours, theirs = (str(text or '').strip().casefold() for text in (ours, theirs))
+        return ours == theirs if ours and theirs else None
+
+    same_show, same_title = compare(video.get('showtitle'), show), compare(video.get('title'), title)
+    if same_show is False:
+        return False
+    numbers = get_int(video, 'season'), get_int(video, 'episode')
+    if all(isinstance(number, int) and number >= 0 for number in numbers + (season, episode)):
+        return numbers == (season, episode) and bool(same_show or same_title)
+    return bool(same_title)
+
+
+def is_later_season(current, upcoming):
+    """Whether the next episode's season comes after the current one's. Specials (season 0) and missing
+    numbers never count, as they can sit anywhere between the regular episodes"""
+    current, upcoming = get_int(current), get_int(upcoming)
+    return isinstance(current, int) and isinstance(upcoming, int) and 0 < current < upcoming
+
+
+def last_regular_season(episodes, current_episode_id):
+    """Return the season of the playing episode in the show's episode list or, for a special, of the
+    last regular episode before it. None when there is none"""
+    season = None
+    for episode in episodes:
+        if get_int(episode, 'season') != 0:
+            season = episode.get('season')
+        if episode.get('episodeid') == current_episode_id:
+            return season
+    return None
 
 
 def get_watched_state(episodeid):
@@ -90,8 +146,9 @@ def playlist_item(position):
 def playlist_item_as_episode(item):
     """Return a copy of a playlist item with what the popup needs, for items without video details"""
     item = dict(item)
-    if not item.get('title'):
-        item['title'] = item.get('label', '')
+    title = item.get('title') or item.get('label') or ''
+    # Kodi labels a URL that was queued without a list item with the whole URL, which can hold a password
+    item['title'] = localize(30049) if '://' in title else title
     item['episodeid'] = get_int(item, 'id')
     item['tvshowid'] = get_int(item, 'tvshowid')
     # If missing season/episode, change to empty string to avoid episode
@@ -138,7 +195,10 @@ class Api:
         self.data = {}
 
     def addon_data_received(self, data, encoding='base64'):
-        self.log('addon_data_received called with data %s' % data, 2)
+        self.log('Received add-on data with %s' % ', '.join(sorted(data)), 2)
+        for key in ('notification_time', 'notification_offset'):
+            if data.get(key) and seconds(data.get(key)) is None:
+                self.log('Ignoring the add-on\'s %s, as it is not a number of seconds' % key, 1)
         self.data = data
         self.encoding = encoding
 
@@ -212,15 +272,15 @@ class Api:
 
     @staticmethod
     def dequeue_next_item():
-        """Remove unplayed next item from video playlist"""
-        jsonrpc(
-            method='Playlist.Remove',
-            id=0,
-            params={
-                'playlistid': Api.get_playlistid(),
-                'position': 1
-            }
-        )
+        """Remove the next item Up Next queued from the video playlist, where other items can come before it"""
+        playlistid = Api.get_playlistid()
+        playlist = PlayList(playlistid)
+        position = playlist.getposition()
+        # Kodi plays the item after the playing one. A video that doesn't play from the playlist has no
+        # position in it: there the queued item is the last one
+        position = position + 1 if position >= 0 else playlist.size() - 1
+        if position >= 0:
+            jsonrpc(method='Playlist.Remove', id=0, params={'playlistid': playlistid, 'position': position})
         return False
 
     @staticmethod
@@ -237,33 +297,40 @@ class Api:
 
     def play_addon_item(self):
         if self.data.get('play_url'):
-            self.log('Playing the next episode directly: %(play_url)s' % self.data, 2)
+            self.log('Playing the next episode directly, with the add-on\'s play_url', 2)
             jsonrpc(method='Player.Open', params={'item': {'file': self.data.get('play_url')}})
         else:
-            message = 'Sending %(encoding)s data to add-on to play: %(play_info)s'
-            self.log(message % dict(encoding=self.encoding, **self.data), 2)  # pylint: disable=use-dict-literal
+            self.log('Sending the add-on its %s play_info to play the next episode' % self.encoding, 2)
             event(message=self.data.get('id'), data=self.data.get('play_info'), sender='upnextprovider', encoding=self.encoding)
 
     def handle_addon_lookup_of_next_episode(self):
         if not self.data:
             return None
-        self.log('handle_addon_lookup_of_next_episode episode returning data %s' % self.data.get('next_episode'), 2)
+        self.log('handle_addon_lookup_of_next_episode episode returning %s' % episode_summary(self.data.get('next_episode')), 2)
         return self.data.get('next_episode')
 
     def handle_addon_lookup_of_current_episode(self):
         if not self.data:
             return None
-        self.log('handle_addon_lookup_of_current episode returning data %s' % self.data.get('current_episode'), 2)
+        self.log('handle_addon_lookup_of_current episode returning %s' % episode_summary(self.data.get('current_episode')), 2)
         return self.data.get('current_episode')
 
-    def notification_time(self, total_time=None):
+    def is_before_popup(self, play_time, total_time, data=None):
+        """Whether a rewound video is back before the time its popup opens"""
+        return total_time - play_time > self.notification_time(total_time=total_time, data=data) + REWIND_MARGIN
+
+    def notification_time(self, total_time=None, data=None):
+        """Return how long before the end the popup opens, with the playing video's add-on data or the given data"""
+        data = self.data if data is None else data
         # Alway use metadata, when available
-        if self.data.get('notification_time'):
-            return int(self.data.get('notification_time'))
+        notification_time = seconds(data.get('notification_time'))
+        if notification_time:
+            return notification_time
 
         # Some consumers send the offset when the credits start (e.g. Netflix)
-        if total_time and self.data.get('notification_offset'):
-            return total_time - int(self.data.get('notification_offset'))
+        notification_offset = seconds(data.get('notification_offset'))
+        if total_time and notification_offset:
+            return total_time - notification_offset
 
         # Use a customized notification time, when configured
         if total_time and get_setting_bool('customAutoPlayTime'):
@@ -301,7 +368,9 @@ class Api:
             'playerid': playerid,
             'properties': ['episode', 'genre', 'playcount', 'plotoutline', 'season', 'showtitle', 'tvshowid'],
         })
-        self.log('Got details of now playing media %s' % result, 2)
+        # Not its label, which can be the whole URL
+        item = (result.get('result') or {}).get('item') or {}
+        self.log('Got details of now playing media: %s %s' % (item.get('type'), item.get('id')), 2)
         return result
 
     def handle_kodi_lookup_of_episode(self, tvshowid, current_file, include_watched, current_episode_id):
@@ -320,6 +389,10 @@ class Api:
         # Find the next unwatched and the newest added episodes
         episode = self.find_next_episode(result, current_file, include_watched, current_episode_id)
         if not episode:
+            return None
+        season = last_regular_season(result['result'].get('episodes', []), current_episode_id)
+        if is_later_season(season, episode.get('season')) and get_setting_bool('stopAtSeasonEnd'):
+            self.log('The next episode starts another season, stopping at the end of season %s' % season, 2)
             return None
         return self.get_episode_details(episode.get('episodeid'))
 

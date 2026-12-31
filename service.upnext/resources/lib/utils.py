@@ -186,6 +186,13 @@ def event(message, data=None, sender=None, encoding='base64'):
     })
 
 
+def episode_summary(item):
+    """What identifies an episode in the log. Its file, art and play data can hold the password of a
+    network share or an add-on's access token, so they never go in there"""
+    keys = ('episodeid', 'showtitle', 'season', 'episode', 'title')
+    return {key: item.get(key) for key in keys} if isinstance(item, dict) else None
+
+
 def log(msg, name=None, level=1):
     """Log information to the Kodi log"""
     log_level = get_setting_int('logLevel', level)

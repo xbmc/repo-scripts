@@ -92,6 +92,10 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "Débogage"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "Classique"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "Prochain épisode"
@@ -128,6 +132,14 @@ msgctxt "#30057"
 msgid "Now finishing"
 msgstr "Bientôt terminé"
 
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "À suivre dans $INFO[Window.Property(movieset)]"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "Film {0} sur {1}"
+
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
 msgstr "[B]MODE DÉMO UP NEXT ACTIVÉ[/B]"
@@ -135,6 +147,22 @@ msgstr "[B]MODE DÉMO UP NEXT ACTIVÉ[/B]"
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Les épisodes passent automatiquement à la fin.[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Passage de l’intro"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Passage du récap"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Toujours lire cette intro"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Aucune série pour l’instant. Appuyez sur Retour pendant l’avis affiché avant de passer une intro, puis sur OK sur « Toujours lire cette intro »."
 
 
 ### SETTINGS
@@ -274,6 +302,30 @@ msgctxt "#30653"
 msgid "Are you still watching?"
 msgstr "Vous regardez toujours ?"
 
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "Proposer le prochain film d’une saga"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "« Fermer » en surbrillance compte comme pressé"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "S’arrêter à la fin d’une saison"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Afficher un avis avant de passer"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Lire la première intro d’une saison"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Séries qui gardent leur intro…"
+
 msgctxt "#30700"
 msgid "Expert"
 msgstr "Expert"
@@ -285,10 +337,6 @@ msgstr "Désactiver Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Niveau de journalisation"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Développeur"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"
@@ -318,9 +366,17 @@ msgctxt "#30813"
 msgid "Test Skip button"
 msgstr "Tester le bouton Passer"
 
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "Afficher une notification UpNextClassic…"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "Afficher une notification StillWatchingClassic…"
+
 msgctxt "#30900"
 msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
-msgstr "Riche affiche le prochain épisode par-dessus la vidéo assombrie : logo de la série, détails de l’épisode, résumé et image. Simple affiche une fenêtre compacte."
+msgstr "Riche affiche le prochain épisode par-dessus la vidéo assombrie : logo de la série, détails de l’épisode, résumé et image. Classique affiche une barre en haut de l’écran avec l’image de l’épisode, ses détails et son heure de fin, en laissant la vidéo visible. Simple affiche une fenêtre compacte."
 
 msgctxt "#30901"
 msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
@@ -413,3 +469,27 @@ msgstr "Saute à 15 secondes avant la fin de chaque épisode, pour voir la fenê
 msgctxt "#30923"
 msgid "Show this window with an episode from your library, to see how it looks."
 msgstr "Affiche cette fenêtre avec un épisode de votre médiathèque, pour voir son apparence."
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "Vers la fin d’un film de la médiathèque appartenant à une saga, proposer le film suivant de la saga. Il n’est lu que si vous choisissez Regarder maintenant, même en mode sans modération ; sinon, le film en cours est lu jusqu’à la fin."
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "Si Fermer est en surbrillance à la fin du compte à rebours, le considérer comme pressé au lieu de lire l’épisode suivant. Quand Arrêter est affiché à la place de Fermer, l’épisode s’arrête."
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "Ne pas proposer ni lire l’épisode suivant s’il commence une nouvelle saison, même en mode sans modération. Ne s’applique pas aux listes de lecture, car Kodi lit lui-même leur élément suivant."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Un court avis s’affiche 3 secondes avant un passage automatique. OK passe tout de suite, Retour annule puis propose de toujours lire l’intro de cette série."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Affiche le bouton Passer pendant l’intro du premier épisode d’une saison, puis passe l’intro automatiquement pour les suivants."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Décochez une série pour que son intro soit de nouveau passée. Les intros de ces séries sont aussi lues en mode sans modération."

@@ -89,25 +89,53 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "Foutopsporing"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "Klassiek"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "Volgende aflevering"
 
 msgctxt "#30050"
 msgid "Next episode in $INFO[Window.Property(credits_remaining)] s"
-msgstr ""
+msgstr "Volgende aflevering in $INFO[Window.Property(credits_remaining)] s"
 
 msgctxt "#30051"
 msgid "Back: keep watching"
-msgstr ""
+msgstr "Terug: verder kijken"
 
 msgctxt "#30052"
 msgid "Skip intro"
-msgstr ""
+msgstr "Intro overslaan"
 
 msgctxt "#30053"
 msgid "Skip recap"
-msgstr ""
+msgstr "Terugblik overslaan"
+
+msgctxt "#30054"
+msgid "Up next in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Hierna in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30055"
+msgid "Next episode in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Volgende aflevering in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30056"
+msgid "Continue watching in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Verder kijken in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30057"
+msgid "Now finishing"
+msgstr "Bijna afgelopen"
+
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "Volgende in $INFO[Window.Property(movieset)]"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "Film {0} van {1}"
 
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
@@ -116,6 +144,22 @@ msgstr "[B]UP NEXT DEMO MODUS IS GEACTIVEERD[/B]"
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Afleveringen springen automatisch naar het einde.[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Intro wordt overgeslagen"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Terugblik wordt overgeslagen"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Deze intro altijd afspelen"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Nog geen series. Druk op Terug bij de melding voordat een intro wordt overgeslagen en daarna op OK bij 'Deze intro altijd afspelen'."
 
 
 ### SETTINGS
@@ -137,7 +181,11 @@ msgstr "Voorzie een knop \"Stoppen\" in plaats van \"Sluiten\""
 
 msgctxt "#30507"
 msgid "Use OK/Select for playback controls"
-msgstr ""
+msgstr "OK/Selecteren gebruiken voor de afspeelbediening"
+
+msgctxt "#30508"
+msgid "Seek with the arrow keys"
+msgstr "Spoelen met de pijltjestoetsen"
 
 msgctxt "#30600"
 msgid "Behaviour"
@@ -161,7 +209,7 @@ msgstr "Aantal afleveringen alvorens te vragen \"Ben je er nog?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Aantal seconden om vóór het einde te melden"
+msgstr "Afteltijd"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -193,23 +241,87 @@ msgstr "Zeer lange afleveringen  [COLOR gray]> 60 min[/COLOR]"
 
 msgctxt "#30625"
 msgid "Move on during the credits after"
-msgstr ""
+msgstr "Tijdens de aftiteling doorgaan na"
 
 msgctxt "#30627"
 msgid "Intros and recaps"
-msgstr ""
+msgstr "Intro's en terugblikken"
 
 msgctxt "#30629"
 msgid "Show a Skip button"
-msgstr ""
+msgstr "Knop Overslaan tonen"
 
 msgctxt "#30631"
 msgid "Skip intros automatically"
-msgstr ""
+msgstr "Intro's automatisch overslaan"
 
 msgctxt "#30633"
 msgid "Skip recaps automatically"
-msgstr ""
+msgstr "Terugblikken automatisch overslaan"
+
+msgctxt "#30635"
+msgid "After this many minutes"
+msgstr "Na dit aantal minuten"
+
+msgctxt "#30637"
+msgid "After bedtime"
+msgstr "Na bedtijd"
+
+msgctxt "#30639"
+msgid "Bedtime hour"
+msgstr "Bedtijd: uur"
+
+msgctxt "#30641"
+msgid "Bedtime minute"
+msgstr "Bedtijd: minuut"
+
+msgctxt "#30643"
+msgid "Mark watched when moving on early"
+msgstr "Als bekeken markeren bij eerder doorgaan"
+
+msgctxt "#30645"
+msgid "Resume the next episode"
+msgstr "Volgende aflevering hervatten"
+
+msgctxt "#30647"
+msgid "Pause until the next episode starts"
+msgstr "Pauzeren tot de volgende aflevering start"
+
+msgctxt "#30649"
+msgid "Binge mode"
+msgstr "Bingemodus"
+
+msgctxt "#30651"
+msgid "Skips intros and recaps, plays the next episode and moves on during the end credits, whatever those settings say."
+msgstr "Slaat intro's en terugblikken over, speelt de volgende aflevering af en gaat door tijdens de aftiteling, wat die instellingen ook zijn."
+
+msgctxt "#30653"
+msgid "Are you still watching?"
+msgstr "Kijk je nog?"
+
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "Volgende film uit een filmreeks aanbieden"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "Gemarkeerd 'Sluiten' telt als ingedrukt"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "Stoppen aan het einde van een seizoen"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Melding tonen voor het overslaan"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Eerste intro van een seizoen afspelen"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Series die hun intro houden…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -222,10 +334,6 @@ msgstr "Up Next uitschakelen"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Logniveau"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Ontwikkelaar"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"
@@ -253,4 +361,132 @@ msgstr "Toon een StillWatchingSimple pop-up…"
 
 msgctxt "#30813"
 msgid "Test Skip button"
-msgstr ""
+msgstr "Knop Overslaan testen"
+
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "Toon een UpNextClassic pop-up…"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "Toon een StillWatchingClassic pop-up…"
+
+msgctxt "#30900"
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
+msgstr "Mooi toont de volgende aflevering over de gedimde video: het logo van de serie, de gegevens van de aflevering, het verhaal en een afbeelding. Klassiek toont een balk boven in het scherm met de afbeelding, gegevens en eindtijd van de aflevering, terwijl de video zichtbaar blijft. Eenvoudig toont een compacte pop-up."
+
+msgctxt "#30901"
+msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
+msgstr "De tweede knop van de pop-up stopt het afspelen in plaats van alleen de pop-up te sluiten. Terug sluit altijd de pop-up en speelt de aflevering verder af."
+
+msgctxt "#30902"
+msgid "While the popup is open, OK/Select opens Kodi's playback controls. Press a direction key to reach the popup's buttons."
+msgstr "Zolang de pop-up open is, opent OK/Selecteren de afspeelbediening van Kodi. Druk op een richtingstoets om bij de knoppen van de pop-up te komen."
+
+msgctxt "#30903"
+msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
+msgstr "Zolang de pop-up open is, spoelen de pijltjestoetsen in de aflevering. De contextmenu-actie (lang op OK drukken bij sommige afstandsbedieningen) wisselt tussen spoelen en de knoppen van de pop-up."
+
+msgctxt "#30904"
+msgid "What happens when the countdown runs out and no button was pressed."
+msgstr "Wat er gebeurt als het aftellen klaar is en er geen knop is ingedrukt."
+
+msgctxt "#30905"
+msgid "Also show the popup when playing a playlist, for its next item, including videos that aren't in the library."
+msgstr "De pop-up ook tonen bij het afspelen van een afspeellijst, voor het volgende item daarvan, ook voor video's die niet in de bibliotheek staan."
+
+msgctxt "#30906"
+msgid "Offer the next episode even when it is already watched. Off: watched episodes are skipped."
+msgstr "De volgende aflevering ook aanbieden als die al bekeken is. Uit: bekeken afleveringen worden overgeslagen."
+
+msgctxt "#30907"
+msgid "When you move on before the end of a library episode, with Watch now or during the credits, mark it as watched."
+msgstr "Als je vóór het einde van een aflevering uit de bibliotheek doorgaat, met 'Kijk nu' of tijdens de aftiteling, wordt die als bekeken gemarkeerd."
+
+msgctxt "#30908"
+msgid "When the next library episode is partly watched, continue it from where you stopped instead of from the beginning."
+msgstr "Als de volgende aflevering uit de bibliotheek deels bekeken is, verdergaan waar je was gebleven in plaats van bij het begin."
+
+msgctxt "#30909"
+msgid "Pause the current video while an add-on starts the next episode, so a slow source search doesn't play over the end of the episode."
+msgstr "De huidige video pauzeren terwijl een add-on de volgende aflevering start, zodat een trage zoektocht naar bronnen niet over het einde van de aflevering heen loopt."
+
+msgctxt "#30910"
+msgid "Ask after this many episodes in a row without a button pressed. Watch now and \"Continue watching\" start the count again. 0 never asks."
+msgstr "Vragen na dit aantal afleveringen achter elkaar zonder dat er een knop is ingedrukt. 'Kijk nu' en 'Verder kijken' beginnen opnieuw te tellen. Bij 0 wordt het nooit gevraagd."
+
+msgctxt "#30911"
+msgid "Ask after this many minutes of watching without a button pressed. 0 never asks."
+msgstr "Vragen na dit aantal minuten kijken zonder dat er een knop is ingedrukt. Bij 0 wordt het nooit gevraagd."
+
+msgctxt "#30912"
+msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
+msgstr "Eén keer per nacht vragen, bij een wisseling van aflevering tussen bedtijd en 6:00 uur 's ochtends."
+
+msgctxt "#30913"
+msgid "The time from which Up Next asks if you are still watching."
+msgstr "Het tijdstip vanaf wanneer Up Next vraagt of je nog kijkt."
+
+msgctxt "#30914"
+msgid "Off: one countdown length for all episodes. On: a length for each episode length."
+msgstr "Uit: even lang aftellen voor alle afleveringen. Aan: een eigen duur per afleveringslengte."
+
+msgctxt "#30915"
+msgid "How many seconds before the end of the episode the popup appears and starts counting down."
+msgstr "Hoeveel seconden voor het einde van de aflevering de pop-up verschijnt en begint af te tellen."
+
+msgctxt "#30916"
+msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
+msgstr "Als de add-on het begin van de aftiteling doorgeeft, zoveel seconden daarna doorgaan naar de volgende aflevering. Gebruik dit alleen als die tijden bij de video passen: eerder doorgaan kan scènes na de aftiteling overslaan. Bij 0 wordt op het einde van de aflevering gewacht."
+
+msgctxt "#30917"
+msgid "Show a Skip button during intros and recaps that the add-on marks."
+msgstr "Een knop Overslaan tonen tijdens intro's en terugblikken die de add-on aangeeft."
+
+msgctxt "#30918"
+msgid "Skip marked intros without showing the button."
+msgstr "Aangegeven intro's overslaan zonder de knop te tonen."
+
+msgctxt "#30919"
+msgid "Skip marked recaps without showing the button."
+msgstr "Aangegeven terugblikken overslaan zonder de knop te tonen."
+
+msgctxt "#30920"
+msgid "Turn Up Next off without disabling the add-on."
+msgstr "Up Next uitzetten zonder de add-on uit te schakelen."
+
+msgctxt "#30921"
+msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
+msgstr "Hoeveel Up Next in het logboek van Kodi schrijft. Foutopsporing helpt bij het melden van een probleem."
+
+msgctxt "#30922"
+msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
+msgstr "Naar 15 seconden voor het einde van elke aflevering springen, om de pop-up zonder wachten te zien."
+
+msgctxt "#30923"
+msgid "Show this window with an episode from your library, to see how it looks."
+msgstr "Dit venster tonen met een aflevering uit je bibliotheek, om te zien hoe het eruitziet."
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "Tegen het einde van een film uit de bibliotheek die bij een filmreeks hoort, de volgende film uit die reeks aanbieden. Die speelt alleen af als je 'Kijk nu' kiest, ook in de bingemodus; anders speelt de huidige film tot het einde."
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "Als 'Sluiten' gemarkeerd is wanneer het aftellen klaar is, telt dat als ingedrukt in plaats van de volgende aflevering af te spelen. Is 'Stoppen' ingesteld, dan stopt de aflevering."
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "De volgende aflevering niet aanbieden of afspelen als die een nieuw seizoen begint, ook niet in de bingemodus. Geldt niet voor afspeellijsten, omdat Kodi het volgende item daarvan zelf afspeelt."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Een korte melding verschijnt 3 seconden voor het automatisch overslaan. OK slaat meteen over, Terug annuleert en biedt daarna aan de intro van die serie altijd af te spelen."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Bij de eerste aflevering van een seizoen de knop Overslaan tonen tijdens de intro, en de intro daarna automatisch overslaan."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Vink een serie uit om de intro weer over te slaan. De intro's van deze series worden ook in de bingemodus afgespeeld."

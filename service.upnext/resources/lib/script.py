@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from math import ceil
 from xbmc import Monitor
 from xbmcgui import WindowXMLDialog
-from popup import format_remaining, popup_art, ring_step, spoilers_allowed
+from popup import format_rating, format_remaining, popup_art, ring_step, spoilers_allowed
 from utils import addon_path, get_setting_bool, jsonrpc, localize, localize_date, localize_time
 
 EPISODE_FIELDS = ['art', 'episode', 'firstaired', 'playcount', 'plot', 'rating', 'runtime', 'season',
@@ -42,7 +42,6 @@ def preview_properties(finishing, upcoming):
     which a skin can show where it would read the player (nothing plays)."""
     show_plot, show_thumb = spoilers_allowed(upcoming)
     art = popup_art(upcoming.get('art') or {}, show_thumb)
-    rating = upcoming.get('rating')
     props = dict(art)
     props.update({
         'plot': upcoming.get('plot', '') if show_plot else '', 'tvshowtitle': upcoming.get('showtitle', ''),
@@ -50,7 +49,7 @@ def preview_properties(finishing, upcoming):
         'episode': str(upcoming.get('episode', '')),
         'seasonepisode': '{}x{}.'.format(upcoming.get('season', ''), upcoming.get('episode', '')),
         'year': localize_date(upcoming.get('firstaired', '')),
-        'rating': str(round(float(rating), 1)) if rating is not None else '',
+        'rating': format_rating(upcoming.get('rating')),
         'playcount': str(upcoming.get('playcount', 0)), 'runtime': str(upcoming.get('runtime', '')),
     })
     finishing_art = finishing.get('art') or {}
@@ -177,6 +176,9 @@ def run(argv):
     """Route to API method"""
     if len(argv) == 3 and argv[1] == 'test_window' and argv[2] == 'script-upnext-skip.xml':
         test_skip_button()
+    elif len(argv) == 2 and argv[1] == 'kept_intros':
+        import keptintros
+        keptintros.edit()
     elif len(argv) == 3 and argv[1] == 'test_window':
         test_popup(argv[2])
     else:

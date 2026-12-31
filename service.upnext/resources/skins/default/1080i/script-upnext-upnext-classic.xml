@@ -73,6 +73,7 @@
                         <visible>String.IsEmpty(Window.Property(landscape)) + String.IsEmpty(Window.Property(fanart))</visible>
                     </control>
                     <control type="progress" id="3014">
+                        <visible>String.IsEmpty(Window.Property(movieset))</visible>
                         <width>250</width>
                         <top>136</top>
                         <height>5</height>
@@ -97,8 +98,18 @@
                         <font>font25_title</font>
                         <textcolor>eeffffff</textcolor>
                         <shadowcolor>00000000</shadowcolor>
+                        <label>$ADDON[service.upnext 30058]</label>
+                        <visible>!String.IsEmpty(Window.Property(movieset))</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>35</height>
+                        <aligny>center</aligny>
+                        <font>font25_title</font>
+                        <textcolor>eeffffff</textcolor>
+                        <shadowcolor>00000000</shadowcolor>
                         <label>$ADDON[service.upnext 30036]</label>
-                        <visible>!String.IsEqual(Window.Property(credits_countdown),true) + !Integer.IsGreater(Window.Property(remaining),59)</visible>
+                        <visible>String.IsEmpty(Window.Property(movieset)) + !String.IsEqual(Window.Property(credits_countdown),true) + !Integer.IsGreater(Window.Property(remaining),59)</visible>
                     </control>
                     <control type="label">
                         <width>auto</width>
@@ -108,7 +119,7 @@
                         <textcolor>eeffffff</textcolor>
                         <shadowcolor>00000000</shadowcolor>
                         <label>$ADDON[service.upnext 30054]</label>
-                        <visible>!String.IsEqual(Window.Property(credits_countdown),true) + Integer.IsGreater(Window.Property(remaining),59)</visible>
+                        <visible>String.IsEmpty(Window.Property(movieset)) + !String.IsEqual(Window.Property(credits_countdown),true) + Integer.IsGreater(Window.Property(remaining),59)</visible>
                     </control>
                     <control type="label" id="3015">
                         <width>auto</width>

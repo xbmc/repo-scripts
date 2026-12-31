@@ -90,25 +90,53 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "偵錯"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "經典"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "下一集"
 
 msgctxt "#30050"
 msgid "Next episode in $INFO[Window.Property(credits_remaining)] s"
-msgstr ""
+msgstr "$INFO[Window.Property(credits_remaining)] 秒後播放下一集"
 
 msgctxt "#30051"
 msgid "Back: keep watching"
-msgstr ""
+msgstr "返回：繼續觀看"
 
 msgctxt "#30052"
 msgid "Skip intro"
-msgstr ""
+msgstr "跳過片頭"
 
 msgctxt "#30053"
 msgid "Skip recap"
-msgstr ""
+msgstr "跳過前情提要"
+
+msgctxt "#30054"
+msgid "Up next in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "在 [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR] 後即將播放"
+
+msgctxt "#30055"
+msgid "Next episode in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "在 [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR] 後播放下一集"
+
+msgctxt "#30056"
+msgid "Continue watching in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "在 [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR] 後繼續播放"
+
+msgctxt "#30057"
+msgid "Now finishing"
+msgstr "即將播完"
+
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "$INFO[Window.Property(movieset)] 的下一部"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "第 {0} 部電影，共 {1} 部"
 
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
@@ -117,6 +145,22 @@ msgstr "[B]UP NEXT 演示模式開啟[/B]"
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]影集自動略過至底[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "即將跳過片頭"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "即將跳過前情提要"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "一律播放此片頭"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "還沒有影集。在跳過片頭前的提示出現時按返回，然後在「一律播放此片頭」上按確定。"
 
 
 ### SETTINGS
@@ -138,7 +182,11 @@ msgstr "顯示 \"停止播放\" 按鈕而非 \"關閉\" 按鈕"
 
 msgctxt "#30507"
 msgid "Use OK/Select for playback controls"
-msgstr ""
+msgstr "使用確認/選擇鍵開啟播放控制"
+
+msgctxt "#30508"
+msgid "Seek with the arrow keys"
+msgstr "使用方向鍵快轉與倒轉"
 
 msgctxt "#30600"
 msgid "Behaviour"
@@ -194,23 +242,87 @@ msgstr "非常長影集  [COLOR gray]> 60 分鐘[/COLOR]"
 
 msgctxt "#30625"
 msgid "Move on during the credits after"
-msgstr ""
+msgstr "片尾開始後多久切換到下一集"
 
 msgctxt "#30627"
 msgid "Intros and recaps"
-msgstr ""
+msgstr "片頭與前情提要"
 
 msgctxt "#30629"
 msgid "Show a Skip button"
-msgstr ""
+msgstr "顯示跳過按鈕"
 
 msgctxt "#30631"
 msgid "Skip intros automatically"
-msgstr ""
+msgstr "自動跳過片頭"
 
 msgctxt "#30633"
 msgid "Skip recaps automatically"
-msgstr ""
+msgstr "自動跳過前情提要"
+
+msgctxt "#30635"
+msgid "After this many minutes"
+msgstr "經過多少分鐘後"
+
+msgctxt "#30637"
+msgid "After bedtime"
+msgstr "就寢時間後"
+
+msgctxt "#30639"
+msgid "Bedtime hour"
+msgstr "就寢時間(時)"
+
+msgctxt "#30641"
+msgid "Bedtime minute"
+msgstr "就寢時間(分)"
+
+msgctxt "#30643"
+msgid "Mark watched when moving on early"
+msgstr "提早切換時標記為已觀看"
+
+msgctxt "#30645"
+msgid "Resume the next episode"
+msgstr "繼續播放未看完的下一集"
+
+msgctxt "#30647"
+msgid "Pause until the next episode starts"
+msgstr "暫停直到下一集開始"
+
+msgctxt "#30649"
+msgid "Binge mode"
+msgstr "連續觀看模式"
+
+msgctxt "#30651"
+msgid "Skips intros and recaps, plays the next episode and moves on during the end credits, whatever those settings say."
+msgstr "跳過片頭與前情提要、播放下一集，並在片尾期間切換到下一集，不受這些設定影響。"
+
+msgctxt "#30653"
+msgid "Are you still watching?"
+msgstr "還在看嗎？"
+
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "提供電影系列的下一部"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "選取中的「關閉」視為已按下"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "在一季結束時停止"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "跳過前顯示提示"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "播放每季的第一個片頭"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "保留片頭的影集…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -223,10 +335,6 @@ msgstr "停用 Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "紀錄層級"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "開發者"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"
@@ -254,4 +362,132 @@ msgstr "顯示 簡易還在觀看 跳出"
 
 msgctxt "#30813"
 msgid "Test Skip button"
-msgstr ""
+msgstr "測試跳過按鈕"
+
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "顯示 經典即將播放 跳出"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "顯示 經典還在觀看 跳出"
+
+msgctxt "#30900"
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
+msgstr "「華麗」會在變暗的影片上顯示下一集：影集標誌、該集資訊、劇情與劇照。「經典」會在畫面頂端以橫條顯示該集的劇照、資訊與結束時間，影片仍然可見。「簡易」會顯示小型視窗。"
+
+msgctxt "#30901"
+msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
+msgstr "視窗的第二個按鈕會停止播放，而不只是關閉視窗。返回鍵一律會關閉視窗，並繼續播放該集。"
+
+msgctxt "#30902"
+msgid "While the popup is open, OK/Select opens Kodi's playback controls. Press a direction key to reach the popup's buttons."
+msgstr "視窗開啟時，確認/選擇鍵會開啟 Kodi 的播放控制。按方向鍵即可移到視窗的按鈕。"
+
+msgctxt "#30903"
+msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
+msgstr "視窗開啟時，方向鍵可在該集中快轉與倒轉。內容選單動作(某些遙控器為長按確認鍵)可在快轉/倒轉與視窗按鈕之間切換。"
+
+msgctxt "#30904"
+msgid "What happens when the countdown runs out and no button was pressed."
+msgstr "倒數結束且未按下任何按鈕時的動作。"
+
+msgctxt "#30905"
+msgid "Also show the popup when playing a playlist, for its next item, including videos that aren't in the library."
+msgstr "播放播放清單時也為下一個項目顯示視窗，包括不在媒體庫中的影片。"
+
+msgctxt "#30906"
+msgid "Offer the next episode even when it is already watched. Off: watched episodes are skipped."
+msgstr "即使下一集已經看過也提供。關閉時會略過已觀看的集數。"
+
+msgctxt "#30907"
+msgid "When you move on before the end of a library episode, with Watch now or during the credits, mark it as watched."
+msgstr "在媒體庫的某一集結束前，以「立即播放」或在片尾期間切換到下一集時，將該集標記為已觀看。"
+
+msgctxt "#30908"
+msgid "When the next library episode is partly watched, continue it from where you stopped instead of from the beginning."
+msgstr "媒體庫的下一集若只看了一部分，會從上次停止的位置繼續，而不是從頭播放。"
+
+msgctxt "#30909"
+msgid "Pause the current video while an add-on starts the next episode, so a slow source search doesn't play over the end of the episode."
+msgstr "附加元件啟動下一集時暫停目前的影片，以免緩慢的片源搜尋與該集的結尾重疊。"
+
+msgctxt "#30910"
+msgid "Ask after this many episodes in a row without a button pressed. Watch now and \"Continue watching\" start the count again. 0 never asks."
+msgstr "連續播放這麼多集且未按下任何按鈕時詢問。「立即播放」與「繼續播放」會重新計數。設為 0 則永不詢問。"
+
+msgctxt "#30911"
+msgid "Ask after this many minutes of watching without a button pressed. 0 never asks."
+msgstr "觀看這麼多分鐘且未按下任何按鈕時詢問。設為 0 則永不詢問。"
+
+msgctxt "#30912"
+msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
+msgstr "每晚詢問一次，在就寢時間到早上 6:00 之間切換集數時。"
+
+msgctxt "#30913"
+msgid "The time from which Up Next asks if you are still watching."
+msgstr "Up Next 從這個時間起詢問你是否還在看。"
+
+msgctxt "#30914"
+msgid "Off: one countdown length for all episodes. On: a length for each episode length."
+msgstr "關閉：所有集數使用相同的倒數時間。開啟：依各種影片長度分別設定。"
+
+msgctxt "#30915"
+msgid "How many seconds before the end of the episode the popup appears and starts counting down."
+msgstr "在該集結束前幾秒顯示視窗並開始倒數。"
+
+msgctxt "#30916"
+msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
+msgstr "附加元件提供片尾開始時間時，在片尾開始這麼多秒後切換到下一集。請僅在這些時間與影片相符時使用：提早切換可能會跳過片尾後的彩蛋。設為 0 則等到該集結束。"
+
+msgctxt "#30917"
+msgid "Show a Skip button during intros and recaps that the add-on marks."
+msgstr "在附加元件標記的片頭與前情提要期間顯示跳過按鈕。"
+
+msgctxt "#30918"
+msgid "Skip marked intros without showing the button."
+msgstr "直接跳過標記的片頭，不顯示按鈕。"
+
+msgctxt "#30919"
+msgid "Skip marked recaps without showing the button."
+msgstr "直接跳過標記的前情提要，不顯示按鈕。"
+
+msgctxt "#30920"
+msgid "Turn Up Next off without disabling the add-on."
+msgstr "關閉 Up Next，但不停用附加元件。"
+
+msgctxt "#30921"
+msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
+msgstr "Up Next 寫入 Kodi 紀錄的詳細程度。回報問題時，偵錯層級會有幫助。"
+
+msgctxt "#30922"
+msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
+msgstr "跳到每一集結束前 15 秒，不必等待即可看到視窗。"
+
+msgctxt "#30923"
+msgid "Show this window with an episode from your library, to see how it looks."
+msgstr "以媒體庫中的一集顯示這個視窗，看看它的外觀。"
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "媒體庫中屬於電影系列的電影接近尾聲時，提供該系列的下一部電影。即使在連續觀看模式中，也只有在你選擇「立即播放」時才會播放；否則目前的電影會播放到結束。"
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "倒數結束時若選取的是「關閉」，就視為已按下，而不播放下一集。若該按鈕顯示為「停止」，則會停止播放。"
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "下一集若是新一季的開始，就不提供也不播放，連續觀看模式也一樣。不適用於播放清單，因為 Kodi 會自行播放清單的下一個項目。"
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "自動跳過前 3 秒會顯示簡短提示。按確定立即跳過，按返回則取消，接著可選擇一律播放該影集的片頭。"
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "每季第一集的片頭期間顯示跳過按鈕，之後自動跳過片頭。"
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "取消勾選某部影集，即可再次跳過其片頭。這些影集的片頭在連續觀看模式下也會播放。"
