@@ -90,25 +90,53 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "Debug"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "Классический"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "Следующая серия"
 
 msgctxt "#30050"
 msgid "Next episode in $INFO[Window.Property(credits_remaining)] s"
-msgstr ""
+msgstr "Следующая серия через $INFO[Window.Property(credits_remaining)] с"
 
 msgctxt "#30051"
 msgid "Back: keep watching"
-msgstr ""
+msgstr "Назад: смотреть дальше"
 
 msgctxt "#30052"
 msgid "Skip intro"
-msgstr ""
+msgstr "Пропустить заставку"
 
 msgctxt "#30053"
 msgid "Skip recap"
-msgstr ""
+msgstr "Пропустить пересказ"
+
+msgctxt "#30054"
+msgid "Up next in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Продолжение через [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30055"
+msgid "Next episode in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Следующая серия через [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30056"
+msgid "Continue watching in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Продолжить просмотр через [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30057"
+msgid "Now finishing"
+msgstr "Скоро закончится"
+
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "Далее в $INFO[Window.Property(movieset)]"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "Фильм {0} из {1}"
 
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
@@ -117,6 +145,22 @@ msgstr "[B]ДЕМО-РЕЖИМ UP NEXT ВКЛЮЧЕН[/B]"
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Серии автоматически переходят на конец.[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Пропуск заставки"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Пропуск пересказа"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Всегда показывать заставку"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Сериалов пока нет. Нажмите «Назад» при уведомлении перед пропуском заставки, а затем OK на «Всегда показывать заставку»."
 
 
 ### SETTINGS
@@ -138,7 +182,11 @@ msgstr "Показывать кнопку \"Остановить\" вместо 
 
 msgctxt "#30507"
 msgid "Use OK/Select for playback controls"
-msgstr ""
+msgstr "OK/Выбор для управления воспроизведением"
+
+msgctxt "#30508"
+msgid "Seek with the arrow keys"
+msgstr "Перемотка кнопками со стрелками"
 
 msgctxt "#30600"
 msgid "Behaviour"
@@ -162,7 +210,7 @@ msgstr "Количество серий перед вопросом \"Все е�
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Время в секундах для отображения уведомления"
+msgstr "Обратный отсчёт"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -194,23 +242,87 @@ msgstr "Очень длинные серии  [COLOR gray]> 60 мин[/COLOR]"
 
 msgctxt "#30625"
 msgid "Move on during the credits after"
-msgstr ""
+msgstr "Переходить дальше на титрах через"
 
 msgctxt "#30627"
 msgid "Intros and recaps"
-msgstr ""
+msgstr "Заставки и пересказы"
 
 msgctxt "#30629"
 msgid "Show a Skip button"
-msgstr ""
+msgstr "Показывать кнопку пропуска"
 
 msgctxt "#30631"
 msgid "Skip intros automatically"
-msgstr ""
+msgstr "Пропускать заставки автоматически"
 
 msgctxt "#30633"
 msgid "Skip recaps automatically"
-msgstr ""
+msgstr "Пропускать пересказы автоматически"
+
+msgctxt "#30635"
+msgid "After this many minutes"
+msgstr "Через столько минут"
+
+msgctxt "#30637"
+msgid "After bedtime"
+msgstr "После времени сна"
+
+msgctxt "#30639"
+msgid "Bedtime hour"
+msgstr "Время сна: часы"
+
+msgctxt "#30641"
+msgid "Bedtime minute"
+msgstr "Время сна: минуты"
+
+msgctxt "#30643"
+msgid "Mark watched when moving on early"
+msgstr "Отмечать просмотренным при раннем переходе"
+
+msgctxt "#30645"
+msgid "Resume the next episode"
+msgstr "Продолжать следующую серию с места остановки"
+
+msgctxt "#30647"
+msgid "Pause until the next episode starts"
+msgstr "Пауза до начала следующей серии"
+
+msgctxt "#30649"
+msgid "Binge mode"
+msgstr "Режим марафона"
+
+msgctxt "#30651"
+msgid "Skips intros and recaps, plays the next episode and moves on during the end credits, whatever those settings say."
+msgstr "Пропускает заставки и пересказы, включает следующую серию и переходит к ней на финальных титрах независимо от этих настроек."
+
+msgctxt "#30653"
+msgid "Are you still watching?"
+msgstr "Вы ещё смотрите?"
+
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "Предлагать следующий фильм из серии фильмов"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "Выделенная кнопка «Закрыть» считается нажатой"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "Останавливаться в конце сезона"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Уведомлять перед пропуском"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Показывать первую заставку сезона"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Сериалы, где заставка остаётся…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -223,10 +335,6 @@ msgstr "Отключить Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Уровень логирования"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Для разработчика"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"
@@ -254,4 +362,132 @@ msgstr "Показать уведомление StillWatchingSimple…"
 
 msgctxt "#30813"
 msgid "Test Skip button"
-msgstr ""
+msgstr "Проверить кнопку пропуска"
+
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "Показать уведомление UpNextClassic…"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "Показать уведомление StillWatchingClassic…"
+
+msgctxt "#30900"
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
+msgstr "«Подробно» показывает следующую серию поверх затемнённого видео: логотип сериала, сведения о серии, сюжет и кадр. «Классический» показывает полосу в верхней части экрана с кадром, сведениями и временем окончания серии, не закрывая видео. «Кратко» показывает небольшое уведомление."
+
+msgctxt "#30901"
+msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
+msgstr "Вторая кнопка уведомления останавливает воспроизведение, а не просто закрывает уведомление. Кнопка «Назад» всегда закрывает уведомление, и серия продолжается."
+
+msgctxt "#30902"
+msgid "While the popup is open, OK/Select opens Kodi's playback controls. Press a direction key to reach the popup's buttons."
+msgstr "Пока уведомление открыто, OK/Выбор открывает управление воспроизведением Kodi. Чтобы перейти к кнопкам уведомления, нажмите кнопку направления."
+
+msgctxt "#30903"
+msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
+msgstr "Пока уведомление открыто, кнопки со стрелками перематывают серию. Действие контекстного меню (на некоторых пультах долгое нажатие OK) переключает между перемоткой и кнопками уведомления."
+
+msgctxt "#30904"
+msgid "What happens when the countdown runs out and no button was pressed."
+msgstr "Что происходит, когда обратный отсчёт закончился, а ни одна кнопка не была нажата."
+
+msgctxt "#30905"
+msgid "Also show the popup when playing a playlist, for its next item, including videos that aren't in the library."
+msgstr "Показывать уведомление и при воспроизведении плейлиста, для его следующего элемента, включая видео, которых нет в медиатеке."
+
+msgctxt "#30906"
+msgid "Offer the next episode even when it is already watched. Off: watched episodes are skipped."
+msgstr "Предлагать следующую серию, даже если она уже просмотрена. Выкл.: просмотренные серии пропускаются."
+
+msgctxt "#30907"
+msgid "When you move on before the end of a library episode, with Watch now or during the credits, mark it as watched."
+msgstr "Если перейти дальше до конца серии из медиатеки, кнопкой «Смотреть сейчас» или на титрах, она отмечается как просмотренная."
+
+msgctxt "#30908"
+msgid "When the next library episode is partly watched, continue it from where you stopped instead of from the beginning."
+msgstr "Если следующая серия из медиатеки просмотрена частично, продолжать её с места остановки, а не с начала."
+
+msgctxt "#30909"
+msgid "Pause the current video while an add-on starts the next episode, so a slow source search doesn't play over the end of the episode."
+msgstr "Ставить текущее видео на паузу, пока дополнение запускает следующую серию, чтобы медленный поиск источников не шёл поверх конца серии."
+
+msgctxt "#30910"
+msgid "Ask after this many episodes in a row without a button pressed. Watch now and \"Continue watching\" start the count again. 0 never asks."
+msgstr "Спрашивать после стольких серий подряд без нажатия кнопок. «Смотреть сейчас» и «Продолжить просмотр» начинают счёт заново. При 0 вопрос не задаётся."
+
+msgctxt "#30911"
+msgid "Ask after this many minutes of watching without a button pressed. 0 never asks."
+msgstr "Спрашивать после стольких минут просмотра без нажатия кнопок. При 0 вопрос не задаётся."
+
+msgctxt "#30912"
+msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
+msgstr "Спрашивать один раз за ночь, при смене серии между временем сна и 6:00 утра."
+
+msgctxt "#30913"
+msgid "The time from which Up Next asks if you are still watching."
+msgstr "Время, начиная с которого Up Next спрашивает, смотрите ли вы ещё."
+
+msgctxt "#30914"
+msgid "Off: one countdown length for all episodes. On: a length for each episode length."
+msgstr "Выкл.: одинаковый обратный отсчёт для всех серий. Вкл.: своё время для каждой длины серии."
+
+msgctxt "#30915"
+msgid "How many seconds before the end of the episode the popup appears and starts counting down."
+msgstr "За сколько секунд до конца серии появляется уведомление и начинается обратный отсчёт."
+
+msgctxt "#30916"
+msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
+msgstr "Если дополнение сообщает начало финальных титров, переходить к следующей серии через столько секунд после него. Используйте, только если это время совпадает с видео: при раннем переходе можно пропустить сцены после титров. При 0 ожидается конец серии."
+
+msgctxt "#30917"
+msgid "Show a Skip button during intros and recaps that the add-on marks."
+msgstr "Показывать кнопку пропуска во время заставок и пересказов, отмеченных дополнением."
+
+msgctxt "#30918"
+msgid "Skip marked intros without showing the button."
+msgstr "Пропускать отмеченные заставки, не показывая кнопку."
+
+msgctxt "#30919"
+msgid "Skip marked recaps without showing the button."
+msgstr "Пропускать отмеченные пересказы, не показывая кнопку."
+
+msgctxt "#30920"
+msgid "Turn Up Next off without disabling the add-on."
+msgstr "Выключить Up Next, не отключая дополнение."
+
+msgctxt "#30921"
+msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
+msgstr "Сколько Up Next записывает в журнал Kodi. Уровень Debug помогает при сообщении о проблеме."
+
+msgctxt "#30922"
+msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
+msgstr "Переходить на 15 секунд до конца каждой серии, чтобы увидеть уведомление без ожидания."
+
+msgctxt "#30923"
+msgid "Show this window with an episode from your library, to see how it looks."
+msgstr "Показать это окно с серией из вашей медиатеки, чтобы увидеть, как оно выглядит."
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "Ближе к концу фильма из медиатеки, входящего в серию фильмов, предлагать следующий фильм этой серии. Он включается, только если выбрать «Смотреть сейчас», даже в режиме марафона; иначе текущий фильм идёт до конца."
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "Если в конце обратного отсчёта выделена кнопка «Закрыть», она считается нажатой, и следующая серия не включается. Если вместо неё показана кнопка «Остановить», серия останавливается."
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "Не предлагать и не включать следующую серию, если с неё начинается новый сезон, даже в режиме марафона. Не относится к плейлистам, так как их следующий элемент Kodi включает сам."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "За 3 секунды до автоматического пропуска появляется короткое уведомление. OK пропускает сразу, «Назад» отменяет пропуск и затем предлагает всегда показывать заставку этого сериала."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Показывать кнопку пропуска во время заставки первой серии сезона, а затем пропускать заставку автоматически."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Снимите отметку с сериала, чтобы его заставка снова пропускалась. Заставки этих сериалов показываются и в режиме марафона."

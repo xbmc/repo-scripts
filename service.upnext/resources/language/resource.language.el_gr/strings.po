@@ -90,33 +90,77 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "Αποσφαλμάτωση"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "Κλασικό"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "Επόμενο επεισόδιο"
 
 msgctxt "#30050"
 msgid "Next episode in $INFO[Window.Property(credits_remaining)] s"
-msgstr ""
+msgstr "Επόμενο επεισόδιο σε $INFO[Window.Property(credits_remaining)] δ"
 
 msgctxt "#30051"
 msgid "Back: keep watching"
-msgstr ""
+msgstr "Πίσω: συνέχιση παρακολούθησης"
 
 msgctxt "#30052"
 msgid "Skip intro"
-msgstr ""
+msgstr "Παράλειψη εισαγωγής"
 
 msgctxt "#30053"
 msgid "Skip recap"
-msgstr ""
+msgstr "Παράλειψη ανακεφαλαίωσης"
+
+msgctxt "#30054"
+msgid "Up next in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Επόμενο σε [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30055"
+msgid "Next episode in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Επόμενο επεισόδιο σε [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30056"
+msgid "Continue watching in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Συνέχιση παρακολούθησης σε [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30057"
+msgid "Now finishing"
+msgstr "Τελειώνει σύντομα"
+
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "Επόμενο: $INFO[Window.Property(movieset)]"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "Ταινία {0} από {1}"
 
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
-msgstr ""
+msgstr "[B]Η ΛΕΙΤΟΥΡΓΙΑ ΕΠΙΔΕΙΞΗΣ ΤΟΥ UP NEXT ΕΙΝΑΙ ΕΝΕΡΓΗ[/B]"
 
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
-msgstr ""
+msgstr "[I]Τα επεισόδια μεταβαίνουν αυτόματα στο τέλος.[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Παραλείπεται η εισαγωγή"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Παραλείπεται η ανακεφαλαίωση"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Να παίζει πάντα η εισαγωγή"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Καμία σειρά ακόμα. Πατήστε «Πίσω» στην ειδοποίηση πριν από την παράλειψη μιας εισαγωγής και μετά OK στο «Να παίζει πάντα η εισαγωγή»."
 
 
 ### SETTINGS
@@ -138,7 +182,11 @@ msgstr "Δείξε ενα κουμπί \"Σταματήματος\" αντί τ�
 
 msgctxt "#30507"
 msgid "Use OK/Select for playback controls"
-msgstr ""
+msgstr "Χρήση του OK/Επιλογή για τα χειριστήρια αναπαραγωγής"
+
+msgctxt "#30508"
+msgid "Seek with the arrow keys"
+msgstr "Αναζήτηση με τα βελάκια"
 
 msgctxt "#30600"
 msgid "Behaviour"
@@ -162,7 +210,7 @@ msgstr "Αριθμός επεισοδίων πριν από την ερώτησ�
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Διάρκεια σε δευτερόλεπτα για την απεικόνιση της ειδοποίησης"
+msgstr "Αντίστροφη μέτρηση"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -194,23 +242,87 @@ msgstr "Πολύ μεγάλης διάρκειας επεισόδια  [COLOR gr
 
 msgctxt "#30625"
 msgid "Move on during the credits after"
-msgstr ""
+msgstr "Μετάβαση στο επόμενο κατά τους τίτλους τέλους μετά από"
 
 msgctxt "#30627"
 msgid "Intros and recaps"
-msgstr ""
+msgstr "Εισαγωγές & περιλήψεις"
 
 msgctxt "#30629"
 msgid "Show a Skip button"
-msgstr ""
+msgstr "Εμφάνιση κουμπιού παράλειψης"
 
 msgctxt "#30631"
 msgid "Skip intros automatically"
-msgstr ""
+msgstr "Αυτόματη παράλειψη εισαγωγών"
 
 msgctxt "#30633"
 msgid "Skip recaps automatically"
-msgstr ""
+msgstr "Αυτόματη παράλειψη ανακεφαλαιώσεων"
+
+msgctxt "#30635"
+msgid "After this many minutes"
+msgstr "Μετά από τόσα λεπτά"
+
+msgctxt "#30637"
+msgid "After bedtime"
+msgstr "Μετά την ώρα ύπνου"
+
+msgctxt "#30639"
+msgid "Bedtime hour"
+msgstr "Ώρα ύπνου: ώρα"
+
+msgctxt "#30641"
+msgid "Bedtime minute"
+msgstr "Ώρα ύπνου: λεπτά"
+
+msgctxt "#30643"
+msgid "Mark watched when moving on early"
+msgstr "Σήμανση ως παρακολουθημένο κατά την πρόωρη μετάβαση"
+
+msgctxt "#30645"
+msgid "Resume the next episode"
+msgstr "Συνέχιση του επόμενου επεισοδίου από εκεί που σταμάτησε"
+
+msgctxt "#30647"
+msgid "Pause until the next episode starts"
+msgstr "Παύση μέχρι να ξεκινήσει το επόμενο επεισόδιο"
+
+msgctxt "#30649"
+msgid "Binge mode"
+msgstr "Λειτουργία μαραθωνίου"
+
+msgctxt "#30651"
+msgid "Skips intros and recaps, plays the next episode and moves on during the end credits, whatever those settings say."
+msgstr "Παραλείπει εισαγωγές και ανακεφαλαιώσεις, αναπαράγει το επόμενο επεισόδιο και προχωρά κατά τους τίτλους τέλους, ανεξάρτητα από αυτές τις ρυθμίσεις."
+
+msgctxt "#30653"
+msgid "Are you still watching?"
+msgstr "Παρακολουθείτε ακόμα;"
+
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "Πρόταση της επόμενης ταινίας μιας συλλογής"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "Το επισημασμένο «Κλείσιμο» μετράει ως πατημένο"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "Διακοπή στο τέλος μιας σεζόν"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Ειδοποίηση πριν από την παράλειψη"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Αναπαραγωγή πρώτης εισαγωγής της σεζόν"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Σειρές που κρατούν την εισαγωγή τους…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -224,17 +336,13 @@ msgctxt "#30705"
 msgid "Log level"
 msgstr "Επίπεδο καταγραφής"
 
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Προγραμματιστής"
-
 msgctxt "#30801"
 msgid "Test how the user interface looks"
 msgstr "Δοκιμή του πως μοιάζει το περιβάλλον"
 
 msgctxt "#30803"
 msgid "Enable DEMO mode"
-msgstr ""
+msgstr "Ενεργοποίηση λειτουργίας ΕΠΙΔΕΙΞΗΣ"
 
 msgctxt "#30805"
 msgid "Show an UpNext pop-up…"
@@ -254,4 +362,132 @@ msgstr "Δείξε ένα αναδυόμενο παράθυρο για την σ
 
 msgctxt "#30813"
 msgid "Test Skip button"
-msgstr ""
+msgstr "Δοκιμή κουμπιού παράλειψης"
+
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "Δείξε ένα αναδυόμενο παράθυρο για το επόμενο σε κλασική μορφή"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "Δείξε ένα αναδυόμενο παράθυρο για την συνεχιζόμενη παρακολούθηση σε κλασική μορφή"
+
+msgctxt "#30900"
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
+msgstr "Το Φανταχτερό δείχνει το επόμενο επεισόδιο πάνω από το σκοτεινιασμένο βίντεο: το λογότυπο της σειράς, τα στοιχεία του επεισοδίου, την υπόθεση και μια εικόνα. Το Κλασικό δείχνει μια μπάρα στο πάνω μέρος της οθόνης με την εικόνα, τα στοιχεία και την ώρα λήξης του επεισοδίου, αφήνοντας το βίντεο ορατό. Το Απλό δείχνει ένα μικρό παράθυρο."
+
+msgctxt "#30901"
+msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
+msgstr "Το δεύτερο κουμπί του παραθύρου σταματά την αναπαραγωγή αντί να κλείνει μόνο το παράθυρο. Το Πίσω κλείνει πάντα το παράθυρο και το επεισόδιο συνεχίζεται."
+
+msgctxt "#30902"
+msgid "While the popup is open, OK/Select opens Kodi's playback controls. Press a direction key to reach the popup's buttons."
+msgstr "Όσο το παράθυρο είναι ανοιχτό, το OK/Επιλογή ανοίγει τα χειριστήρια αναπαραγωγής του Kodi. Πατήστε ένα πλήκτρο κατεύθυνσης για να φτάσετε στα κουμπιά του παραθύρου."
+
+msgctxt "#30903"
+msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
+msgstr "Όσο το παράθυρο είναι ανοιχτό, τα βελάκια κάνουν αναζήτηση μέσα στο επεισόδιο. Η ενέργεια του μενού περιβάλλοντος (παρατεταμένο πάτημα του OK σε ορισμένα τηλεχειριστήρια) εναλλάσσει μεταξύ αναζήτησης και κουμπιών του παραθύρου."
+
+msgctxt "#30904"
+msgid "What happens when the countdown runs out and no button was pressed."
+msgstr "Τι συμβαίνει όταν τελειώσει η αντίστροφη μέτρηση χωρίς να έχει πατηθεί κάποιο κουμπί."
+
+msgctxt "#30905"
+msgid "Also show the popup when playing a playlist, for its next item, including videos that aren't in the library."
+msgstr "Εμφάνιση του παραθύρου και κατά την αναπαραγωγή λίστας, για το επόμενο στοιχείο της, ακόμα και για βίντεο που δεν είναι στη βιβλιοθήκη."
+
+msgctxt "#30906"
+msgid "Offer the next episode even when it is already watched. Off: watched episodes are skipped."
+msgstr "Πρόταση του επόμενου επεισοδίου ακόμα κι αν το έχετε ήδη παρακολουθήσει. Ανενεργό: τα παρακολουθημένα επεισόδια παραλείπονται."
+
+msgctxt "#30907"
+msgid "When you move on before the end of a library episode, with Watch now or during the credits, mark it as watched."
+msgstr "Όταν προχωράτε πριν από το τέλος ενός επεισοδίου της βιβλιοθήκης, με το «Παρακολούθηση τώρα» ή κατά τους τίτλους τέλους, να σημειώνεται ως παρακολουθημένο."
+
+msgctxt "#30908"
+msgid "When the next library episode is partly watched, continue it from where you stopped instead of from the beginning."
+msgstr "Όταν το επόμενο επεισόδιο της βιβλιοθήκης έχει παρακολουθηθεί εν μέρει, να συνεχίζει από εκεί που σταματήσατε αντί από την αρχή."
+
+msgctxt "#30909"
+msgid "Pause the current video while an add-on starts the next episode, so a slow source search doesn't play over the end of the episode."
+msgstr "Παύση του τρέχοντος βίντεο όσο ένα πρόσθετο ξεκινά το επόμενο επεισόδιο, ώστε μια αργή αναζήτηση πηγών να μη συνεχίζεται πάνω από το τέλος του επεισοδίου."
+
+msgctxt "#30910"
+msgid "Ask after this many episodes in a row without a button pressed. Watch now and \"Continue watching\" start the count again. 0 never asks."
+msgstr "Ερώτηση μετά από τόσα συνεχόμενα επεισόδια χωρίς πάτημα κουμπιού. Το «Παρακολούθηση τώρα» και το «Συνέχιση παρακολούθησης» ξεκινούν τη μέτρηση από την αρχή. Με 0 δεν ρωτά ποτέ."
+
+msgctxt "#30911"
+msgid "Ask after this many minutes of watching without a button pressed. 0 never asks."
+msgstr "Ερώτηση μετά από τόσα λεπτά παρακολούθησης χωρίς πάτημα κουμπιού. Με 0 δεν ρωτά ποτέ."
+
+msgctxt "#30912"
+msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
+msgstr "Ερώτηση μία φορά κάθε βράδυ, σε αλλαγή επεισοδίου μεταξύ της ώρας ύπνου και των 6:00 το πρωί."
+
+msgctxt "#30913"
+msgid "The time from which Up Next asks if you are still watching."
+msgstr "Η ώρα από την οποία το Up Next ρωτά αν παρακολουθείτε ακόμα."
+
+msgctxt "#30914"
+msgid "Off: one countdown length for all episodes. On: a length for each episode length."
+msgstr "Ανενεργό: ίδια διάρκεια αντίστροφης μέτρησης για όλα τα επεισόδια. Ενεργό: ξεχωριστή διάρκεια για κάθε μήκος επεισοδίου."
+
+msgctxt "#30915"
+msgid "How many seconds before the end of the episode the popup appears and starts counting down."
+msgstr "Πόσα δευτερόλεπτα πριν από το τέλος του επεισοδίου εμφανίζεται το παράθυρο και αρχίζει η αντίστροφη μέτρηση."
+
+msgctxt "#30916"
+msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
+msgstr "Όταν το πρόσθετο δίνει την αρχή των τίτλων τέλους, μετάβαση στο επόμενο επεισόδιο τόσα δευτερόλεπτα μετά. Χρησιμοποιήστε το μόνο όταν αυτοί οι χρόνοι ταιριάζουν με το βίντεο: η πρόωρη μετάβαση μπορεί να παραλείψει σκηνές μετά τους τίτλους. Με 0 περιμένει το τέλος του επεισοδίου."
+
+msgctxt "#30917"
+msgid "Show a Skip button during intros and recaps that the add-on marks."
+msgstr "Εμφάνιση κουμπιού παράλειψης κατά τις εισαγωγές και τις ανακεφαλαιώσεις που σημειώνει το πρόσθετο."
+
+msgctxt "#30918"
+msgid "Skip marked intros without showing the button."
+msgstr "Παράλειψη των σημειωμένων εισαγωγών χωρίς εμφάνιση του κουμπιού."
+
+msgctxt "#30919"
+msgid "Skip marked recaps without showing the button."
+msgstr "Παράλειψη των σημειωμένων ανακεφαλαιώσεων χωρίς εμφάνιση του κουμπιού."
+
+msgctxt "#30920"
+msgid "Turn Up Next off without disabling the add-on."
+msgstr "Απενεργοποίηση του Up Next χωρίς απενεργοποίηση του πρόσθετου."
+
+msgctxt "#30921"
+msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
+msgstr "Πόσα γράφει το Up Next στο αρχείο καταγραφής του Kodi. Το επίπεδο αποσφαλμάτωσης βοηθά στην αναφορά ενός προβλήματος."
+
+msgctxt "#30922"
+msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
+msgstr "Μετάβαση 15 δευτερόλεπτα πριν από το τέλος κάθε επεισοδίου, για να δείτε το παράθυρο χωρίς αναμονή."
+
+msgctxt "#30923"
+msgid "Show this window with an episode from your library, to see how it looks."
+msgstr "Εμφάνιση αυτού του παραθύρου με ένα επεισόδιο από τη βιβλιοθήκη σας, για να δείτε πώς φαίνεται."
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "Κοντά στο τέλος μιας ταινίας της βιβλιοθήκης που ανήκει σε συλλογή, πρόταση της επόμενης ταινίας της συλλογής. Αναπαράγεται μόνο αν επιλέξετε «Παρακολούθηση τώρα», ακόμα και στη λειτουργία μαραθωνίου· διαφορετικά η τρέχουσα ταινία παίζει μέχρι το τέλος."
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "Αν το «Κλείσιμο» είναι επισημασμένο όταν τελειώσει η αντίστροφη μέτρηση, θεωρείται πατημένο αντί να αναπαραχθεί το επόμενο επεισόδιο. Όταν στη θέση του εμφανίζεται το «Σταμάτημα», το επεισόδιο σταματά."
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "Να μην προτείνεται ούτε να αναπαράγεται το επόμενο επεισόδιο όταν ξεκινά νέα σεζόν, ούτε στη λειτουργία μαραθωνίου. Δεν ισχύει για λίστες αναπαραγωγής, καθώς το Kodi αναπαράγει μόνο του το επόμενο στοιχείο τους."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Μια σύντομη ειδοποίηση εμφανίζεται 3 δευτερόλεπτα πριν από την αυτόματη παράλειψη. Το OK παραλείπει αμέσως, το «Πίσω» ακυρώνει και μετά προτείνει να παίζει πάντα η εισαγωγή αυτής της σειράς."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Στο πρώτο επεισόδιο μιας σεζόν εμφανίζεται το κουμπί παράλειψης κατά την εισαγωγή, και μετά η εισαγωγή παραλείπεται αυτόματα."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Αποεπιλέξτε μια σειρά για να παραλείπεται ξανά η εισαγωγή της. Οι εισαγωγές αυτών των σειρών παίζουν και στη λειτουργία μαραθωνίου."

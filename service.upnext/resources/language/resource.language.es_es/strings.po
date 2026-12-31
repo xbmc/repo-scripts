@@ -90,25 +90,53 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "Depurar"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "Clásico"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "Siguiente episodio"
 
 msgctxt "#30050"
 msgid "Next episode in $INFO[Window.Property(credits_remaining)] s"
-msgstr ""
+msgstr "Siguiente episodio en $INFO[Window.Property(credits_remaining)] s"
 
 msgctxt "#30051"
 msgid "Back: keep watching"
-msgstr ""
+msgstr "Atrás: seguir viendo"
 
 msgctxt "#30052"
 msgid "Skip intro"
-msgstr ""
+msgstr "Saltar intro"
 
 msgctxt "#30053"
 msgid "Skip recap"
-msgstr ""
+msgstr "Saltar resumen"
+
+msgctxt "#30054"
+msgid "Up next in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Siguiente en [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30055"
+msgid "Next episode in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Siguiente episodio en [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30056"
+msgid "Continue watching in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Continuará en [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30057"
+msgid "Now finishing"
+msgstr "A punto de terminar"
+
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "Siguiente en $INFO[Window.Property(movieset)]"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "Película {0} de {1}"
 
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
@@ -117,6 +145,22 @@ msgstr "[B]UP NEXT MODO DE DEMOSTRACIÓN HABILITADO[/B]"
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Los episodios saltan automáticamente al final.[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Saltando la intro"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Saltando el resumen"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Ver siempre esta intro"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Todavía no hay series. Pulsa Atrás en el aviso que aparece antes de saltar una intro y luego OK en «Ver siempre esta intro»."
 
 
 # ## SETTINGS
@@ -138,7 +182,11 @@ msgstr "Mostrar botón \"Detener\" en lugar de \"Cerrar\""
 
 msgctxt "#30507"
 msgid "Use OK/Select for playback controls"
-msgstr ""
+msgstr "Usar OK/Seleccionar para los controles de reproducción"
+
+msgctxt "#30508"
+msgid "Seek with the arrow keys"
+msgstr "Avanzar y retroceder con las flechas"
 
 msgctxt "#30600"
 msgid "Behaviour"
@@ -162,7 +210,7 @@ msgstr "Episodios antes de la consulta \"¿Todavía estás ahí?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Duración en segundos para que se muestre la notificación"
+msgstr "Cuenta atrás"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -194,23 +242,87 @@ msgstr "Episodios muy largos  [COLOR gray]> 60 mins[/COLOR]"
 
 msgctxt "#30625"
 msgid "Move on during the credits after"
-msgstr ""
+msgstr "Pasar al siguiente durante los créditos tras"
 
 msgctxt "#30627"
 msgid "Intros and recaps"
-msgstr ""
+msgstr "Intros y resúmenes"
 
 msgctxt "#30629"
 msgid "Show a Skip button"
-msgstr ""
+msgstr "Mostrar un botón para saltar"
 
 msgctxt "#30631"
 msgid "Skip intros automatically"
-msgstr ""
+msgstr "Saltar intros automáticamente"
 
 msgctxt "#30633"
 msgid "Skip recaps automatically"
-msgstr ""
+msgstr "Saltar resúmenes automáticamente"
+
+msgctxt "#30635"
+msgid "After this many minutes"
+msgstr "Tras estos minutos"
+
+msgctxt "#30637"
+msgid "After bedtime"
+msgstr "Después de la hora de dormir"
+
+msgctxt "#30639"
+msgid "Bedtime hour"
+msgstr "Hora de dormir: hora"
+
+msgctxt "#30641"
+msgid "Bedtime minute"
+msgstr "Hora de dormir: minuto"
+
+msgctxt "#30643"
+msgid "Mark watched when moving on early"
+msgstr "Marcar como visto al avanzar antes de tiempo"
+
+msgctxt "#30645"
+msgid "Resume the next episode"
+msgstr "Reanudar el siguiente episodio"
+
+msgctxt "#30647"
+msgid "Pause until the next episode starts"
+msgstr "Pausar hasta que empiece el siguiente episodio"
+
+msgctxt "#30649"
+msgid "Binge mode"
+msgstr "Modo maratón"
+
+msgctxt "#30651"
+msgid "Skips intros and recaps, plays the next episode and moves on during the end credits, whatever those settings say."
+msgstr "Salta intros y resúmenes, reproduce el siguiente episodio y avanza durante los créditos finales, sin importar esos ajustes."
+
+msgctxt "#30653"
+msgid "Are you still watching?"
+msgstr "¿Sigues viendo?"
+
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "Ofrecer la siguiente película de una colección"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "«Cerrar» resaltado cuenta como pulsado"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "Detenerse al final de una temporada"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Mostrar un aviso antes de saltar"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Ver la primera intro de la temporada"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Series que conservan su intro…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -223,10 +335,6 @@ msgstr "Deshabilitar Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Nivel de registro"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Desarrollador"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"
@@ -254,4 +362,132 @@ msgstr "Mostrar ventana emergente simple StillWatching …"
 
 msgctxt "#30813"
 msgid "Test Skip button"
-msgstr ""
+msgstr "Probar el botón para saltar"
+
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "Mostrar ventana emergente clásica UpNext …"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "Mostrar ventana emergente clásica StillWatching …"
+
+msgctxt "#30900"
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
+msgstr "Adornado muestra el siguiente episodio sobre el vídeo atenuado: el logotipo de la serie, los datos del episodio, la sinopsis y una imagen. Clásico muestra una barra en la parte superior de la pantalla con la imagen, los datos y la hora de finalización del episodio, sin tapar el vídeo. Simple muestra una ventana compacta."
+
+msgctxt "#30901"
+msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
+msgstr "El segundo botón de la ventana detiene la reproducción en lugar de solo cerrar la ventana. Atrás siempre cierra la ventana y el episodio sigue reproduciéndose."
+
+msgctxt "#30902"
+msgid "While the popup is open, OK/Select opens Kodi's playback controls. Press a direction key to reach the popup's buttons."
+msgstr "Mientras la ventana está abierta, OK/Seleccionar abre los controles de reproducción de Kodi. Pulsa una tecla de dirección para llegar a los botones de la ventana."
+
+msgctxt "#30903"
+msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
+msgstr "Mientras la ventana está abierta, las flechas avanzan y retroceden en el episodio. La acción de menú contextual (una pulsación larga de OK en algunos mandos) alterna entre el avance y los botones de la ventana."
+
+msgctxt "#30904"
+msgid "What happens when the countdown runs out and no button was pressed."
+msgstr "Qué ocurre cuando termina la cuenta atrás y no se ha pulsado ningún botón."
+
+msgctxt "#30905"
+msgid "Also show the popup when playing a playlist, for its next item, including videos that aren't in the library."
+msgstr "Mostrar la ventana también al reproducir una lista, para su siguiente elemento, incluidos los vídeos que no están en la biblioteca."
+
+msgctxt "#30906"
+msgid "Offer the next episode even when it is already watched. Off: watched episodes are skipped."
+msgstr "Ofrecer el siguiente episodio aunque ya esté visto. Desactivado: se omiten los episodios vistos."
+
+msgctxt "#30907"
+msgid "When you move on before the end of a library episode, with Watch now or during the credits, mark it as watched."
+msgstr "Si avanzas antes del final de un episodio de la biblioteca, con «Ver ahora» o durante los créditos, se marca como visto."
+
+msgctxt "#30908"
+msgid "When the next library episode is partly watched, continue it from where you stopped instead of from the beginning."
+msgstr "Si el siguiente episodio de la biblioteca está visto en parte, continuarlo donde lo dejaste en lugar de desde el principio."
+
+msgctxt "#30909"
+msgid "Pause the current video while an add-on starts the next episode, so a slow source search doesn't play over the end of the episode."
+msgstr "Pausar el vídeo actual mientras un add-on inicia el siguiente episodio, para que una búsqueda lenta de fuentes no se alargue sobre el final del episodio."
+
+msgctxt "#30910"
+msgid "Ask after this many episodes in a row without a button pressed. Watch now and \"Continue watching\" start the count again. 0 never asks."
+msgstr "Preguntar tras este número de episodios seguidos sin pulsar ningún botón. «Ver ahora» y «Continuar viendo» reinician la cuenta. Con 0 no se pregunta nunca."
+
+msgctxt "#30911"
+msgid "Ask after this many minutes of watching without a button pressed. 0 never asks."
+msgstr "Preguntar tras estos minutos sin pulsar ningún botón. Con 0 no se pregunta nunca."
+
+msgctxt "#30912"
+msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
+msgstr "Preguntar una vez por noche, en un cambio de episodio entre la hora de dormir y las 6:00 de la mañana."
+
+msgctxt "#30913"
+msgid "The time from which Up Next asks if you are still watching."
+msgstr "La hora a partir de la cual Up Next pregunta si sigues viendo."
+
+msgctxt "#30914"
+msgid "Off: one countdown length for all episodes. On: a length for each episode length."
+msgstr "Desactivado: la misma cuenta atrás para todos los episodios. Activado: una duración distinta según la duración del episodio."
+
+msgctxt "#30915"
+msgid "How many seconds before the end of the episode the popup appears and starts counting down."
+msgstr "Cuántos segundos antes del final del episodio aparece la ventana y empieza la cuenta atrás."
+
+msgctxt "#30916"
+msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
+msgstr "Si el add-on indica el inicio de los créditos finales, pasar al siguiente episodio estos segundos después. Úsalo solo si esos tiempos coinciden con el vídeo: avanzar antes de tiempo puede saltarse escenas poscréditos. Con 0 se espera al final del episodio."
+
+msgctxt "#30917"
+msgid "Show a Skip button during intros and recaps that the add-on marks."
+msgstr "Mostrar un botón para saltar durante las intros y los resúmenes que marque el add-on."
+
+msgctxt "#30918"
+msgid "Skip marked intros without showing the button."
+msgstr "Saltar las intros marcadas sin mostrar el botón."
+
+msgctxt "#30919"
+msgid "Skip marked recaps without showing the button."
+msgstr "Saltar los resúmenes marcados sin mostrar el botón."
+
+msgctxt "#30920"
+msgid "Turn Up Next off without disabling the add-on."
+msgstr "Desactivar Up Next sin deshabilitar el add-on."
+
+msgctxt "#30921"
+msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
+msgstr "Cuánto escribe Up Next en el registro de Kodi. El nivel «Depurar» ayuda al informar de un problema."
+
+msgctxt "#30922"
+msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
+msgstr "Saltar a 15 segundos antes del final de cada episodio, para ver la ventana sin esperar."
+
+msgctxt "#30923"
+msgid "Show this window with an episode from your library, to see how it looks."
+msgstr "Mostrar esta ventana con un episodio de tu biblioteca, para ver qué aspecto tiene."
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "Cerca del final de una película de la biblioteca que pertenece a una colección, ofrecer la siguiente película de la colección. Solo se reproduce si eliges «Ver ahora», incluso en el modo maratón; si no, la película actual se reproduce hasta el final."
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "Si «Cerrar» está resaltado cuando termina la cuenta atrás, se considera pulsado en lugar de reproducir el siguiente episodio. Si en su lugar se muestra «Detener», el episodio se detiene."
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "No ofrecer ni reproducir el siguiente episodio cuando inicia una nueva temporada, ni siquiera en el modo maratón. No se aplica a las listas de reproducción, ya que Kodi reproduce por sí mismo su siguiente elemento."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Un breve aviso aparece 3 segundos antes de un salto automático. OK salta al momento; Atrás lo cancela y después ofrece ver siempre la intro de esa serie."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "En el primer episodio de una temporada, mostrar el botón para saltar durante la intro; después, saltarla automáticamente."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Desmarca una serie para que su intro se vuelva a saltar. Las intros de estas series también se ven en el modo maratón."

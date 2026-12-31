@@ -90,6 +90,10 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "调试"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "经典"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "下一集"
@@ -126,6 +130,14 @@ msgctxt "#30057"
 msgid "Now finishing"
 msgstr "即将播完"
 
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "$INFO[Window.Property(movieset)] 的下一部"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "第 {0} 部电影，共 {1} 部"
+
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
 msgstr "[B]“下个播放”演示模式已开启[/B]"
@@ -133,6 +145,22 @@ msgstr "[B]“下个播放”演示模式已开启[/B]"
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]剧集将自动跳至结尾[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "即将跳过片头"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "即将跳过前情提要"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "始终播放此片头"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "还没有剧集。在跳过片头前的提示出现时按返回键，然后在“始终播放此片头”上按确定。"
 
 
 ### SETTINGS
@@ -272,6 +300,30 @@ msgctxt "#30653"
 msgid "Are you still watching?"
 msgstr "你还在看吗？"
 
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "提供电影系列中的下一部"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "选中的“关闭”视为已按下"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "在一季结束时停止"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "跳过前显示提示"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "播放每季的第一个片头"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "保留片头的剧集…"
+
 msgctxt "#30700"
 msgid "Expert"
 msgstr "专家"
@@ -283,10 +335,6 @@ msgstr "禁用“下个播放”"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "日志级别"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "开发者"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"
@@ -316,9 +364,17 @@ msgctxt "#30813"
 msgid "Test Skip button"
 msgstr "测试跳过按钮"
 
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "显示“下个播放（经典）”弹窗…"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "显示“还在看吗？（经典）”弹窗…"
+
 msgctxt "#30900"
 msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
-msgstr "华丽模式在变暗的视频画面上显示下一集：剧集标志、剧集详情、剧情简介和剧照。简约模式则显示一个紧凑的弹窗。"
+msgstr "华丽模式在变暗的视频画面上显示下一集：剧集标志、剧集详情、剧情简介和剧照。经典模式在屏幕顶部显示一个横条，包含该集的剧照、详情和结束时间，视频仍然可见。简约模式则显示一个紧凑的弹窗。"
 
 msgctxt "#30901"
 msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
@@ -411,3 +467,27 @@ msgstr "跳转到每集结束前 15 秒，无需等待即可查看弹窗。"
 msgctxt "#30923"
 msgid "Show this window with an episode from your library, to see how it looks."
 msgstr "使用媒体库中的一集显示此窗口，以查看其外观。"
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "媒体库中属于电影系列的电影临近结束时，提供该系列的下一部电影。即使在连续观看模式下，也只有选择“立即播放”时才会播放；否则当前电影会播放到结束。"
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "倒计时结束时如果选中的是“关闭”，则视为已按下，而不播放下一集。如果该按钮显示为“停止”，则会停止播放。"
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "如果下一集是新一季的开始，则不提供也不播放，连续观看模式下也是如此。不适用于播放列表，因为 Kodi 会自行播放列表中的下一项。"
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "自动跳过前 3 秒会显示简短提示。按确定立即跳过，按返回键取消，随后可选择始终播放该剧的片头。"
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "每季第一集的片头期间显示“跳过”按钮，之后的剧集自动跳过片头。"
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "取消勾选某部剧，即可重新跳过其片头。这些剧的片头在连续观看模式下也会播放。"

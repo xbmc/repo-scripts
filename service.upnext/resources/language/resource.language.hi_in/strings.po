@@ -90,33 +90,77 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "डिबग"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "क्लासिक"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "अगला एपिसोड"
 
 msgctxt "#30050"
 msgid "Next episode in $INFO[Window.Property(credits_remaining)] s"
-msgstr ""
+msgstr "अगला एपिसोड $INFO[Window.Property(credits_remaining)] सेकंड में"
 
 msgctxt "#30051"
 msgid "Back: keep watching"
-msgstr ""
+msgstr "वापस: देखना जारी रखें"
 
 msgctxt "#30052"
 msgid "Skip intro"
-msgstr ""
+msgstr "इंट्रो छोड़ें"
 
 msgctxt "#30053"
 msgid "Skip recap"
-msgstr ""
+msgstr "रीकैप छोड़ें"
+
+msgctxt "#30054"
+msgid "Up next in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "आने वाला [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR] में"
+
+msgctxt "#30055"
+msgid "Next episode in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "अगला एपिसोड [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR] में"
+
+msgctxt "#30056"
+msgid "Continue watching in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "जारी रखें [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR] में"
+
+msgctxt "#30057"
+msgid "Now finishing"
+msgstr "जल्द ही समाप्त"
+
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "$INFO[Window.Property(movieset)] में अगली"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "फ़िल्म {0} / {1}"
 
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
-msgstr ""
+msgstr "[B]UP NEXT डेमो मोड चालू है[/B]"
 
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
-msgstr ""
+msgstr "[I]एपिसोड अपने आप अंत तक पहुँच जाते हैं।[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "इंट्रो छोड़ा जा रहा है"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "रीकैप छोड़ा जा रहा है"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "यह इंट्रो हमेशा चलाएं"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "अभी कोई शो नहीं है। इंट्रो छोड़ने से पहले दिखने वाली सूचना पर वापस दबाएं, फिर “यह इंट्रो हमेशा चलाएं” पर OK दबाएं।"
 
 
 ### SETTINGS
@@ -138,7 +182,11 @@ msgstr "बंद करने के पहले रुकने का बट
 
 msgctxt "#30507"
 msgid "Use OK/Select for playback controls"
-msgstr ""
+msgstr "प्लेबैक नियंत्रण के लिए OK/चुनें बटन का उपयोग करें"
+
+msgctxt "#30508"
+msgid "Seek with the arrow keys"
+msgstr "तीर वाले बटनों से आगे-पीछे करें"
 
 msgctxt "#30600"
 msgid "Behaviour"
@@ -162,7 +210,7 @@ msgstr "\"मौजूद?\" से पहले एपिसोड की स�
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "सूचना दिखाने के लिए सेकंड में अवधि"
+msgstr "उलटी गिनती की अवधि"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -194,23 +242,87 @@ msgstr "काफी लम्बे एपिसोड  [COLOR gray]> 60 min[/C
 
 msgctxt "#30625"
 msgid "Move on during the credits after"
-msgstr ""
+msgstr "क्रेडिट के दौरान इतने समय बाद आगे बढ़ें"
 
 msgctxt "#30627"
 msgid "Intros and recaps"
-msgstr ""
+msgstr "इंट्रो और रीकैप"
 
 msgctxt "#30629"
 msgid "Show a Skip button"
-msgstr ""
+msgstr "छोड़ने का बटन दिखाएं"
 
 msgctxt "#30631"
 msgid "Skip intros automatically"
-msgstr ""
+msgstr "इंट्रो अपने आप छोड़ें"
 
 msgctxt "#30633"
 msgid "Skip recaps automatically"
-msgstr ""
+msgstr "रीकैप अपने आप छोड़ें"
+
+msgctxt "#30635"
+msgid "After this many minutes"
+msgstr "इतने मिनट के बाद"
+
+msgctxt "#30637"
+msgid "After bedtime"
+msgstr "सोने के समय के बाद"
+
+msgctxt "#30639"
+msgid "Bedtime hour"
+msgstr "सोने का समय: घंटा"
+
+msgctxt "#30641"
+msgid "Bedtime minute"
+msgstr "सोने का समय: मिनट"
+
+msgctxt "#30643"
+msgid "Mark watched when moving on early"
+msgstr "जल्दी आगे बढ़ने पर देखा हुआ चिह्नित करें"
+
+msgctxt "#30645"
+msgid "Resume the next episode"
+msgstr "अगला एपिसोड वहीं से जारी रखें"
+
+msgctxt "#30647"
+msgid "Pause until the next episode starts"
+msgstr "अगला एपिसोड शुरू होने तक रोकें"
+
+msgctxt "#30649"
+msgid "Binge mode"
+msgstr "लगातार देखने का मोड"
+
+msgctxt "#30651"
+msgid "Skips intros and recaps, plays the next episode and moves on during the end credits, whatever those settings say."
+msgstr "इन सेटिंग्स की परवाह किए बिना इंट्रो और रीकैप छोड़ता है, अगला एपिसोड चलाता है और अंतिम क्रेडिट के दौरान आगे बढ़ता है।"
+
+msgctxt "#30653"
+msgid "Are you still watching?"
+msgstr "अब भी देख रहे हैं?"
+
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "फ़िल्म सेट की अगली फ़िल्म का सुझाव दें"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "चुना हुआ \"बंद करे\" दबाया हुआ माना जाए"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "सीज़न के अंत में रुकें"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "छोड़ने से पहले सूचना दिखाएं"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "सीज़न का पहला इंट्रो चलाएं"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "शो जिनका इंट्रो चलता रहेगा…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -224,17 +336,13 @@ msgctxt "#30705"
 msgid "Log level"
 msgstr "जानकारी का स्तर"
 
-msgctxt "#30800"
-msgid "Developer"
-msgstr "विकासक"
-
 msgctxt "#30801"
 msgid "Test how the user interface looks"
 msgstr "परीक्षण करें कि उपयोगकर्ता इंटरफ़ेस कैसा दिखता है"
 
 msgctxt "#30803"
 msgid "Enable DEMO mode"
-msgstr ""
+msgstr "डेमो मोड चालू करें"
 
 msgctxt "#30805"
 msgid "Show an UpNext pop-up…"
@@ -254,4 +362,132 @@ msgstr "एक अभी भी देख रहे सरल पॉप-अप �
 
 msgctxt "#30813"
 msgid "Test Skip button"
-msgstr ""
+msgstr "छोड़ने का बटन आज़माएं"
+
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "एक आगामी क्लासिक पॉप-अप देखे"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "एक अभी भी देख रहे क्लासिक पॉप-अप देखे"
+
+msgctxt "#30900"
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
+msgstr "\"रोचक\" धुंधले किए गए वीडियो के ऊपर अगला एपिसोड दिखाता है: शो का लोगो, एपिसोड का विवरण, कहानी और चित्र। \"क्लासिक\" स्क्रीन के ऊपरी भाग में एक पट्टी दिखाता है, जिसमें एपिसोड का चित्र, विवरण और समाप्ति का समय होता है, और वीडियो दिखता रहता है। \"सरल\" एक छोटा पॉप-अप दिखाता है।"
+
+msgctxt "#30901"
+msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
+msgstr "पॉप-अप का दूसरा बटन केवल पॉप-अप बंद करने के बजाय प्लेबैक रोक देता है। वापस बटन हमेशा पॉप-अप बंद करता है और एपिसोड चलता रहता है।"
+
+msgctxt "#30902"
+msgid "While the popup is open, OK/Select opens Kodi's playback controls. Press a direction key to reach the popup's buttons."
+msgstr "पॉप-अप खुला होने पर OK/चुनें बटन Kodi के प्लेबैक नियंत्रण खोलता है। पॉप-अप के बटनों तक पहुँचने के लिए कोई दिशा बटन दबाएं।"
+
+msgctxt "#30903"
+msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
+msgstr "पॉप-अप खुला होने पर तीर वाले बटन एपिसोड को आगे-पीछे करते हैं। संदर्भ मेनू की क्रिया (कुछ रिमोट पर OK को देर तक दबाना) आगे-पीछे करने और पॉप-अप के बटनों के बीच बदलती है।"
+
+msgctxt "#30904"
+msgid "What happens when the countdown runs out and no button was pressed."
+msgstr "जब उलटी गिनती समाप्त हो जाए और कोई बटन न दबाया गया हो, तब क्या होता है।"
+
+msgctxt "#30905"
+msgid "Also show the popup when playing a playlist, for its next item, including videos that aren't in the library."
+msgstr "प्लेलिस्ट चलाते समय भी उसके अगले आइटम के लिए पॉप-अप दिखाएं, उन वीडियो के लिए भी जो लाइब्रेरी में नहीं हैं।"
+
+msgctxt "#30906"
+msgid "Offer the next episode even when it is already watched. Off: watched episodes are skipped."
+msgstr "अगला एपिसोड पहले से देखा हुआ हो, तब भी उसका सुझाव दें। बंद: देखे गए एपिसोड छोड़ दिए जाते हैं।"
+
+msgctxt "#30907"
+msgid "When you move on before the end of a library episode, with Watch now or during the credits, mark it as watched."
+msgstr "जब आप लाइब्रेरी के एपिसोड के अंत से पहले \"अभी देखे\" से या क्रेडिट के दौरान आगे बढ़ें, तो उसे देखा हुआ चिह्नित करें।"
+
+msgctxt "#30908"
+msgid "When the next library episode is partly watched, continue it from where you stopped instead of from the beginning."
+msgstr "जब लाइब्रेरी का अगला एपिसोड आंशिक रूप से देखा गया हो, तो उसे शुरुआत के बजाय वहीं से जारी रखें जहाँ आपने छोड़ा था।"
+
+msgctxt "#30909"
+msgid "Pause the current video while an add-on starts the next episode, so a slow source search doesn't play over the end of the episode."
+msgstr "जब तक ऐड-ऑन अगला एपिसोड शुरू करता है, तब तक मौजूदा वीडियो रोकें, ताकि स्रोतों की धीमी खोज एपिसोड के अंत के ऊपर न चले।"
+
+msgctxt "#30910"
+msgid "Ask after this many episodes in a row without a button pressed. Watch now and \"Continue watching\" start the count again. 0 never asks."
+msgstr "बिना कोई बटन दबाए लगातार इतने एपिसोड के बाद पूछें। \"अभी देखे\" और \"जारी रखें\" गिनती फिर से शुरू करते हैं। 0 होने पर कभी नहीं पूछता।"
+
+msgctxt "#30911"
+msgid "Ask after this many minutes of watching without a button pressed. 0 never asks."
+msgstr "बिना कोई बटन दबाए इतने मिनट देखने के बाद पूछें। 0 होने पर कभी नहीं पूछता।"
+
+msgctxt "#30912"
+msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
+msgstr "सोने के समय और सुबह 6:00 बजे के बीच एपिसोड बदलने पर रात में एक बार पूछें।"
+
+msgctxt "#30913"
+msgid "The time from which Up Next asks if you are still watching."
+msgstr "वह समय जिसके बाद Up Next पूछता है कि क्या आप अब भी देख रहे हैं।"
+
+msgctxt "#30914"
+msgid "Off: one countdown length for all episodes. On: a length for each episode length."
+msgstr "बंद: सभी एपिसोड के लिए उलटी गिनती की एक ही अवधि। चालू: एपिसोड की हर लंबाई के लिए अलग अवधि।"
+
+msgctxt "#30915"
+msgid "How many seconds before the end of the episode the popup appears and starts counting down."
+msgstr "एपिसोड के अंत से कितने सेकंड पहले पॉप-अप दिखे और उलटी गिनती शुरू हो।"
+
+msgctxt "#30916"
+msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
+msgstr "जब ऐड-ऑन अंतिम क्रेडिट की शुरुआत बताए, तो उसके इतने सेकंड बाद अगले एपिसोड पर जाएं। इसका उपयोग तभी करें जब ये समय वीडियो से मेल खाते हों: जल्दी आगे बढ़ने से क्रेडिट के बाद के दृश्य छूट सकते हैं। 0 होने पर एपिसोड के अंत का इंतज़ार करता है।"
+
+msgctxt "#30917"
+msgid "Show a Skip button during intros and recaps that the add-on marks."
+msgstr "ऐड-ऑन द्वारा चिह्नित इंट्रो और रीकैप के दौरान छोड़ने का बटन दिखाएं।"
+
+msgctxt "#30918"
+msgid "Skip marked intros without showing the button."
+msgstr "बटन दिखाए बिना चिह्नित इंट्रो छोड़ें।"
+
+msgctxt "#30919"
+msgid "Skip marked recaps without showing the button."
+msgstr "बटन दिखाए बिना चिह्नित रीकैप छोड़ें।"
+
+msgctxt "#30920"
+msgid "Turn Up Next off without disabling the add-on."
+msgstr "ऐड-ऑन को अक्षम किए बिना Up Next बंद करें।"
+
+msgctxt "#30921"
+msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
+msgstr "Up Next Kodi के लॉग में कितना लिखता है। समस्या की रिपोर्ट करते समय डिबग मदद करता है।"
+
+msgctxt "#30922"
+msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
+msgstr "हर एपिसोड के अंत से 15 सेकंड पहले पहुँचें, ताकि बिना इंतज़ार के पॉप-अप देख सकें।"
+
+msgctxt "#30923"
+msgid "Show this window with an episode from your library, to see how it looks."
+msgstr "यह विंडो आपकी लाइब्रेरी के एक एपिसोड के साथ दिखाएं, ताकि देख सकें कि वह कैसी दिखती है।"
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "फ़िल्म सेट में शामिल लाइब्रेरी की फ़िल्म के अंत के पास सेट की अगली फ़िल्म का सुझाव दें। वह केवल तभी चलती है जब आप \"अभी देखे\" चुनें, लगातार देखने के मोड में भी; अन्यथा मौजूदा फ़िल्म अंत तक चलती है।"
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "अगर उलटी गिनती समाप्त होने पर \"बंद करे\" चुना हुआ हो, तो अगला एपिसोड चलाने के बजाय उसे दबाया हुआ माना जाए। जब उसकी जगह \"रुकें\" दिखता हो, तो एपिसोड रुक जाता है।"
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "जब अगला एपिसोड नया सीज़न शुरू करता हो, तो उसका सुझाव न दें और उसे न चलाएं, लगातार देखने के मोड में भी नहीं। प्लेलिस्ट पर लागू नहीं होता, क्योंकि उनका अगला आइटम Kodi खुद चलाता है।"
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "अपने आप छोड़ने से 3 सेकंड पहले एक छोटी सूचना दिखती है। OK तुरंत छोड़ता है, वापस इसे रद्द करता है और फिर उस शो का इंट्रो हमेशा चलाने का विकल्प देता है।"
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "सीज़न के पहले एपिसोड के इंट्रो में छोड़ने का बटन दिखाएं, और उसके बाद इंट्रो अपने आप छोड़ें।"
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "किसी शो का इंट्रो फिर से छोड़ने के लिए उसका चयन हटाएं। इन शो के इंट्रो लगातार देखने के मोड में भी चलते हैं।"

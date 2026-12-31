@@ -90,25 +90,53 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "Debugiranje"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "Klasično"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "Sljedeća epizoda"
 
 msgctxt "#30050"
 msgid "Next episode in $INFO[Window.Property(credits_remaining)] s"
-msgstr ""
+msgstr "Sljedeća epizoda za $INFO[Window.Property(credits_remaining)] s"
 
 msgctxt "#30051"
 msgid "Back: keep watching"
-msgstr ""
+msgstr "Natrag: nastavi gledati"
 
 msgctxt "#30052"
 msgid "Skip intro"
-msgstr ""
+msgstr "Preskoči uvod"
 
 msgctxt "#30053"
 msgid "Skip recap"
-msgstr ""
+msgstr "Preskoči sažetak"
+
+msgctxt "#30054"
+msgid "Up next in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Sljedeće za [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30055"
+msgid "Next episode in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Sljedeća epizoda za [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30056"
+msgid "Continue watching in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+msgstr "Nastavite gledati za [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
+
+msgctxt "#30057"
+msgid "Now finishing"
+msgstr "Uskoro završava"
+
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "Sljedeće u $INFO[Window.Property(movieset)]"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "Film {0} od {1}"
 
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
@@ -117,6 +145,22 @@ msgstr "[B]UKLJUČEN 'UP NEXT' DEMONSTRACIJSKI NAČIN RADA[/B]"
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Epizode automatski preskaču na kraj.[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Preskače se uvod"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Preskače se sažetak"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Uvijek prikaži ovaj uvod"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Još nema serija. Pritisnite Natrag na obavijesti prije preskakanja uvoda, a zatim OK na „Uvijek prikaži ovaj uvod”."
 
 
 # ## SETTINGS
@@ -138,7 +182,11 @@ msgstr "Prikaži \"Zaustavi\" gumb umjesto \"Zatvori\" gumba"
 
 msgctxt "#30507"
 msgid "Use OK/Select for playback controls"
-msgstr ""
+msgstr "Koristi OK/Odaberi za upravljanje reprodukcijom"
+
+msgctxt "#30508"
+msgid "Seek with the arrow keys"
+msgstr "Premotavaj tipkama sa strelicama"
 
 msgctxt "#30600"
 msgid "Behaviour"
@@ -162,7 +210,7 @@ msgstr "Broj epizoda prije \"Jeste li još tu?\" upita"
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Trajanje u sekundama za prikaz obavijesti"
+msgstr "Duljina odbrojavanja"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -194,23 +242,87 @@ msgstr "Vrlo duge epizode  [COLOR gray]> 60 min[/COLOR]"
 
 msgctxt "#30625"
 msgid "Move on during the credits after"
-msgstr ""
+msgstr "Tijekom odjavne špice prijeđi dalje nakon"
 
 msgctxt "#30627"
 msgid "Intros and recaps"
-msgstr ""
+msgstr "Uvodi i sažeci"
 
 msgctxt "#30629"
 msgid "Show a Skip button"
-msgstr ""
+msgstr "Prikaži tipku za preskakanje"
 
 msgctxt "#30631"
 msgid "Skip intros automatically"
-msgstr ""
+msgstr "Automatski preskoči uvode"
 
 msgctxt "#30633"
 msgid "Skip recaps automatically"
-msgstr ""
+msgstr "Automatski preskoči sažetke"
+
+msgctxt "#30635"
+msgid "After this many minutes"
+msgstr "Nakon ovoliko minuta"
+
+msgctxt "#30637"
+msgid "After bedtime"
+msgstr "Nakon vremena za spavanje"
+
+msgctxt "#30639"
+msgid "Bedtime hour"
+msgstr "Vrijeme za spavanje: sat"
+
+msgctxt "#30641"
+msgid "Bedtime minute"
+msgstr "Vrijeme za spavanje: minuta"
+
+msgctxt "#30643"
+msgid "Mark watched when moving on early"
+msgstr "Označi kao pogledano pri ranijem prelasku"
+
+msgctxt "#30645"
+msgid "Resume the next episode"
+msgstr "Nastavi sljedeću epizodu gdje je stala"
+
+msgctxt "#30647"
+msgid "Pause until the next episode starts"
+msgstr "Pauziraj dok ne počne sljedeća epizoda"
+
+msgctxt "#30649"
+msgid "Binge mode"
+msgstr "Maratonski način"
+
+msgctxt "#30651"
+msgid "Skips intros and recaps, plays the next episode and moves on during the end credits, whatever those settings say."
+msgstr "Preskače uvode i sažetke, reproducira sljedeću epizodu i prelazi dalje tijekom odjavne špice, bez obzira na te postavke."
+
+msgctxt "#30653"
+msgid "Are you still watching?"
+msgstr "Gledate li još uvijek?"
+
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "Ponudi sljedeći film iz niza filmova"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "Istaknuta tipka „Zatvori” računa se kao pritisnuta"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "Zaustavi na kraju sezone"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Prikaži obavijest prije preskakanja"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Prikaži prvi uvod u sezoni"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Serije koje zadržavaju uvod…"
 
 msgctxt "#30700"
 msgid "Expert"
@@ -223,10 +335,6 @@ msgstr "Onemogući 'Up Next'"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Razina logiranja"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Razvojne"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"
@@ -254,4 +362,132 @@ msgstr "Prikaži StillWatchingSimple skočni prozor…"
 
 msgctxt "#30813"
 msgid "Test Skip button"
-msgstr ""
+msgstr "Isprobaj tipku za preskakanje"
+
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "Prikaži UpNextClassic skočni prozor…"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "Prikaži StillWatchingClassic skočni prozor…"
+
+msgctxt "#30900"
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
+msgstr "Otmjeno prikazuje sljedeću epizodu preko zatamnjenog videa: logotip serije, podatke o epizodi, radnju i sliku. Klasično prikazuje traku na vrhu zaslona sa slikom, podacima i vremenom završetka epizode, a video ostaje vidljiv. Jednostavno prikazuje mali skočni prozor."
+
+msgctxt "#30901"
+msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
+msgstr "Druga tipka skočnog prozora zaustavlja reprodukciju umjesto da samo zatvori prozor. Natrag uvijek zatvara prozor, a epizoda se nastavlja."
+
+msgctxt "#30902"
+msgid "While the popup is open, OK/Select opens Kodi's playback controls. Press a direction key to reach the popup's buttons."
+msgstr "Dok je skočni prozor otvoren, OK/Odaberi otvara Kodijeve kontrole reprodukcije. Pritisnite tipku smjera za prelazak na tipke prozora."
+
+msgctxt "#30903"
+msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
+msgstr "Dok je skočni prozor otvoren, tipke sa strelicama premotavaju epizodu. Radnja kontekstnog izbornika (dugi pritisak na OK na nekim daljinskim upravljačima) prebacuje između premotavanja i tipki prozora."
+
+msgctxt "#30904"
+msgid "What happens when the countdown runs out and no button was pressed."
+msgstr "Što se događa kada odbrojavanje završi, a nijedna tipka nije pritisnuta."
+
+msgctxt "#30905"
+msgid "Also show the popup when playing a playlist, for its next item, including videos that aren't in the library."
+msgstr "Prikaži skočni prozor i pri reprodukciji popisa, za njegovu sljedeću stavku, uključujući videozapise koji nisu u biblioteci."
+
+msgctxt "#30906"
+msgid "Offer the next episode even when it is already watched. Off: watched episodes are skipped."
+msgstr "Ponudi sljedeću epizodu i kada je već pogledana. Isključeno: pogledane epizode se preskaču."
+
+msgctxt "#30907"
+msgid "When you move on before the end of a library episode, with Watch now or during the credits, mark it as watched."
+msgstr "Kada prije kraja epizode iz biblioteke prijeđete dalje, tipkom „Gledaj sad” ili tijekom odjavne špice, označi je kao pogledanu."
+
+msgctxt "#30908"
+msgid "When the next library episode is partly watched, continue it from where you stopped instead of from the beginning."
+msgstr "Kada je sljedeća epizoda iz biblioteke djelomično pogledana, nastavi gdje ste stali umjesto od početka."
+
+msgctxt "#30909"
+msgid "Pause the current video while an add-on starts the next episode, so a slow source search doesn't play over the end of the episode."
+msgstr "Pauziraj trenutačni video dok dodatak pokreće sljedeću epizodu, kako sporo traženje izvora ne bi trajalo preko kraja epizode."
+
+msgctxt "#30910"
+msgid "Ask after this many episodes in a row without a button pressed. Watch now and \"Continue watching\" start the count again. 0 never asks."
+msgstr "Pitaj nakon ovoliko epizoda zaredom bez pritiska na tipku. „Gledaj sad” i „Nastavi gledati” ponovno pokreću brojanje. 0 nikad ne pita."
+
+msgctxt "#30911"
+msgid "Ask after this many minutes of watching without a button pressed. 0 never asks."
+msgstr "Pitaj nakon ovoliko minuta gledanja bez pritiska na tipku. 0 nikad ne pita."
+
+msgctxt "#30912"
+msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
+msgstr "Pitaj jednom u noći, pri promjeni epizode između vremena za spavanje i 6:00 ujutro."
+
+msgctxt "#30913"
+msgid "The time from which Up Next asks if you are still watching."
+msgstr "Vrijeme od kojeg Up Next pita gledate li još uvijek."
+
+msgctxt "#30914"
+msgid "Off: one countdown length for all episodes. On: a length for each episode length."
+msgstr "Isključeno: ista duljina odbrojavanja za sve epizode. Uključeno: posebna duljina za svaku duljinu epizode."
+
+msgctxt "#30915"
+msgid "How many seconds before the end of the episode the popup appears and starts counting down."
+msgstr "Koliko sekundi prije kraja epizode se skočni prozor pojavljuje i počinje odbrojavati."
+
+msgctxt "#30916"
+msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
+msgstr "Kada dodatak navede početak odjavne špice, prijeđi na sljedeću epizodu ovoliko sekundi nakon njega. Koristite samo ako ta vremena odgovaraju videu: raniji prelazak može preskočiti scene nakon odjavne špice. 0 čeka kraj epizode."
+
+msgctxt "#30917"
+msgid "Show a Skip button during intros and recaps that the add-on marks."
+msgstr "Prikaži tipku za preskakanje tijekom uvoda i sažetaka koje dodatak označi."
+
+msgctxt "#30918"
+msgid "Skip marked intros without showing the button."
+msgstr "Preskoči označene uvode bez prikazivanja tipke."
+
+msgctxt "#30919"
+msgid "Skip marked recaps without showing the button."
+msgstr "Preskoči označene sažetke bez prikazivanja tipke."
+
+msgctxt "#30920"
+msgid "Turn Up Next off without disabling the add-on."
+msgstr "Isključi Up Next bez onemogućavanja dodatka."
+
+msgctxt "#30921"
+msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
+msgstr "Koliko Up Next zapisuje u Kodijev zapisnik. Razina „Debugiranje” pomaže pri prijavi problema."
+
+msgctxt "#30922"
+msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
+msgstr "Skoči na 15 sekundi prije kraja svake epizode, za prikaz skočnog prozora bez čekanja."
+
+msgctxt "#30923"
+msgid "Show this window with an episode from your library, to see how it looks."
+msgstr "Prikaži ovaj prozor s epizodom iz vaše biblioteke, da vidite kako izgleda."
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "Pred kraj filma iz biblioteke koji pripada nizu filmova, ponudi sljedeći film iz niza. Reproducira se samo ako odaberete „Gledaj sad”, čak i u maratonskom načinu; inače se trenutačni film reproducira do kraja."
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "Ako je „Zatvori” istaknuto kada odbrojavanje završi, računa se kao pritisnuto umjesto reprodukcije sljedeće epizode. Kada je umjesto toga prikazano „Zaustavi”, epizoda se zaustavlja."
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "Ne nudi i ne reproduciraj sljedeću epizodu kada njome počinje nova sezona, čak ni u maratonskom načinu. Ne odnosi se na popise za reprodukciju jer njihovu sljedeću stavku Kodi reproducira sam."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Kratka obavijest pojavljuje se 3 sekunde prije automatskog preskakanja. OK preskače odmah, Natrag otkazuje i zatim nudi da se uvod te serije uvijek prikazuje."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Prikaži tipku za preskakanje tijekom uvoda prve epizode sezone, a nakon toga uvod preskači automatski."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Uklonite kvačicu sa serije da se njezin uvod ponovno preskače. Uvodi ovih serija prikazuju se i u maratonskom načinu."

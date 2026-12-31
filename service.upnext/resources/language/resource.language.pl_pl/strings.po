@@ -89,6 +89,10 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "Debug"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "Klasyczny"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "Następny odcinek"
@@ -121,6 +125,18 @@ msgctxt "#30056"
 msgid "Continue watching in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
 msgstr "Kontynuuj oglądanie za [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
 
+msgctxt "#30057"
+msgid "Now finishing"
+msgstr "Wkrótce koniec"
+
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "Następny w $INFO[Window.Property(movieset)]"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "Film {0} z {1}"
+
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
 msgstr "[B]TRYB DEMO UP NEXT WŁĄCZONY[/B]"
@@ -128,6 +144,22 @@ msgstr "[B]TRYB DEMO UP NEXT WŁĄCZONY[/B]"
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Odcinki są automatycznie przewijane do końca.[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Pomijanie czołówki"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Pomijanie podsumowania"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Zawsze odtwarzaj tę czołówkę"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Nie ma jeszcze seriali. Naciśnij Wstecz przy powiadomieniu przed pominięciem czołówki, a potem OK na „Zawsze odtwarzaj tę czołówkę”."
 
 
 ### SETTINGS
@@ -151,6 +183,10 @@ msgctxt "#30507"
 msgid "Use OK/Select for playback controls"
 msgstr "Używaj OK/Wybierz do sterowania odtwarzaniem"
 
+msgctxt "#30508"
+msgid "Seek with the arrow keys"
+msgstr "Przewijaj strzałkami"
+
 msgctxt "#30600"
 msgid "Behaviour"
 msgstr "Zachowanie"
@@ -173,7 +209,7 @@ msgstr "Liczba odcinków przed \"Wciąż jesteś?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Czas powiadomienia przed końcem (sekundy)"
+msgstr "Długość odliczania"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -251,6 +287,42 @@ msgctxt "#30647"
 msgid "Pause until the next episode starts"
 msgstr "Wstrzymaj odcinek, gdy dodatek uruchamia następny"
 
+msgctxt "#30649"
+msgid "Binge mode"
+msgstr "Tryb maratonu"
+
+msgctxt "#30651"
+msgid "Skips intros and recaps, plays the next episode and moves on during the end credits, whatever those settings say."
+msgstr "Pomija czołówki i podsumowania, odtwarza następny odcinek i przechodzi do niego podczas napisów końcowych, niezależnie od tych ustawień."
+
+msgctxt "#30653"
+msgid "Are you still watching?"
+msgstr "Nadal oglądasz?"
+
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "Proponuj następny film z serii"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "Podświetlone „Zamknij” liczy się jako naciśnięte"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "Zatrzymaj na końcu sezonu"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Powiadomienie przed pominięciem"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Odtwarzaj pierwszą czołówkę sezonu"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Seriale z zachowaną czołówką…"
+
 msgctxt "#30700"
 msgid "Expert"
 msgstr "Eksperckie"
@@ -262,10 +334,6 @@ msgstr "Wyłącz Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Poziom logów"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Deweloper"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"
@@ -294,3 +362,131 @@ msgstr "Pokaż okno StillWatchingSimple…"
 msgctxt "#30813"
 msgid "Test Skip button"
 msgstr "Testuj przycisk Pomiń"
+
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "Pokaż okno UpNextClassic…"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "Pokaż okno StillWatchingClassic…"
+
+msgctxt "#30900"
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
+msgstr "Rozbudowany pokazuje następny odcinek na przyciemnionym obrazie: logo serialu, informacje o odcinku, opis i kadr. Klasyczny pokazuje pasek u góry ekranu z kadrem, informacjami i godziną zakończenia odcinka, nie zasłaniając filmu. Prosty pokazuje małe okno."
+
+msgctxt "#30901"
+msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
+msgstr "Drugi przycisk okna zatrzymuje odtwarzanie, zamiast tylko zamykać okno. Wstecz zawsze zamyka okno, a odcinek jest odtwarzany dalej."
+
+msgctxt "#30902"
+msgid "While the popup is open, OK/Select opens Kodi's playback controls. Press a direction key to reach the popup's buttons."
+msgstr "Gdy okno jest otwarte, OK/Wybierz otwiera sterowanie odtwarzaniem Kodi. Aby przejść do przycisków okna, naciśnij przycisk kierunku."
+
+msgctxt "#30903"
+msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
+msgstr "Gdy okno jest otwarte, strzałki przewijają odcinek. Akcja menu kontekstowego (na niektórych pilotach długie naciśnięcie OK) przełącza między przewijaniem a przyciskami okna."
+
+msgctxt "#30904"
+msgid "What happens when the countdown runs out and no button was pressed."
+msgstr "Co się dzieje, gdy odliczanie się skończy, a żaden przycisk nie został naciśnięty."
+
+msgctxt "#30905"
+msgid "Also show the popup when playing a playlist, for its next item, including videos that aren't in the library."
+msgstr "Pokazuj okno także przy odtwarzaniu playlisty, dla jej następnej pozycji, również dla filmów spoza biblioteki."
+
+msgctxt "#30906"
+msgid "Offer the next episode even when it is already watched. Off: watched episodes are skipped."
+msgstr "Proponuj następny odcinek, nawet jeśli jest już obejrzany. Wyłączone: obejrzane odcinki są pomijane."
+
+msgctxt "#30907"
+msgid "When you move on before the end of a library episode, with Watch now or during the credits, mark it as watched."
+msgstr "Gdy przejdziesz dalej przed końcem odcinka z biblioteki, przyciskiem „Oglądaj teraz” lub podczas napisów, oznacz go jako obejrzany."
+
+msgctxt "#30908"
+msgid "When the next library episode is partly watched, continue it from where you stopped instead of from the beginning."
+msgstr "Gdy następny odcinek z biblioteki jest częściowo obejrzany, kontynuuj od miejsca przerwania zamiast od początku."
+
+msgctxt "#30909"
+msgid "Pause the current video while an add-on starts the next episode, so a slow source search doesn't play over the end of the episode."
+msgstr "Wstrzymaj bieżący film, gdy dodatek uruchamia następny odcinek, aby powolne wyszukiwanie źródeł nie nakładało się na koniec odcinka."
+
+msgctxt "#30910"
+msgid "Ask after this many episodes in a row without a button pressed. Watch now and \"Continue watching\" start the count again. 0 never asks."
+msgstr "Pytaj po tylu odcinkach z rzędu bez naciśnięcia przycisku. „Oglądaj teraz” i „Kontynuuj oglądanie” zaczynają liczenie od nowa. Przy 0 nie pyta nigdy."
+
+msgctxt "#30911"
+msgid "Ask after this many minutes of watching without a button pressed. 0 never asks."
+msgstr "Pytaj po tylu minutach oglądania bez naciśnięcia przycisku. Przy 0 nie pyta nigdy."
+
+msgctxt "#30912"
+msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
+msgstr "Pytaj raz w ciągu nocy, przy zmianie odcinka między porą snu a 6:00 rano."
+
+msgctxt "#30913"
+msgid "The time from which Up Next asks if you are still watching."
+msgstr "Godzina, od której Up Next pyta, czy nadal oglądasz."
+
+msgctxt "#30914"
+msgid "Off: one countdown length for all episodes. On: a length for each episode length."
+msgstr "Wyłączone: jednakowe odliczanie dla wszystkich odcinków. Włączone: osobny czas dla każdej długości odcinka."
+
+msgctxt "#30915"
+msgid "How many seconds before the end of the episode the popup appears and starts counting down."
+msgstr "Ile sekund przed końcem odcinka pojawia się okno i zaczyna się odliczanie."
+
+msgctxt "#30916"
+msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
+msgstr "Gdy dodatek podaje początek napisów końcowych, przejdź do następnego odcinka tyle sekund po nim. Używaj tylko wtedy, gdy te czasy pasują do filmu: wcześniejsze przejście może pominąć sceny po napisach. Przy 0 czeka na koniec odcinka."
+
+msgctxt "#30917"
+msgid "Show a Skip button during intros and recaps that the add-on marks."
+msgstr "Pokazuj przycisk Pomiń podczas czołówek i podsumowań oznaczonych przez dodatek."
+
+msgctxt "#30918"
+msgid "Skip marked intros without showing the button."
+msgstr "Pomijaj oznaczone czołówki bez pokazywania przycisku."
+
+msgctxt "#30919"
+msgid "Skip marked recaps without showing the button."
+msgstr "Pomijaj oznaczone podsumowania bez pokazywania przycisku."
+
+msgctxt "#30920"
+msgid "Turn Up Next off without disabling the add-on."
+msgstr "Wyłącz Up Next bez wyłączania dodatku."
+
+msgctxt "#30921"
+msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
+msgstr "Ile Up Next zapisuje w logu Kodi. Poziom debugowania pomaga przy zgłaszaniu problemu."
+
+msgctxt "#30922"
+msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
+msgstr "Przeskakuj do 15 sekund przed końcem każdego odcinka, aby zobaczyć okno bez czekania."
+
+msgctxt "#30923"
+msgid "Show this window with an episode from your library, to see how it looks."
+msgstr "Pokaż to okno z odcinkiem z twojej biblioteki, aby zobaczyć, jak wygląda."
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "Pod koniec filmu z biblioteki, który należy do serii, proponuj następny film z tej serii. Jest odtwarzany tylko po wybraniu „Oglądaj teraz”, nawet w trybie maratonu; w przeciwnym razie bieżący film jest odtwarzany do końca."
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "Jeśli po zakończeniu odliczania podświetlone jest „Zamknij”, liczy się ono jako naciśnięte, a następny odcinek nie jest odtwarzany. Gdy zamiast niego widać „Zatrzymaj”, odcinek się zatrzymuje."
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "Nie proponuj ani nie odtwarzaj następnego odcinka, gdy zaczyna on nowy sezon, nawet w trybie maratonu. Nie dotyczy playlist, ponieważ ich następną pozycję Kodi odtwarza samo."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "Krótkie powiadomienie pojawia się 3 sekundy przed automatycznym pominięciem. OK pomija od razu, Wstecz anuluje, a potem pozwala zawsze odtwarzać czołówkę tego serialu."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "Pokazuj przycisk Pomiń podczas czołówki pierwszego odcinka sezonu, a potem pomijaj czołówkę automatycznie."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Odznacz serial, aby jego czołówka znów była pomijana. Czołówki tych seriali są odtwarzane także w trybie maratonu."

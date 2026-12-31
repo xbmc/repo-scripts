@@ -2,10 +2,10 @@
 # GNU General Public License v2.0 (see COPYING or https://www.gnu.org/licenses/gpl-2.0.txt)
 
 from xbmc import PlayList
-from api import Api, playlist_item, playlist_item_as_episode
+from api import Api, is_later_season, playlist_item, playlist_item_as_episode
 from player import UpNextPlayer
 from state import State
-from utils import get_int, log as ulog
+from utils import episode_summary, get_int, get_setting_bool, log as ulog
 
 
 def _number(item, key):
@@ -92,6 +92,10 @@ class PlayItem:
                 source = 'playlist'
             else:
                 source = 'addon'
+                if (is_later_season(current_episode.get('season'), (episode or {}).get('season'))
+                        and get_setting_bool('stopAtSeasonEnd')):
+                    self.log('The add-on\'s next episode starts another season, stopping at the end of this one', 2)
+                    episode = None
 
         # Next video from non-addon playlist
         elif position:
@@ -138,11 +142,11 @@ class PlayItem:
         play_url = (self.api.has_addon_data() or {}).get('play_url')
         if addon_episode and same_episode(item, addon_episode, play_url) is not False:
             return addon_episode
+        episode = playlist_item_as_episode(item)
         if addon_episode:
             self.log('The playlist plays %r next, not the add-on\'s next episode %r: showing the playlist item'
-                     % (item.get('title') or item.get('label'), addon_episode.get('title')), 2)
-        episode = playlist_item_as_episode(item)
-        self.log('Next item in playlist: %s' % episode, 2)
+                     % (episode.get('title'), addon_episode.get('title')), 2)
+        self.log('Next item in playlist: %s' % episode_summary(episode), 2)
         return episode
 
     def handle_now_playing_result(self, result):

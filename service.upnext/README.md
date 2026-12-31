@@ -19,11 +19,16 @@ The add-on has various settings to fine-tune the experience, however the default
   * With the optional arrow-seeking mode enabled, arrows seek the video while playback controls have focus. Use the Context Menu action to switch between playback focus and the popup buttons; on some remotes this is a long press of OK. The default arrow behavior is unchanged when the option is disabled.
   * The notification time can be adjusted (defaults to 30 seconds before the end)
   * A credits delay can advance early when the provider supplies a credits offset (disabled by default). Back cancels the countdown and keeps the current episode playing; Pause freezes it with the video.
+  * Rewinding to before the popup's time closes an open popup. It comes back near the end, also when it was closed with Back, but not after Close
   * The default action can be configured, i.e. should it advance to the next episode (default) when the user does not respond, or stop
+  * "Highlighted Close counts as pressed" (off by default): when the countdown ends while Close is highlighted, the next episode doesn't play, as if Close had been pressed. In a playlist, Kodi still plays the next item, unless Close is set to stop
+  * "Stop at the end of a season" (off by default): no popup and no next episode when it belongs to a later season, even in Binge mode. Specials between the episodes don't count as a season's end. It doesn't apply to playlists, as Kodi plays their next item by itself
   * With "Enable on playlists", videos outside the library (e.g. files started with "Play from here") get the popup for the next playlist item
+  * "Offer the next movie in a set" (off by default) shows the popup near the end of a library movie that belongs to a Kodi movie set, with the set's next movie in release order. Nothing starts by itself, whatever the play-next, Binge mode and credits settings say: the next movie only plays with Watch now, and with Close or Back the current one plays on to its end (unless Close is set to stop)
   * Library episodes left early with Watch Now or the credits delay are marked as watched (enabled by default)
   * The number of episodes to play automatically before asking the user if they are still there (defaults to 3 episodes)
-  * Binge mode (off by default) turns on what a binge needs in one switch: intros and recaps are skipped, the next episode plays when nothing is selected, and playback moves on 10 seconds into the end credits (or after your own credits delay, if set). It overrides those settings while on and leaves them unchanged, so turning it off restores them. The "Are you still watching?" check still applies. Skipping and the credits timing need an add-on that marks those ranges (`skip_segments` and `notification_offset`); for other videos binge mode only plays the next episode at the end
+  * "Skip intros automatically" and "Skip recaps automatically" (off by default) skip the ranges an add-on marks, without the Skip button. "Show a note before skipping" shows a note for 3 seconds first: OK skips at once, Back cancels and then offers to always play the intro of that show. "Shows that keep their intro" has the list, where a show can be removed again. "Play the first intro of a season" shows the Skip button for a season's first episode instead
+  * Binge mode (off by default) turns on what a binge needs in one switch: intros and recaps are skipped (except the intros of shows that keep theirs), the next episode plays when nothing is selected, and playback moves on 10 seconds into the end credits (or after your own credits delay, if set). It overrides those settings while on and leaves them unchanged, so turning it off restores them. The "Are you still watching?" check still applies. Skipping and the credits timing need an add-on that marks those ranges (`skip_segments` and `notification_offset`); for other videos binge mode only plays the next episode at the end
 
 > NOTE: The add-on settings are found in the Kodi add-ons section, in the *Services* category.
 
@@ -31,9 +36,50 @@ Credits autoplay uses the provider's absolute `notification_offset`; it does not
 
 When the video plays from a Kodi playlist with a next item, Up Next plays that item, so the popup shows an add-on's `next_episode` only when it is that item: the same file as `play_url`, else the same season and episode (and show), else the same title. Otherwise, for example when the user changed the playlist after the add-on sent its data, the popup shows the playlist's next item, and an open popup follows changes to it.
 
+For a movie, an add-on can send `current_movie` with the Kodi library's `movieid`, and `notification_offset` when it knows where the credits start, instead of the episode fields. Up Next finds the set's next movie itself and plays it from the library.
+
 For [Addon Integration](https://github.com/im85288/service.upnext/wiki/Integration) and [Skinners](https://github.com/im85288/service.upnext/wiki/Skinners) see the [wiki](https://github.com/im85288/service.upnext/wiki)
 
 ## Releases
+
+### v1.7.0 (2026-12-31)
+- Show the popup when an add-on sends its data more than 5 seconds before its video starts, while the previous one still plays (@im85288)
+- Don't use the previous video's skip times or next episode when switching within seconds of its add-on data arriving (@im85288)
+- Mention the Classic style in the French, Italian and Simplified Chinese help of the popup style (@im85288)
+- Fix the repeated "Kodi is not playing any file" errors in the log while nothing plays (@im85288)
+- Give the settings for intros and recaps, the countdown length and "Are you still watching?" their own categories, so they are easier to find. Your settings stay as they are (@im85288)
+- With "Skip intros automatically", optionally show a short note first, where Back cancels the skip and then offers to always play the intro of that show; and optionally play the first intro of a season (both off by default) (@im85288)
+
+### v1.6.5 (2026-12-29)
+- Don't use the previous video's skip times after switching to another video without stopping, which could show its Skip button or skip the start (@im85288)
+- Don't offer the episode that is already playing after switching to an add-on's last episode without stopping (@im85288)
+- Translate all remaining texts in 21 languages. Corrections by native speakers are welcome (@im85288)
+
+### v1.6.4 (2026-12-29)
+- Fix the next episode playing after Close or Back when the current video is the last of a playlist with several items (@im85288)
+- Keep running, and use your own notification time, when an add-on sends a `notification_time` or `notification_offset` that isn't a number (@im85288)
+- Close the popup when the video is rewound to before its time, and show it again near the end, also after closing it with Back (@im85288)
+- Apply a change of "Include already watched episodes" from the next video on, instead of one viewing session later (@im85288)
+- Fill in the popup when an add-on sends a rating that isn't a number, instead of leaving it empty (@im85288)
+- Skip a recap or intro at the start of a video, and continue a partly watched next episode, about 4 seconds sooner (@im85288)
+
+### v1.6.3 (2026-12-28)
+- Show "Next Episode" in the popup instead of a playlist item's URL, and keep that URL out of the log, as it can hold a password or an access token (@im85288)
+- Update Ukrainian translation (@33333oleg)
+
+### v1.6.2 (2026-12-28)
+- Keep file paths, artwork and add-on play data out of the log, as they can hold the password of a network share or an access token (@im85288)
+- Fix Up Next not starting the next episode, and the "Are you still watching?" count starting over, when an episode ends earlier than expected with the popup open (@im85288)
+
+### v1.6.1 (2026-12-28)
+- Fix the Ukrainian help text of the Skip button setting showing in English (@im85288)
+
+### v1.6.0 (2026-12-28)
+- Offer the next movie in a Kodi movie set near the end of a library movie, with a new setting (off by default). It only plays when chosen (@im85288)
+- Optionally treat a highlighted Close button as pressed when the countdown ends (@im85288)
+- Optionally stop at the end of a season (@im85288)
+- Fix the missing popup after going back to the previous video without stopping playback (@im85288)
+- Add Ukrainian translation (@33333oleg)
 
 ### v1.5.1 (2026-12-20)
 - Show the playlist's next item in the popup when it isn't the add-on's next episode, for example after the playlist changed since the add-on sent its data, and update an open popup when the playlist's next item changes. Reported by @Serph91P in #409 (@im85288)

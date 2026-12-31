@@ -90,6 +90,10 @@ msgctxt "#30044"
 msgid "Debug"
 msgstr "Debug"
 
+msgctxt "#30045"
+msgid "Classic"
+msgstr "Klasický"
+
 msgctxt "#30049"
 msgid "Next Episode"
 msgstr "Další epizoda"
@@ -122,6 +126,18 @@ msgctxt "#30056"
 msgid "Continue watching in [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
 msgstr "Pokračování za [COLOR FFFF4081]$INFO[Window.Property(remaining_time)][/COLOR]"
 
+msgctxt "#30057"
+msgid "Now finishing"
+msgstr "Brzy skončí"
+
+msgctxt "#30058"
+msgid "Next in $INFO[Window.Property(movieset)]"
+msgstr "Další v $INFO[Window.Property(movieset)]"
+
+msgctxt "#30059"
+msgid "Movie {0} of {1}"
+msgstr "Film {0} z {1}"
+
 msgctxt "#30060"
 msgid "[B]UP NEXT DEMO MODE ENABLED[/B]"
 msgstr "[B]UKÁZKOVÝ REŽIM UP NEXT JE ZAPNUTÝ[/B]"
@@ -129,6 +145,22 @@ msgstr "[B]UKÁZKOVÝ REŽIM UP NEXT JE ZAPNUTÝ[/B]"
 msgctxt "#30061"
 msgid "[I]Episodes automatically skip to end.[/I]"
 msgstr "[I]Epizody se automaticky přeskočí na konec.[/I]"
+
+msgctxt "#30062"
+msgid "Skipping intro"
+msgstr "Přeskakuje se znělka"
+
+msgctxt "#30063"
+msgid "Skipping recap"
+msgstr "Přeskakuje se shrnutí"
+
+msgctxt "#30064"
+msgid "Always play this intro"
+msgstr "Vždy přehrát tuto znělku"
+
+msgctxt "#30065"
+msgid "No shows yet. Press Back on the note before an intro is skipped, then OK on \"Always play this intro\"."
+msgstr "Zatím žádné seriály. Při upozornění před přeskočením znělky stiskni Zpět a potom OK na „Vždy přehrát tuto znělku“."
 
 
 ### SETTINGS
@@ -178,7 +210,7 @@ msgstr "Počet epizod před zobrazením dotazu \"Stále sleduješ?\""
 
 msgctxt "#30609"
 msgid "Countdown length"
-msgstr "Počet sekund zobrazení upozornění"
+msgstr "Délka odpočtu"
 
 msgctxt "#30611"
 msgid "Vary by episode length"
@@ -252,6 +284,46 @@ msgctxt "#30645"
 msgid "Resume the next episode"
 msgstr "Pokračovat v rozkoukaném dalším dílu od uložené pozice"
 
+msgctxt "#30647"
+msgid "Pause until the next episode starts"
+msgstr "Pozastavit, dokud nezačne další epizoda"
+
+msgctxt "#30649"
+msgid "Binge mode"
+msgstr "Maratonský režim"
+
+msgctxt "#30651"
+msgid "Skips intros and recaps, plays the next episode and moves on during the end credits, whatever those settings say."
+msgstr "Přeskakuje znělky a shrnutí, přehraje další epizodu a přejde na ni během závěrečných titulků bez ohledu na tato nastavení."
+
+msgctxt "#30653"
+msgid "Are you still watching?"
+msgstr "Stále sleduješ?"
+
+msgctxt "#30655"
+msgid "Offer the next movie in a set"
+msgstr "Nabídnout další film ze série filmů"
+
+msgctxt "#30657"
+msgid "Highlighted Close counts as pressed"
+msgstr "Zvýrazněné „Zavřít“ se počítá jako stisknuté"
+
+msgctxt "#30659"
+msgid "Stop at the end of a season"
+msgstr "Zastavit na konci řady"
+
+msgctxt "#30661"
+msgid "Show a note before skipping"
+msgstr "Před přeskočením zobrazit upozornění"
+
+msgctxt "#30663"
+msgid "Play the first intro of a season"
+msgstr "Přehrát první znělku každé řady"
+
+msgctxt "#30665"
+msgid "Shows that keep their intro…"
+msgstr "Seriály s přehrávanou znělkou…"
+
 msgctxt "#30700"
 msgid "Expert"
 msgstr "Expert"
@@ -263,10 +335,6 @@ msgstr "Vypnout plugin Up Next"
 msgctxt "#30705"
 msgid "Log level"
 msgstr "Úroveň logování"
-
-msgctxt "#30800"
-msgid "Developer"
-msgstr "Vývojář"
 
 msgctxt "#30801"
 msgid "Test how the user interface looks"
@@ -295,3 +363,131 @@ msgstr "Zobrazit jednoduchý pop-up ověření pozornosti…"
 msgctxt "#30813"
 msgid "Test Skip button"
 msgstr "Vyzkoušet tlačítko přeskočení"
+
+msgctxt "#30815"
+msgid "Show an UpNextClassic pop-up…"
+msgstr "Zobrazit klasický UpNext pop-up…"
+
+msgctxt "#30817"
+msgid "Show a StillWatchingClassic pop-up…"
+msgstr "Zobrazit klasický pop-up ověření pozornosti…"
+
+msgctxt "#30900"
+msgid "Fancy shows the next episode over the dimmed video: the show's logo, the episode's details, plot and still. Classic shows a bar across the top of the screen with the episode's still, details and end time, leaving the video in view. Simple shows a compact popup."
+msgstr "Rozšířený zobrazí další epizodu přes ztmavené video: logo seriálu, údaje o epizodě, děj a obrázek. Klasický zobrazí pruh v horní části obrazovky s obrázkem, údaji a časem konce epizody, video zůstane viditelné. Jednoduchý zobrazí malé okno."
+
+msgctxt "#30901"
+msgid "The popup's second button stops playback instead of only closing the popup. Back always closes the popup and keeps the episode playing."
+msgstr "Druhé tlačítko okna zastaví přehrávání, nejen zavře okno. Zpět vždy zavře okno a epizoda pokračuje."
+
+msgctxt "#30902"
+msgid "While the popup is open, OK/Select opens Kodi's playback controls. Press a direction key to reach the popup's buttons."
+msgstr "Když je okno otevřené, OK/Vybrat otevře ovládání přehrávání Kodi. Na tlačítka okna přejdeš stisknutím směrového tlačítka."
+
+msgctxt "#30903"
+msgid "While the popup is open, the arrow keys seek in the episode. The Context Menu action (a long press of OK on some remotes) switches between seeking and the popup's buttons."
+msgstr "Když je okno otevřené, šipky posouvají epizodu. Akce kontextové nabídky (na některých ovladačích dlouhé stisknutí OK) přepíná mezi posouváním a tlačítky okna."
+
+msgctxt "#30904"
+msgid "What happens when the countdown runs out and no button was pressed."
+msgstr "Co se stane, když odpočet skončí a nebylo stisknuto žádné tlačítko."
+
+msgctxt "#30905"
+msgid "Also show the popup when playing a playlist, for its next item, including videos that aren't in the library."
+msgstr "Zobrazit okno i při přehrávání playlistu, pro jeho další položku, včetně videí, která nejsou v knihovně."
+
+msgctxt "#30906"
+msgid "Offer the next episode even when it is already watched. Off: watched episodes are skipped."
+msgstr "Nabídnout další epizodu, i když už byla zhlédnuta. Vypnuto: zhlédnuté epizody se přeskočí."
+
+msgctxt "#30907"
+msgid "When you move on before the end of a library episode, with Watch now or during the credits, mark it as watched."
+msgstr "Když přejdeš dál před koncem epizody z knihovny, tlačítkem „Sledovat teď“ nebo během titulků, označí se jako zhlédnutá."
+
+msgctxt "#30908"
+msgid "When the next library episode is partly watched, continue it from where you stopped instead of from the beginning."
+msgstr "Když je další epizoda z knihovny rozkoukaná, pokračovat tam, kde jsi skončil(a), místo od začátku."
+
+msgctxt "#30909"
+msgid "Pause the current video while an add-on starts the next episode, so a slow source search doesn't play over the end of the episode."
+msgstr "Pozastavit aktuální video, zatímco doplněk spouští další epizodu, aby pomalé hledání zdrojů neprobíhalo přes konec epizody."
+
+msgctxt "#30910"
+msgid "Ask after this many episodes in a row without a button pressed. Watch now and \"Continue watching\" start the count again. 0 never asks."
+msgstr "Zeptat se po tolika epizodách za sebou bez stisknutí tlačítka. „Sledovat teď“ a „Pokračovat ve sledování“ začnou počítat znovu. Při 0 se neptá nikdy."
+
+msgctxt "#30911"
+msgid "Ask after this many minutes of watching without a button pressed. 0 never asks."
+msgstr "Zeptat se po tolika minutách sledování bez stisknutí tlačítka. Při 0 se neptá nikdy."
+
+msgctxt "#30912"
+msgid "Ask once a night, at an episode change between bedtime and 6:00 in the morning."
+msgstr "Zeptat se jednou za noc, při změně epizody mezi večerkou a 6:00 ráno."
+
+msgctxt "#30913"
+msgid "The time from which Up Next asks if you are still watching."
+msgstr "Čas, od kterého se Up Next ptá, zda stále sleduješ."
+
+msgctxt "#30914"
+msgid "Off: one countdown length for all episodes. On: a length for each episode length."
+msgstr "Vypnuto: stejně dlouhý odpočet pro všechny epizody. Zapnuto: vlastní délka pro každou délku epizody."
+
+msgctxt "#30915"
+msgid "How many seconds before the end of the episode the popup appears and starts counting down."
+msgstr "Kolik sekund před koncem epizody se okno zobrazí a začne odpočítávat."
+
+msgctxt "#30916"
+msgid "When the add-on gives the start of the end credits, move on to the next episode this many seconds into them. Only use it when those times match the video: moving on early can skip post-credits scenes. 0 waits for the end of the episode."
+msgstr "Když doplněk udá začátek závěrečných titulků, přejít na další epizodu tolik sekund po něm. Použij, jen když tyto časy odpovídají videu: dřívější přechod může přeskočit scény po titulcích. Při 0 se čeká na konec epizody."
+
+msgctxt "#30917"
+msgid "Show a Skip button during intros and recaps that the add-on marks."
+msgstr "Zobrazit tlačítko přeskočení během znělek a shrnutí, které doplněk označí."
+
+msgctxt "#30918"
+msgid "Skip marked intros without showing the button."
+msgstr "Přeskočit označené znělky bez zobrazení tlačítka."
+
+msgctxt "#30919"
+msgid "Skip marked recaps without showing the button."
+msgstr "Přeskočit označená shrnutí bez zobrazení tlačítka."
+
+msgctxt "#30920"
+msgid "Turn Up Next off without disabling the add-on."
+msgstr "Vypnout Up Next bez zakázání doplňku."
+
+msgctxt "#30921"
+msgid "How much Up Next writes to Kodi's log. Debug helps when reporting a problem."
+msgstr "Kolik Up Next zapisuje do logu Kodi. Úroveň Debug pomáhá při hlášení problému."
+
+msgctxt "#30922"
+msgid "Jump to 15 seconds before the end of each episode, to see the popup without waiting."
+msgstr "Přejít na 15 sekund před konec každé epizody, abys viděl(a) okno bez čekání."
+
+msgctxt "#30923"
+msgid "Show this window with an episode from your library, to see how it looks."
+msgstr "Zobrazit toto okno s epizodou z tvé knihovny, abys viděl(a), jak vypadá."
+
+msgctxt "#30924"
+msgid "Near the end of a library movie that belongs to a movie set, offer the set's next movie. It only plays when you choose Watch now, even in Binge mode; otherwise the current movie plays to its end."
+msgstr "Před koncem filmu z knihovny, který patří do série filmů, nabídnout další film ze série. Přehraje se, jen když vybereš „Sledovat teď“, i v maratonském režimu; jinak se aktuální film přehraje do konce."
+
+msgctxt "#30925"
+msgid "If Close is highlighted when the countdown ends, treat it as pressed instead of playing the next episode. When Close is set to stop, the episode stops."
+msgstr "Pokud je na konci odpočtu zvýrazněné „Zavřít“, počítá se jako stisknuté a další epizoda se nepřehraje. Když je místo něj zobrazené „Zastavit“, epizoda se zastaví."
+
+msgctxt "#30926"
+msgid "Don't offer or play the next episode when it starts a new season, even in Binge mode. Doesn't apply to playlists, as Kodi plays their next item by itself."
+msgstr "Nenabízet ani nepřehrávat další epizodu, když jí začíná nová řada, ani v maratonském režimu. Netýká se playlistů, protože jejich další položku přehrává Kodi samo."
+
+msgctxt "#30927"
+msgid "A short note comes 3 seconds before an automatic skip. OK skips at once, Back cancels and then offers to always play the intro of that show."
+msgstr "3 sekundy před automatickým přeskočením se zobrazí krátké upozornění. OK přeskočí hned, Zpět přeskočení zruší a pak nabídne, že se znělka tohoto seriálu bude vždy přehrávat."
+
+msgctxt "#30928"
+msgid "Show the Skip button for the intro of the first episode of a season, and skip the intro automatically after that."
+msgstr "U první epizody řady zobrazit při znělce tlačítko přeskočení a u dalších epizod znělku přeskočit automaticky."
+
+msgctxt "#30929"
+msgid "Untick a show to have its intro skipped again. The intros of these shows are also played in Binge mode."
+msgstr "Zruš zaškrtnutí seriálu, aby se jeho znělka znovu přeskakovala. Znělky těchto seriálů se přehrávají i v maratonském režimu."
