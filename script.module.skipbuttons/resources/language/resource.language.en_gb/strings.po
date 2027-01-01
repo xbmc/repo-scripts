@@ -26,3 +26,7 @@ msgstr ""
 msgctxt "#30003"
 msgid "Watch credits"
 msgstr ""
+
+msgctxt "#30004"
+msgid "Next episode"
+msgstr ""
