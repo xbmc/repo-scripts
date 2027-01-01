@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol always="true">101</defaultcontrol>
+    <controls>
+        <control type="image">
+            <posx>0</posx><posy>0</posy><width>1280</width><height>720</height>
+            <texture colordiffuse="BB000000">white.png</texture>
+        </control>
+        <control type="image">
+            <posx>410</posx><posy>130</posy><width>460</width><height>460</height>
+            <texture border="36">panel-glass-hd.png</texture>
+        </control>
+        <control type="label" id="1">
+            <posx>430</posx><posy>148</posy><width>420</width><height>30</height>
+            <font>font14</font><textcolor>ffff7e14</textcolor>
+            <align>center</align><aligny>center</aligny>
+        </control>
+        <control type="image">
+            <posx>480</posx><posy>186</posy><width>320</width><height>38</height>
+            <texture>select_focus.png</texture>
+        </control>
+        <control type="label" id="10">
+            <posx>490</posx><posy>186</posy><width>300</width><height>38</height>
+            <font>font14</font><textcolor>FFFFFFFF</textcolor>
+            <align>center</align><aligny>center</aligny>
+        </control>
+        <control type="button" id="201">
+            <posx>486</posx><posy>240</posy><width>96</width><height>46</height>
+            <label>[B]1[/B]</label><font>font14</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>203</onleft><onright>202</onright><onup>101</onup><ondown>204</ondown>
+        </control>
+        <control type="button" id="202">
+            <posx>592</posx><posy>240</posy><width>96</width><height>46</height>
+            <label>[B]2[/B]</label><font>font14</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>201</onleft><onright>203</onright><onup>101</onup><ondown>205</ondown>
+        </control>
+        <control type="button" id="203">
+            <posx>698</posx><posy>240</posy><width>96</width><height>46</height>
+            <label>[B]3[/B]</label><font>font14</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>202</onleft><onright>201</onright><onup>102</onup><ondown>206</ondown>
+        </control>
+        <control type="button" id="204">
+            <posx>486</posx><posy>294</posy><width>96</width><height>46</height>
+            <label>[B]4[/B]</label><font>font14</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>206</onleft><onright>205</onright><onup>201</onup><ondown>207</ondown>
+        </control>
+        <control type="button" id="205">
+            <posx>592</posx><posy>294</posy><width>96</width><height>46</height>
+            <label>[B]5[/B]</label><font>font14</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>204</onleft><onright>206</onright><onup>202</onup><ondown>208</ondown>
+        </control>
+        <control type="button" id="206">
+            <posx>698</posx><posy>294</posy><width>96</width><height>46</height>
+            <label>[B]6[/B]</label><font>font14</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>205</onleft><onright>204</onright><onup>203</onup><ondown>209</ondown>
+        </control>
+        <control type="button" id="207">
+            <posx>486</posx><posy>348</posy><width>96</width><height>46</height>
+            <label>[B]7[/B]</label><font>font14</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>209</onleft><onright>208</onright><onup>204</onup><ondown>211</ondown>
+        </control>
+        <control type="button" id="208">
+            <posx>592</posx><posy>348</posy><width>96</width><height>46</height>
+            <label>[B]8[/B]</label><font>font14</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>207</onleft><onright>209</onright><onup>205</onup><ondown>200</ondown>
+        </control>
+        <control type="button" id="209">
+            <posx>698</posx><posy>348</posy><width>96</width><height>46</height>
+            <label>[B]9[/B]</label><font>font14</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>208</onleft><onright>207</onright><onup>206</onup><ondown>210</ondown>
+        </control>
+        <control type="button" id="211">
+            <posx>486</posx><posy>402</posy><width>96</width><height>46</height>
+            <label>[B]CLEAR[/B]</label><font>font13</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>210</onleft><onright>200</onright><onup>207</onup><ondown>101</ondown>
+        </control>
+        <control type="button" id="200">
+            <posx>592</posx><posy>402</posy><width>96</width><height>46</height>
+            <label>[B]0[/B]</label><font>font14</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>211</onleft><onright>210</onright><onup>208</onup><ondown>101</ondown>
+        </control>
+        <control type="button" id="210">
+            <posx>698</posx><posy>402</posy><width>96</width><height>46</height>
+            <label>[B]DEL[/B]</label><font>font13</font>
+            <textcolor>E6FFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>200</onleft><onright>211</onright><onup>209</onup><ondown>102</ondown>
+        </control>
+        <control type="button" id="101">
+            <posx>482</posx><posy>510</posy><width>148</width><height>52</height>
+            <label>[B]OK[/B]</label><font>font14</font>
+            <textcolor>CCFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>102</onleft><onright>102</onright><onup>200</onup><ondown>201</ondown>
+        </control>
+        <control type="button" id="102">
+            <posx>650</posx><posy>510</posy><width>148</width><height>52</height>
+            <label>[B]Cancel[/B]</label><font>font14</font>
+            <textcolor>CCFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>key_focus.png</texturefocus>
+            <texturenofocus>key_nofocus.png</texturenofocus>
+            <onleft>101</onleft><onright>101</onright><onup>210</onup><ondown>203</ondown>
+        </control>
+    </controls>
+</window>
