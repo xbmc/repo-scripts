@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.module.skipbuttons" name="Skip Buttons" version="2026.12.8" provider-name="Breezyslasher">
+<addon id="script.module.skipbuttons" name="Skip Buttons" version="2026.12.9" provider-name="Breezyslasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0"/>
 	</requires>
@@ -11,6 +11,7 @@
 		<license>GPL-3.0-or-later</license>
 		<source>https://github.com/Breezyslasher/Kodi-Addons</source>
 		<news>v2026.12.8
+- A Next episode button without the countdown (countdown=), for add-ons that offer it as a setting
 - Licence file included
 - Release notes shortened; ready for Kodi's official repository
 

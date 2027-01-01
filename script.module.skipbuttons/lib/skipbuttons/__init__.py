@@ -26,6 +26,8 @@ Markers are seconds into the video; any of them may be missing:
 * "recap": (start, end)  -> Skip recap (jumps to end)
 * "intro": (start, end)  -> Skip intro (jumps to end)
 * "credits": start       -> Next episode, counting down; Watch credits
+                            (or, with countdown off, a Next episode button
+                            that waits to be pressed)
 
 Skip buttons hide themselves after SKIP_SHOW_SECS so Kodi's own controls
 stay reachable; Back, or a click anywhere but the buttons, hides any
@@ -53,7 +55,8 @@ def _module():
 def default_labels():
     """The module's own, translatable button texts."""
     s = _module().getLocalizedString
-    return {"recap": s(30000), "intro": s(30001), "next": s(30002), "credits": s(30003)}
+    return {"recap": s(30000), "intro": s(30001), "next": s(30002), "credits": s(30003),
+            "next_now": s(30004)}
 
 
 def _log(msg):
@@ -98,17 +101,22 @@ class SkipDialog(xbmcgui.WindowXMLDialog):
 class SkipController(object):
     """Drive with tick(position, now) about once a second while playing."""
 
-    def __init__(self, player, play_next=None, labels=None, autoplay=None):
+    def __init__(self, player, play_next=None, labels=None, autoplay=None, countdown=None):
         """player: the xbmc.Player (for seekTime); play_next: callable that
         starts the next episode (no Next episode button without it);
         labels: override any of {"recap", "intro", "next" (with %d for the
-        seconds left), "credits"}; autoplay: callable returning whether the
-        credits countdown is wanted (default: always)."""
+        seconds left), "credits", "next_now" (the button without a
+        countdown)}; autoplay: callable returning whether the credits button
+        is wanted at all (default: always); countdown: callable returning
+        whether it counts down and then plays the next episode by itself
+        (default: always). Without the countdown the button stays until it
+        is pressed, dismissed or the video ends."""
         self.player = player
         self.play_next = play_next
         self.labels = default_labels()
         self.labels.update(labels or {})
         self.autoplay = autoplay or (lambda: True)
+        self.countdown = countdown or (lambda: True)
         self.skin_path = xbmcvfs.translatePath(_module().getAddonInfo("path"))
         self.reset()
 
@@ -120,6 +128,7 @@ class SkipController(object):
         self.has_next = has_next
         self.own_credits = credits
         self.done = set()                # segments dismissed or used
+        self.counting = True             # whether the credits button counts down
         self.shown_at = None
         self.elapsed = 0.0               # playing time the button has been up
         self._last = None                # (position, now) at the last tick
@@ -167,6 +176,8 @@ class SkipController(object):
         if pos != last_pos:
             self.elapsed += max(0.0, now - last_now)
         self._last = (pos, now)
+        if seg == "credits" and not self.counting:
+            return                   # waits for the viewer, however long
         if seg == "credits":
             left = NEXT_DELAY_SECS - int(self.elapsed)
             if left <= 0:
@@ -181,7 +192,11 @@ class SkipController(object):
 
     def _open(self, seg, now):
         if seg == "credits":
-            primary = self.labels["next"] % NEXT_DELAY_SECS
+            # Read once per button: a setting changed while it is up applies
+            # to the next one.
+            self.counting = bool(self.countdown())
+            primary = (self.labels["next"] % NEXT_DELAY_SECS if self.counting
+                       else self.labels["next_now"])
             secondary = self.labels["credits"]
         else:
             primary, secondary = self.labels[seg], ""
