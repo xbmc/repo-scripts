@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="service.chapternotify" name="Chapter Notify" version="0.8.4" provider-name="Rouzax">
+<addon id="service.chapternotify" name="Chapter Notify" version="0.9.6" provider-name="Rouzax">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -8,31 +8,38 @@
     <provides>executable</provides>
   </extension>
   <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">Show chapter notifications during video playback</summary>
-    <description lang="en_GB">Displays a styled overlay notification when a new chapter starts playing in videos from configured library folders. Designed for concert recordings and festival DJ sets with named chapters (Artist - Track [Label]). Perfect companion to CrateDigger, which embeds chapter markers from 1001Tracklists.</description>
+    <summary lang="en_GB">Shows the name of each new chapter on screen while you watch</summary>
+    <description lang="en_GB">When a new chapter starts, Chapter Notify shows its name over the video for a few seconds. Your remote keeps working while it is there. It works with every video that has chapters: movies, concerts, DJ sets, Blu-rays and DVDs. In a concert or set with chapters such as Artist - Track [Label] you see the track, the artist and the record label; a chapter without a name shows its number. Choose the folders it works in or all videos, how names are read, one of four colour themes, six positions, whether you see the chapter number, and whether it appears by itself or when you press a button. Other add-ons and skins can show the notification in their own style. CrateDigger can add chapters to festival sets.</description>
     <platform>all</platform>
     <license>GPL-3.0-only</license>
     <forum>https://forum.kodi.tv/showthread.php?tid=385354</forum>
     <source>https://github.com/Rouzax/service.chapternotify</source>
-    <news>v0.8.4 (2026-12-19)
-- The words Track, Artist and Label in the overlay are now smaller and fainter, so the title and artist stand out
-- Fixed the three bottom positions, including the default bottom center, showing the overlay at the top of the screen
+    <news>v0.9.6 (2027-01-01)
+- Completes the fix of 0.9.5: some made-up chapter names could still keep Kodi from closing for a while
+- A chapter name with a line break in it is now split into artist and track too
 
-v0.8.3 (2026-12-13)
-- Prepared for Kodi's official add-on repository; Chapter Notify works as before
-- The messages from the Remove keymap binding button can now be translated
+v0.9.5 (2027-01-01)
+- A video with an extremely long chapter name can no longer keep Kodi from closing
 
-v0.8.2 (2026-12-13)
-- Chapter Notify now has its own background art in Kodi's add-on browser
+v0.9.4 (2026-12-31)
+- Made for movies too: choose per folder whether names are split into artist and track, or stay as they are written
+- New: show the chapter number, such as "6 / 32"
+- New: let notifications appear in all your videos, not only in your folders
+- Chapters named only "Chapter 05" or a time now simply show as "Chapter 5"
+- Add-ons and skins have more freedom in how the notification looks
+- A new icon
 
-v0.8.1 (2026-12-11)
-- Fixed Kodi crashing when a video's file name or chapter names contain an invalid character; such characters now show as a placeholder symbol in the overlay
-- The overlay's own images can no longer be replaced by a skin that uses the same file names
+v0.9.3 (2026-12-31)
+- New animation style: the notification can now slide in from the left or right side of the screen
+- Styles from add-ons can choose where a slide comes from; if you chose Fade, it still fades
 
-v0.8.0 (2026-12-07)
-- The overlay now uses fonts from your skin, so the track, artist and label lines keep three distinct sizes on skins such as Arctic Zephyr Mod and Martian
-- Fixed the overlay's coloured border and background briefly disappearing when Kodi refreshed the screen behind it, for example during a library update
+v0.9.2 (2026-12-30)
+- Only add-ons that are made to work with Chapter Notify can now bring their own style
 
+v0.9.1 (2026-12-30)
+- Kodi's log no longer gets the address of your videos from Chapter Notify, because it can hold the password of a network share
+- Fixed a rare crash after leaving the video while a notification was on screen
+- An add-on can only bring a style from its own folders, and nothing is read when you have switched that off
     </news>
     <assets>
       <icon>icon.png</icon>

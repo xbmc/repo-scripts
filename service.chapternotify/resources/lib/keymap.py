@@ -56,52 +56,24 @@ def normalize_key(key):
 def _render(key):
     """Render the keymap XML for the given key name.
 
-    Generates bindings in BOTH <FullscreenVideo> and <global> scopes:
-
-    - <FullscreenVideo> overrides any window-specific Kodi binding for that
-      key during normal playback (e.g. lets the user pick "a" even though
-      Kodi normally binds "a" to AudioDelay in FullscreenVideo).
-    - <global> is needed because while our overlay (a WindowXMLDialog) is
-      visible, the active window is the dialog itself, NOT FullscreenVideo.
-      Kodi's keymap lookup falls through to <global>, so without a global
-      binding the chosen key would trigger Kodi's default global action
-      (e.g. e=ActivateWindow(TVGuide)). Binding globally ensures our
-      action always wins regardless of which window is active.
-
-    Outside playback our manual trigger handler is a silent no-op (no
-    chapter info available), so global binding is safe: pressing the key
-    in the home menu does nothing instead of firing the wrong action.
+    The binding is for <FullscreenVideo> only. That is the one place where the
+    notification can show, and it wins there from Kodi's own binding of the
+    key, which keeps its work everywhere else.
 
     Color buttons (yellow/red/green/blue) get an additional <remote> entry
-    in both scopes for CEC/MCE remotes that send them via the remote input
-    path rather than as keyboard scancodes.
+    for CEC/MCE remotes that send them via the remote input path rather than
+    as keyboard scancodes.
 
     The key is normalized; invalid input falls back to DEFAULT_KEY rather
     than raising, so a bad setting can never crash the service.
     """
     key = normalize_key(key)
 
-    def _section(window_tag):
-        section = [
-            "  <{}>".format(window_tag),
-            "    <keyboard>",
-            "      <{tag}>RunScript(service.chapternotify,show)</{tag}>".format(tag=key),
-            "    </keyboard>",
-        ]
-        if key in _COLOR_KEYS:
-            section.extend([
-                "    <remote>",
-                "      <{tag}>RunScript(service.chapternotify,show)</{tag}>".format(tag=key),
-                "    </remote>",
-            ])
-        section.append("  </{}>".format(window_tag))
-        return section
-
-    lines = ["<keymap>"]
-    lines.extend(_section("FullscreenVideo"))
-    lines.extend(_section("global"))
-    lines.append("</keymap>")
-    lines.append("")
+    binding = "      <{tag}>RunScript(service.chapternotify,show)</{tag}>".format(tag=key)
+    lines = ["<keymap>", "  <FullscreenVideo>", "    <keyboard>", binding, "    </keyboard>"]
+    if key in _COLOR_KEYS:
+        lines.extend(["    <remote>", binding, "    </remote>"])
+    lines.extend(["  </FullscreenVideo>", "</keymap>", ""])
     return "\n".join(lines)
 
 
@@ -200,12 +172,13 @@ def sync():
 
     key = normalize_key(addon.getSetting("trigger_key"))
 
-    # If installed, check whether the current key matches what we want.
+    # The whole file is compared, so that one an earlier version wrote in
+    # another form is replaced too.
     if is_installed():
         try:
             with open(KEYMAP_FILE, "r") as f:
                 current = f.read()
-            if "<{}>".format(key) in current:
+            if current == _render(key):
                 return  # Already correct, no-op
         except (OSError, IOError):
             pass  # Fall through to reinstall

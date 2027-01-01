@@ -7,6 +7,15 @@ import xbmcvfs
 
 from resources.lib import log
 
+# Some programs put the number of the chapter before the time: (05)00:25:36:868.
+_TIME = re.compile(r"(\(\d+\)\s*)?\d{1,2}(:[0-5]\d){1,2}([.,:]\d+)?\Z")
+# "Chapter 05" as discs in other languages have it.
+_CHAPTER = re.compile(r"(?:chapter|chapitre|cap[ií]tulo|capitolo|kapitel|hoofdstuk|第)\s*0*(\d+)\s*章?\Z", re.IGNORECASE)
+
+# Far longer than a real name. On a longer text the patterns for names get very
+# slow, and Python cannot be stopped during a match, so Kodi's exit would wait.
+_LONGEST_NAME = 500
+
 
 def get_current_chapter():
     """Get the current chapter number, total count, and name via info labels.
@@ -27,7 +36,8 @@ def get_current_chapter():
     except ValueError:
         return None
 
-    if count <= 1:
+    # Kodi gives 0 in the menu of a disc and before the first chapter.
+    if count <= 1 or not 1 <= chapter <= count:
         return None
 
     # Kodi hands strings over with surrogateescape, so a byte that is not valid
@@ -38,8 +48,38 @@ def get_current_chapter():
     return {"chapter": chapter, "count": count, "name": name}
 
 
-def parse_chapter_name(name):
-    """Parse 'Artist - Track [Label]' into structured dict.
+def numbered_name(chapter):
+    """The name for a chapter without one, in Kodi's language: "Chapter 5".
+
+    Kodi gives no names for the chapters of a Blu-ray or a DVD.
+    """
+    text = xbmc.getLocalizedString(25010)
+    if "{0:d}" not in text:
+        text = "Chapter {0:d}"
+    return text.replace("{0:d}", str(chapter))
+
+
+def is_nameless(name, chapter, count):
+    """Whether a name says no more than which chapter it is.
+
+    Many files have the number or the start time as the name. A number that no
+    chapter has, such as 1984, can be a real name.
+    """
+    name = name.strip()
+    if not name or _TIME.match(name):
+        return True
+    if name.isdecimal():
+        # Python refuses to convert a text of thousands of digits.
+        digits = name.lstrip("0")
+        return len(digits) <= len(str(count)) and int(digits or "0") <= count
+    match = _CHAPTER.match(name)
+    if match:
+        return match[1] == str(chapter)
+    return re.sub(r"\b0+(?=\d)", "", name.lower()) == numbered_name(chapter).lower()
+
+
+def parse_chapter_name(name, split=True):
+    """Parse 'Artist - Track [Label]' into structured dict. Without `split` the name stays whole.
 
     Returns {"artist": str, "track": str, "label": str, "raw": str}.
     If the format doesn't match, artist/track/label may be empty and raw
@@ -48,11 +88,14 @@ def parse_chapter_name(name):
     result = {"artist": "", "track": "", "label": "", "raw": name}
 
     # Strip leading language tag like "en:" if present
-    cleaned = re.sub(r"^[a-z]{2}:", "", name).strip()
+    cleaned = re.sub(r"^[a-z]{2}:", "", name).strip()[:_LONGEST_NAME]
+    # A line break or a long run of spaces makes the pattern below try every way
+    # to split the name, which takes long even within the limit.
+    cleaned = " ".join(cleaned.split())
     result["raw"] = cleaned
 
     # Try to match: Artist - Track [Label]
-    match = re.match(r"^(.+?)\s+-\s+(.+?)(?:\s+\[(.+?)\])?\s*$", cleaned)
+    match = split and re.match(r"^(.+?)\s+-\s+(.+?)(?:\s+\[(.+?)\])?\s*$", cleaned)
     if match:
         result["artist"] = match.group(1).strip()
         result["track"] = match.group(2).strip()
@@ -557,7 +600,7 @@ def read_mkv_chapter_tags(filepath):
         # xbmcvfs.File crashes Kodi on a path holding lone surrogates, and a
         # path with the bytes replaced names a different file.
         log.warning("MKV tags: path is not valid UTF-8, tags not read",
-                    event="mkv.tags.path_invalid", file=filepath)
+                    event="mkv.tags.path_invalid")
         return {}
 
     def _read(fh, n):
@@ -580,14 +623,14 @@ def read_mkv_chapter_tags(filepath):
         hdr = _to_buf(_read(fh, 65536))
         if not hdr:
             log.debug("MKV tags: header read empty",
-                      event="mkv.tags.hdr.empty", file=filepath)
+                      event="mkv.tags.hdr.empty", file=log.scheme(filepath))
             return {}
 
         ch_pos, tags_pos, seg_data_start, secondary_sh = _find_seekhead_positions(hdr)
         log.info("MKV tags: SeekHead parsed",
                  event="mkv.tags.seekhead",
                  ch_pos=ch_pos, tags_pos=tags_pos,
-                 secondary=len(secondary_sh), file=filepath)
+                 secondary=len(secondary_sh))
 
         # Follow secondary SeekHeads if either position is still missing
         if (ch_pos is None or tags_pos is None) and secondary_sh:
@@ -614,11 +657,11 @@ def read_mkv_chapter_tags(filepath):
                     break
             log.info("MKV tags: after secondary SeekHead",
                      event="mkv.tags.seekhead2",
-                     ch_pos=ch_pos, tags_pos=tags_pos, file=filepath)
+                     ch_pos=ch_pos, tags_pos=tags_pos)
 
         if tags_pos is None:
             log.debug("MKV tags: Tags not found",
-                      event="mkv.tags.seekhead.miss", file=filepath)
+                      event="mkv.tags.seekhead.miss", file=log.scheme(filepath))
             return {}
 
         # Read and parse Chapters section (optional; UID matching needs it
@@ -632,10 +675,10 @@ def read_mkv_chapter_tags(filepath):
 
         if not uid_to_idx:
             log.debug("MKV tags: no chapter UIDs found, title fallback only",
-                      event="mkv.tags.chapters.empty", file=filepath)
+                      event="mkv.tags.chapters.empty", file=log.scheme(filepath))
         else:
             log.debug("MKV tags: chapter UIDs parsed",
-                      event="mkv.tags.chapters.ok", count=len(uid_to_idx), file=filepath)
+                      event="mkv.tags.chapters.ok", count=len(uid_to_idx), file=log.scheme(filepath))
 
         # Read and parse Tags section.
         # For large files the Tags element sits beyond 4 GB.  Some platforms
@@ -668,17 +711,17 @@ def read_mkv_chapter_tags(filepath):
 
         if not tags_buf:
             log.debug("MKV tags: Tags read empty",
-                      event="mkv.tags.tags.empty", file=filepath)
+                      event="mkv.tags.tags.empty", file=log.scheme(filepath))
             return {}
 
         uid_to_tags, title_map = _parse_tags_from_buf(tags_buf)
         if not uid_to_tags and not title_map:
             log.info("MKV tags: no usable tag blocks found",
-                     event="mkv.tags.blocks.empty", file=filepath)
+                     event="mkv.tags.blocks.empty")
             return {}
         log.info("MKV tags: tag blocks parsed",
                  event="mkv.tags.blocks.ok",
-                 by_uid=len(uid_to_tags), by_title=len(title_map), file=filepath)
+                 by_uid=len(uid_to_tags), by_title=len(title_map))
 
         # Build result: integer keys from UID matching, string keys as title fallback.
         # _resolve_chapter_name tries the title string key first (always present for
@@ -704,13 +747,12 @@ def read_mkv_chapter_tags(filepath):
 
         log.info("MKV tags: done",
                  event="mkv.tags.done",
-                 by_uid=len(result) - len(title_map), by_title=len(title_map),
-                 file=filepath)
+                 by_uid=len(result) - len(title_map), by_title=len(title_map))
         return result
 
     except Exception as e:
         log.debug("MKV tags: exception",
-                  event="mkv.tags.error", error=str(e), file=filepath)
+                  event="mkv.tags.error", error=type(e).__name__, file=log.scheme(filepath))
         return {}
     finally:
         if fh is not None:
