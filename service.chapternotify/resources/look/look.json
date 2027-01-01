@@ -1,0 +1,47 @@
+{
+  "interface": 1,
+  "colors": {"Text": "FFFFFFFF", "Caption": "80FFFFFF", "Quiet": "99FFFFFF"},
+  "layouts": {
+    "full": {
+      "width": 700, "height": 150,
+      "items": [
+        {"type": "image", "x": 0, "y": 0, "w": 700, "h": 150, "file": "background_150.png", "color": "ThemeBackground", "if": "background"},
+        {"type": "image", "x": -2, "y": -2, "w": 704, "h": 154, "file": "frame_150.png", "color": "ThemeAccent", "if": "background"},
+        {"type": "text", "x": 30, "y": 17, "w": 100, "h": 45, "text": "Track:", "size": 23, "color": "Caption", "shadow": true},
+        {"type": "text", "x": 130, "y": 14, "w": 540, "h": 45, "text": "{track}", "size": 30, "color": "Text", "shadow": true, "scroll": true},
+        {"type": "image", "x": 30, "y": 62, "w": 640, "h": 2, "file": "line_fade.png", "color": "ThemeGlow"},
+        {"type": "text", "x": 30, "y": 72, "w": 100, "h": 41, "text": "Artist:", "size": 23, "color": "Caption", "shadow": true},
+        {"type": "text", "x": 130, "y": 70, "w": 540, "h": 41, "text": "{artist}", "size": 27, "color": "Text", "shadow": true, "scroll": true, "if": "no_number"},
+        {"type": "text", "x": 130, "y": 70, "w": 410, "h": 41, "text": "{artist}", "size": 27, "color": "Text", "shadow": true, "scroll": true, "if": "number"},
+        {"type": "text", "x": 550, "y": 72, "w": 120, "h": 41, "text": "{number} / {total}", "size": 23, "color": "Caption", "align": "right", "shadow": true, "if": "number"},
+        {"type": "text", "x": 30, "y": 112, "w": 100, "h": 30, "text": "Label:", "size": 23, "color": "Caption"},
+        {"type": "text", "x": 130, "y": 112, "w": 540, "h": 30, "text": "{label}", "size": 23, "color": "Quiet", "scroll": true}
+      ]
+    },
+    "medium": {
+      "width": 700, "height": 120,
+      "items": [
+        {"type": "image", "x": 0, "y": 0, "w": 700, "h": 120, "file": "background_120.png", "color": "ThemeBackground", "if": "background"},
+        {"type": "image", "x": -2, "y": -2, "w": 704, "h": 124, "file": "frame_120.png", "color": "ThemeAccent", "if": "background"},
+        {"type": "text", "x": 30, "y": 17, "w": 100, "h": 45, "text": "Track:", "size": 23, "color": "Caption", "shadow": true},
+        {"type": "text", "x": 130, "y": 14, "w": 540, "h": 45, "text": "{track}", "size": 30, "color": "Text", "shadow": true, "scroll": true},
+        {"type": "image", "x": 30, "y": 62, "w": 640, "h": 2, "file": "line_fade.png", "color": "ThemeGlow"},
+        {"type": "text", "x": 30, "y": 72, "w": 100, "h": 41, "text": "Artist:", "size": 23, "color": "Caption", "shadow": true},
+        {"type": "text", "x": 130, "y": 70, "w": 540, "h": 41, "text": "{artist}", "size": 27, "color": "Text", "shadow": true, "scroll": true, "if": "no_number"},
+        {"type": "text", "x": 130, "y": 70, "w": 410, "h": 41, "text": "{artist}", "size": 27, "color": "Text", "shadow": true, "scroll": true, "if": "number"},
+        {"type": "text", "x": 550, "y": 72, "w": 120, "h": 41, "text": "{number} / {total}", "size": 23, "color": "Caption", "align": "right", "shadow": true, "if": "number"}
+      ]
+    },
+    "single": {
+      "width": 700, "height": 80,
+      "items": [
+        {"type": "image", "x": 0, "y": 0, "w": 700, "h": 80, "file": "background_80.png", "color": "ThemeBackground", "if": "background"},
+        {"type": "image", "x": -2, "y": -2, "w": 704, "h": 84, "file": "frame_80.png", "color": "ThemeAccent", "if": "background"},
+        {"type": "text", "x": 30, "y": 24, "w": 640, "h": 40, "text": "{raw}", "size": 30, "color": "Text", "align": "center", "shadow": true, "scroll": true, "if": "no_number"},
+        {"type": "text", "x": 30, "y": 24, "w": 640, "h": 40, "text": "{raw} / {total}", "size": 30, "color": "Text", "align": "center", "shadow": true, "scroll": true, "if": ["number", "no_name"]},
+        {"type": "text", "x": 30, "y": 24, "w": 120, "h": 40, "text": "{number} / {total}", "size": 23, "color": "Caption", "shadow": true, "if": ["number", "name"]},
+        {"type": "text", "x": 150, "y": 21, "w": 520, "h": 45, "text": "{raw}", "size": 30, "color": "Text", "shadow": true, "scroll": true, "if": ["number", "name"]}
+      ]
+    }
+  }
+}

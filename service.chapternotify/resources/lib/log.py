@@ -42,6 +42,15 @@ def error(message, **kwargs):
     _log(message, xbmc.LOGERROR, **kwargs)
 
 
+def scheme(address):
+    """Only the kind of an address, for the log: the rest can hold a login or a token.
+
+    Hiding "user:password@" is not enough: a bluray:// address holds it
+    encoded, and a stream can have a token in its query.
+    """
+    return address.partition("://")[0] if "://" in address else "local"
+
+
 def _log(message, level, **kwargs):
     """Format and write a log line."""
     if kwargs:

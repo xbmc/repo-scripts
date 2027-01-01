@@ -1,6 +1,150 @@
 Chapter Notify Changelog
 ========================
 
+v0.9.6 (2027-01-01)
+--------------------------
+Bug Fixes:
+  - Fixed: a name within the 500 characters of 0.9.5 could still keep the
+    service busy, and Kodi's exit waiting, when it held a line break and long
+    runs of spaces: 24 seconds for one of 499 characters on a PC. Without a
+    match, the "Artist - Track" pattern tries every way to split the spaces.
+    parse_chapter_name now turns every run of whitespace into one space.
+  - Fixed: a name with a line break was not split into artist and track.
+
+v0.9.5 (2027-01-01)
+--------------------------
+Bug Fixes:
+  - Fixed: a chapter name made for it, such as "Chapter " with 100,000 zeros
+    and a letter, could keep the service busy for minutes, and Kodi could not
+    exit until it was done. The patterns that read a name get very slow on
+    such a text, so parse_chapter_name now cuts a name to 500 characters
+    first.
+
+v0.9.4 (2026-12-31)
+--------------------------
+New Features:
+  - Added a choice per library path, and one for other videos, for how
+    chapter names are read (settings "names1" to "names3" and "names_other"):
+    split into artist, track and label, or as written. As written also skips
+    the music tags that CrateDigger puts in MKV files. The default is
+    unchanged.
+  - Added "All videos" (setting "all_videos"): notifications appear by
+    themselves in every video with chapters. Off by default.
+  - Added "Show chapter number" (setting "show_number"): the number and the
+    total, such as "6 / 32". Off by default.
+  - Looks can set "margins", keep the proportions of an image ("aspect"),
+    wrap text over lines ("wrap"), show {number} and {total}, and draw an item
+    only with or without a background, a number or a name ("if", also as a
+    list and with "no_" in front).
+  - A request can say how names are read with "names". Skins get the Home
+    properties ChapterNotify.Number, Total, Name and ShowNumber. Interface 1
+    stays the same; these are additions.
+
+Bug Fixes:
+  - Fixed: a name that only holds a number or a time ("Chapter 05",
+    "Hoofdstuk 03", "00:12:31") was shown as a name. It now counts as no name
+    and shows as "Chapter 5". A number above the chapter count, such as 1984,
+    stays.
+  - Fixed: chapter 0, which Kodi reports in the menu of a disc, is ignored.
+  - Fixed: with the record label hidden, a look from an add-on still got its
+    text.
+
+Improvements:
+  - With one library path inside another, the closest one decides.
+  - "Test overlay" shows a track and then a chapter of a movie.
+  - New icon and fanart. The icon has no text, so it can be read in lists.
+
+v0.9.3 (2026-12-31)
+--------------------------
+New Features:
+  - Added the animation style "Slide from the side" (value 2 of the setting
+    "animation"). The notification comes from the left or right edge and
+    leaves the same way. In a center position, which is at no side, it comes
+    from the top or bottom. The default is still "Slide".
+  - A look can choose where a slide comes from with the optional "slide_from"
+    in look.json: "top_or_bottom" or "side". Without it the user's setting
+    decides, and it never replaces a fade.
+  - Added the Home property ChapterNotify.SlideFrom for skins that draw the
+    notification themselves: top, bottom, left or right, and empty with a
+    fade. Interface 1 stays the same; this is an addition.
+
+v0.9.2 (2026-12-30)
+--------------------------
+Breaking Changes:
+  - The look in a request counts only when the add-on that "addon" names
+    requires service.chapternotify in its addon.xml. Without that import, or
+    with an optional one, the notification has the user's normal look. The
+    other values of the request still count.
+
+v0.9.1 (2026-12-30)
+--------------------------
+Bug Fixes:
+  - Fixed: the address of a video or library path went to Kodi's log. It can
+    hold the login of a network share or the token of a stream. The log now
+    gets only its kind, such as "smb".
+  - Fixed: Kodi could crash when the video window was loaded again while a
+    hidden notification still waited to be removed. It is now removed before
+    the next one is drawn.
+  - Fixed: the look of an add-on was read even with "Allow add-ons to change
+    the look" off, and only then not used.
+
+Breaking Changes:
+  - The look in a request has to be inside the folder of the add-on that
+    "addon" names, or its addon_data folder. Another folder is refused, and
+    the notification then has our own look.
+
+v0.9.0 (2026-12-30)
+--------------------------
+New Features:
+  - Other add-ons can give the notification their own look for a video they
+    start, and choose its position, duration, record label and whether it
+    appears by itself. They write a JSON request to the Home window property
+    ChapterNotify.Request; a look is a folder with look.json and images. The
+    request counts for one playback, needs no library path, and never
+    changes the user's settings.
+  - A skin can draw the notification itself. It sets
+    ChapterNotify.DrawnBySkin to its own id and reads the texts, layout,
+    position and theme colours from ChapterNotify.* Home properties.
+  - Both are published as interface 1: within it no name is removed or gets
+    another meaning.
+  - New setting "Allow add-ons to change the look" (Display, on by default).
+  - Documentation site for users and developers, with examples to copy.
+
+Improvements:
+  - The remote keeps working while the notification is on screen. It is
+    drawn as controls in Kodi's fullscreen video window (12005) instead of a
+    WindowXMLDialog, which took every key.
+  - The track title asks for font size 30 and the artist for 27, so skins
+    without a font near 33 no longer show a title that touches the line
+    below it.
+
+Bug Fixes:
+  - Fixed: the display duration setting was not used in Manual mode for
+    videos outside the library paths; those always got 5 seconds.
+  - Fixed: a chapter without a name gave an empty box. It now shows its
+    number, in Kodi's own translation of "Chapter 5". Kodi has no names for
+    the chapters of Blu-rays and DVDs.
+  - Fixed: Blu-ray folders and images never matched a library path, because
+    Kodi wraps their address in bluray:// and udf://.
+
+Breaking Changes:
+  - Pressing a key no longer closes the notification early; the key does its
+    normal work in Kodi. Shorten Display duration if it stays too long.
+  - The trigger key is bound in <FullscreenVideo> only, no longer in
+    <global>. Outside fullscreen video the key keeps its own function. The
+    keymap file of an earlier version is replaced at the first start.
+  - The notification shows only while the video is fullscreen.
+  - resources/skins/default/1080i/chapternotify.xml is gone, so a skin that
+    replaced that file has no effect any more. Use the new skin route.
+
+Internal:
+  - New modules: look.py (reads and checks a look), drawing.py (controls in
+    the video window, safe against skin reloads), request.py, skin.py.
+  - onPlayBackStarted ends the state of the previous video, because Kodi
+    does not always report the end of a video that another one replaces.
+  - The MKV tag reader logs file addresses at debug level only.
+  - Coverage floor raised to 77.
+
 v0.8.4 (2026-12-19)
 --------------------------
 Bug Fixes:

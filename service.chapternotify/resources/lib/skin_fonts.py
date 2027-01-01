@@ -9,6 +9,10 @@ actually defines, writes a font-substituted copy of the overlay XML into
 addon_data, and returns a scriptPath the overlay loads from. Any failure falls
 back to the shipped addon path (the overlay then renders as before).
 
+Chapter Notify itself uses only fonts_for(): it draws controls, and has no
+dialog XML to adapt. The rest is kept parallel with script.easytv and
+script.easymovie.
+
 DELETION GUIDE (KODI-FONT-WORKAROUND, kodi#28534):
     This entire module exists only to work around a Kodi limitation: addons
     cannot register fonts for their WindowXML/WindowXMLDialog windows. It is
@@ -693,9 +697,14 @@ _MEMO_TTL = 30.0  # seconds; a skin change flips getSkinDir immediately so a
 # stale memo self-heals within this window even without the skin-id check.
 
 
+# The same for fonts_for: (skin_id, the skin's fonts, monotonic timestamp).
+_FONTS_MEMO: List[Tuple[str, Dict[str, SkinFont], float]] = []
+
+
 def reset_memo() -> None:
     """Test/utility hook: clear the in-process memo."""
     _MEMO.clear()
+    _FONTS_MEMO.clear()
 
 
 def _compute_generated_path(addon_id: str, skin_id: str) -> str:
@@ -828,3 +837,41 @@ def ensure_generated(addon_id: str) -> str:
         log.error("Unexpected font generation error; using shipped path",
                   event="skinfont.error", addon=addon_id, error=repr(exc))
         return _safe_shipped(addon_id)
+
+
+def _active_skin_fonts() -> Dict[str, SkinFont]:
+    """The fonts of the active skin and fontset, or none when they cannot be read."""
+    skin_id = xbmc.getSkinDir()
+    now = time.monotonic()
+    if _FONTS_MEMO and _FONTS_MEMO[0][0] == skin_id and now - _FONTS_MEMO[0][2] < _MEMO_TTL:
+        return _FONTS_MEMO[0][1]
+    fonts: Dict[str, SkinFont] = {}
+    path = _find_skin_font_xml()
+    text = _read_font_xml(path) if path else None
+    if path and text is not None:
+        folder = os.path.dirname(path)
+        fonts = parse_fontset(text, _active_fontset(), _load_skin_includes(folder, os.listdir(folder)))
+    _FONTS_MEMO[:] = [(skin_id, fonts, now)]
+    return fonts
+
+
+def fonts_for(wanted: Iterable[Tuple[int, bool]]) -> Dict[Tuple[int, bool], str]:
+    """Name the font of the active skin that is nearest to each (size, bold).
+
+    Never raises. Without a usable font file it gives the standard names.
+    """
+    wanted = list(wanted)
+    known = {size: name for name, size in ANCHOR_SIZES.items()}
+    try:
+        fonts = _active_skin_fonts()
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Skin fonts unreadable; using standard names", event="skinfont.fallback", error=repr(exc))
+        fonts = {}
+    if not any(_is_text_font(name) for name in fonts):
+        return {(size, bold): known[min(known, key=lambda other: abs(other - size))] for size, bold in wanted}
+    out: Dict[Tuple[int, bool], str] = {}
+    for size, bold in wanted:
+        # An anchor that ends in _title asks build_font_map for a bold font.
+        anchor = "size%d_title" % size if bold else known.get(size, "size%d" % size)
+        out[size, bold] = build_font_map(fonts, {anchor: size})[anchor]
+    return out

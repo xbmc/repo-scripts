@@ -92,6 +92,14 @@ msgctxt "#32020"
 msgid "Show record label"
 msgstr ""
 
+msgctxt "#32021"
+msgid "Allow add-ons to change the look"
+msgstr ""
+
+msgctxt "#32022"
+msgid "Show chapter number"
+msgstr ""
+
 
 # =============================================================================
 # Option Labels (32030-32049)
@@ -127,6 +135,10 @@ msgstr ""
 
 msgctxt "#32037"
 msgid "Top left"
+msgstr ""
+
+msgctxt "#32038"
+msgid "Slide from the side"
 msgstr ""
 
 msgctxt "#32040"
@@ -166,7 +178,7 @@ msgid "How long the notification stays on screen"
 msgstr ""
 
 msgctxt "#32053"
-msgid "How the notification appears and disappears"
+msgid "How the notification appears and disappears. Slide comes from the top or bottom of the screen. Slide from the side comes from the left or right; in a center position it comes from the top or bottom."
 msgstr ""
 
 msgctxt "#32054"
@@ -195,6 +207,54 @@ msgstr ""
 
 msgctxt "#32060"
 msgid "Show the record label line when the chapter name includes a [Label] tag. When off, the overlay shrinks to a 2-line layout."
+msgstr ""
+
+msgctxt "#32061"
+msgid "An add-on that starts a video, such as CrateDigger, can show the notification in its own style for that video. When off, add-ons cannot change the style."
+msgstr ""
+
+msgctxt "#32062"
+msgid "Show which chapter it is and how many there are, such as 5 / 24."
+msgstr ""
+
+msgctxt "#32070"
+msgid "Chapter names in path 1"
+msgstr ""
+
+msgctxt "#32071"
+msgid "Chapter names in path 2"
+msgstr ""
+
+msgctxt "#32072"
+msgid "Chapter names in path 3"
+msgstr ""
+
+msgctxt "#32073"
+msgid "Chapter names in other videos"
+msgstr ""
+
+msgctxt "#32074"
+msgid "All videos"
+msgstr ""
+
+msgctxt "#32075"
+msgid "Artist and track"
+msgstr ""
+
+msgctxt "#32076"
+msgid "As written"
+msgstr ""
+
+msgctxt "#32080"
+msgid "How to read the chapter names in this folder. Artist and track: for music, a name such as Artist - Track [Label] is split over the lines. As written: for movies and series, the name stays as it is."
+msgstr ""
+
+msgctxt "#32081"
+msgid "Let notifications appear by themselves in every video with chapters, not only in the folders above."
+msgstr ""
+
+msgctxt "#32082"
+msgid "How to read the chapter names in videos outside the folders above. You see those with All videos on, or when you press your button."
 msgstr ""
 
 msgctxt "#32100"
@@ -226,11 +286,11 @@ msgid "Both"
 msgstr ""
 
 msgctxt "#32151"
-msgid "Auto: notifications appear on chapter change for the library paths above. Manual: notifications appear only when you press the configured key (works for any media with chapters, not just the library paths). Both: combines Auto and Manual."
+msgid "Auto: notifications appear on chapter change for the library paths above, or in all videos if you chose that. Manual: notifications appear only when you press the configured key (works for any media with chapters, not just the library paths). Both: combines Auto and Manual."
 msgstr ""
 
 msgctxt "#32152"
-msgid "Type the Kodi keyboard tag your remote sends when you press the button you want to use. Examples: f1, yellow, p, browser_back. To find what your remote sends, enable Kodi debug logging and watch kodi.log for 'Keyboard' events while pressing the button. Only lowercase letters, digits, and underscores are accepted. The binding is global, so it replaces whatever Kodi normally does with that key; pick one you do not use elsewhere."
+msgid "Type the Kodi keyboard tag your remote sends when you press the button you want to use. Examples: f1, yellow, p, browser_back. To find what your remote sends, enable Kodi debug logging and watch kodi.log for 'Keyboard' events while pressing the button. Only lowercase letters, digits, and underscores are accepted. The key works while a video plays fullscreen and replaces what Kodi normally does with it there; pick one you do not use during playback."
 msgstr ""
 
 msgctxt "#32153"

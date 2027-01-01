@@ -1,10 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Rouzax
-import xbmcaddon
-import xbmcgui
+import os
+from typing import Optional, Union
 
+import xbmcaddon
+
+from resources.lib.drawing import Drawing
 from resources.lib.log import ADDON_ID
-from resources.lib.skin_fonts import ensure_generated
+from resources.lib.look import load_look, pick_layout
+from resources.lib.request import Request, looks_allowed
+from resources.lib.skin import SkinDrawing, skin_draws
+from resources.lib.skin_fonts import fonts_for
+
+Notification = Union[Drawing, SkinDrawing]
 
 THEME_COLORS = {
     0: {  # Golden Hour
@@ -25,36 +33,8 @@ THEME_COLORS = {
     },
 }
 
-HOME_WINDOW_ID = 10000
-
-
-def _publish_colors(accent, accentglow, background):
-    """Put the overlay's colours on the Home window, where the skin XML reads them.
-
-    The XML reads Window(Home).Property(ChapterNotify.*), never the overlay's
-    own properties: Kodi expands a colour's $INFO without a window context, so
-    an unqualified Window.Property() is read from whichever window is on top,
-    and a redraw of the window behind the overlay (a library update during
-    playback) would leave the accent and background empty for that frame.
-    """
-    home = xbmcgui.Window(HOME_WINDOW_ID)
-    home.setProperty("ChapterNotify.Accent", accent)
-    home.setProperty("ChapterNotify.AccentGlow", accentglow)
-    home.setProperty("ChapterNotify.Background", background)
-
-
-class ChapterOverlay(xbmcgui.WindowXMLDialog):
-    """Overlay that displays chapter info.
-
-    Any button press closes the overlay instantly (no animation).
-    """
-
-    def onInit(self):
-        pass
-
-    def onAction(self, action):
-        self.setProperty("quickclose", "true")
-        self.close()
+# The colour of the box. Its opacity is a setting.
+_BACKGROUND = "0D1117"
 
 
 def _decide_layout(parsed_name, show_label_setting):
@@ -87,61 +67,76 @@ def _get_position_key(setting_value):
     return positions.get(setting_value, "bottom_center")
 
 
-def create_chapter_overlay(parsed_name):
-    """Create and show the chapter overlay.
+def _edge(position, from_side):
+    """The edge of the screen that a slide comes from. The centre is at no side."""
+    vertical, _, side = position.partition("_")
+    return side if from_side and side != "center" else vertical
 
-    Returns the overlay window instance. Caller is responsible for
-    closing it (via overlay.close()) when the display duration expires
-    or a new chapter starts.
+
+def create_chapter_overlay(parsed_name, window=None, request: Optional[Request] = None) -> Notification:
+    """Show the notification for a chapter and return what shows it.
+
+    The caller hides it when its time is over, and removes it. `window` is
+    another window than that of the video, such as a dialog. `request` holds
+    what another add-on asked for this video; what it leaves open follows the
+    settings.
     """
     addon = xbmcaddon.Addon(ADDON_ID)
-    # KODI-FONT-WORKAROUND (kodi#28534): load the overlay from a copy whose
-    # fonts are mapped to the active skin. See skin_fonts.py DELETION GUIDE.
-    addon_path = ensure_generated(ADDON_ID)
+    position = _get_position_key(int(addon.getSetting("position") or "0"))
+    show_label = addon.getSetting("show_label") == "true"
+    look = None
+    if request is not None:
+        position = request.position or position
+        show_label = show_label if request.show_label is None else request.show_label
+        if looks_allowed(addon):
+            look = request.look
 
-    position = int(addon.getSetting("position") or "0")
     opacity = min(100, max(0, int(addon.getSetting("opacity") or "70")))
-    animation = int(addon.getSetting("animation") or "0")
-    theme = int(addon.getSetting("theme") or "0")
-    show_bg = addon.getSetting("show_background") == "true"
+    theme = THEME_COLORS.get(int(addon.getSetting("theme") or "0"), THEME_COLORS[0])
+    background = "{:02X}".format(int(opacity * 255 / 100)) + _BACKGROUND
+    show_background = addon.getSetting("show_background") == "true"
+    style = int(addon.getSetting("animation") or "0")
+    from_side = style == 2
+    if look is not None and look.slide_from:
+        from_side = look.slide_from == "side"
+    # A look does not replace a fade: some people choose it to have no movement.
+    animation = _edge(position, from_side) if style else "fade"
+    wanted = _decide_layout(parsed_name, show_label)
+    show_number = addon.getSetting("show_number") == "true"
+    # Without the label unless the user wants to see it.
+    texts = {"name": "", "number": "", "total": "", **parsed_name, "label": parsed_name["label"] if wanted == "full" else ""}
 
-    overlay = ChapterOverlay(
-        "chapternotify.xml",
-        addon_path,
-        "default",
-        "1080i",
-    )
-
-    position_key = _get_position_key(position)
-    overlay.setProperty("position", position_key)
-
-    # Theme colours (accent border and separator at full opacity) and the
-    # dark background panel at the configured opacity.
-    colors = THEME_COLORS.get(theme, THEME_COLORS[0])
-    alpha_hex = "{:02X}".format(int(opacity * 255 / 100))
-    _publish_colors(colors['accent'], colors['accentglow'], alpha_hex + "0D1117")
-    overlay.setProperty("bgvisible", "true" if show_bg else "false")
-
-    if animation == 0:
-        overlay.setProperty("animation", "fade")
+    if look is None and window is None and skin_draws():
+        drawing: Notification = SkinDrawing({
+            "Position": position,
+            "Layout": wanted,
+            "Track": texts["track"],
+            "Artist": texts["artist"],
+            "Label": texts["label"],
+            "Raw": texts["raw"],
+            "Number": texts["number"],
+            "Total": texts["total"],
+            "Name": texts["name"],
+            "ShowNumber": "1" if show_number else "",
+            "Animation": "slide" if style else "fade",
+            "SlideFrom": animation if style else "",
+            "ShowBackground": "1" if show_background else "",
+            "Accent": theme["accent"],
+            "AccentGlow": theme["accentglow"],
+            "Background": background,
+        })
     else:
-        is_top = position_key.startswith("top_")
-        overlay.setProperty("animation", "slide_down" if is_top else "slide_up")
-
-    show_label_setting = addon.getSetting("show_label") == "true"
-    layout = _decide_layout(parsed_name, show_label_setting)
-    overlay.setProperty("layout", layout)
-
-    if layout == "single":
-        overlay.setProperty("raw", parsed_name["raw"])
-    else:
-        overlay.setProperty("prefix_track", "Track:")
-        overlay.setProperty("track", parsed_name["track"])
-        overlay.setProperty("prefix_artist", "Artist:")
-        overlay.setProperty("artist", parsed_name["artist"])
-        if layout == "full":
-            overlay.setProperty("prefix_label", "Label:")
-            overlay.setProperty("label", parsed_name["label"])
-
-    overlay.show()
-    return overlay
+        if look is None:
+            look = load_look(os.path.join(addon.getAddonInfo("path"), "resources", "look"))
+        layout = look.layouts[pick_layout(look, wanted)]
+        colors = {
+            **look.colors,
+            "ThemeAccent": theme["accent"],
+            "ThemeGlow": theme["accentglow"],
+            "ThemeBackground": background,
+        }
+        fonts = fonts_for({(item.size, item.bold) for item in layout.items if item.kind == "text"})
+        facts = {"background": show_background, "number": show_number, "name": bool(texts["artist"] or texts["name"])}
+        drawing = Drawing(layout, position, texts, colors, fonts, facts, animation, window, look.margins)
+    drawing.show()
+    return drawing
