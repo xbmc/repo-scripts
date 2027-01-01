@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol always="true">6</defaultcontrol>
+    <controls>
+        <control type="image">
+            <posx>0</posx><posy>0</posy><width>1280</width><height>720</height>
+            <texture colordiffuse="BB000000">white.png</texture>
+        </control>
+        <control type="image">
+            <posx>290</posx><posy>110</posy><width>700</width><height>500</height>
+            <texture border="36">panel-glass-hd.png</texture>
+        </control>
+        <control type="image">
+            <posx>550</posx><posy>128</posy><width>180</width><height>50</height>
+            <aspectratio align="center" aligny="center">keep</aspectratio>
+            <texture>ivue_orange_logo.png</texture>
+        </control>
+        <control type="image">
+            <posx>360</posx><posy>184</posy><width>560</width><height>2</height>
+            <texture colordiffuse="4400BFFF">whiteDialog.png</texture>
+        </control>
+        <control type="label" id="1">
+            <posx>310</posx><posy>196</posy><width>660</width><height>34</height>
+            <font>font16</font><textcolor>ffff7e14</textcolor>
+            <align>center</align><aligny>center</aligny>
+        </control>
+        <control type="button">
+            <posx>624</posx><posy>232</posy><width>32</width><height>18</height>
+            <label></label>
+            <texturefocus colordiffuse="FF00BFFF">osd_btn_up.png</texturefocus>
+            <texturenofocus colordiffuse="FF00BFFF">osd_btn_up.png</texturenofocus>
+            <onclick>PageUp(6)</onclick>
+            <visible>Container(6).HasPrevious</visible>
+        </control>
+        <control type="list" id="6">
+            <posx>340</posx><posy>254</posy><width>600</width><height>200</height>
+            <onup>6</onup><ondown>6</ondown><onright>102</onright>
+            <itemlayout width="600" height="50">
+                <control type="image">
+                    <posx>70</posx><posy>1</posy><width>460</width><height>48</height>
+                    <texture>select_nofocus.png</texture>
+                </control>
+                <control type="label">
+                    <posx>85</posx><posy>0</posy><width>430</width><height>50</height>
+                    <font>font13</font><textcolor>CCFFFFFF</textcolor>
+                    <align>center</align><aligny>center</aligny>
+                    <info>ListItem.Label</info>
+                </control>
+            </itemlayout>
+            <focusedlayout width="600" height="50">
+                <control type="image">
+                    <posx>70</posx><posy>1</posy><width>460</width><height>48</height>
+                    <texture>select_focus.png</texture>
+                </control>
+                <control type="label">
+                    <posx>85</posx><posy>0</posy><width>430</width><height>50</height>
+                    <font>font13</font><textcolor>FFFFFFFF</textcolor>
+                    <align>center</align><aligny>center</aligny>
+                    <info>ListItem.Label</info>
+                </control>
+            </focusedlayout>
+        </control>
+        <control type="button">
+            <posx>624</posx><posy>472</posy><width>32</width><height>18</height>
+            <label></label>
+            <texturefocus colordiffuse="FF00BFFF">osd_btn_down.png</texturefocus>
+            <texturenofocus colordiffuse="FF00BFFF">osd_btn_down.png</texturenofocus>
+            <onclick>PageDown(6)</onclick>
+            <visible>Container(6).HasNext</visible>
+        </control>
+        <control type="button" id="102">
+            <posx>542</posx><posy>510</posy><width>196</width><height>48</height>
+            <label>[B]Cancel[/B]</label><font>font13</font>
+            <textcolor>CCFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+            <align>center</align><aligny>center</aligny>
+            <texturefocus>dialog_focus.png</texturefocus>
+            <texturenofocus>dialog_nofocus.png</texturenofocus>
+            <onup>6</onup>
+        </control>
+    </controls>
+</window>

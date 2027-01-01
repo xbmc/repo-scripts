@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window>
+	<allowoverlay>no</allowoverlay>
+	<coordinates>
+		<system>1</system>
+		<posx>0</posx>
+		<posy>0</posy>
+	</coordinates>
+	<controls>
+        <control type="image">
+            <description>workaround for texture not being loaded</description>
+            <posx>-10000</posx>
+            <posy>-10000</posy>
+            <width>1</width>
+            <height>1</height>
+            <texture>tvguide-program-red.png</texture>
+        </control>
+        <control type="image">
+            <description>workaround for texture not being loaded</description>
+            <posx>-10000</posx>
+            <posy>-10000</posy>
+            <width>1</width>
+            <height>1</height>
+            <texture>tvguide-program-red-focus.png</texture>
+        </control>
+        <control type="image">
+            <description>workaround for texture not being loaded</description>
+            <posx>-10000</posx>
+            <posy>-10000</posy>
+            <width>1</width>
+            <height>1</height>
+            <texture>tvguide-program-grey.png</texture>
+        </control>
+        <control type="image">
+            <description>workaround for texture not being loaded</description>
+            <posx>-10000</posx>
+            <posy>-10000</posy>
+            <width>1</width>
+            <height>1</height>
+            <texture>tvguide-program-grey-focus.png</texture>
+        </control>
+
+		<!-- 1. Programme Artwork in Top-Right Corner (Behind Cutout Background) -->
+		<control type="image">
+			<aspectratio>fill</aspectratio>
+			<right>0</right>
+			<top>0</top>
+			<height>330</height>
+	        <width>50%</width>
+			<visible>!Control.IsVisible(5000) + !Player.HasMedia</visible>
+			<texture fallback="tvguide-logo-epg.png">$INFO[Control.GetLabel(4023)]</texture>
+		</control>
+		
+		<!-- 2. Live Video Window in Top-Right Corner (When Playing) -->
+		<control type="videowindow">
+			<right>0</right>
+			<posy>0</posy>
+			<width>1280</width>
+			<height>720</height>
+			<animation type="Conditional" condition="!Control.IsVisible(5000)">
+				<effect type="zoom" end="50" center="1280,0" time="1" />
+			</animation>
+		</control>
+		
+		<!-- 3. Single Full-Screen Prussian-Navy Background with Feathered Top-Right Cutout -->
+		<control type="image" id="4600">
+			<posx>0</posx>
+			<posy>0</posy>
+			<width>1280</width>
+			<height>720</height>
+			<texture colordiffuse="ff002a4a">epg_bg_cutout.png</texture>
+			<visible>!Control.IsVisible(5000)</visible>
+		</control>
+
+<!-- Guide Grid Group -->		
+        <control type="label" id="5000">
+            <description>visibility marker for TV Guide group</description>
+        </control>
+		
+        <control type="group">
+            <description>TV Guide group</description>
+            <posx>0</posx>
+            <posy>0</posy>
+            <width>1280</width>
+            <height>720</height>
+            <visible>!Control.IsVisible(5000)</visible>
+
+            <control type="button" id="5001">
+                <description>marker for EPG data view - should be hidden!</description>
+                <posx>250</posx>
+                <posy>319</posy>
+                <width>1032</width>
+                <height>400</height>
+                <visible>false</visible>
+            </control>
+
+
+<!-- Timebar -->
+			<control type="image" id="4100">
+                <posx>250.5</posx>
+                <posy>319</posy>
+                <width>-900</width>
+                <height>401</height>
+                <visible>Control.IsVisible(4200)</visible>
+                <texture colordiffuse="e6ffffff">tvguide-timebar.png</texture>
+            </control>
+            <control type="image">
+                <posx>0</posx>
+                <posy>320</posy>
+                <width>250</width>
+                <height>424</height>
+                <texture colordiffuse="ff002a4a">whiteDialog.png</texture>
+                <visible>true</visible>
+            </control>
+
+            <control type="image">
+                <posx>-20</posx>
+                <posy>0</posy>
+                <width>1580</width>
+                <height>720</height>
+                <texture colordiffuse="ffffffff">dialogbutton.png</texture>
+                <aspectratio>scale</aspectratio>
+            </control>
+
+            <!-- Top-Left Original IVUE Logo (Flush with 30px left margin) -->
+            <control type="image">
+                <posx>12</posx>
+                <posy>8</posy>
+                <width>125</width>
+                <height>38</height>
+                <aspectratio align="left" aligny="center">keep</aspectratio>
+                <texture>iVuetvguide.png</texture>
+            </control>
+
+			<!-- Date and time row -->
+			<control type="group">
+			    <posx>0</posx>
+			    <posy>0</posy>
+			    <width>1280</width>
+			    <height>320</height>
+			    <visible>!Control.IsVisible(5000)</visible>
+			
+			    <control type="image">
+			        <description>Date box background (matched 248px width to channel column)</description>
+			        <posx>0</posx>
+			        <posy>274</posy>
+			        <width>248</width>
+			        <height>45</height>
+			        <texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+			    </control>
+			    <control type="image">
+			        <description>Timeline bar background</description>
+			        <posx>250</posx>
+			        <posy>274</posy>
+			        <width>1030</width>
+			        <height>45</height>
+			        <texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+			    </control>
+			
+			    <!-- Hidden 6006 so gui.py populates the active Category name -->
+			    <control type="label" id="6006">
+			        <visible>false</visible>
+			    </control>
+			
+			    <!-- Date: Centered between channel number (10px) and channel logo right edge (205px) -->
+			    <control type="label">
+			        <description>Date display</description>
+			        <posx>10</posx>
+			        <posy>274</posy>
+			        <width>222</width>
+			        <height>45</height>
+			        <textcolor>ffffffff</textcolor>
+			        <font>font12</font>
+			        <align>center</align>
+			        <aligny>center</aligny>
+			        <label>$INFO[Control.GetLabel(3999)]</label>
+			    </control>
+			
+			    <!-- Half-Hour Columns: Dead-center across the full 45px height -->
+			    <control type="label" id="4001">
+			        <description>1st half hour column</description>
+			        <posx>257</posx>
+			        <posy>274</posy>
+			        <width>270</width>
+			        <height>45</height>
+			        <textcolor>ffffffff</textcolor>
+			        <font>font12</font>
+			        <aligny>center</aligny>
+			    </control>
+			    <control type="label" id="4002">
+			        <description>2nd half hour column</description>
+			        <posx>510</posx>
+			        <posy>274</posy>
+			        <width>270</width>
+			        <height>45</height>
+			        <textcolor>ffffffff</textcolor>
+			        <font>font12</font>
+			        <aligny>center</aligny>
+			    </control>
+			    <control type="label" id="4003">
+			        <description>3rd half hour column</description>
+			        <posx>769.5</posx>
+			        <posy>274</posy>
+			        <width>270</width>
+			        <height>45</height>
+			        <textcolor>ffffffff</textcolor>
+			        <font>font12</font>
+			        <aligny>center</aligny>
+			    </control>
+			    <control type="label" id="4004">
+			        <description>4th half hour column</description>
+			        <posx>1025.75</posx>
+			        <posy>274</posy>
+			        <width>270</width>
+			        <height>45</height>
+			        <textcolor>ffffffff</textcolor>
+			        <font>font12</font>
+			        <aligny>center</aligny>
+			    </control>
+			
+			    <!-- Hidden Data-Bridge Controls -->
+			    <control type="label" id="4000"><visible>false</visible></control>
+			    <control type="label" id="3999"><visible>false</visible></control>
+			    <control type="label" id="3998"><visible>false</visible></control>
+			    <control type="image" id="40001"><visible>false</visible></control>
+			    <control type="image" id="40002"><visible>false</visible></control>
+			    <control type="image" id="40003"><visible>false</visible></control>
+			    <control type="image" id="40004"><visible>false</visible></control>
+			</control>
+
+<!-- Channels Column -->
+            <control type="group">
+                <posx>0</posx>
+                <posy>319</posy>
+                <width>250</width>
+                <height>400</height>
+                <visible>true</visible>
+
+                <control type="image">
+                    <posx>0</posx><posy>0</posy><width>248</width><height>48</height>
+                    <aspectratio>stretch</aspectratio>
+                    <texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4110),) + !String.IsEqual(Control.GetLabel(4010),)</visible>
+                </control>
+                <control type="image">
+                    <posx>0</posx><posy>50</posy><width>248</width><height>48</height>
+                    <aspectratio>stretch</aspectratio>
+                    <texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4111),) + !String.IsEqual(Control.GetLabel(4011),)</visible>
+                </control>
+                <control type="image">
+                    <posx>0</posx><posy>100</posy><width>248</width><height>48</height>
+                    <aspectratio>stretch</aspectratio>
+                    <texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4112),) + !String.IsEqual(Control.GetLabel(4012),)</visible>
+                </control>
+                <control type="image">
+                    <posx>0</posx><posy>150</posy><width>248</width><height>48</height>
+                    <aspectratio>stretch</aspectratio>
+                    <texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4113),) + !String.IsEqual(Control.GetLabel(4013),)</visible>
+                </control>
+                <control type="image">
+                    <posx>0</posx><posy>200</posy><width>248</width><height>48</height>
+                    <aspectratio>stretch</aspectratio>
+                    <texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4114),) + !String.IsEqual(Control.GetLabel(4014),)</visible>
+                </control>
+                <control type="image">
+                    <posx>0</posx><posy>250</posy><width>248</width><height>48</height>
+                    <aspectratio>stretch</aspectratio>
+                    <texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4115),) + !String.IsEqual(Control.GetLabel(4015),)</visible>
+                </control>
+                <control type="image">
+                    <posx>0</posx><posy>300</posy><width>248</width><height>48</height>
+                    <aspectratio>stretch</aspectratio>
+                    <texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4116),) + !String.IsEqual(Control.GetLabel(4016),)</visible>
+                </control>
+                <control type="image">
+                    <posx>0</posx><posy>350</posy><width>248</width><height>48</height>
+                    <aspectratio>stretch</aspectratio>
+                    <texture colordiffuse="ffffffff">tvguide-program-grey.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4117),) + !String.IsEqual(Control.GetLabel(4017),)</visible>
+                </control>
+
+                <control type="label" id="40100">
+                    <posx>10</posx><posy>0</posy><width>55</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>center</align><aligny>center</aligny>
+                </control>
+                <control type="label" id="40101">
+                    <posx>10</posx><posy>50</posy><width>55</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>center</align><aligny>center</aligny>
+                </control>
+                <control type="label" id="40102">
+                    <posx>10</posx><posy>100</posy><width>55</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>center</align><aligny>center</aligny>
+                </control>
+                <control type="label" id="40103">
+                    <posx>10</posx><posy>150</posy><width>55</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>center</align><aligny>center</aligny>
+                </control>
+                <control type="label" id="40104">
+                    <posx>10</posx><posy>200</posy><width>55</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>center</align><aligny>center</aligny>
+                </control>
+                <control type="label" id="40105">
+                    <posx>10</posx><posy>250</posy><width>55</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>center</align><aligny>center</aligny>
+                </control>
+                <control type="label" id="40106">
+                    <posx>10</posx><posy>300</posy><width>55</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>center</align><aligny>center</aligny>
+                </control>
+                <control type="label" id="40107">
+                    <posx>10</posx><posy>350</posy><width>55</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>center</align><aligny>center</aligny>
+                </control>
+
+                <control type="label" id="4010">
+                    <posx>75</posx><posy>0</posy><width>165</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>left</align><aligny>center</aligny>
+                    <visible>String.IsEqual(Control.GetLabel(4110),)</visible>
+                </control>
+                <control type="label" id="4011">
+                    <posx>75</posx><posy>50</posy><width>165</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>left</align><aligny>center</aligny>
+                    <visible>String.IsEqual(Control.GetLabel(4111),)</visible>
+                </control>
+                <control type="label" id="4012">
+                    <posx>75</posx><posy>100</posy><width>165</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>left</align><aligny>center</aligny>
+                    <visible>String.IsEqual(Control.GetLabel(4112),)</visible>
+                </control>
+                <control type="label" id="4013">
+                    <posx>75</posx><posy>150</posy><width>165</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>left</align><aligny>center</aligny>
+                    <visible>String.IsEqual(Control.GetLabel(4113),)</visible>
+                </control>
+                <control type="label" id="4014">
+                    <posx>75</posx><posy>200</posy><width>165</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>left</align><aligny>center</aligny>
+                    <visible>String.IsEqual(Control.GetLabel(4114),)</visible>
+                </control>
+                <control type="label" id="4015">
+                    <posx>75</posx><posy>250</posy><width>165</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>left</align><aligny>center</aligny>
+                    <visible>String.IsEqual(Control.GetLabel(4115),)</visible>
+                </control>
+                <control type="label" id="4016">
+                    <posx>75</posx><posy>300</posy><width>165</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>left</align><aligny>center</aligny>
+                    <visible>String.IsEqual(Control.GetLabel(4116),)</visible>
+                </control>
+                <control type="label" id="4017">
+                    <posx>75</posx><posy>350</posy><width>165</width><height>48</height>
+                    <textcolor>ffffffff</textcolor><font>font13</font><align>left</align><aligny>center</aligny>
+                    <visible>String.IsEqual(Control.GetLabel(4117),)</visible>
+                </control>
+                <control type="label" id="4018">
+                    <visible>false</visible>
+                </control>
+
+                <control type="image">
+                    <posx>75</posx><posy>5</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <texture colordiffuse="ff181818">logobg.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4110),)</visible>
+                </control>
+                <control type="image">
+                    <posx>75</posx><posy>55</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <texture colordiffuse="ff181818">logobg.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4111),)</visible>
+                </control>
+                <control type="image">
+                    <posx>75</posx><posy>105</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <texture colordiffuse="ff181818">logobg.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4112),)</visible>
+                </control>
+                <control type="image">
+                    <posx>75</posx><posy>155</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <texture colordiffuse="ff181818">logobg.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4113),)</visible>
+                </control>
+                <control type="image">
+                    <posx>75</posx><posy>205</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <texture colordiffuse="ff181818">logobg.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4114),)</visible>
+                </control>
+                <control type="image">
+                    <posx>75</posx><posy>255</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <texture colordiffuse="ff181818">logobg.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4115),)</visible>
+                </control>
+                <control type="image">
+                    <posx>75</posx><posy>305</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <texture colordiffuse="ff181818">logobg.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4116),)</visible>
+                </control>
+                <control type="image">
+                    <posx>75</posx><posy>355</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <texture colordiffuse="ff181818">logobg.png</texture>
+                    <visible>!String.IsEqual(Control.GetLabel(4117),)</visible>
+                </control>
+
+                <control type="image" id="4110">
+                    <posx>75</posx><posy>5</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <visible>!String.IsEqual(Control.GetLabel(4110),)</visible>
+                </control>
+                <control type="image" id="4111">
+                    <posx>75</posx><posy>55</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <visible>!String.IsEqual(Control.GetLabel(4111),)</visible>
+                </control>
+                <control type="image" id="4112">
+                    <posx>75</posx><posy>105</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <visible>!String.IsEqual(Control.GetLabel(4112),)</visible>
+                </control>
+                <control type="image" id="4113">
+                    <posx>75</posx><posy>155</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <visible>!String.IsEqual(Control.GetLabel(4113),)</visible>
+                </control>
+                <control type="image" id="4114">
+                    <posx>75</posx><posy>205</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <visible>!String.IsEqual(Control.GetLabel(4114),)</visible>
+                </control>
+                <control type="image" id="4115">
+                    <posx>75</posx><posy>255</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <visible>!String.IsEqual(Control.GetLabel(4115),)</visible>
+                </control>
+                <control type="image" id="4116">
+                    <posx>75</posx><posy>305</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <visible>!String.IsEqual(Control.GetLabel(4116),)</visible>
+                </control>
+                <control type="image" id="4117">
+                    <posx>75</posx><posy>355</posy><width>130</width><height>38</height>
+                    <aspectratio>fit</aspectratio>
+                    <visible>!String.IsEqual(Control.GetLabel(4117),)</visible>
+                </control>
+            </control>
+
+            <control type="image">
+                <posx>30</posx>
+                <posy>54</posy>
+                <width>70</width>
+                <height>26</height>
+                <aspectratio>fit</aspectratio>
+                <texture colordiffuse="ff181818">logobg.png</texture>
+                <visible>!String.IsEqual(Control.GetLabel(4024),)</visible>
+            </control>
+            <control type="image" id="4024">
+                <description>Channel logo</description>
+                <posx>30</posx>
+                <posy>54</posy>
+                <width>70</width>
+                <height>26</height>
+                <aspectratio>fit</aspectratio>
+                <fadetime>500</fadetime>
+            </control>
+
+            <control type="label" id="4020">
+                <description>Program title</description>
+                <posx>112</posx>
+                <posy>54</posy>
+                <width>590</width>
+                <height>26</height>
+                <textcolor>ffffffff</textcolor>
+                <shadowcolor>black</shadowcolor>
+                <font>font13</font>
+                <align>left</align>
+                <aligny>center</aligny>
+                <visible>Control.IsVisible(4200)</visible>
+                <scroll>true</scroll>
+                <scrollspeed>10</scrollspeed>
+                <scrollsuffix> - </scrollsuffix>
+            </control>
+
+            <control type="label">
+                <description>Upcoming time</description>
+                <posx>30</posx>
+                <posy>92</posy>
+                <width>600</width>
+                <height>24</height>
+                <textcolor>FF12A0C7</textcolor>
+                <shadowcolor>black</shadowcolor>
+                <font>font10</font>
+                <align>left</align>
+                <aligny>center</aligny>
+                <visible>!Integer.IsGreater(Control.GetLabel(3996),0) + Control.IsVisible(4200) + !Control.IsVisible(5000)</visible>
+                <label>[B]$INFO[Control.GetLabel(3999)]  -[/B]  [COLOR FFFFFFFF]$INFO[Control.GetLabel(4021)][/COLOR]</label>
+            </control>
+
+            <control type="label">
+                <description>Live time and duration</description>
+                <posx>30</posx>
+                <posy>92</posy>
+                <width>600</width>
+                <height>24</height>
+                <textcolor>FF12A0C7</textcolor>
+                <shadowcolor>black</shadowcolor>
+                <font>font10</font>
+                <align>left</align>
+                <aligny>center</aligny>
+                <visible>Integer.IsGreater(Control.GetLabel(3996),0) + Control.IsVisible(4200) + !Control.IsVisible(5000)</visible>
+                <label>$INFO[Control.GetLabel(4021)]  [B]-  [COLOR FFFFFFFF]$INFO[Control.GetLabel(3998)][/COLOR][/B]</label>
+            </control>
+
+            <control type="label">
+                <description>Program genre</description>
+                <posx>30</posx>
+                <posy>120</posy>
+                <width>650</width>
+                <height>24</height>
+                <textcolor>FF12A0C7</textcolor>
+                <shadowcolor>black</shadowcolor>
+                <font>font10</font>
+                <align>left</align>
+                <aligny>center</aligny>
+                <visible>Control.IsVisible(4200) + !Control.IsVisible(5000)</visible>
+                <label>[B]Genre:  [COLOR FFFFFFFF]$INFO[Control.GetLabel(4026)][/COLOR][/B]</label>
+            </control>
+
+            <control type="textbox" id="4022">
+                <description>Program description</description>
+                <posx>30</posx>
+                <posy>154</posy>
+                <width>690</width>
+                <height>104</height>
+                <textcolor>ffffffff</textcolor>
+                <font>font13</font>
+                <aligny>justify</aligny>
+                <wrapmultiline>true</wrapmultiline>
+                <autoscroll time="3650" delay="5500" repeat="6000">true</autoscroll>
+            </control>
+
+            <control type="label" id="4021"><visible>false</visible></control>
+            <control type="label" id="4025"><visible>false</visible></control>
+            <control type="label" id="4026"><visible>false</visible></control>
+            <control type="progress" id="3996"><visible>false</visible></control>
+            <control type="image" id="4023"><texture>tvguide-logo-epg.png</texture><visible>false</visible></control>
+
+            <control type="label" id="4200">
+                <description>visibility marker for loading group</description>
+            </control>
+            <control type="group">
+                <posx>130</posx>
+                <posy>270</posy>
+                <width>600</width>
+                <height>220</height>
+                <visible>!Control.IsVisible(4200)</visible>
+                <animation effect="fade" start="0" end="100" time="250" delay="350">Visible</animation>
+
+                <control type="image">
+                    <posx>200</posx><posy>46</posy><width>52</width><height>52</height>
+                    <texture>loading_spinner.png</texture>
+                    <animation effect="rotate" end="-360" center="auto" time="1100" loop="true" condition="true">Conditional</animation>
+                </control>
+                <control type="label">
+                    <posx>270</posx><posy>44</posy><width>600</width><height>48</height>
+                    <label>$ADDON[script.ivueguide 30001]</label>
+                    <textcolor>FFFFFFFF</textcolor><font>font15</font><aligny>center</aligny>
+                </control>
+                <control type="progress" id="4201">
+                    <posx>270</posx><posy>98</posy><width>580</width><height>12</height>
+                    <texturebg border="6">loading_prog_bg.png</texturebg>
+                    <midtexture border="6">loading_prog_fill.png</midtexture>
+                </control>
+                <control type="label" id="4202">
+                    <posx>270</posx><posy>116</posy><width>600</width><height>36</height>
+                    <label>...</label><textcolor>FFB0BEC5</textcolor><font>font13</font><aligny>center</aligny>
+                </control>
+                <control type="button" id="4203">
+                    <posx>270</posx><posy>162</posy><width>170</width><height>44</height>
+                    <label>$ADDON[script.ivueguide 30008]</label>
+                    <textcolor>FFE2E8F0</textcolor><focusedcolor>FFFFFFFF</focusedcolor><font>font13</font>
+                    <aligny>center</aligny><align>center</align>
+                    <texturefocus border="10">loading_btn_focus.png</texturefocus>
+                    <texturenofocus border="10">loading_btn_nofocus.png</texturenofocus>
+                </control>
+            </control>
+
+
+            <control type="label" id="4300">
+                <posx>0</posx><posy>0</posy><width>50</width><height>50</height>
+            </control>
+            <control type="group">
+                <posx>0</posx><posy>0</posy><width>1280</width><height>720</height>
+
+                <control type="image" id="6007">
+                    <posx>1239</posx><posy>690</posy><width>35</width><height>25</height>
+                    <animation type="Conditional" condition="Control.IsVisible(5000)">
+                        <effect type="fade" start="100" end="0" time="500" />
+                    </animation>
+                    <visible>false</visible>
+                </control>
+                <control type="label" id="6008">
+                    <posx>1032</posx><posy>690</posy><width>200</width><height>30</height>
+                    <textcolor>ffffffff</textcolor><font>font12</font><visible>false</visible>
+                </control>
+
+                <!-- Auto-Sizing Top-Right Pill Capsule: Stretches/shrinks seamlessly with Category & Clock -->
+                <control type="grouplist">
+                    <right>10</right>
+                    <posy>-7</posy>
+                    <width>620</width>
+                    <height>58</height>
+                    <orientation>horizontal</orientation>
+                    <align>right</align>
+                    <itemgap>0</itemgap>
+                    <visible>Control.IsVisible(4200)</visible>
+
+                    <!-- Rounded Left Cap -->
+                    <control type="image">
+                        <width>32</width>
+                        <height>58</height>
+                        <texture>pill_left.png</texture>
+                    </control>
+
+                    <!-- Category Button (White text, auto width) -->
+                    <control type="button" id="4307">
+                        <description>Categories</description>
+                        <width>auto</width>
+                        <height>58</height>
+                        <label>[B]$INFO[Control.GetLabel(6006)][/B]</label>
+                        <textcolor>ffffffff</textcolor>
+                        <focusedcolor>FF12A0C7</focusedcolor>
+                        <shadowcolor>ff000000</shadowcolor>
+                        <font>font12</font>
+                        <aligny>center</aligny>
+                        <textoffsetx>4</textoffsetx>
+                        <texturefocus>pill_mid.png</texturefocus>
+                        <texturenofocus>pill_mid.png</texturenofocus>
+                    </control>
+
+                    <!-- Dot Separator 1 -->
+                    <control type="button">
+                        <width>auto</width>
+                        <height>58</height>
+                        <label>•</label>
+                        <textcolor>ffffffff</textcolor>
+                        <disabledcolor>ffffffff</disabledcolor>
+                        <shadowcolor>ff000000</shadowcolor>
+                        <font>font12</font>
+                        <aligny>center</aligny>
+                        <textoffsetx>8</textoffsetx>
+                        <enable>false</enable>
+                        <texturefocus>pill_mid.png</texturefocus>
+                        <texturenofocus>pill_mid.png</texturenofocus>
+                    </control>
+
+                    <!-- Clock / Now Button (White text, auto width) -->
+                    <control type="button" id="4301">
+                        <description>clock / navigate to now</description>
+                        <width>auto</width>
+                        <height>58</height>
+                        <label>[B]$INFO[System.Time(hh:mm:xx)][/B]</label>
+                        <textcolor>ffffffff</textcolor>
+                        <focusedcolor>FF12A0C7</focusedcolor>
+                        <shadowcolor>ff000000</shadowcolor>
+                        <font>font12</font>
+                        <aligny>center</aligny>
+                        <textoffsetx>4</textoffsetx>
+                        <texturefocus>pill_mid.png</texturefocus>
+                        <texturenofocus>pill_mid.png</texturenofocus>
+                    </control>
+
+                    <!-- Dot Separator 2 -->
+                    <control type="button">
+                        <width>auto</width>
+                        <height>58</height>
+                        <label>•</label>
+                        <textcolor>ffffffff</textcolor>
+                        <disabledcolor>ffffffff</disabledcolor>
+                        <shadowcolor>ff000000</shadowcolor>
+                        <font>font12</font>
+                        <aligny>center</aligny>
+                        <textoffsetx>8</textoffsetx>
+                        <enable>false</enable>
+                        <texturefocus>pill_mid.png</texturefocus>
+                        <texturenofocus>pill_mid.png</texturenofocus>
+                    </control>
+
+                    <!-- Rounded Right Cap + Power Icon (Back Action) -->
+                    <control type="group">
+                        <width>40</width>
+                        <height>58</height>
+                        <control type="image">
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>40</width>
+                            <height>58</height>
+                            <texture>pill_right.png</texture>
+                        </control>
+                        <control type="button" id="4308">
+                            <description>Exit / Back Power Button</description>
+                            <posx>0</posx>
+                            <posy>19</posy>
+                            <width>21</width>
+                            <height>21</height>
+                            <texturefocus colordiffuse="FF12A0C7">powericon.png</texturefocus>
+                            <texturenofocus colordiffuse="ffffffff">powericon.png</texturenofocus>
+                            <onclick>Back</onclick>
+                        </control>
+                    </control>
+                </control>
+
+
+                <control type="button" id="4302">
+                    <description>navigate left</description>
+                    <posx>0</posx><posy>280</posy><width>200</width><height>39</height>
+                    <texturefocus /><texturenofocus />
+                </control>
+                <control type="button" id="4305">
+                    <description>navigate right</description>
+                    <posx>1080</posx><posy>280</posy><width>200</width><height>39</height>
+                    <texturefocus /><texturenofocus />
+                </control>
+                <control type="button" id="4303">
+                    <description>navigate up</description>
+                    <posx>0</posx><posy>305</posy><width>200</width><height>42</height>
+                    <texturefocus /><texturenofocus />
+                </control>
+                <control type="button" id="4304">
+                    <description>navigate down</description>
+                    <posx>0</posx><posy>640</posy><width>200</width><height>60</height>
+                    <texturefocus /><texturenofocus />
+                </control>
+                <control type="button" id="4306">
+                    <description>exit</description>
+                    <posx>1218</posx><posy>-40</posy><width>52</width><height>25</height>
+                    <texturefocus /><texturenofocus />
+                    <visible>false</visible>
+                </control>
+            </control>
+        </control><!-- id="5000" -->
+
+<!-- OBSIDIAN EDGE-TO-EDGE OSD INFO BAR -->
+        <control type="label" id="6000">
+            <description>visibility marker for OSD Info bar</description>
+        </control>
+        <control type="group">
+            <description>OSD Info bar - Obsidian Edge-to-Edge</description>
+            <posx>0</posx>
+            <posy>470</posy>
+            <width>1280</width>
+            <height>250</height>
+            <visible>!Control.IsVisible(6000) + Control.IsVisible(5000)</visible>
+            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+
+            <!-- Top Screen Clock Vignette & Clock -->
+            <control type="image">
+                <posx>0</posx><posy>-470</posy><width>1280</width><height>90</height>
+                <texture>osdfade.png</texture>
+            </control>
+            <control type="label">
+                <description>clock</description>
+                <posx>1252</posx><posy>-446</posy><width>400</width><height>48</height>
+                <textcolor>FFF0F0F0</textcolor><font>font_clock</font>
+                <align>right</align><aligny>center</aligny>
+                <label>$INFO[System.Time(hh:mm:xx)]</label>
+            </control>
+
+            <!-- Edge-to-Edge Obsidian Matte Panel with Cyan Top Hairline -->
+            <control type="image">
+                <posx>0</posx><posy>0</posy><width>1280</width><height>250</height>
+                <texture border="20">osd_obsidian_bg.png</texture>
+            </control>
+
+            <!-- Left Rounded Programme Artwork Card with Cyan Glass Rim -->
+            <control type="image">
+                <posx>26</posx><posy>22</posy><width>236</width><height>134</height>
+                <aspectratio>scale</aspectratio>
+                <texture fallback="tvguide-logo-epg.png">$INFO[Control.GetLabel(6016)]</texture>
+            </control>
+            <control type="image">
+                <posx>26</posx><posy>22</posy><width>236</width><height>134</height>
+                <texture border="16">osd_obsidian_thumb_frame.png</texture>
+            </control>
+
+            <!-- Channel Logo & Large Bold Programme Title -->
+            <control type="image">
+                <posx>280</posx><posy>22</posy><width>88</width><height>28</height>
+                <aspectratio>keep</aspectratio>
+                <texture colordiffuse="ff181818">logobg.png</texture>
+                <visible>!String.IsEqual(Control.GetLabel(6004),)</visible>
+            </control>
+            <control type="image" id="6004">
+                <posx>280</posx><posy>22</posy><width>88</width><height>28</height>
+                <aspectratio>keep</aspectratio>
+            </control>
+            <control type="label" id="6001">
+                <posx>376</posx><posy>21</posy><width>868</width><height>30</height>
+                <textcolor>ffffffff</textcolor><font>font15</font><aligny>center</aligny>
+                <scroll>true</scroll>
+            </control>
+
+            <!-- Time & Remaining Minutes -->
+            <control type="label">
+                <posx>284</posx><posy>56</posy><width>968</width><height>24</height>
+                <textcolor>FF67E8F9</textcolor><font>font12</font><align>left</align><aligny>center</aligny>
+                <label>[COLOR FFB0BEC5]$INFO[Control.GetLabel(6002)][/COLOR][B]  •  $INFO[Control.GetLabel(6015)][/B]</label>
+                <visible>Integer.IsGreater(Control.GetLabel(6013),0)</visible>
+            </control>
+            <control type="label">
+                <posx>284</posx><posy>56</posy><width>968</width><height>24</height>
+                <textcolor>FF67E8F9</textcolor><font>font12</font><align>left</align><aligny>center</aligny>
+                <label>[B]$INFO[Control.GetLabel(6023)]  •[/B]  [COLOR FFB0BEC5]$INFO[Control.GetLabel(6002)][/COLOR]</label>
+                <visible>!Integer.IsGreater(Control.GetLabel(6013),0)</visible>
+            </control>
+
+            <!-- Programme Description -->
+            <control type="textbox" id="6003">
+                <posx>284</posx><posy>84</posy><width>968</width><height>72</height>
+                <label>Description</label>
+                <textcolor>FFE2E8F0</textcolor><font>font13</font>
+                <wrapmultiline>true</wrapmultiline>
+                <autoscroll time="3600" delay="6000" repeat="6000">true</autoscroll>
+            </control>
+
+            <!-- Full-Width Recessed Cyan Progress Capsule -->
+            <control type="progress" id="6013">
+                <posx>26</posx><posy>166</posy><width>1228</width><height>10</height>
+                <texturebg border="5">osd_obsidian_prog_bg.png</texturebg>
+                <midtexture border="5">osd_obsidian_prog_fill.png</midtexture>
+                <visible>true</visible>
+            </control>
+
+            <!-- Footer Row: Crisp iVue Logo, Interactive 4-Way D-Pad with Center Dot & Dark Glass Pill Codec Badges -->
+            <control type="image">
+                <posx>26</posx><posy>200</posy><width>118</width><height>34</height>
+                <aspectratio align="left" aligny="center">keep</aspectratio>
+                <texture>iVuetvguide.png</texture>
+            </control>
+
+            <!-- Interactive 4-Way D-Pad Buttons with Center Dot (Dead-Center x=640, y=217) -->
+            <control type="group">
+                <posx>614</posx>
+                <posy>191</posy>
+                <width>52</width>
+                <height>52</height>
+
+                <!-- Center Dot -->
+                <control type="image">
+                    <posx>20</posx><posy>20</posy><width>12</width><height>12</height>
+                    <texture>osd_dpad_dot.png</texture>
+                </control>
+
+                <!-- Up Button -->
+                <control type="button">
+                    <description>Channel Up</description>
+                    <posx>15</posx><posy>0</posy><width>22</width><height>22</height>
+                    <texturefocus colordiffuse="FFFFFFFF">osd_btn_up.png</texturefocus>
+                    <texturenofocus colordiffuse="CC67E8F9">osd_btn_up.png</texturenofocus>
+                    <onclick>Action(Up)</onclick>
+                </control>
+
+                <!-- Down Button -->
+                <control type="button">
+                    <description>Channel Down</description>
+                    <posx>15</posx><posy>30</posy><width>22</width><height>22</height>
+                    <texturefocus colordiffuse="FFFFFFFF">osd_btn_down.png</texturefocus>
+                    <texturenofocus colordiffuse="CC67E8F9">osd_btn_down.png</texturenofocus>
+                    <onclick>Action(Down)</onclick>
+                </control>
+
+                <!-- Left Button -->
+                <control type="button">
+                    <description>Previous Programme</description>
+                    <posx>0</posx><posy>15</posy><width>22</width><height>22</height>
+                    <texturefocus colordiffuse="FFFFFFFF">osd_btn_left.png</texturefocus>
+                    <texturenofocus colordiffuse="CC67E8F9">osd_btn_left.png</texturenofocus>
+                    <onclick>Action(Left)</onclick>
+                </control>
+
+                <!-- Right Button -->
+                <control type="button">
+                    <description>Next Programme</description>
+                    <posx>30</posx><posy>15</posy><width>22</width><height>22</height>
+                    <texturefocus colordiffuse="FFFFFFFF">osd_btn_right.png</texturefocus>
+                    <texturenofocus colordiffuse="CC67E8F9">osd_btn_right.png</texturenofocus>
+                    <onclick>Action(Right)</onclick>
+                </control>
+            </control>
+
+            <control type="grouplist">
+                <right>26</right><top>198</top><width>440</width><height>38</height>
+                <orientation>horizontal</orientation><itemgap>8</itemgap><align>right</align>
+                <control type="image">
+                    <width>70</width><height>38</height>
+                    <texture>$INFO[VideoPlayer.VideoResolution,osdflags/videoresolution/,.png]</texture>
+                    <visible>!String.IsEmpty(VideoPlayer.VideoResolution)</visible>
+                </control>
+                <control type="image">
+                    <width>70</width><height>38</height>
+                    <texture>$INFO[VideoPlayer.AudioChannels,osdflags/audiochannel/,.png]</texture>
+                    <visible>!String.IsEmpty(VideoPlayer.AudioChannels)</visible>
+                </control>
+                <control type="image">
+                    <width>70</width><height>38</height>
+                    <texture>$INFO[VideoPlayer.AudioCodec,osdflags/audiocodec/,.png]</texture>
+                    <visible>!String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+                </control>
+                <control type="image">
+                    <width>70</width><height>38</height>
+                    <texture>$INFO[VideoPlayer.VideoAspect,osdflags/aspectratio/,.png]</texture>
+                    <visible>!String.IsEmpty(VideoPlayer.VideoAspect)</visible>
+                </control>
+                <control type="image">
+                    <width>70</width><height>38</height>
+                    <texture>$INFO[VideoPlayer.VideoCodec,osdflags/videocodec/,.png]</texture>
+                    <visible>!String.IsEmpty(VideoPlayer.VideoCodec)</visible>
+                </control>
+            </control>
+
+            <!-- Hidden Script Hooks (Required by gui.py) -->
+            <control type="label" id="6002"><visible>false</visible></control>
+            <control type="label" id="6005"><visible>false</visible></control>
+            <control type="label" id="6015"><visible>false</visible></control>
+            <control type="image" id="6016"><texture fallback="tvguide-logo-epg.png">tvguide-logo-epg.png</texture><visible>false</visible></control>
+            <control type="image" id="6020"><visible>false</visible></control>
+            <control type="label" id="6023"><visible>false</visible></control>
+        </control>
+
+	</controls>
+</window>
