@@ -26,7 +26,11 @@ class objectConfig(object):
         rloglines, rawxml = readFile(filepath)
         self.loglines.extend(rloglines)
         if rawxml:
-            xmldata = _xmltree.fromstring(rawxml)
+            try:
+                xmldata = _xmltree.fromstring(rawxml)
+            except _xmltree.ParseError:
+                self.loglines.append('erroring parsing XML file, ignoring')
+                return [], self.loglines
         else:
             return [], self.loglines
         name = ''
@@ -56,7 +60,11 @@ class objectConfig(object):
         loglines, rawxml = readFile(filepath)
         self.loglines.extend(loglines)
         if rawxml:
-            xmldata = _xmltree.fromstring(rawxml)
+            try:
+                xmldata = _xmltree.fromstring(rawxml)
+            except _xmltree.ParseError:
+                self.loglines.append('erroring parsing XML file, ignoring')
+                return [], self.loglines
         else:
             return '', self.loglines
         for element in xmldata.iter():
@@ -92,7 +100,11 @@ class objectConfig(object):
         rloglines, rawxml = readFile(filepath)
         self.loglines.extend(rloglines)
         if rawxml:
-            xmldata = _xmltree.fromstring(rawxml)
+            try:
+                xmldata = _xmltree.fromstring(rawxml)
+            except _xmltree.ParseError:
+                self.loglines.append('erroring parsing XML file, ignoring')
+                return [], self.loglines
         else:
             return [], self.loglines
         name = ''

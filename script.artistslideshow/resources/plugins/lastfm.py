@@ -35,6 +35,8 @@ class objectConfig(object):
         self.CACHEEXPIRE = {}
         self.CACHEEXPIRE['low'] = int(1 * secsinweek)
         self.CACHEEXPIRE['high'] = int(2 * secsinweek)
+        self.CACHEEXPIREWITHCLIENTKEY = int(secsinweek / 7)
+        self.HASCLIENTKEY = False
         self.LOGLINES = []
         self.TEXTURL = URL('text')
 
@@ -45,6 +47,7 @@ class objectConfig(object):
         self.LOGLINES = []
         url_params = {}
         albums = []
+        self._check_clientkey(album_params.get('clientapikey', False))
         filepath = os.path.join(album_params.get(
             'infodir', ''), self.ALBUMFILENAME)
         cachefilepath = os.path.join(album_params.get(
@@ -83,6 +86,7 @@ class objectConfig(object):
         self.LOGLINES = []
         url_params = {}
         bio = ''
+        self._check_clientkey(bio_params.get('clientapikey', False))
         filepath = os.path.join(bio_params.get(
             'infodir', ''), self.BIOFILENAME)
         cachefilepath = os.path.join(bio_params.get(
@@ -110,6 +114,7 @@ class objectConfig(object):
         self.LOGLINES = []
         url_params = {}
         similar_artists = []
+        self._check_clientkey(sim_params.get('clientapikey', False))
         filepath = os.path.join(sim_params.get(
             'infodir', ''), self.SIMILARFILENAME)
         cachefilepath = os.path.join(sim_params.get(
@@ -168,6 +173,16 @@ class objectConfig(object):
         else:
             return '', self.LOGLINES
 
+    def _check_clientkey(self, clientkey):
+        if clientkey:
+            self.LOGLINES.append('user client key detected for Last.fm')
+            self.HASCLIENTKEY = True
+            self.CACHEEXPIRE['low'] = self.CACHEEXPIREWITHCLIENTKEY
+            self.CACHEEXPIRE['high'] = self.CACHEEXPIREWITHCLIENTKEY
+            self.ARTISTPARAMS['api_key'] = clientkey
+            self.ALBUMPARAMS['api_key'] = clientkey
+            self.SIMILARPARAMS['api_key'] = clientkey
+
     def _get_cache_time(self, cachefilepath):
         rawdata = ''
         self.LOGLINES.append(
@@ -185,7 +200,11 @@ class objectConfig(object):
             cachetime = int(rawdata)
         except ValueError:
             cachetime = 0
-        return cachetime
+        # this is to honor client key cache time immediately instead of after old cache expires
+        if self.HASCLIENTKEY and cachetime > self.CACHEEXPIREWITHCLIENTKEY:
+            return self.CACHEEXPIREWITHCLIENTKEY
+        else:
+            return cachetime
 
     def _get_data(self, filepath, cachefilepath, url_params):
         rawxml = ''

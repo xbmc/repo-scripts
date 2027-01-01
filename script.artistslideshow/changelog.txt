@@ -1,3 +1,10 @@
+v.4.2.3
+- updated TheAudioDB plugin to use free key with an option for user to provide their own API key
+- updated Last.fm plugin with option for user to provide their own API key
+- fix for finding featured artists in song name
+- better error handling
+- logging now strips sensitve info from output
+
 v.4.2.2
 - switched TheAudioDB plugin to use free api key
 

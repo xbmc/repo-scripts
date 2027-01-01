@@ -1,5 +1,5 @@
-# v.0.4.14
-
+# v.0.5.0
+import re
 try:
     import xbmc
     LOGTYPE = 'xbmc'
@@ -52,6 +52,10 @@ class Logger(object):
         for line in loglines:
             try:
                 str_line = str(line)
+                str_line = re.sub(r'://[^/]*@', '://', str_line)
+                str_line = re.sub(
+                    r'(?i)%3a%2f%2f(?:(?!%2f)[^/])*%40', '%3a%2f%2f', str_line)
+                str_line = re.sub(r'(:[/\\])[^/\\]*@', r'\1', str_line)
             except Exception as e:
                 str_line = ''
                 self._output('error parsing logline', loglevel)

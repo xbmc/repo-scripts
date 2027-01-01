@@ -1,4 +1,4 @@
-# v.0.12.4
+# v.0.2.0
 
 import os
 import re
@@ -48,7 +48,10 @@ def copyFile(thesource, thedest):
     if _exists(thesource):
         log_lines.append('copying file %s to %s' % (thesource, thedest))
         try:
-            _copy(thesource, thedest)
+            if not _copy(thesource, thedest):
+                log_lines.append('unable to copy %s to %s' %
+                                 (thesource, thedest))
+                return False, log_lines
         except IOError:
             log_lines.append('unable to copy %s to %s' % (thesource, thedest))
             return False, log_lines
